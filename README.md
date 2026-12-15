@@ -1,49 +1,92 @@
 # Teloscope
 
-## Start with an AI assistant
+Tissue homeostasis, development and immunity emerge from multicellular circuits, in which cells of distinct types sense and respond to one another. The space of possible circuit designs is large, combinatorial and unintuitive, and has remained largely unexplored. Teloscope is a computational framework for de novo design of multicellular circuits. Given a biological task, it finds a circuit that performs the task by multi-agent reinforcement learning, starting from random policies, and formalizes that circuit as an interpretable mathematical model using language-model agents.
 
-Open the **Teloscope folder** in a coding assistant that can read files and run commands, such as Codex or Claude Code. Ask in your own words. You can do the whole tour without typing a terminal command.
+This repository accompanies **Richman and Elowitz (2026)**. It contains the simulation and training framework, the 21 tasks reported in the paper with their trained policies and extracted mechanisms, and the analyses that build the figures.
 
-| If you want to… | Ask… |
-| --- | --- |
-| See how cells recover after a sudden loss | **“How do I get started?”** |
-| Use a GPU here or on another machine | **“Help me set up GPU training.”** |
-| Use a cluster you already have access to | **“Help me use my university cluster. Check the setup before submitting anything.”** |
+[What Teloscope does](#what-teloscope-does) · [Installation](#installation) · [Getting started](#getting-started) · [The paper's tasks](#the-papers-tasks) · [Repository layout](#repository-layout) · [Reproducing the figures](#reproducing-the-figures)
 
-The [tour](framework/.agents/skills/tour/SKILL.md) starts with **population size control** on your computer unless you choose another task or machine. Your assistant can run the examples, explain the plots and help you change a task. You can go straight to [GPU and cluster setup](docs/compute.md). The local tour needs no GPU or Weights & Biases login. [Tracking is optional](docs/start/README.md#optional-experiment-tracking).
+## What Teloscope does
 
-**For agents** — When someone asks how to get started, follow [the tour skill](framework/.agents/skills/tour/SKILL.md). Offer local, GPU and cluster options in your first reply. Run the chosen example and show the result.
+Teloscope solves an inverse design problem. A task specifies what a cell collective should achieve and what its cells are able to do, but not how they should do it. Teloscope returns a circuit that achieves the task and an explanation of how the circuit works. Design proceeds in four stages.
 
-### Can one surviving cell rebuild a population?
+1. **Task specification.** A task configures the environment, the capabilities and constraints of each cell type, and a reward that scores the collective outcome. Constraints include which ligands a cell can sense, produce, secrete or take up, whether it can divide, die, move or differentiate, and which perturbations it must withstand, such as injury or heritable loss of sensing.
+2. **Learning.** Cells are simulated as individual agents. Each cell holds internal biochemical state, senses only its local environment and acts on what it senses. All cells of a type share one policy, a small neural network that stands in for the cell's intracellular signaling network. Reinforcement learning adjusts the policy of each cell type until the collective achieves high reward.
+3. **Formalization.** Each trained policy is reduced to a small set of equations for how a cell responds to what it senses. The equations are tested by running them in the simulator in place of the neural network.
+4. **Explanation.** A mathematical model links the response functions of individual cells to the emergent behavior of the collective, and its predictions are tested in simulation.
 
-Both groups start with 14 cells and a target of nine. No cell can read the population count. Each can sense the target and a signal the cells release. The black triangles mark the two times the simulation adds or removes cells, at hours 200 and 400.
+Language-model coding agents assist at each stage. Written instructions in the repository allow an agent to translate a plain-language description of a biological problem into a task, to launch and assess training, and to extract and validate a mechanism from a trained policy.
 
-| Before training | With the bundled rule (512 updates) |
+### An example: population size control
+
+Population size control is the first task of the paper. Individual cells have no means of assessing the number of cells in the population, but must continuously choose to proliferate, persist or die. Each cell senses a target signal and a single cytokine that the cells themselves secrete. In the two simulations below, both populations start with 14 cells and a target of nine. The black triangles mark perturbations at hours 200 and 400, at which the simulation adds or removes cells.
+
+| Before training | After training (512 updates) |
 | --- | --- |
 | ![The untrained population drops from 14 to zero and fails to recover](docs/start/population-untrained.png) | ![The trained population settles near nine, falls to one at hour 201, then recovers](docs/start/population-trained.png) |
 
-Follow the blue line just after hour 200. In the trained group, one cell survives and its descendants bring the count back to nine. [Try this experiment](docs/start/README.md) with your own rule in 128 training updates.
+The untrained population collapses. In the trained population, a single cell survives the first perturbation and its descendants restore the count to nine. Analysis of this policy in the paper revealed a quorum-sensing circuit in which proliferation and death balance at cytokine concentrations proportional to the target, and Hill functions fit to the learned responses could replace the neural network in simulation.
 
-Prefer to see cells move? Ask **“Show me how cells find a signal.”** [Find the source](docs/start/README.md#watch-cells-move) compares two short movies.
+### Principal findings
 
-### Run the example yourself
+Although every policy was trained from randomly initialized weights, the resulting designs repeatedly converged on principles described in natural tissues.
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run these commands from the Teloscope root. The first setup downloads the locked dependencies.
+- **Population control.** Teloscope recovered quorum sensing for population size control. When trained in the presence of cells that had lost cytokine sensing, it learned biphasic (paradoxical) growth responses that resist mutant takeover. Both principles extended to control of the ratio between two cell types.
+- **Protuberance formation.** A flat layer of cells broke symmetry and extended a long, narrow protuberance using short-range attraction and long-range repulsion. Cells read their local neighborhood geometry from the level and gradient of a single ligand, and used it to decide where to die.
+- **Task survey.** Across 18 spatial tasks spanning mobile assembly, symmetry breaking, positional patterning, fate and homeostasis, signal dynamics and immunity, extracted mechanisms included lateral inhibition, self-generated gradients, and restraint of immune killing by healthy cells.
+
+These results suggest that many design principles of multicellular life are dictated by the problems tissues solve, and that Teloscope can serve as a hypothesis generator for natural systems whose circuits remain unknown.
+
+## Installation
+
+Teloscope requires [uv](https://docs.astral.sh/uv/getting-started/installation/), which installs Python and the locked dependencies. From the root of this repository, run
 
 ```sh
 uv sync --locked
+```
+
+The first run requires an internet connection and installs into `.venv`. No GPU and no experiment-tracking account are needed for the examples below. Training was performed on single NVIDIA GPUs in the paper. The [compute guide](docs/compute.md) describes how to set up a separate GPU environment, a remote machine or a Slurm cluster. The guided examples have been tested on macOS.
+
+## Getting started
+
+### With a coding agent
+
+The repository is organized so that a coding agent can run it and answer questions about it. Open the **Teloscope folder** in an assistant that can read files and run commands, such as Claude Code or Codex, and ask in plain language. No terminal command is required.
+
+| Goal | Request |
+| --- | --- |
+| Run a first example on this computer | **“How do I get started?”** |
+| Train on a local or remote GPU | **“Help me set up GPU training.”** |
+| Use an existing cluster | **“Help me use my university cluster. Check the setup before submitting anything.”** |
+| Watch cells move in a spatial task | **“Show me how cells find a signal.”** |
+
+The [tour](framework/.agents/skills/tour/SKILL.md) begins with population size control on the local machine unless another task or machine is chosen. The agent can run the examples, explain the plots and help to modify a task.
+
+**For agents** — When someone asks how to get started, follow [the tour skill](framework/.agents/skills/tour/SKILL.md). Offer local, GPU and cluster options in your first reply. Run the chosen example and show the result.
+
+### From the command line
+
+The following commands list the starter examples and simulate the population size task before and after training.
+
+```sh
 uv run --locked biomarl-example list
 uv run --locked biomarl-example watch population_size --untrained
 uv run --locked biomarl-example watch population_size
 ```
 
-Open `untrained.png` and `trained.png` in `runs/examples/population_size/`. The included weights can produce a [framework version warning](runtimes/README.md#what-the-checks-establish).
+The resulting plots, `untrained.png` and `trained.png`, are written to `runs/examples/population_size/` and correspond to the two panels above. The included weights can produce a [framework version warning](runtimes/README.md#what-the-checks-establish).
 
-[Train your own cells](docs/start/README.md#train-your-own-rule) · [Explore both starter examples](framework/examples/README.md) · [Browse the 21 paper tasks and 424 runs](tasks/README.md)
+To train a policy from random weights, run
 
-## Try a paper task
+```sh
+uv run --locked biomarl-example train population_size --updates 128
+```
 
-Train the Cued aggregation task for one update, then watch one of the paper’s trained policies.
+This takes about 11 minutes on a 14-core Apple M4 Pro laptop. The command printed at the end of training simulates the new policy under the same initial conditions as the plots above. The [first experiment](docs/start/README.md) describes each step, including how to change a constraint of the task and retrain. A second starter example, [Find the source](framework/examples/README.md), is a spatial task in which cells learn to move toward a secreting cell.
+
+### Train and simulate a task from the paper
+
+Every task in the paper can be selected by name. The following commands train the Cued aggregation task for one update, and then render a movie of one of the paper's trained policies.
 
 ```sh
 uv run --locked biomarl-train experiment=teloscope/cued_aggregation run.steps=1
@@ -52,12 +95,31 @@ uv run --locked biomarl-animate tasks/cued_aggregation/runs/seed2 --output cued_
 
 By default, training saves policies under `runs/artifacts/` and leaves external logging off. Historical packages preserve their original defaults, so pass `logging=off` when training with one.
 
-| Where to go | What you’ll find |
+## The paper's tasks
+
+The [task index](tasks/README.md) lists all 21 tasks and 424 trained runs. Each task folder holds the task description, its configuration and reward code, and the trained policies used in the paper. Where a mechanism was extracted, the run folder also holds the symbolic controller, the mathematical model and the record of its validation.
+
+| Group | Tasks | Figure |
+| --- | --- | --- |
+| Well-mixed population control | [Population size control](tasks/population_size), [Cell type ratio control](tasks/population_ratio) | 1, 2 |
+| Spatial morphogenesis | [Protuberance formation](tasks/protuberance_formation) | 3 |
+| Mobile assembly | [Cued aggregation](tasks/cued_aggregation), [Group sizing](tasks/group_sizing), [Partner sorting](tasks/partner_sorting), [Core–shell assembly](tasks/core_shell_assembly), [Noisy migration](tasks/noisy_migration) | 4 |
+| Symmetry breaking | [Axis selection](tasks/axis_selection), [Organizer election](tasks/organizer_election), [Spot spacing](tasks/spot_spacing) | 4 |
+| Positional patterning | [Positional domains](tasks/positional_domains), [Scale-invariant morphogen](tasks/scale_invariant_morphogen), [Scale-dependent gradient](tasks/scale_dependent_gradient) | 4 |
+| Fate and homeostasis | [Stem proportioning](tasks/stem_proportioning), [Population control](tasks/population_control), [Developmental zonation](tasks/developmental_zonation) | 4 |
+| Signal dynamics | [Synchronized oscillation](tasks/synchronized_oscillation), [Traveling waves](tasks/traveling_waves), [Signal relay](tasks/signal_relay) | 4 |
+| Immunity | [Immune surveillance](tasks/immune_surveillance) | 4 |
+
+## Repository layout
+
+| Location | Contents |
 | --- | --- |
-| [Framework](framework/README.md) | Simulation, training, analysis, rendering and starter examples |
-| [Task index](tasks/README.md) | Source, saved policies, training settings, mechanisms and paper uses |
-| [Historical runtimes](runtimes/README.md) | How a run selects its code, including a tested command for training Organizer election |
-| [Paper](paper/figures_manifest.md) | Figures, measurements, replay checks and build commands |
+| [framework/](framework/README.md) | BioMARL, the simulator, learning algorithm, analysis and rendering tools, with two starter examples. Its README describes the model and the method in detail. |
+| [tasks/](tasks/README.md) | One installable package per task, with configurations, reward code, trained policies and extracted mechanisms |
+| [runtimes/](runtimes/README.md) | Archived framework and task code for runs trained with an earlier version, and the checks that select the code for each run |
+| [paper/](paper/figures_manifest.md) | Figures, measurements, replay checks and build commands |
+| [docs/](docs/start/README.md) | The first experiment and the [compute guide](docs/compute.md) |
+| [framework/.agents/skills/](framework/.agents/skills/) and [framework/skills/](framework/skills/) | Written instructions for coding agents: the tour, task specification and evaluation, training launch and assessment, mechanism extraction and grading, and figure conventions |
 
 ## Train other tasks
 
@@ -73,7 +135,18 @@ Organizer election needs [its archived version](runtimes/README.md#train-organiz
 training.use_two_stream_rewards=true training.global_credit_mode=agent_life_gae training.agent_global_critic_input_profile=compact_state
 ```
 
-The saved experiment and training JSON in a run describe the paper’s settings. A single update only tests that training starts. Hardware-specific runner profiles were not validated on an NVIDIA GPU for this release. Use the [compute guide](docs/compute.md) to set up a separate GPU environment or a Slurm job.
+The saved experiment and training JSON in a run describe the paper's settings. A single update only tests that training starts. Hardware-specific runner profiles were not validated on an NVIDIA GPU for this release. The [compute guide](docs/compute.md) describes how to set up a separate GPU environment or a Slurm job.
+
+## Reproducing the figures
+
+The [paper build](paper/figures_manifest.md) regenerates the four main figures, the supplementary figures and the mechanism atlas from the trained policies and released measurements.
+
+```sh
+uv sync --locked --group paper
+uv run --locked --group paper python paper/build.py
+```
+
+Building the figures does not retrain policies. Simulations are stochastic, so the build separately checks 98 saved survey trajectories against their original arrays.
 
 ## Check or extend the repository
 
@@ -86,16 +159,20 @@ uv run --locked python scripts/test_tasks.py
 (cd framework && uv run --locked --all-packages pytest tests -n 4)
 ```
 
-The release check loads every policy. The [paper build](paper/figures_manifest.md) separately checks 98 saved survey rollouts. The full training stress test is available by setting `BIOMARL_FULL_TRAIN_TEST=1` when running `framework/tests/test_train.py`.
+The release check loads every policy. The full training stress test is available by setting `BIOMARL_FULL_TRAIN_TEST=1` when running `framework/tests/test_train.py`.
 
-To add a task, put its package beside the others and add it to the workspace members in [pyproject.toml](pyproject.toml). Update the workspace lock with `uv lock`. For a task using the current framework, generate and validate a portable framework lock with
+Teloscope is intended to grow. Each validated task makes the next one easier to specify and explain, because agents draw on prior tasks as examples. To add a task, put its package beside the others and add it to the workspace members in [pyproject.toml](pyproject.toml). Update the workspace lock with `uv lock`. For a task using the current framework, generate and validate a portable framework lock with
 
 ```sh
 uv run biomarl-workspace snapshot-framework --framework-root framework --task-root tasks/population_size --portable
 uv run biomarl-workspace validate --task-root tasks/population_size
 ```
 
-Use the intended task directory in both commands. The snapshot records the selected source, version and capabilities. Preserve each published run’s training identity when updating active code. Maintain this checkout directly. The public release has no dependency on a separate experiment catalog.
+Use the intended task directory in both commands. The snapshot records the selected source, version and capabilities. Preserve each published run's training identity when updating active code. Maintain this checkout directly. The public release has no dependency on a separate experiment catalog.
+
+## Scope and limitations
+
+In this first implementation, Teloscope addresses tasks in up to two spatial dimensions, using cells that lack detailed shape, polarity and metabolism. Signal-processing behaviors are not linked to specific genes and proteins. Learned circuits depend on how rewards and constraints are formulated. An extracted mechanism is the simplest supported account that was found of how a task is performed, and is not a claim to be the unique or complete computation implemented by the neural network.
 
 ## Authorship and citation
 
