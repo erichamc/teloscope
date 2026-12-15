@@ -13,8 +13,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from biomarl.config.schemas import TransientPopulationPulseCfg, TypePerturbationsCfg
 from biomarl.viz import animate
 from biomarl.viz.population_plot import (
+    _scheduled_pulse_steps,
     plot_population_trace,
     population_targets,
     summarize_population_trace,
@@ -75,8 +77,66 @@ def test_trace_plots_counts_and_target_in_task_time_units():
         np.testing.assert_array_equal(count_line.get_ydata(), np.array([6.0, 5.0, 4.0, 4.0]))
         np.testing.assert_array_equal(target_line.get_ydata(), np.array([4.0, 4.0, 4.0, 4.0]))
         np.testing.assert_array_equal(count_line.get_xdata(), np.array([0.0, 2.0, 4.0, 6.0]))
-        assert ax.get_xlabel() == "Time (h)"
-        assert {text.get_text() for text in ax.texts} == {"Living cells", "Target"}
+        assert ax.get_xlabel() == "Time (hours)"
+        assert ax.get_ylabel() == "Cells"
+        assert {text.get_text() for text in ax.texts} == {"Target"}
+        assert target_line.get_linestyle() == "--"
+        assert not ax.spines["top"].get_visible()
+        assert not ax.spines["right"].get_visible()
+    finally:
+        plt.close(fig)
+
+
+def _cell_type(**settings):
+    pulse = TransientPopulationPulseCfg(**settings)
+    return SimpleNamespace(perturbations=TypePerturbationsCfg(transient_population_pulse=pulse))
+
+
+def test_triangles_mark_pulse_onsets_in_task_time_units():
+    experiment = _experiment({})
+    experiment.types = {"A": _cell_type(enabled=True, interval_steps={"min": 2, "max": 2})}
+    fig, ax = plot_population_trace(
+        _populations([6, 6, 6, 1, 1, 3, 3]),
+        [None] * 7,
+        experiment_config=experiment,
+        field_names=(),
+    )
+    try:
+        # Six transitions. The pulse at step six would require one more.
+        marker = ax.lines[-1]
+        assert marker.get_marker() == "v"
+        np.testing.assert_array_equal(marker.get_xdata(), [4.0, 8.0])
+        assert marker.get_transform() == ax.get_xaxis_transform()
+        assert np.all(marker.get_ydata() > 1)
+        assert not marker.get_clip_on()
+        assert [text.get_text() for text in ax.texts] == ["Perturbations"]
+    finally:
+        plt.close(fig)
+
+
+def test_schedule_marks_shared_events_once_and_skips_unknown_times():
+    experiment = _experiment({})
+    experiment.types = {
+        "A": _cell_type(enabled=True, interval_steps={"min": 2, "max": 2}, repeat=False),
+        "B": _cell_type(
+            enabled=True, repeat=False,
+            step_windows=[{"min": 2, "max": 2}, {"min": 3, "max": 4}, {"min": 5, "max": 5}],
+        ),
+        "C": _cell_type(enabled=False, interval_steps={"min": 1, "max": 1}),
+        "D": _cell_type(enabled=True, interval_steps={"min": 1, "max": 3}),
+    }
+    assert _scheduled_pulse_steps(experiment, 10) == [2, 5]
+
+
+def test_multiple_population_traces_keep_their_type_labels():
+    populations = _populations([3, 2])
+    for pop in populations:
+        pop["B"] = {"alive": np.array([True])}
+    fig, ax = plot_population_trace(
+        populations, [None, None], experiment_config=_experiment({}), field_names=(),
+    )
+    try:
+        assert {text.get_text() for text in ax.texts} == {"A cells", "B cells"}
     finally:
         plt.close(fig)
 

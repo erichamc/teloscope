@@ -81,9 +81,10 @@ uv run --locked biomarl-example watch population_size
 ```
 
 Open `untrained.png` and `trained.png` in `runs/examples/population_size/`.
-Show both plots inline when possible and link the files. Read the blue
-line as the number of living cells, the dashed line as the target, and the
-horizontal axis as hours. The flask is well mixed, so there are no positions
+Show both plots inline when possible and link the files. The blue line shows
+the cell count over time in hours. The dashed line marks the target. Point
+out the black triangles at hours 200 and 400, when the simulation adds or
+removes cells. The flask is well mixed, so there are no positions
 to animate. A version warning for the bundled rule is expected. See
 `framework/tests/test_examples.py` for behavior checks.
 

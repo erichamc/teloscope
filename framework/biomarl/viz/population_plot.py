@@ -16,18 +16,21 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, List, Mapping, Optional, Sequence, Tuple
 
+import matplotlib as mpl
 from matplotlib.ticker import MaxNLocator
 import numpy as np
 
 from biomarl.viz.trajectory_summary import compute_alive_counts
 
 _TIME_AXIS_LABELS = {
-    "second": "Time (s)",
-    "minute": "Time (min)",
-    "hour": "Time (h)",
-    "day": "Time (d)",
+    "second": "Time (seconds)",
+    "minute": "Time (minutes)",
+    "hour": "Time (hours)",
+    "day": "Time (days)",
 }
-_TARGET_COLOR = "#4d4d4d"
+# Figure 1 population trajectories.
+_COUNT_COLOR = "#758bc6"
+_TARGET_COLOR = "#646567"
 
 
 def population_targets(
@@ -74,6 +77,27 @@ def population_targets(
     return targets
 
 
+def _scheduled_pulse_steps(experiment_config: Any, steps: int) -> list[int]:
+    """Mark fixed population pulses only. A sampled window has no known exact time."""
+    events: set[int] = set()
+    for cell_type in getattr(experiment_config, "types", {}).values():
+        pulse = getattr(getattr(cell_type, "perturbations", None), "transient_population_pulse", None)
+        if pulse is None or not pulse.enabled:
+            continue
+        if pulse.step_windows:
+            events.update(w.min for w in pulse.step_windows if w.min == w.max)
+            continue
+        interval = pulse.interval_steps
+        if interval.min != interval.max:
+            continue
+        if pulse.repeat and interval.min > 0:
+            events.update(range(interval.min, steps, interval.min))
+        else:
+            events.add(interval.min)
+    # An event at step n acts during the transition from sample n to n + 1.
+    return sorted(step for step in events if 0 <= step < steps)
+
+
 def plot_population_trace(
     pops_list: Sequence[Mapping[str, Mapping[str, Any]]],
     fields_list: Sequence[Any],
@@ -84,7 +108,7 @@ def plot_population_trace(
 ):
     """Draw living-cell numbers per type against time, with any target."""
 
-    from biomarl.viz import plotting as viz_plotting
+    from biomarl.viz import plotting as viz_plotting, task_diagram
 
     counts = compute_alive_counts(pops_list)
     if not counts:
@@ -95,34 +119,59 @@ def plot_population_trace(
     times = np.arange(len(pops_list)) * step_duration
     targets = population_targets(experiment_config, fields_list, field_names)
 
-    viz_plotting.apply_style()
-    viz_plotting.set_plot_params()
-    fig, ax = viz_plotting.create_figure(figsize=(10.5, 5.4))
-    palette = viz_plotting.get_palette(len(counts))
+    task_diagram.apply_style()
+    # Keep a sans-serif fallback for machines without the manuscript font.
+    mpl.rcParams["font.family"] = "sans-serif"
+    mpl.rcParams["font.sans-serif"] = ["Helvetica", *mpl.rcParams["font.sans-serif"]]
+    fig, ax = viz_plotting.create_figure(figsize=(8.0, 4.5))
+    single_type = len(counts) == 1
+    palette = (_COUNT_COLOR,) if single_type else viz_plotting.get_palette(len(counts))
 
-    span = float(times[-1] - times[0]) if len(times) > 1 else 1.0
-    label_x = float(times[-1]) + 0.015 * span
     labels: List[Tuple[float, str, str]] = []
     for label, series in targets:
-        ax.step(times, series, where="post", color=_TARGET_COLOR, linewidth=0.75, linestyle=(0, (3, 2)))
+        ax.plot(times, series, color="black", linewidth=0.6, linestyle="--", alpha=0.9)
         labels.append((float(series[-1]), label, _TARGET_COLOR))
-    single_type = len(counts) == 1
     for color, (type_name, series) in zip(palette, counts.items()):
-        ax.step(times, series, where="post", color=color, linewidth=0.9)
-        name = "Living cells" if single_type else f"{type_name} cells"
-        labels.append((float(series[-1]), name, color))
+        ax.plot(times, series, color=color, linewidth=0.8, alpha=0.85)
+        if not single_type:
+            labels.append((float(series[-1]), f"{type_name} cells", color))
 
-    top = max([float(np.max(series)) for series in counts.values()] + [float(np.max(s)) for _, s in targets])
-    ax.set_ylim(0.0, max(top, 1.0) * 1.12)
-    ax.set_xlim(float(times[0]), float(times[-1]))
+    # Compare policies on the same scale without flattening sparse populations.
+    peaks = [np.max(series) for series in counts.values()]
+    peaks.extend(np.max(series) for _, series in targets)
+    top = max(1, int(np.ceil(max(peaks))))
+    if single_type:
+        cell_type = getattr(experiment_config, "types", {}).get(next(iter(counts)))
+        capacity = getattr(cell_type, "max_agents", 0)
+        if top <= capacity <= 2 * top:
+            top = capacity
+    # Put the exact target on the axis if it fits between the endpoint ticks.
+    middle = top // 2
+    if len(targets) == 1:
+        values = targets[0][1]
+        if np.all(values == values[0]) and 0.2 * top <= values[0] <= 0.8 * top:
+            middle = float(values[0])
+    ax.set_yticks(sorted({0, middle, top}))
+    ax.set_ylim(-0.05 * top, 1.05 * top)
+    ax.set_xlim(0, times[-1] if len(times) > 1 else step_duration)
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=3, steps=[1, 2, 2.5, 5, 10]))
     ax.set_xlabel(_TIME_AXIS_LABELS.get(step_unit, f"Time ({step_unit})"))
-    ax.set_ylabel("Living cells")
-    ax.yaxis.set_major_locator(MaxNLocator(integer=True))
+    ax.set_ylabel("Cells")
+    pulses = _scheduled_pulse_steps(experiment_config, len(pops_list) - 1)
+    if pulses:
+        ax.plot(
+            times[pulses], np.full(len(pulses), 1.065), "v", transform=ax.get_xaxis_transform(),
+            markersize=4, markeredgewidth=0, color="black", clip_on=False,
+        )
+        ax.text(
+            0.5, 1.16, "Perturbation" if len(pulses) == 1 else "Perturbations",
+            transform=ax.transAxes, ha="center", va="bottom",
+        )
     if title:
-        ax.set_title(title)
+        fig.suptitle(title, fontsize=6)
     viz_plotting.conform_style(ax)
 
-    # Name each line at its right-hand end, nudged apart when two lines end together.
+    # Separate direct labels when lines end together.
     y_low, y_high = ax.get_ylim()
     min_gap = 0.075 * (y_high - y_low)
     placed: List[float] = []
@@ -131,10 +180,14 @@ def plot_population_trace(
         if placed and y_text - placed[-1] < min_gap:
             y_text = placed[-1] + min_gap
         placed.append(y_text)
-        ax.text(label_x, y_text, text, color=color, fontsize=6.0, va="center", ha="left", clip_on=False)
+        ax.text(
+            1.015, y_text, text, transform=ax.get_yaxis_transform(),
+            color=color, fontsize=6.0, va="center", ha="left", clip_on=False,
+        )
     return fig, ax
 
 
+@mpl.rc_context()
 def write_population_plot(
     pops_list: Sequence[Mapping[str, Mapping[str, Any]]],
     fields_list: Sequence[Any],

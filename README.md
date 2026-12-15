@@ -16,7 +16,7 @@ The [tour](framework/.agents/skills/tour/SKILL.md) starts with **population size
 
 ### Can one surviving cell rebuild a population?
 
-Both groups start with 14 cells and a target of nine. No cell can read the population count. Each can sense the target and a signal the cells release. The simulation adds or removes cells every 200 hours.
+Both groups start with 14 cells and a target of nine. No cell can read the population count. Each can sense the target and a signal the cells release. The black triangles mark the two times the simulation adds or removes cells, at hours 200 and 400.
 
 | Before training | With the bundled rule (512 updates) |
 | --- | --- |

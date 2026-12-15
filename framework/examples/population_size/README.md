@@ -32,18 +32,18 @@ uv run --locked biomarl-example watch population_size
 uv run --locked biomarl-example watch population_size --untrained
 ```
 
-Each command writes a plot of the number of living cells over time, with the
-target as a dashed line, to `runs/examples/population_size/`. A well-mixed
-task has no movie because there is nothing to place on a map.
+Each command saves a plot in `runs/examples/population_size/`. The blue line
+shows the cell count and the dashed line marks the target. Black triangles
+mark the perturbations at hours 200 and 400. A well-mixed task has no movie
+because there is nothing to place on a map.
 
 **What to look for.** With the included trained policy the group falls from 14
-cells to its target of 9 within 18 hours and holds it. At hour 201 the
-simulation removes all but one cell. The survivors double about every 17
-hours, close to the 16-hour limit on division (1, 2, 4, 8 cells), are back
-within one cell of the target 36 hours after the loss, and settle on 9 again
-after a brief overshoot to 11. Untrained cells on the same run die out by hour
-136, and the few cells the simulation adds back at hours 200 and 400 do not
-last.
+cells to its target of 9 within 18 hours. At the first triangle the simulation
+removes cells. One remains at hour 201. The population then doubles about
+every 17 hours (1, 2, 4, 8 cells), close to the 16-hour limit on division.
+Within 36 hours of the loss, the count is back within one cell of the target.
+It briefly reaches 11 before settling on 9. Untrained cells on the same run
+die out by hour 136. The few cells added at hours 200 and 400 also die out.
 
 ## How much does the first training run help?
 

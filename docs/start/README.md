@@ -6,7 +6,7 @@
 | --- | --- |
 | ![The untrained population drops from 14 to zero and fails to recover](population-untrained.png) | ![The trained population settles near nine, falls to one at hour 201, then recovers](population-trained.png) |
 
-Read the blue line from left to right. Both groups start at 14 cells. The dashed line marks the target of nine. The simulation adds or removes cells every 200 hours. In the trained group, only one cell is left just after hour 200. Follow its descendants as the population climbs back toward nine.
+Read the blue line from left to right. Both groups start at 14 cells. The dashed line marks the target of nine. The black triangles mark perturbations at hours 200 and 400, when the simulation adds or removes cells. In the trained group, only one cell is left just after hour 200. Follow its descendants as the population climbs back toward nine.
 
 These are two replays with the same starting conditions (seed 7). The example on the right had 512 training updates. You’ll train your own rule for 128. Prefer a movie? [Watch cells move toward a signal](#watch-cells-move).
 
