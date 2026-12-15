@@ -1,0 +1,4 @@
+interface:
+  display_name: "Get started with Teloscope"
+  short_description: "See cells learn on a laptop, GPU or cluster"
+  default_prompt: "Use $tour to get me started with Teloscope. Offer local, GPU and cluster options up front, then show me population size control unless I choose another example."

@@ -1,0 +1,2140 @@
+{
+  "seeds": [
+    67201,
+    67202,
+    67203,
+    67204,
+    67205,
+    67206,
+    67207,
+    67208,
+    67209,
+    67210,
+    67211,
+    67212,
+    67213,
+    67214,
+    67215,
+    67216,
+    67217,
+    67218,
+    67219,
+    67220,
+    67221,
+    67222,
+    67223,
+    67224
+  ],
+  "method": "Two-sided paired 95% Student intervals across reset worlds",
+  "cases": {
+    "001": {
+      "training_seed": 2,
+      "checkpoint": "cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a",
+      "horizon": 256,
+      "n": 24,
+      "policy_sha256": "9423afc97e90f057918682df4bd31aea5d36e9195c508d873f27de6b88665409",
+      "arms": {
+        "literature": {
+          "score": 0.6488343785185862,
+          "endpoints": {
+            "Nearby cells, weighted by cue level (neighbors, whole episode)": 2.094619790449577,
+            "Nearby cells, weighted by one minus cue level (neighbors, whole episode)": 1.2253999909957973
+          }
+        },
+        "checkpoint": {
+          "score": 0.6393999946867552,
+          "endpoints": {
+            "Nearby cells, weighted by cue level (neighbors, whole episode)": 2.0859092516918936,
+            "Nearby cells, weighted by one minus cue level (neighbors, whole episode)": 1.2791729645350538
+          }
+        },
+        "updated": {
+          "score": 0.6071930847372945,
+          "endpoints": {
+            "Nearby cells, weighted by cue level (neighbors, whole episode)": 1.3412628899550565,
+            "Nearby cells, weighted by one minus cue level (neighbors, whole episode)": 0.9227297660690311
+          }
+        },
+        "edge_off": {
+          "score": 0.5874114352185037,
+          "endpoints": {
+            "Nearby cells, weighted by cue level (neighbors, whole episode)": 1.2563013728843908,
+            "Nearby cells, weighted by one minus cue level (neighbors, whole episode)": 0.8974595730238644
+          }
+        }
+      },
+      "effects": {
+        "updated_minus_literature": {
+          "score": {
+            "mean": -0.0416412937812917,
+            "lo": -0.059005449324637776,
+            "hi": -0.024277138237945625
+          },
+          "endpoints": {
+            "Nearby cells, weighted by cue level (neighbors, whole episode)": {
+              "mean": -0.7533569004945209,
+              "lo": -1.0886875895193002,
+              "hi": -0.4180262114697414
+            },
+            "Nearby cells, weighted by one minus cue level (neighbors, whole episode)": {
+              "mean": -0.3026702249267662,
+              "lo": -0.5126798735384838,
+              "hi": -0.09266057631504862
+            }
+          }
+        },
+        "updated_minus_checkpoint": {
+          "score": {
+            "mean": -0.03220690994946077,
+            "lo": -0.052048376838519636,
+            "hi": -0.01236544306040191
+          },
+          "endpoints": {
+            "Nearby cells, weighted by cue level (neighbors, whole episode)": {
+              "mean": -0.7446463617368376,
+              "lo": -1.0085501102513463,
+              "hi": -0.4807426132223289
+            },
+            "Nearby cells, weighted by one minus cue level (neighbors, whole episode)": {
+              "mean": -0.3564431984660228,
+              "lo": -0.5481189103393665,
+              "hi": -0.16476748659267904
+            }
+          }
+        },
+        "updated_minus_edge_off": {
+          "score": {
+            "mean": 0.0197816495187908,
+            "lo": 0.013506078891264223,
+            "hi": 0.026057220146317377
+          },
+          "endpoints": {
+            "Nearby cells, weighted by cue level (neighbors, whole episode)": {
+              "mean": 0.08496151707066546,
+              "lo": 0.004050683352899126,
+              "hi": 0.1658723507884318
+            },
+            "Nearby cells, weighted by one minus cue level (neighbors, whole episode)": {
+              "mean": 0.025270193045166815,
+              "lo": -0.026355811322154737,
+              "hi": 0.07689619741248836
+            }
+          }
+        }
+      }
+    },
+    "002": {
+      "training_seed": 1,
+      "checkpoint": "group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616",
+      "horizon": 256,
+      "n": 24,
+      "policy_sha256": "318eca249a87dedfe00a6ee13299164c74fb68fe19a757e75015ce68dfdf8610",
+      "arms": {
+        "literature": {
+          "score": 0.23587899971729107,
+          "endpoints": {
+            "Cells in both target neighborhoods (%, final 128 h)": 7.990909245017974,
+            "Inner neighborhood including focal cell (cells, final 128 h)": 4.448392228223383,
+            "Outer neighborhood including focal cell (cells, final 128 h)": 8.348899780927846
+          }
+        },
+        "checkpoint": {
+          "score": 0.23765253112833307,
+          "endpoints": {
+            "Cells in both target neighborhoods (%, final 128 h)": 8.896974560593662,
+            "Inner neighborhood including focal cell (cells, final 128 h)": 5.761152443941683,
+            "Outer neighborhood including focal cell (cells, final 128 h)": 10.593394664892307
+          }
+        },
+        "updated": {
+          "score": 0.1968344543723409,
+          "endpoints": {
+            "Cells in both target neighborhoods (%, final 128 h)": 5.1970767154974356,
+            "Inner neighborhood including focal cell (cells, final 128 h)": 5.933217795255284,
+            "Outer neighborhood including focal cell (cells, final 128 h)": 12.215180479610959
+          }
+        },
+        "edge_off": {
+          "score": 0.1674675336198561,
+          "endpoints": {
+            "Cells in both target neighborhoods (%, final 128 h)": 3.3848264058178756,
+            "Inner neighborhood including focal cell (cells, final 128 h)": 6.295510510914028,
+            "Outer neighborhood including focal cell (cells, final 128 h)": 13.606852725458642
+          }
+        }
+      },
+      "effects": {
+        "updated_minus_literature": {
+          "score": {
+            "mean": -0.039044545344950166,
+            "lo": -0.05796962569196309,
+            "hi": -0.020119464997937243
+          },
+          "endpoints": {
+            "Cells in both target neighborhoods (%, final 128 h)": {
+              "mean": -2.793832529520538,
+              "lo": -6.159143867367342,
+              "hi": 0.5714788083262654
+            },
+            "Inner neighborhood including focal cell (cells, final 128 h)": {
+              "mean": 1.4848255670319002,
+              "lo": 1.3183001976520305,
+              "hi": 1.6513509364117698
+            },
+            "Outer neighborhood including focal cell (cells, final 128 h)": {
+              "mean": 3.866280698683113,
+              "lo": 3.1657586041208057,
+              "hi": 4.56680279324542
+            }
+          }
+        },
+        "updated_minus_checkpoint": {
+          "score": {
+            "mean": -0.04081807675599217,
+            "lo": -0.062488666886266725,
+            "hi": -0.019147486625717622
+          },
+          "endpoints": {
+            "Cells in both target neighborhoods (%, final 128 h)": {
+              "mean": -3.6998978450962263,
+              "lo": -6.681287842059833,
+              "hi": -0.7185078481326195
+            },
+            "Inner neighborhood including focal cell (cells, final 128 h)": {
+              "mean": 0.17206535131360093,
+              "lo": -0.01366048590402319,
+              "hi": 0.35779118853122505
+            },
+            "Outer neighborhood including focal cell (cells, final 128 h)": {
+              "mean": 1.6217858147186537,
+              "lo": 0.818220919148084,
+              "hi": 2.4253507102892233
+            }
+          }
+        },
+        "updated_minus_edge_off": {
+          "score": {
+            "mean": 0.029366920752484777,
+            "lo": 0.016317521722810806,
+            "hi": 0.04241631978215875
+          },
+          "endpoints": {
+            "Cells in both target neighborhoods (%, final 128 h)": {
+              "mean": 1.8122503096795601,
+              "lo": -0.6421438689946279,
+              "hi": 4.266644488353748
+            },
+            "Inner neighborhood including focal cell (cells, final 128 h)": {
+              "mean": -0.36229271565874416,
+              "lo": -0.5041950149093486,
+              "hi": -0.2203904164081397
+            },
+            "Outer neighborhood including focal cell (cells, final 128 h)": {
+              "mean": -1.3916722458476822,
+              "lo": -2.0896193388665925,
+              "hi": -0.693725152828772
+            }
+          }
+        }
+      }
+    },
+    "003": {
+      "training_seed": 2,
+      "checkpoint": "partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28",
+      "horizon": 256,
+      "n": 24,
+      "policy_sha256": "decc36911c21ed259f5824b86cbfd47e89790670b54e71d3998c9f41dfe71cd1",
+      "arms": {
+        "literature": {
+          "score": 0.6310351456292361,
+          "endpoints": {
+            "Like-type share of nearby neighbors (distance-weighted %, final 128 h)": 99.77514516601029,
+            "Mean separation of like-type pairs (world units, final 128 h)": 1.3503304487870385
+          }
+        },
+        "checkpoint": {
+          "score": 0.6433714735721878,
+          "endpoints": {
+            "Like-type share of nearby neighbors (distance-weighted %, final 128 h)": 98.42450320138596,
+            "Mean separation of like-type pairs (world units, final 128 h)": 1.2364607344885978
+          }
+        },
+        "updated": {
+          "score": 0.5793126091230079,
+          "endpoints": {
+            "Like-type share of nearby neighbors (distance-weighted %, final 128 h)": 99.49684192736943,
+            "Mean separation of like-type pairs (world units, final 128 h)": 1.7080518349733513
+          }
+        },
+        "edge_off": {
+          "score": 0.5601896350550911,
+          "endpoints": {
+            "Like-type share of nearby neighbors (distance-weighted %, final 128 h)": 99.49367848457769,
+            "Mean separation of like-type pairs (world units, final 128 h)": 1.751392975973431
+          }
+        }
+      },
+      "effects": {
+        "updated_minus_literature": {
+          "score": {
+            "mean": -0.0517225365062283,
+            "lo": -0.0872530452663055,
+            "hi": -0.016192027746151097
+          },
+          "endpoints": {
+            "Like-type share of nearby neighbors (distance-weighted %, final 128 h)": {
+              "mean": -0.27830323864084977,
+              "lo": -0.7290818949781878,
+              "hi": 0.17247541769648822
+            },
+            "Mean separation of like-type pairs (world units, final 128 h)": {
+              "mean": 0.3577213861863129,
+              "lo": 0.11460980154402334,
+              "hi": 0.6008329708286024
+            }
+          }
+        },
+        "updated_minus_checkpoint": {
+          "score": {
+            "mean": -0.06405886444917996,
+            "lo": -0.0954941184790781,
+            "hi": -0.03262361041928182
+          },
+          "endpoints": {
+            "Like-type share of nearby neighbors (distance-weighted %, final 128 h)": {
+              "mean": 1.0723387259834756,
+              "lo": 0.5340600889333019,
+              "hi": 1.6106173630336493
+            },
+            "Mean separation of like-type pairs (world units, final 128 h)": {
+              "mean": 0.47159110048475367,
+              "lo": 0.19531005099183607,
+              "hi": 0.7478721499776713
+            }
+          }
+        },
+        "updated_minus_edge_off": {
+          "score": {
+            "mean": 0.019122974067916704,
+            "lo": 0.0069739944397443875,
+            "hi": 0.031271953696089025
+          },
+          "endpoints": {
+            "Like-type share of nearby neighbors (distance-weighted %, final 128 h)": {
+              "mean": 0.003163442791750034,
+              "lo": -0.15724729663398054,
+              "hi": 0.16357418221748063
+            },
+            "Mean separation of like-type pairs (world units, final 128 h)": {
+              "mean": -0.04334114100007961,
+              "lo": -0.15145604916525385,
+              "hi": 0.06477376716509464
+            }
+          }
+        }
+      }
+    },
+    "004": {
+      "training_seed": 1,
+      "checkpoint": "core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8",
+      "horizon": 192,
+      "n": 24,
+      "policy_sha256": "5913e850a6e2f2472501eb14a4b3ef6f36998132137f2909d3919d389c63c547",
+      "arms": {
+        "literature": {
+          "score": 0.12225089476421797,
+          "endpoints": {
+            "Core–shell pairs with the shell cell farther out (%, final 96 h)": 48.03314208984375,
+            "Angular sectors with a shell cell (of 16, final 96 h)": 11.234809027777779
+          }
+        },
+        "checkpoint": {
+          "score": 0.4010893221404533,
+          "endpoints": {
+            "Core–shell pairs with the shell cell farther out (%, final 96 h)": 98.43919542100694,
+            "Angular sectors with a shell cell (of 16, final 96 h)": 12.976996527777779
+          }
+        },
+        "updated": {
+          "score": 0.3772853756785885,
+          "endpoints": {
+            "Core–shell pairs with the shell cell farther out (%, final 96 h)": 98.50599500868056,
+            "Angular sectors with a shell cell (of 16, final 96 h)": 14.456163194444443
+          }
+        },
+        "edge_off": {
+          "score": 0.09676613902194116,
+          "endpoints": {
+            "Core–shell pairs with the shell cell farther out (%, final 96 h)": 77.40546332465277,
+            "Angular sectors with a shell cell (of 16, final 96 h)": 7.243923611111111
+          }
+        }
+      },
+      "effects": {
+        "updated_minus_literature": {
+          "score": {
+            "mean": 0.2550344809143705,
+            "lo": 0.23054109578015192,
+            "hi": 0.27952786604858904
+          },
+          "endpoints": {
+            "Core–shell pairs with the shell cell farther out (%, final 96 h)": {
+              "mean": 50.4728529188368,
+              "lo": 45.999270384737514,
+              "hi": 54.946435452936086
+            },
+            "Angular sectors with a shell cell (of 16, final 96 h)": {
+              "mean": 3.2213541666666665,
+              "lo": 2.7768375858776246,
+              "hi": 3.6658707474557084
+            }
+          }
+        },
+        "updated_minus_checkpoint": {
+          "score": {
+            "mean": -0.023803946461864844,
+            "lo": -0.038644898344513345,
+            "hi": -0.008962994579216347
+          },
+          "endpoints": {
+            "Core–shell pairs with the shell cell farther out (%, final 96 h)": {
+              "mean": 0.06679958767361427,
+              "lo": -1.6094719343239225,
+              "hi": 1.743071109671151
+            },
+            "Angular sectors with a shell cell (of 16, final 96 h)": {
+              "mean": 1.4791666666666667,
+              "lo": 1.3243801651582903,
+              "hi": 1.6339531681750432
+            }
+          }
+        },
+        "updated_minus_edge_off": {
+          "score": {
+            "mean": 0.2805192366566473,
+            "lo": 0.26241363674782037,
+            "hi": 0.2986248365654742
+          },
+          "endpoints": {
+            "Core–shell pairs with the shell cell farther out (%, final 96 h)": {
+              "mean": 21.100531684027775,
+              "lo": 16.65478054746975,
+              "hi": 25.5462828205858
+            },
+            "Angular sectors with a shell cell (of 16, final 96 h)": {
+              "mean": 7.212239583333333,
+              "lo": 6.733649836405379,
+              "hi": 7.690829330261287
+            }
+          }
+        }
+      }
+    },
+    "009": {
+      "training_seed": 0,
+      "checkpoint": "axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672",
+      "horizon": 192,
+      "n": 24,
+      "policy_sha256": "e90feef7205783698d2ca3860b305ba5fc64168431ff95daeb67ef674f489a69",
+      "arms": {
+        "literature": {
+          "score": 0.14796009661666776,
+          "endpoints": {
+            "High-to-low pole concentration difference (field units, final 96 h)": 0.21761762175447075,
+            "Dipole share of low-order angular modes (regularized %, final 96 h)": 52.78140552769691
+          }
+        },
+        "checkpoint": {
+          "score": 0.6008742643300845,
+          "endpoints": {
+            "High-to-low pole concentration difference (field units, final 96 h)": 3.552373174170498,
+            "Dipole share of low-order angular modes (regularized %, final 96 h)": 85.57157749997309
+          }
+        },
+        "updated": {
+          "score": 0.3756112669461517,
+          "endpoints": {
+            "High-to-low pole concentration difference (field units, final 96 h)": 1.7278301885687848,
+            "Dipole share of low-order angular modes (regularized %, final 96 h)": 63.34919002164523
+          }
+        },
+        "edge_off": {
+          "score": 0.37259014808463436,
+          "endpoints": {
+            "High-to-low pole concentration difference (field units, final 96 h)": 1.6229690563050099,
+            "Dipole share of low-order angular modes (regularized %, final 96 h)": 63.6689982987971
+          }
+        }
+      },
+      "effects": {
+        "updated_minus_literature": {
+          "score": {
+            "mean": 0.227651170329484,
+            "lo": 0.1279228616698605,
+            "hi": 0.3273794789891075
+          },
+          "endpoints": {
+            "High-to-low pole concentration difference (field units, final 96 h)": {
+              "mean": 1.5102125668143145,
+              "lo": 0.9153667210093489,
+              "hi": 2.10505841261928
+            },
+            "Dipole share of low-order angular modes (regularized %, final 96 h)": {
+              "mean": 10.567784493948311,
+              "lo": -1.9614238659875856,
+              "hi": 23.09699285388421
+            }
+          }
+        },
+        "updated_minus_checkpoint": {
+          "score": {
+            "mean": -0.22526299738393282,
+            "lo": -0.3642137642867387,
+            "hi": -0.08631223048112693
+          },
+          "endpoints": {
+            "High-to-low pole concentration difference (field units, final 96 h)": {
+              "mean": -1.824542985601713,
+              "lo": -3.240384583833257,
+              "hi": -0.40870138737016903
+            },
+            "Dipole share of low-order angular modes (regularized %, final 96 h)": {
+              "mean": -22.222387478327875,
+              "lo": -36.86352924725787,
+              "hi": -7.581245709397875
+            }
+          }
+        },
+        "updated_minus_edge_off": {
+          "score": {
+            "mean": 0.0030211188615173767,
+            "lo": -0.14760615206200847,
+            "hi": 0.15364838978504322
+          },
+          "endpoints": {
+            "High-to-low pole concentration difference (field units, final 96 h)": {
+              "mean": 0.10486113226377518,
+              "lo": -1.1739933935426925,
+              "hi": 1.3837156580702428
+            },
+            "Dipole share of low-order angular modes (regularized %, final 96 h)": {
+              "mean": -0.3198082771518787,
+              "lo": -15.643996345799655,
+              "hi": 15.004379791495898
+            }
+          }
+        }
+      }
+    },
+    "014": {
+      "training_seed": 1,
+      "checkpoint": "organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722",
+      "horizon": 192,
+      "n": 24,
+      "policy_sha256": "da646a845a891b963d61dea45bdf4324df47f9d48f7459e894f9837323be1fcd",
+      "arms": {
+        "literature": {
+          "score": 0.4759114583333333,
+          "endpoints": {
+            "Niche-hours with exactly one organizer (%, whole episode)": 47.90581597222221,
+            "Empty niche-hours (%, whole episode)": 37.966579861111114,
+            "Longest uninterrupted single-organizer tenure (h, mean of two niches)": 84.9375
+          }
+        },
+        "checkpoint": {
+          "score": 0.6030815972222222,
+          "endpoints": {
+            "Niche-hours with exactly one organizer (%, whole episode)": 61.96831597222222,
+            "Empty niche-hours (%, whole episode)": 19.58550347222222,
+            "Longest uninterrupted single-organizer tenure (h, mean of two niches)": 40.666666666666664
+          }
+        },
+        "updated": {
+          "score": 0.4404296875,
+          "endpoints": {
+            "Niche-hours with exactly one organizer (%, whole episode)": 46.37586805555555,
+            "Empty niche-hours (%, whole episode)": 23.068576388888886,
+            "Longest uninterrupted single-organizer tenure (h, mean of two niches)": 29.916666666666668
+          }
+        },
+        "edge_off": {
+          "score": 0.22894965277777776,
+          "endpoints": {
+            "Niche-hours with exactly one organizer (%, whole episode)": 24.21875,
+            "Empty niche-hours (%, whole episode)": 9.895833333333334,
+            "Longest uninterrupted single-organizer tenure (h, mean of two niches)": 24.833333333333332
+          }
+        }
+      },
+      "effects": {
+        "updated_minus_literature": {
+          "score": {
+            "mean": -0.03548177083333333,
+            "lo": -0.11242523786256008,
+            "hi": 0.04146169619589342
+          },
+          "endpoints": {
+            "Niche-hours with exactly one organizer (%, whole episode)": {
+              "mean": -1.5299479166666667,
+              "lo": -9.285512863465923,
+              "hi": 6.2256170301325895
+            },
+            "Empty niche-hours (%, whole episode)": {
+              "mean": -14.898003472222221,
+              "lo": -21.066666062566387,
+              "hi": -8.729340881878056
+            },
+            "Longest uninterrupted single-organizer tenure (h, mean of two niches)": {
+              "mean": -55.020833333333336,
+              "lo": -69.40346485897281,
+              "hi": -40.638201807693854
+            }
+          }
+        },
+        "updated_minus_checkpoint": {
+          "score": {
+            "mean": -0.16265190972222224,
+            "lo": -0.22636273944948132,
+            "hi": -0.09894107999496317
+          },
+          "endpoints": {
+            "Niche-hours with exactly one organizer (%, whole episode)": {
+              "mean": -15.592447916666666,
+              "lo": -22.018036411123084,
+              "hi": -9.166859422210248
+            },
+            "Empty niche-hours (%, whole episode)": {
+              "mean": 3.4830729166666665,
+              "lo": -1.9028667320850938,
+              "hi": 8.869012565418426
+            },
+            "Longest uninterrupted single-organizer tenure (h, mean of two niches)": {
+              "mean": -10.75,
+              "lo": -13.779667216989598,
+              "hi": -7.720332783010402
+            }
+          }
+        },
+        "updated_minus_edge_off": {
+          "score": {
+            "mean": 0.21148003472222224,
+            "lo": 0.1553022462854525,
+            "hi": 0.267657823158992
+          },
+          "endpoints": {
+            "Niche-hours with exactly one organizer (%, whole episode)": {
+              "mean": 22.157118055555557,
+              "lo": 16.449472566020702,
+              "hi": 27.864763545090412
+            },
+            "Empty niche-hours (%, whole episode)": {
+              "mean": 13.172743055555555,
+              "lo": 9.752237756265425,
+              "hi": 16.593248354845688
+            },
+            "Longest uninterrupted single-organizer tenure (h, mean of two niches)": {
+              "mean": 5.083333333333333,
+              "lo": 0.7574707783498837,
+              "hi": 9.409195888316782
+            }
+          }
+        }
+      }
+    },
+    "017": {
+      "training_seed": 1,
+      "checkpoint": "spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2",
+      "horizon": 256,
+      "n": 24,
+      "policy_sha256": "e93c05341862c6dbd6d4b85d8bf67705fbc751427c0ca251585a943264c26105",
+      "arms": {
+        "literature": {
+          "score": 0.25130336170514056,
+          "endpoints": {
+            "Isolated spot cells (cells, final 128 h)": 33.0458984375,
+            "Same isolated spots sustained for the next 32 h (cells, late start times)": 32.325520833333336,
+            "Touching spot-fate pairs (pairs, final 128 h)": 0.036783854166666664
+          }
+        },
+        "checkpoint": {
+          "score": 0.2557130151183931,
+          "endpoints": {
+            "Isolated spot cells (cells, final 128 h)": 33.3095703125,
+            "Same isolated spots sustained for the next 32 h (cells, late start times)": 23.890190972222218,
+            "Touching spot-fate pairs (pairs, final 128 h)": 0.3818359375
+          }
+        },
+        "updated": {
+          "score": 0.2506269451238647,
+          "endpoints": {
+            "Isolated spot cells (cells, final 128 h)": 32.703125,
+            "Same isolated spots sustained for the next 32 h (cells, late start times)": 24.768663194444446,
+            "Touching spot-fate pairs (pairs, final 128 h)": 0.3216145833333333
+          }
+        },
+        "edge_off": {
+          "score": 0.24761863429481915,
+          "endpoints": {
+            "Isolated spot cells (cells, final 128 h)": 32.445638020833336,
+            "Same isolated spots sustained for the next 32 h (cells, late start times)": 24.924913194444443,
+            "Touching spot-fate pairs (pairs, final 128 h)": 0.5592447916666666
+          }
+        }
+      },
+      "effects": {
+        "updated_minus_literature": {
+          "score": {
+            "mean": -0.0006764165812758923,
+            "lo": -0.005578085549147114,
+            "hi": 0.00422525238659533
+          },
+          "endpoints": {
+            "Isolated spot cells (cells, final 128 h)": {
+              "mean": -0.3427734375,
+              "lo": -1.0145554111112265,
+              "hi": 0.3290085361112265
+            },
+            "Same isolated spots sustained for the next 32 h (cells, late start times)": {
+              "mean": -7.556857638888889,
+              "lo": -8.43268227027996,
+              "hi": -6.681033007497819
+            },
+            "Touching spot-fate pairs (pairs, final 128 h)": {
+              "mean": 0.2848307291666667,
+              "lo": 0.24095772688357775,
+              "hi": 0.3287037314497556
+            }
+          }
+        },
+        "updated_minus_checkpoint": {
+          "score": {
+            "mean": -0.005086069994528468,
+            "lo": -0.011403967742426548,
+            "hi": 0.0012318277533696128
+          },
+          "endpoints": {
+            "Isolated spot cells (cells, final 128 h)": {
+              "mean": -0.6064453125,
+              "lo": -1.4972793943815832,
+              "hi": 0.2843887693815833
+            },
+            "Same isolated spots sustained for the next 32 h (cells, late start times)": {
+              "mean": 0.8784722222222223,
+              "lo": -0.42931270448737346,
+              "hi": 2.1862571489318183
+            },
+            "Touching spot-fate pairs (pairs, final 128 h)": {
+              "mean": -0.060221354166666664,
+              "lo": -0.12117865850446663,
+              "hi": 0.0007359501711333011
+            }
+          }
+        },
+        "updated_minus_edge_off": {
+          "score": {
+            "mean": 0.003008310829045513,
+            "lo": -0.0032282959986895962,
+            "hi": 0.009244917656780621
+          },
+          "endpoints": {
+            "Isolated spot cells (cells, final 128 h)": {
+              "mean": 0.2574869791666667,
+              "lo": -0.5155139167320502,
+              "hi": 1.0304878750653836
+            },
+            "Same isolated spots sustained for the next 32 h (cells, late start times)": {
+              "mean": -0.1562499999999997,
+              "lo": -0.8500966736129193,
+              "hi": 0.53759667361292
+            },
+            "Touching spot-fate pairs (pairs, final 128 h)": {
+              "mean": -0.23763020833333334,
+              "lo": -0.3001694237989757,
+              "hi": -0.17509099286769098
+            }
+          }
+        }
+      }
+    },
+    "020": {
+      "training_seed": 1,
+      "checkpoint": "positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd",
+      "horizon": 256,
+      "n": 24,
+      "policy_sha256": "1fa9c2e4cef69e2cccb0342f5f94f19399d28c1562dc9e3855d9999b8c7dec1e",
+      "arms": {
+        "literature": {
+          "score": 0.6703759570712767,
+          "endpoints": {
+            "Dominant intended concentration at or above 0.5 (%, final 128 h)": 69.92760023567826,
+            "Extracellular one-hot RMSE (field units, final 128 h)": 0.3572435146661175
+          }
+        },
+        "checkpoint": {
+          "score": 0.8700916282396065,
+          "endpoints": {
+            "Dominant intended concentration at or above 0.5 (%, final 128 h)": 95.20339714945294,
+            "Extracellular one-hot RMSE (field units, final 128 h)": 0.19656470521083005
+          }
+        },
+        "updated": {
+          "score": 0.8825048136107702,
+          "endpoints": {
+            "Dominant intended concentration at or above 0.5 (%, final 128 h)": 100.0,
+            "Extracellular one-hot RMSE (field units, final 128 h)": 0.17610939948214274
+          }
+        },
+        "edge_off": {
+          "score": 0.5480376085809743,
+          "endpoints": {
+            "Dominant intended concentration at or above 0.5 (%, final 128 h)": 33.92106068786234,
+            "Extracellular one-hot RMSE (field units, final 128 h)": 0.6477830040200211
+          }
+        }
+      },
+      "effects": {
+        "updated_minus_literature": {
+          "score": {
+            "mean": 0.21212885653949343,
+            "lo": 0.2016094495582772,
+            "hi": 0.22264826352070965
+          },
+          "endpoints": {
+            "Dominant intended concentration at or above 0.5 (%, final 128 h)": {
+              "mean": 30.072399764321744,
+              "lo": 23.744520794941884,
+              "hi": 36.400278733701604
+            },
+            "Extracellular one-hot RMSE (field units, final 128 h)": {
+              "mean": -0.1811341151839748,
+              "lo": -0.19981462102726294,
+              "hi": -0.16245360934068664
+            }
+          }
+        },
+        "updated_minus_checkpoint": {
+          "score": {
+            "mean": 0.012413185371163612,
+            "lo": 0.007777241109949338,
+            "hi": 0.017049129632377886
+          },
+          "endpoints": {
+            "Dominant intended concentration at or above 0.5 (%, final 128 h)": {
+              "mean": 4.79660285054706,
+              "lo": 3.8891534335122646,
+              "hi": 5.704052267581856
+            },
+            "Extracellular one-hot RMSE (field units, final 128 h)": {
+              "mean": -0.020455305728687322,
+              "lo": -0.02819446090779222,
+              "hi": -0.012716150549582424
+            }
+          }
+        },
+        "updated_minus_edge_off": {
+          "score": {
+            "mean": 0.3344672050297959,
+            "lo": 0.3292971379495126,
+            "hi": 0.33963727211007916
+          },
+          "endpoints": {
+            "Dominant intended concentration at or above 0.5 (%, final 128 h)": {
+              "mean": 66.07893931213766,
+              "lo": 65.05760090357568,
+              "hi": 67.10027772069965
+            },
+            "Extracellular one-hot RMSE (field units, final 128 h)": {
+              "mean": -0.47167360453787827,
+              "lo": -0.47701948942113626,
+              "hi": -0.4663277196546203
+            }
+          }
+        }
+      }
+    },
+    "023": {
+      "training_seed": 1,
+      "checkpoint": "scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e",
+      "horizon": 256,
+      "n": 24,
+      "policy_sha256": "3a18b9e91433a8e658c000ea006add13180030e35b835494045bbe598cdce71b",
+      "arms": {
+        "literature": {
+          "score": 0.7489998161836411,
+          "endpoints": {
+            "Equivalent patch radius above half target (world units, final 128 h)": 1.229254340364908,
+            "Concentration inside target disk (field units, final 128 h)": 1.0427957854311292,
+            "RMS concentration outside target disk (field units, final 128 h)": 0.1547695782913555
+          }
+        },
+        "checkpoint": {
+          "score": 0.8610877331933201,
+          "endpoints": {
+            "Equivalent patch radius above half target (world units, final 128 h)": 1.3192292619884636,
+            "Concentration inside target disk (field units, final 128 h)": 0.9482615520634378,
+            "RMS concentration outside target disk (field units, final 128 h)": 0.1635205123190341
+          }
+        },
+        "updated": {
+          "score": 0.8077401620078793,
+          "endpoints": {
+            "Equivalent patch radius above half target (world units, final 128 h)": 1.2473724622783873,
+            "Concentration inside target disk (field units, final 128 h)": 0.987489479923776,
+            "RMS concentration outside target disk (field units, final 128 h)": 0.1484758095248253
+          }
+        },
+        "edge_off": {
+          "score": 0.6893237288289432,
+          "endpoints": {
+            "Equivalent patch radius above half target (world units, final 128 h)": 1.4212068107250768,
+            "Concentration inside target disk (field units, final 128 h)": 1.0523295665334444,
+            "RMS concentration outside target disk (field units, final 128 h)": 0.18970197186839263
+          }
+        }
+      },
+      "effects": {
+        "updated_minus_literature": {
+          "score": {
+            "mean": 0.058740345824238226,
+            "lo": 0.055316700799758624,
+            "hi": 0.06216399084871783
+          },
+          "endpoints": {
+            "Equivalent patch radius above half target (world units, final 128 h)": {
+              "mean": 0.01811812191347902,
+              "lo": 0.00820298609732912,
+              "hi": 0.02803325772962892
+            },
+            "Concentration inside target disk (field units, final 128 h)": {
+              "mean": -0.055306305507353194,
+              "lo": -0.06706900420628187,
+              "hi": -0.04354360680842452
+            },
+            "RMS concentration outside target disk (field units, final 128 h)": {
+              "mean": -0.006293768766530168,
+              "lo": -0.008206837208868625,
+              "hi": -0.00438070032419171
+            }
+          }
+        },
+        "updated_minus_checkpoint": {
+          "score": {
+            "mean": -0.053347571185440756,
+            "lo": -0.063917849898917,
+            "hi": -0.042777292471964525
+          },
+          "endpoints": {
+            "Equivalent patch radius above half target (world units, final 128 h)": {
+              "mean": -0.0718567997100763,
+              "lo": -0.10536433725419396,
+              "hi": -0.038349262165958645
+            },
+            "Concentration inside target disk (field units, final 128 h)": {
+              "mean": 0.03922792786033824,
+              "lo": 0.02279840640744381,
+              "hi": 0.055657449313232674
+            },
+            "RMS concentration outside target disk (field units, final 128 h)": {
+              "mean": -0.015044702794208812,
+              "lo": -0.020429448752573395,
+              "hi": -0.009659956835844228
+            }
+          }
+        },
+        "updated_minus_edge_off": {
+          "score": {
+            "mean": 0.11841643317893613,
+            "lo": 0.11070322508509751,
+            "hi": 0.12612964127277473
+          },
+          "endpoints": {
+            "Equivalent patch radius above half target (world units, final 128 h)": {
+              "mean": -0.17383434844668955,
+              "lo": -0.19070767637955405,
+              "hi": -0.15696102051382504
+            },
+            "Concentration inside target disk (field units, final 128 h)": {
+              "mean": -0.0648400866096684,
+              "lo": -0.07396806726140004,
+              "hi": -0.05571210595793677
+            },
+            "RMS concentration outside target disk (field units, final 128 h)": {
+              "mean": -0.04122616234356732,
+              "lo": -0.04561858700979574,
+              "hi": -0.03683373767733889
+            }
+          }
+        }
+      }
+    },
+    "025": {
+      "training_seed": 0,
+      "checkpoint": "stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef",
+      "horizon": 512,
+      "n": 24,
+      "policy_sha256": "84faf9564337b52174533c979f0025761729fccd1550b33d3a6e6dce0097560a",
+      "arms": {
+        "literature": {
+          "score": 0.38060052140644984,
+          "endpoints": {
+            "Total differentiated cells (cells, final 256 h)": 107.8984375,
+            "Absolute fate imbalance (cells, final 256 h)": 7.155598958333333,
+            "Absolute deviation from 96 differentiated cells (cells, final 256 h)": 14.6630859375
+          }
+        },
+        "checkpoint": {
+          "score": 0.557614969567112,
+          "endpoints": {
+            "Total differentiated cells (cells, final 256 h)": 95.47395833333333,
+            "Absolute fate imbalance (cells, final 256 h)": 6.8359375,
+            "Absolute deviation from 96 differentiated cells (cells, final 256 h)": 3.1979166666666665
+          }
+        },
+        "updated": {
+          "score": 0.5171880824914297,
+          "endpoints": {
+            "Total differentiated cells (cells, final 256 h)": 96.72184244791667,
+            "Absolute fate imbalance (cells, final 256 h)": 6.49755859375,
+            "Absolute deviation from 96 differentiated cells (cells, final 256 h)": 6.143717447916667
+          }
+        },
+        "edge_off": {
+          "score": 0.03507271980015503,
+          "endpoints": {
+            "Total differentiated cells (cells, final 256 h)": 12.7470703125,
+            "Absolute fate imbalance (cells, final 256 h)": 2.595703125,
+            "Absolute deviation from 96 differentiated cells (cells, final 256 h)": 83.2529296875
+          }
+        }
+      },
+      "effects": {
+        "updated_minus_literature": {
+          "score": {
+            "mean": 0.13658756108497982,
+            "lo": 0.08381013062009209,
+            "hi": 0.18936499154986758
+          },
+          "endpoints": {
+            "Total differentiated cells (cells, final 256 h)": {
+              "mean": -11.176595052083334,
+              "lo": -17.586667735154766,
+              "hi": -4.766522369011903
+            },
+            "Absolute fate imbalance (cells, final 256 h)": {
+              "mean": -0.6580403645833334,
+              "lo": -2.6126076620103134,
+              "hi": 1.2965269328436468
+            },
+            "Absolute deviation from 96 differentiated cells (cells, final 256 h)": {
+              "mean": -8.519368489583334,
+              "lo": -12.065779513551917,
+              "hi": -4.972957465614751
+            }
+          }
+        },
+        "updated_minus_checkpoint": {
+          "score": {
+            "mean": -0.040426887075682316,
+            "lo": -0.07276958950628554,
+            "hi": -0.008084184645079089
+          },
+          "endpoints": {
+            "Total differentiated cells (cells, final 256 h)": {
+              "mean": 1.2478841145833333,
+              "lo": -1.0925580490265612,
+              "hi": 3.588326278193228
+            },
+            "Absolute fate imbalance (cells, final 256 h)": {
+              "mean": -0.33837890625,
+              "lo": -2.2685938113278823,
+              "hi": 1.5918359988278825
+            },
+            "Absolute deviation from 96 differentiated cells (cells, final 256 h)": {
+              "mean": 2.94580078125,
+              "lo": 2.0643503677323993,
+              "hi": 3.8272511947676007
+            }
+          }
+        },
+        "updated_minus_edge_off": {
+          "score": {
+            "mean": 0.48211536269127464,
+            "lo": 0.45677553446410213,
+            "hi": 0.5074551909184472
+          },
+          "endpoints": {
+            "Total differentiated cells (cells, final 256 h)": {
+              "mean": 83.97477213541667,
+              "lo": 80.24121930510809,
+              "hi": 87.70832496572525
+            },
+            "Absolute fate imbalance (cells, final 256 h)": {
+              "mean": 3.90185546875,
+              "lo": 2.35907912757545,
+              "hi": 5.44463180992455
+            },
+            "Absolute deviation from 96 differentiated cells (cells, final 256 h)": {
+              "mean": -77.10921223958333,
+              "lo": -78.94869062634201,
+              "hi": -75.26973385282464
+            }
+          }
+        }
+      }
+    },
+    "032": {
+      "training_seed": 1,
+      "checkpoint": "population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9",
+      "horizon": 256,
+      "n": 24,
+      "policy_sha256": "c9e8454199f956a4021296a842fcff5e84d36a063eec25932105333360722220",
+      "arms": {
+        "literature": {
+          "score": 0.31674613153152126,
+          "endpoints": {
+            "Colony size (cells, final 128 h)": 56.592447916666664,
+            "Absolute deviation from 64 cells (cells, final 128 h)": 11.984375,
+            "Peak excess above 64 cells (cells, whole episode)": 15.083333333333334
+          }
+        },
+        "checkpoint": {
+          "score": 0.564865362773484,
+          "endpoints": {
+            "Colony size (cells, final 128 h)": 63.7529296875,
+            "Absolute deviation from 64 cells (cells, final 128 h)": 3.0504557291666665,
+            "Peak excess above 64 cells (cells, whole episode)": 16.083333333333332
+          }
+        },
+        "updated": {
+          "score": 0.5165932845943834,
+          "endpoints": {
+            "Colony size (cells, final 128 h)": 63.65625,
+            "Absolute deviation from 64 cells (cells, final 128 h)": 3.6881510416666665,
+            "Peak excess above 64 cells (cells, whole episode)": 16.25
+          }
+        },
+        "edge_off": {
+          "score": 0.4630473357956551,
+          "endpoints": {
+            "Colony size (cells, final 128 h)": 64.76529947916667,
+            "Absolute deviation from 64 cells (cells, final 128 h)": 4.396158854166667,
+            "Peak excess above 64 cells (cells, whole episode)": 18.333333333333332
+          }
+        }
+      },
+      "effects": {
+        "updated_minus_literature": {
+          "score": {
+            "mean": 0.19984715306286205,
+            "lo": 0.15481922691913852,
+            "hi": 0.24487507920658558
+          },
+          "endpoints": {
+            "Colony size (cells, final 128 h)": {
+              "mean": 7.063802083333333,
+              "lo": 1.2285324510429154,
+              "hi": 12.899071715623752
+            },
+            "Absolute deviation from 64 cells (cells, final 128 h)": {
+              "mean": -8.296223958333334,
+              "lo": -13.04217593191509,
+              "hi": -3.5502719847515793
+            },
+            "Peak excess above 64 cells (cells, whole episode)": {
+              "mean": 1.1666666666666667,
+              "lo": -2.045976417490947,
+              "hi": 4.379309750824281
+            }
+          }
+        },
+        "updated_minus_checkpoint": {
+          "score": {
+            "mean": -0.048272078179100696,
+            "lo": -0.06718655911667634,
+            "hi": -0.029357597241525046
+          },
+          "endpoints": {
+            "Colony size (cells, final 128 h)": {
+              "mean": -0.0966796875,
+              "lo": -0.7378603502200126,
+              "hi": 0.5445009752200126
+            },
+            "Absolute deviation from 64 cells (cells, final 128 h)": {
+              "mean": 0.6376953125,
+              "lo": 0.3104162801377094,
+              "hi": 0.9649743448622906
+            },
+            "Peak excess above 64 cells (cells, whole episode)": {
+              "mean": 0.16666666666666666,
+              "lo": -1.4836935820019455,
+              "hi": 1.817026915335279
+            }
+          }
+        },
+        "updated_minus_edge_off": {
+          "score": {
+            "mean": 0.053545948798728205,
+            "lo": 0.03074038141154822,
+            "hi": 0.07635151618590819
+          },
+          "endpoints": {
+            "Colony size (cells, final 128 h)": {
+              "mean": -1.1090494791666667,
+              "lo": -1.701568859732029,
+              "hi": -0.5165300986013045
+            },
+            "Absolute deviation from 64 cells (cells, final 128 h)": {
+              "mean": -0.7080078125,
+              "lo": -1.165132074785478,
+              "hi": -0.25088355021452186
+            },
+            "Peak excess above 64 cells (cells, whole episode)": {
+              "mean": -2.0833333333333335,
+              "lo": -3.45821592870295,
+              "hi": -0.7084507379637166
+            }
+          }
+        }
+      }
+    },
+    "101": {
+      "training_seed": 0,
+      "checkpoint": "developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be",
+      "horizon": 512,
+      "n": 24,
+      "policy_sha256": "1a74e290117e6c6e26ed239f3b9a5f4d98a5750e9a9e3141f90ef3d6663a687f",
+      "arms": {
+        "literature": {
+          "score": 0.15630347267627562,
+          "endpoints": {
+            "Differentiated cells per zone (cells, final 256 h)": 30.361273871527775,
+            "Regional fate-count error (sum of both absolute errors per zone, final 256 h)": 5.787163628472221,
+            "Residual progenitors (cells, final 256 h)": 9.556477864583334
+          }
+        },
+        "checkpoint": {
+          "score": 0.17880760873352605,
+          "endpoints": {
+            "Differentiated cells per zone (cells, final 256 h)": 28.808756510416668,
+            "Regional fate-count error (sum of both absolute errors per zone, final 256 h)": 6.70849609375,
+            "Residual progenitors (cells, final 256 h)": 9.066569010416666
+          }
+        },
+        "updated": {
+          "score": 0.15805557071022727,
+          "endpoints": {
+            "Differentiated cells per zone (cells, final 256 h)": 28.054090711805554,
+            "Regional fate-count error (sum of both absolute errors per zone, final 256 h)": 7.8345811631944455,
+            "Residual progenitors (cells, final 256 h)": 7.639322916666667
+          }
+        },
+        "edge_off": {
+          "score": -0.01108241066079548,
+          "endpoints": {
+            "Differentiated cells per zone (cells, final 256 h)": 27.611382378472218,
+            "Regional fate-count error (sum of both absolute errors per zone, final 256 h)": 14.551812065972223,
+            "Residual progenitors (cells, final 256 h)": 7.6298828125
+          }
+        }
+      },
+      "effects": {
+        "updated_minus_literature": {
+          "score": {
+            "mean": 0.001752098033951673,
+            "lo": -0.05206034116223112,
+            "hi": 0.05556453723013447
+          },
+          "endpoints": {
+            "Differentiated cells per zone (cells, final 256 h)": {
+              "mean": -2.307183159722222,
+              "lo": -3.838385603039719,
+              "hi": -0.7759807164047243
+            },
+            "Regional fate-count error (sum of both absolute errors per zone, final 256 h)": {
+              "mean": 2.047417534722222,
+              "lo": 0.786824831241093,
+              "hi": 3.3080102382033507
+            },
+            "Residual progenitors (cells, final 256 h)": {
+              "mean": -1.9171549479166667,
+              "lo": -2.1663710600867545,
+              "hi": -1.667938835746579
+            }
+          }
+        },
+        "updated_minus_checkpoint": {
+          "score": {
+            "mean": -0.020752038023298763,
+            "lo": -0.08431128289689131,
+            "hi": 0.04280720685029378
+          },
+          "endpoints": {
+            "Differentiated cells per zone (cells, final 256 h)": {
+              "mean": -0.7546657986111113,
+              "lo": -1.9710940641643067,
+              "hi": 0.4617624669420842
+            },
+            "Regional fate-count error (sum of both absolute errors per zone, final 256 h)": {
+              "mean": 1.1260850694444444,
+              "lo": -0.2090772616435812,
+              "hi": 2.46124740053247
+            },
+            "Residual progenitors (cells, final 256 h)": {
+              "mean": -1.42724609375,
+              "lo": -1.917144674377281,
+              "hi": -0.937347513122719
+            }
+          }
+        },
+        "updated_minus_edge_off": {
+          "score": {
+            "mean": 0.16913798137102276,
+            "lo": 0.11528053297308838,
+            "hi": 0.22299542976895714
+          },
+          "endpoints": {
+            "Differentiated cells per zone (cells, final 256 h)": {
+              "mean": 0.4427083333333335,
+              "lo": -0.3453481517824113,
+              "hi": 1.2307648184490783
+            },
+            "Regional fate-count error (sum of both absolute errors per zone, final 256 h)": {
+              "mean": -6.717230902777778,
+              "lo": -8.059155807497678,
+              "hi": -5.375305998057878
+            },
+            "Residual progenitors (cells, final 256 h)": {
+              "mean": 0.009440104166666666,
+              "lo": -0.00798170821791253,
+              "hi": 0.02686191655124586
+            }
+          }
+        }
+      }
+    },
+    "102": {
+      "training_seed": 0,
+      "checkpoint": "protuberance-formation-rod-base-so2-seed0-20261116-062639464-d417fa9cec6a",
+      "horizon": 256,
+      "n": 24,
+      "policy_sha256": "374d106a5758e0e26a78a98b7b0014dbc78485401469a5bc85d99cbe820f0eaa",
+      "arms": {
+        "literature": {
+          "score": 0.10834391043939225,
+          "endpoints": {
+            "Tissue length (world units, final 128 h)": 6.115731444830696,
+            "Long-to-short axis ratio (final 128 h)": 1.1022611340740696,
+            "Living cells (cells, final 128 h)": 111.8671875,
+            "Cells in largest connected group (%, final 128 h)": 100.0,
+            "Span across the available chord (%, final 128 h)": 54.43374227518992
+          }
+        },
+        "checkpoint": {
+          "score": 0.1672698375997849,
+          "endpoints": {
+            "Tissue length (world units, final 128 h)": 7.006066636648029,
+            "Long-to-short axis ratio (final 128 h)": 1.841355153825134,
+            "Living cells (cells, final 128 h)": 61.94921875,
+            "Cells in largest connected group (%, final 128 h)": 93.92419717720865,
+            "Span across the available chord (%, final 128 h)": 62.95282528735697
+          }
+        },
+        "updated": {
+          "score": 0.11078289906121579,
+          "endpoints": {
+            "Tissue length (world units, final 128 h)": 5.0790766408511745,
+            "Long-to-short axis ratio (final 128 h)": 1.145661410021906,
+            "Living cells (cells, final 128 h)": 72.59505208333333,
+            "Cells in largest connected group (%, final 128 h)": 96.20339352162166,
+            "Span across the available chord (%, final 128 h)": 45.603801588974115
+          }
+        },
+        "edge_off": {
+          "score": 0.10604271297400676,
+          "endpoints": {
+            "Tissue length (world units, final 128 h)": 4.634433422315245,
+            "Long-to-short axis ratio (final 128 h)": 1.177535948518198,
+            "Living cells (cells, final 128 h)": 60.078450520833336,
+            "Cells in largest connected group (%, final 128 h)": 99.2766394590338,
+            "Span across the available chord (%, final 128 h)": 42.63598964219758
+          }
+        }
+      },
+      "effects": {
+        "updated_minus_literature": {
+          "score": {
+            "mean": 0.002438988621823531,
+            "lo": -0.005583169087206033,
+            "hi": 0.010461146330853096
+          },
+          "endpoints": {
+            "Tissue length (world units, final 128 h)": {
+              "mean": -1.036654803979521,
+              "lo": -1.3329021869383897,
+              "hi": -0.7404074210206522
+            },
+            "Long-to-short axis ratio (final 128 h)": {
+              "mean": 0.04340027594783654,
+              "lo": -0.025388907059680645,
+              "hi": 0.11218945895535373
+            },
+            "Living cells (cells, final 128 h)": {
+              "mean": -39.272135416666664,
+              "lo": -49.01343880860587,
+              "hi": -29.530832024727463
+            },
+            "Cells in largest connected group (%, final 128 h)": {
+              "mean": -3.7966064783783318,
+              "lo": -9.406187934592682,
+              "hi": 1.8129749778360185
+            },
+            "Span across the available chord (%, final 128 h)": {
+              "mean": -8.829940686215801,
+              "lo": -11.934873563427198,
+              "hi": -5.7250078090044045
+            }
+          }
+        },
+        "updated_minus_checkpoint": {
+          "score": {
+            "mean": -0.05648693853856912,
+            "lo": -0.07150619581060481,
+            "hi": -0.04146768126653342
+          },
+          "endpoints": {
+            "Tissue length (world units, final 128 h)": {
+              "mean": -1.9269899957968544,
+              "lo": -2.372669501572833,
+              "hi": -1.4813104900208756
+            },
+            "Long-to-short axis ratio (final 128 h)": {
+              "mean": -0.6956937438032279,
+              "lo": -0.8356708264135069,
+              "hi": -0.5557166611929489
+            },
+            "Living cells (cells, final 128 h)": {
+              "mean": 10.645833333333334,
+              "lo": 4.181958120004571,
+              "hi": 17.109708546662098
+            },
+            "Cells in largest connected group (%, final 128 h)": {
+              "mean": 2.2791963444130183,
+              "lo": -3.224099941576457,
+              "hi": 7.782492630402494
+            },
+            "Span across the available chord (%, final 128 h)": {
+              "mean": -17.349023698382855,
+              "lo": -22.125854737592423,
+              "hi": -12.572192659173286
+            }
+          }
+        },
+        "updated_minus_edge_off": {
+          "score": {
+            "mean": 0.004740186087209016,
+            "lo": -0.0007386783974200825,
+            "hi": 0.010219050571838114
+          },
+          "endpoints": {
+            "Tissue length (world units, final 128 h)": {
+              "mean": 0.4446432185359299,
+              "lo": 0.14789643192019092,
+              "hi": 0.7413900051516689
+            },
+            "Long-to-short axis ratio (final 128 h)": {
+              "mean": -0.03187453849629188,
+              "lo": -0.10599056398795964,
+              "hi": 0.04224148699537588
+            },
+            "Living cells (cells, final 128 h)": {
+              "mean": 12.5166015625,
+              "lo": 6.980727599657302,
+              "hi": 18.052475525342697
+            },
+            "Cells in largest connected group (%, final 128 h)": {
+              "mean": -3.073245937412139,
+              "lo": -8.652662076663393,
+              "hi": 2.5061702018391143
+            },
+            "Span across the available chord (%, final 128 h)": {
+              "mean": 2.9678119467765405,
+              "lo": -0.23029569716147646,
+              "hi": 6.165919590714557
+            }
+          }
+        }
+      }
+    },
+    "104": {
+      "training_seed": 2,
+      "checkpoint": "scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797",
+      "horizon": 256,
+      "n": 24,
+      "policy_sha256": "8ccdc1d60d0a3986dfc4b0b493718f62bd9261531f3b343acaea45e49c69255b",
+      "arms": {
+        "literature": {
+          "score": 0.4261070045613451,
+          "endpoints": {
+            "Error from target concentration profile (RMS field units, final 128 h)": 0.20733784882274145,
+            "Sheet length (world units, final 128 h)": 7.23149212046216,
+            "Source-to-edge concentration difference (field units, final 128 h)": 1.0467583023838263
+          }
+        },
+        "checkpoint": {
+          "score": 0.7501555875108655,
+          "endpoints": {
+            "Error from target concentration profile (RMS field units, final 128 h)": 0.11285574349797874,
+            "Sheet length (world units, final 128 h)": 7.23149212046216,
+            "Source-to-edge concentration difference (field units, final 128 h)": 1.0404307549861187
+          }
+        },
+        "updated": {
+          "score": 0.6635654368328687,
+          "endpoints": {
+            "Error from target concentration profile (RMS field units, final 128 h)": 0.14053241927710283,
+            "Sheet length (world units, final 128 h)": 7.23149212046216,
+            "Source-to-edge concentration difference (field units, final 128 h)": 1.0560249500952825
+          }
+        },
+        "edge_off": {
+          "score": 0.6016552718780682,
+          "endpoints": {
+            "Error from target concentration profile (RMS field units, final 128 h)": 0.1679573700578961,
+            "Sheet length (world units, final 128 h)": 7.23149212046216,
+            "Source-to-edge concentration difference (field units, final 128 h)": 0.9868100584105074
+          }
+        }
+      },
+      "effects": {
+        "updated_minus_literature": {
+          "score": {
+            "mean": 0.23745843227152363,
+            "lo": 0.23128714954411891,
+            "hi": 0.24362971499892835
+          },
+          "endpoints": {
+            "Error from target concentration profile (RMS field units, final 128 h)": {
+              "mean": -0.06680542954563862,
+              "lo": -0.07140331046987436,
+              "hi": -0.062207548621402875
+            },
+            "Sheet length (world units, final 128 h)": {
+              "mean": 0.0,
+              "lo": 0.0,
+              "hi": 0.0
+            },
+            "Source-to-edge concentration difference (field units, final 128 h)": {
+              "mean": 0.009266647711456244,
+              "lo": -0.0021791272800338567,
+              "hi": 0.020712422702946345
+            }
+          }
+        },
+        "updated_minus_checkpoint": {
+          "score": {
+            "mean": -0.08659015067799676,
+            "lo": -0.09008999250203763,
+            "hi": -0.0830903088539559
+          },
+          "endpoints": {
+            "Error from target concentration profile (RMS field units, final 128 h)": {
+              "mean": 0.0276766757791241,
+              "lo": 0.025699443739821016,
+              "hi": 0.029653907818427184
+            },
+            "Sheet length (world units, final 128 h)": {
+              "mean": 0.0,
+              "lo": 0.0,
+              "hi": 0.0
+            },
+            "Source-to-edge concentration difference (field units, final 128 h)": {
+              "mean": 0.015594195109163897,
+              "lo": -0.00017546322089506856,
+              "hi": 0.031363853439222864
+            }
+          }
+        },
+        "updated_minus_edge_off": {
+          "score": {
+            "mean": 0.06191016495480047,
+            "lo": 0.054359656491124446,
+            "hi": 0.0694606734184765
+          },
+          "endpoints": {
+            "Error from target concentration profile (RMS field units, final 128 h)": {
+              "mean": -0.02742495078079325,
+              "lo": -0.029871579225605942,
+              "hi": -0.024978322335980557
+            },
+            "Sheet length (world units, final 128 h)": {
+              "mean": 0.0,
+              "lo": 0.0,
+              "hi": 0.0
+            },
+            "Source-to-edge concentration difference (field units, final 128 h)": {
+              "mean": 0.06921489168477517,
+              "lo": 0.06571133288969194,
+              "hi": 0.07271845047985839
+            }
+          }
+        }
+      }
+    },
+    "105": {
+      "training_seed": 1,
+      "checkpoint": "synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a",
+      "horizon": 192,
+      "n": 24,
+      "policy_sha256": "62a31d435c3596bd2b0d49fd3cd3857df4fb1873d30477ac55fa8d827d918ad0",
+      "arms": {
+        "literature": {
+          "score": 0.590446080508021,
+          "endpoints": {
+            "Whole-tissue 12 h secretion amplitude (amount per cell per h, final 96 h)": 0.28211511665128847,
+            "Cycles with both halves active and within 1 h of phase (%, final 96 h)": 100.0
+          }
+        },
+        "checkpoint": {
+          "score": 0.7545386792884933,
+          "endpoints": {
+            "Whole-tissue 12 h secretion amplitude (amount per cell per h, final 96 h)": 0.4782813598939517,
+            "Cycles with both halves active and within 1 h of phase (%, final 96 h)": 82.8125
+          }
+        },
+        "updated": {
+          "score": 0.7666137992313855,
+          "endpoints": {
+            "Whole-tissue 12 h secretion amplitude (amount per cell per h, final 96 h)": 0.5024256965448767,
+            "Cycles with both halves active and within 1 h of phase (%, final 96 h)": 97.39583333333333
+          }
+        },
+        "edge_off": {
+          "score": 0.09305519187344342,
+          "endpoints": {
+            "Whole-tissue 12 h secretion amplitude (amount per cell per h, final 96 h)": 0.014977905182418408,
+            "Cycles with both halves active and within 1 h of phase (%, final 96 h)": 0.0
+          }
+        }
+      },
+      "effects": {
+        "updated_minus_literature": {
+          "score": {
+            "mean": 0.17616771872336456,
+            "lo": 0.17468797886619966,
+            "hi": 0.17764745858052947
+          },
+          "endpoints": {
+            "Whole-tissue 12 h secretion amplitude (amount per cell per h, final 96 h)": {
+              "mean": 0.2203105798935883,
+              "lo": 0.21604600064199225,
+              "hi": 0.22457515914518433
+            },
+            "Cycles with both halves active and within 1 h of phase (%, final 96 h)": {
+              "mean": -2.6041666666666665,
+              "lo": -6.410128395745515,
+              "hi": 1.2017950624121823
+            }
+          }
+        },
+        "updated_minus_checkpoint": {
+          "score": {
+            "mean": 0.012075119942892357,
+            "lo": 0.006964760141329502,
+            "hi": 0.01718547974445521
+          },
+          "endpoints": {
+            "Whole-tissue 12 h secretion amplitude (amount per cell per h, final 96 h)": {
+              "mean": 0.024144336650925108,
+              "lo": 0.011864233080769747,
+              "hi": 0.03642444022108047
+            },
+            "Cycles with both halves active and within 1 h of phase (%, final 96 h)": {
+              "mean": 14.583333333333334,
+              "lo": 1.499006303756044,
+              "hi": 27.667660362910624
+            }
+          }
+        },
+        "updated_minus_edge_off": {
+          "score": {
+            "mean": 0.6735586073579422,
+            "lo": 0.671813409726263,
+            "hi": 0.6753038049896213
+          },
+          "endpoints": {
+            "Whole-tissue 12 h secretion amplitude (amount per cell per h, final 96 h)": {
+              "mean": 0.48744779136245836,
+              "lo": 0.4828603047184495,
+              "hi": 0.49203527800646724
+            },
+            "Cycles with both halves active and within 1 h of phase (%, final 96 h)": {
+              "mean": 97.39583333333333,
+              "lo": 93.58987160425448,
+              "hi": 101.20179506241217
+            }
+          }
+        }
+      }
+    },
+    "108": {
+      "training_seed": 1,
+      "checkpoint": "traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411",
+      "horizon": 192,
+      "n": 24,
+      "policy_sha256": "b7a3371c506365f76989766831046c65406bc06f7add115bfc91ac4d82126336",
+      "arms": {
+        "literature": {
+          "score": 0.30481885065576836,
+          "endpoints": {
+            "Individual 12 h secretion amplitude (amount per cell per h, final 96 h)": 0.233956393226922,
+            "Tissue-wide 12 h secretion amplitude (amount per cell per h, final 96 h)": 0.10087504580645852,
+            "Native directed wave power (unweighted, 0–1, final 96 h)": 0.17153040413783552
+          }
+        },
+        "checkpoint": {
+          "score": 0.5558732121798029,
+          "endpoints": {
+            "Individual 12 h secretion amplitude (amount per cell per h, final 96 h)": 0.8237255364803913,
+            "Tissue-wide 12 h secretion amplitude (amount per cell per h, final 96 h)": 0.05104946618682871,
+            "Native directed wave power (unweighted, 0–1, final 96 h)": 0.6766842740406799
+          }
+        },
+        "updated": {
+          "score": 0.3750725435119035,
+          "endpoints": {
+            "Individual 12 h secretion amplitude (amount per cell per h, final 96 h)": 0.7298323474513655,
+            "Tissue-wide 12 h secretion amplitude (amount per cell per h, final 96 h)": 0.032011925997030344,
+            "Native directed wave power (unweighted, 0–1, final 96 h)": 0.43876280960264724
+          }
+        },
+        "edge_off": {
+          "score": 0.2518301201413414,
+          "endpoints": {
+            "Individual 12 h secretion amplitude (amount per cell per h, final 96 h)": 0.8296809702722349,
+            "Tissue-wide 12 h secretion amplitude (amount per cell per h, final 96 h)": 0.057482941182019714,
+            "Native directed wave power (unweighted, 0–1, final 96 h)": 0.308294829666718
+          }
+        }
+      },
+      "effects": {
+        "updated_minus_literature": {
+          "score": {
+            "mean": 0.07025369285613516,
+            "lo": 0.07025293938094647,
+            "hi": 0.07025444633132384
+          },
+          "endpoints": {
+            "Individual 12 h secretion amplitude (amount per cell per h, final 96 h)": {
+              "mean": 0.49587595422444347,
+              "lo": 0.49587434185244583,
+              "hi": 0.4958775665964411
+            },
+            "Tissue-wide 12 h secretion amplitude (amount per cell per h, final 96 h)": {
+              "mean": -0.06886311980942819,
+              "lo": -0.06886357285186988,
+              "hi": -0.0688626667669865
+            },
+            "Native directed wave power (unweighted, 0–1, final 96 h)": {
+              "mean": 0.26723240546481164,
+              "lo": 0.2672310621845125,
+              "hi": 0.2672337487451108
+            }
+          }
+        },
+        "updated_minus_checkpoint": {
+          "score": {
+            "mean": -0.18080066866789934,
+            "lo": -0.19329542342196337,
+            "hi": -0.16830591391383531
+          },
+          "endpoints": {
+            "Individual 12 h secretion amplitude (amount per cell per h, final 96 h)": {
+              "mean": -0.09389318902902583,
+              "lo": -0.09554611548088045,
+              "hi": -0.0922402625771712
+            },
+            "Tissue-wide 12 h secretion amplitude (amount per cell per h, final 96 h)": {
+              "mean": -0.019037540189798363,
+              "lo": -0.024470347467794293,
+              "hi": -0.013604732911802433
+            },
+            "Native directed wave power (unweighted, 0–1, final 96 h)": {
+              "mean": -0.23792146443803275,
+              "lo": -0.2619277857282114,
+              "hi": -0.2139151431478541
+            }
+          }
+        },
+        "updated_minus_edge_off": {
+          "score": {
+            "mean": 0.12324242337056211,
+            "lo": 0.12324166050360995,
+            "hi": 0.12324318623751428
+          },
+          "endpoints": {
+            "Individual 12 h secretion amplitude (amount per cell per h, final 96 h)": {
+              "mean": -0.09984862282086947,
+              "lo": -0.09984922564477823,
+              "hi": -0.0998480199969607
+            },
+            "Tissue-wide 12 h secretion amplitude (amount per cell per h, final 96 h)": {
+              "mean": -0.02547101518498938,
+              "lo": -0.025474955358008075,
+              "hi": -0.025467075011970687
+            },
+            "Native directed wave power (unweighted, 0–1, final 96 h)": {
+              "mean": 0.13046797993592918,
+              "lo": 0.1304669486580018,
+              "hi": 0.13046901121385657
+            }
+          }
+        }
+      }
+    },
+    "109": {
+      "training_seed": 1,
+      "checkpoint": "noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee",
+      "horizon": 256,
+      "n": 24,
+      "policy_sha256": "3208a0c6ebec8782ba77e49027c5f5257ce5f0c2dc103ab0d8077a68bd768430",
+      "arms": {
+        "literature": {
+          "score": 0.3189130060466899,
+          "endpoints": {
+            "Cells within two units of the source (%, final 128 h)": 42.930094401041664,
+            "Distance to source (world units, final 128 h)": 2.175442990187245
+          }
+        },
+        "checkpoint": {
+          "score": 0.44294542496209033,
+          "endpoints": {
+            "Cells within two units of the source (%, final 128 h)": 86.50716145833333,
+            "Distance to source (world units, final 128 h)": 1.5463049893345062
+          }
+        },
+        "updated": {
+          "score": 0.447033087638071,
+          "endpoints": {
+            "Cells within two units of the source (%, final 128 h)": 98.40596516927083,
+            "Distance to source (world units, final 128 h)": 1.0342740690490853
+          }
+        },
+        "edge_off": {
+          "score": 0.4333563791515189,
+          "endpoints": {
+            "Cells within two units of the source (%, final 128 h)": 96.51896158854167,
+            "Distance to source (world units, final 128 h)": 1.076584836797944
+          }
+        }
+      },
+      "effects": {
+        "updated_minus_literature": {
+          "score": {
+            "mean": 0.12812008159138108,
+            "lo": 0.11362721581995855,
+            "hi": 0.1426129473628036
+          },
+          "endpoints": {
+            "Cells within two units of the source (%, final 128 h)": {
+              "mean": 55.475870768229164,
+              "lo": 51.92096946087919,
+              "hi": 59.03077207557914
+            },
+            "Distance to source (world units, final 128 h)": {
+              "mean": -1.14116892113816,
+              "lo": -1.2339455564457438,
+              "hi": -1.048392285830576
+            }
+          }
+        },
+        "updated_minus_checkpoint": {
+          "score": {
+            "mean": 0.004087662675980634,
+            "lo": -0.012849078721884195,
+            "hi": 0.021024404073845464
+          },
+          "endpoints": {
+            "Cells within two units of the source (%, final 128 h)": {
+              "mean": 11.8988037109375,
+              "lo": 8.675912442459246,
+              "hi": 15.121694979415754
+            },
+            "Distance to source (world units, final 128 h)": {
+              "mean": -0.5120309202854211,
+              "lo": -0.6611512718523871,
+              "hi": -0.3629105687184551
+            }
+          }
+        },
+        "updated_minus_edge_off": {
+          "score": {
+            "mean": 0.01367670848655204,
+            "lo": 0.006965837128317032,
+            "hi": 0.020387579844787045
+          },
+          "endpoints": {
+            "Cells within two units of the source (%, final 128 h)": {
+              "mean": 1.8870035807291667,
+              "lo": 0.8014434692679013,
+              "hi": 2.972563692190432
+            },
+            "Distance to source (world units, final 128 h)": {
+              "mean": -0.04231076774885878,
+              "lo": -0.06703724888328266,
+              "hi": -0.0175842866144349
+            }
+          }
+        }
+      }
+    },
+    "110": {
+      "training_seed": 2,
+      "checkpoint": "signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34",
+      "horizon": 96,
+      "n": 24,
+      "policy_sha256": "d307c30172fbe55b11c931497111dec4b10c418267e1d736c727d141f77619b4",
+      "arms": {
+        "literature": {
+          "score": 0.3966125625023971,
+          "endpoints": {
+            "Output during delayed cue (amount per cell per h, episode-best common lag)": 0.3917489902426799,
+            "Output outside delayed cue (amount per cell per h, episode-best common lag)": 0.08085788887304564,
+            "Selected common delay (h, terminal native criterion)": 9.458333333333334
+          }
+        },
+        "checkpoint": {
+          "score": 0.27119764123847273,
+          "endpoints": {
+            "Output during delayed cue (amount per cell per h, episode-best common lag)": 0.37183624257644016,
+            "Output outside delayed cue (amount per cell per h, episode-best common lag)": 0.101786769926548,
+            "Selected common delay (h, terminal native criterion)": 12.25
+          }
+        },
+        "updated": {
+          "score": 0.2378719013603031,
+          "endpoints": {
+            "Output during delayed cue (amount per cell per h, episode-best common lag)": 0.3836662446459134,
+            "Output outside delayed cue (amount per cell per h, episode-best common lag)": 0.17787773348391056,
+            "Selected common delay (h, terminal native criterion)": 8.666666666666666
+          }
+        },
+        "edge_off": {
+          "score": 0.22126283548808545,
+          "endpoints": {
+            "Output during delayed cue (amount per cell per h, episode-best common lag)": 0.3729027969141801,
+            "Output outside delayed cue (amount per cell per h, episode-best common lag)": 0.1618126897762219,
+            "Selected common delay (h, terminal native criterion)": 10.166666666666666
+          }
+        }
+      },
+      "effects": {
+        "updated_minus_literature": {
+          "score": {
+            "mean": -0.15874066114209406,
+            "lo": -0.23914550278037822,
+            "hi": -0.0783358195038099
+          },
+          "endpoints": {
+            "Output during delayed cue (amount per cell per h, episode-best common lag)": {
+              "mean": -0.008082745596766472,
+              "lo": -0.07667967837890123,
+              "hi": 0.06051418718536829
+            },
+            "Output outside delayed cue (amount per cell per h, episode-best common lag)": {
+              "mean": 0.09701984461086492,
+              "lo": 0.07608167011174527,
+              "hi": 0.11795801910998457
+            },
+            "Selected common delay (h, terminal native criterion)": {
+              "mean": -0.7916666666666666,
+              "lo": -4.637615654321495,
+              "hi": 3.054282320988162
+            }
+          }
+        },
+        "updated_minus_checkpoint": {
+          "score": {
+            "mean": -0.033325739878169676,
+            "lo": -0.09664219322669976,
+            "hi": 0.029990713470360413
+          },
+          "endpoints": {
+            "Output during delayed cue (amount per cell per h, episode-best common lag)": {
+              "mean": 0.011830002069473267,
+              "lo": -0.05417455919687032,
+              "hi": 0.07783456333581686
+            },
+            "Output outside delayed cue (amount per cell per h, episode-best common lag)": {
+              "mean": 0.07609096355736256,
+              "lo": 0.05937375018095059,
+              "hi": 0.09280817693377452
+            },
+            "Selected common delay (h, terminal native criterion)": {
+              "mean": -3.5833333333333335,
+              "lo": -8.03113311770921,
+              "hi": 0.8644664510425426
+            }
+          }
+        },
+        "updated_minus_edge_off": {
+          "score": {
+            "mean": 0.01660906587221764,
+            "lo": -0.02634715397598009,
+            "hi": 0.059565285720415376
+          },
+          "endpoints": {
+            "Output during delayed cue (amount per cell per h, episode-best common lag)": {
+              "mean": 0.010763447731733322,
+              "lo": -0.014963809411653747,
+              "hi": 0.03649070487512039
+            },
+            "Output outside delayed cue (amount per cell per h, episode-best common lag)": {
+              "mean": 0.01606504370768865,
+              "lo": 0.004737257673050539,
+              "hi": 0.027392829742326756
+            },
+            "Selected common delay (h, terminal native criterion)": {
+              "mean": -1.5,
+              "lo": -5.252122410351023,
+              "hi": 2.2521224103510233
+            }
+          }
+        }
+      }
+    },
+    "123": {
+      "training_seed": 2,
+      "checkpoint": "immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c",
+      "horizon": 256,
+      "n": 24,
+      "policy_sha256": "b0076033538dd01de55cddc699004f686ce2bf8d69a4e0135f2924acc6455d22",
+      "arms": {
+        "literature": {
+          "score": 2.177454162888656,
+          "endpoints": {
+            "Healthy cell identities lost (cells, whole episode)": 23.958333333333332,
+            "Healthy cell census (cells, whole episode)": 99.84619140625,
+            "Target cell burden (cell-hours, whole episode)": 26417.958333333332,
+            "Target cells remaining (cells, final hour)": 192.0
+          }
+        },
+        "checkpoint": {
+          "score": 2.9901287160270535,
+          "endpoints": {
+            "Healthy cell identities lost (cells, whole episode)": 3.625,
+            "Healthy cell census (cells, whole episode)": 99.99007161458333,
+            "Target cell burden (cell-hours, whole episode)": 285.75,
+            "Target cells remaining (cells, final hour)": 0.0
+          }
+        },
+        "updated": {
+          "score": 2.9912092067146054,
+          "endpoints": {
+            "Healthy cell identities lost (cells, whole episode)": 4.333333333333333,
+            "Healthy cell census (cells, whole episode)": 99.98795572916667,
+            "Target cell burden (cell-hours, whole episode)": 242.04166666666666,
+            "Target cells remaining (cells, final hour)": 0.0
+          }
+        },
+        "edge_off": {
+          "score": 1.5794293456300244,
+          "endpoints": {
+            "Healthy cell identities lost (cells, whole episode)": 135.91666666666666,
+            "Healthy cell census (cells, whole episode)": 88.66243489583333,
+            "Target cell burden (cell-hours, whole episode)": 35052.875,
+            "Target cells remaining (cells, final hour)": 254.66666666666666
+          }
+        }
+      },
+      "effects": {
+        "updated_minus_literature": {
+          "score": {
+            "mean": 0.8137550438259495,
+            "lo": 0.6050590227390451,
+            "hi": 1.022451064912854
+          },
+          "endpoints": {
+            "Healthy cell identities lost (cells, whole episode)": {
+              "mean": -19.625,
+              "lo": -25.197553168828055,
+              "hi": -14.052446831171945
+            },
+            "Healthy cell census (cells, whole episode)": {
+              "mean": 0.14176432291666666,
+              "lo": 0.09283213369176374,
+              "hi": 0.19069651214156957
+            },
+            "Target cell burden (cell-hours, whole episode)": {
+              "mean": -26175.916666666668,
+              "lo": -32906.75906069834,
+              "hi": -19445.074272634993
+            },
+            "Target cells remaining (cells, final hour)": {
+              "mean": -192.0,
+              "lo": -239.81512534515167,
+              "hi": -144.18487465484833
+            }
+          }
+        },
+        "updated_minus_checkpoint": {
+          "score": {
+            "mean": 0.0010804906875515978,
+            "lo": -0.002440243236017405,
+            "hi": 0.004601224611120601
+          },
+          "endpoints": {
+            "Healthy cell identities lost (cells, whole episode)": {
+              "mean": 0.7083333333333334,
+              "lo": -0.7883733165775714,
+              "hi": 2.205039983244238
+            },
+            "Healthy cell census (cells, whole episode)": {
+              "mean": -0.0021158854166666665,
+              "lo": -0.007216814917206448,
+              "hi": 0.0029850440838731155
+            },
+            "Target cell burden (cell-hours, whole episode)": {
+              "mean": -43.708333333333336,
+              "lo": -163.22853634591755,
+              "hi": 75.81186967925089
+            },
+            "Target cells remaining (cells, final hour)": {
+              "mean": 0.0,
+              "lo": 0.0,
+              "hi": 0.0
+            }
+          }
+        },
+        "updated_minus_edge_off": {
+          "score": {
+            "mean": 1.4117798610845809,
+            "lo": 1.3208629975031307,
+            "hi": 1.502696724666031
+          },
+          "endpoints": {
+            "Healthy cell identities lost (cells, whole episode)": {
+              "mean": -131.58333333333334,
+              "lo": -142.46066646820685,
+              "hi": -120.70600019845982
+            },
+            "Healthy cell census (cells, whole episode)": {
+              "mean": 11.325520833333334,
+              "lo": 8.340377086182581,
+              "hi": 14.310664580484087
+            },
+            "Target cell burden (cell-hours, whole episode)": {
+              "mean": -34810.833333333336,
+              "lo": -36483.36003022045,
+              "hi": -33138.30663644622
+            },
+            "Target cells remaining (cells, final hour)": {
+              "mean": -254.66666666666666,
+              "lo": -257.42487681389207,
+              "hi": -251.90845651944127
+            }
+          }
+        }
+      }
+    }
+  }
+}

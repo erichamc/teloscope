@@ -1,0 +1,7 @@
+# Final confirmation contract
+
+Freeze the executable in policy.py after development on seeds 0–6 and 11. The final revision adds local negative feedback on secA production and sets the short-field survival coefficient to 9.5. Earlier confirmations and their subsequent diagnostic perturbations informed development. Reserve seeds 512–543 inclusive for a single paired evaluation with no refitting.
+
+Evaluate whether both controllers produce inward thin-front and outward thick-front motors, a median largest-bud share above one-half, a positive sector-local rescue by blocking death, and greater observed eight-hour material renewal for cohorts classified as gaining. At hour 96, double only secretion-sensed secA and predict a smaller secA efflux. Halve fate-sensed secD gradient and predict excess deaths where the broad slope protects. Double fate-sensed secA and predict protection. Measure the complementary fate stratum and scalar secD challenge separately. Evaluate the four whole-rollout ablations, height, population and score as in the preceding confirmation. All intervals resample whole seeds.
+
+For a separate checkpoint-level prediction, transport the empirical hour-96 risks from seeds 256–287 within each of the same two geometry strata. Predict deaths under each intervention using only counts of live cells per stratum before intervention in seeds 512–543. Use pooled cell risks in development and measure errors by rollout in validation. This finite-intervention model makes no extrapolation to other doses or times.

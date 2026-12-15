@@ -1,0 +1,1065 @@
+{
+  "algorithm": "mappo",
+  "gamma": 0.9,
+  "global_return_gamma": 0.9,
+  "lam": 0.9,
+  "clip_eps": 0.2,
+  "value_clip_eps": 0.2,
+  "entropy_coef": 0.001,
+  "entropy_coef_schedule": {
+    "enabled": false,
+    "end": 0.0,
+    "kind": "linear",
+    "midpoint": 0.5,
+    "start": null,
+    "steepness": 3.0,
+    "steps": null
+  },
+  "value_coef": 0.5,
+  "learning_rate": 0.0005,
+  "learning_rate_schedule": {
+    "enabled": false,
+    "end": null,
+    "kind": "linear",
+    "midpoint": 0.5,
+    "start": null,
+    "steepness": 3.0,
+    "steps": null
+  },
+  "max_grad_norm": 0.5,
+  "horizon": 512,
+  "minibatch_size": 131072,
+  "epochs": 5,
+  "target_kl": 0.02,
+  "terminate_dead": false,
+  "mask_alive": true,
+  "normalize_advantages": true,
+  "policy_compute_dtype": "fp32",
+  "policy_dot_precision": "highest",
+  "use_bfloat16": null,
+  "deterministic_birth_death": false,
+  "reset_zero": true,
+  "seed": 15,
+  "use_value_normalization": true,
+  "value_norm_beta": 0.99999,
+  "value_norm_epsilon": 1e-05,
+  "value_norm_min_variance": 0.01,
+  "value_norm_per_element_update": false,
+  "value_norm_algorithm": "centered",
+  "use_two_stream_rewards": true,
+  "wG": 1.0,
+  "wG_schedule": {
+    "enabled": false,
+    "end": 1.0,
+    "kind": "linear",
+    "start": 0.0,
+    "steps": 1024
+  },
+  "c_I": 0.5,
+  "c_G": 0.5,
+  "value_clip_eps_individual": 0.2,
+  "value_clip_eps_global": 0.2,
+  "normalize_advantages_individual": true,
+  "normalize_advantages_global": true,
+  "actor_advantage_mode": "split_loss",
+  "global_critic_hidden": [
+    128,
+    128
+  ],
+  "global_credit_mode": "env_shared",
+  "agent_global_critic_hidden": null,
+  "agent_global_critic_input_profile": "existing",
+  "individual_critic_input_profile": "existing",
+  "num_envs": 32,
+  "policy_ctor": null,
+  "init_params_base_dir": "<cluster-home>/workspaces/dev/4c3e61ef316d698e5f78/population_ratio",
+  "persistent_cache_dir": null,
+  "donate_env_state": true,
+  "donate_trainstate": true,
+  "episode_reward_fn": null,
+  "log_dir": "<cluster-home>/workspaces/dev/population_ratio/ratio-constraints-repl-shared1-ab-high-e1-t1-20261105-205659-a94ec4cc-4960eb/multirun/dev-0111c2032fd07673-ea1925b09bd6-20261105_130219892/1/logs",
+  "log_to_tensorboard": false,
+  "log_to_wandb": true,
+  "wandb_project": "population-ratio-tradeoffs",
+  "wandb_entity": null,
+  "wandb_run_name": "population-ratio-shared1-ab-high-e1-t1-p100-seed15",
+  "wandb_notes": null,
+  "wandb_tags": null,
+  "wandb_config": {
+    "compute": {
+      "profile": "gpu",
+      "device": "gpu",
+      "num_envs": 32
+    },
+    "experiment": {
+      "schema_version": 2,
+      "time": {
+        "step_duration": 1.0,
+        "step_unit": "hour"
+      },
+      "biophysics": {
+        "constraints": [
+          {
+            "scope": "global",
+            "type": null,
+            "category": "production",
+            "value": 10000000.0,
+            "unit": "molecule/hour"
+          }
+        ],
+        "machinery": {
+          "production": {
+            "enabled": false,
+            "capacity": null,
+            "per_type_capacity": {},
+            "sharpness": 4.0,
+            "interference_strength": 0.0,
+            "channels": null
+          },
+          "secretion": {
+            "enabled": false,
+            "capacity": null,
+            "per_type_capacity": {},
+            "sharpness": 4.0,
+            "interference_strength": 0.0,
+            "channels": null
+          },
+          "endocytosis": {
+            "enabled": false,
+            "capacity": null,
+            "per_type_capacity": {},
+            "sharpness": 4.0,
+            "interference_strength": 0.0,
+            "channels": null
+          },
+          "stress": {}
+        },
+        "adhesion_pad": 0.0,
+        "k_repulsion": 1.0,
+        "k_adhesion": 0.0,
+        "surface_mechanics": {
+          "enabled": false,
+          "molecules": [],
+          "adhesion_affinity": {},
+          "repulsion_affinity": {},
+          "adhesion_scale": 1.0,
+          "repulsion_scale": 1.0,
+          "max_pair_strength": null
+        }
+      },
+      "world": {
+        "dim": 0,
+        "size": [
+          128.0,
+          128.0
+        ],
+        "boundary": "wrap",
+        "grid": [
+          128,
+          128
+        ],
+        "fields": {
+          "secA": {
+            "diffusion": 0.2,
+            "decay": 1.0,
+            "init": "zero",
+            "init_min": null,
+            "init_max": null,
+            "init_integer": false,
+            "environment_noise": null,
+            "spatial_noise": null
+          },
+          "secB": {
+            "diffusion": 0.2,
+            "decay": 1.0,
+            "init": "zero",
+            "init_min": null,
+            "init_max": null,
+            "init_integer": false,
+            "environment_noise": null,
+            "spatial_noise": null
+          },
+          "secC": {
+            "diffusion": 0.2,
+            "decay": 1.0,
+            "init": "zero",
+            "init_min": null,
+            "init_max": null,
+            "init_integer": false,
+            "environment_noise": null,
+            "spatial_noise": null
+          }
+        },
+        "field_perturbation": null,
+        "field_solver": {
+          "method": "explicit",
+          "substep_duration": null,
+          "substep_unit": "hour"
+        },
+        "symmetry": null
+      },
+      "types": {
+        "SC": {
+          "name": "SC",
+          "max_agents": 3,
+          "trainable": true,
+          "init_params_path": null,
+          "init_params_type": null,
+          "init_count": null,
+          "min_initial": 0,
+          "max_initial": 0,
+          "initial_placement": {
+            "mode": "uniform",
+            "min": null,
+            "max": null,
+            "point": null,
+            "center": null,
+            "radius_min": null,
+            "radius_max": null,
+            "spacing": "random",
+            "fraction": null,
+            "placements": null
+          },
+          "physics": {
+            "stationary": true,
+            "vmax": 8.0,
+            "drag": 0.05,
+            "cell_radius": null,
+            "dt": null,
+            "contact_forces": true
+          },
+          "biochem": {
+            "surface": [],
+            "secreted": [
+              "secA"
+            ],
+            "receptors": [
+              "recA",
+              "recB"
+            ],
+            "tf_dim": 6,
+            "tf_init_mode": "orthogonal_by_type",
+            "tf_init_field": null,
+            "tf_init_state_count": null,
+            "tf_init_state_std": null,
+            "tf_update_alpha": 0.05
+          },
+          "contact": {
+            "radius": 25.0,
+            "neighbor_limit": 67,
+            "reducers": [
+              "mean",
+              "count"
+            ]
+          },
+          "observables": {
+            "features": [
+              "field:secA:mean"
+            ]
+          },
+          "actions": {
+            "velocity": false,
+            "locomotion_mode": "velocity",
+            "surface_prod_channels": [],
+            "surface_decay_channels": [],
+            "secreted_prod_channels": [
+              "secA"
+            ],
+            "secreted_decay_channels": [
+              "secA"
+            ],
+            "secreted_release_channels": [
+              "secA"
+            ],
+            "field_endocytosis_channels": [
+              "secA"
+            ],
+            "receptor_prod_channels": [
+              "recA",
+              "recB"
+            ],
+            "receptor_decay_channels": [
+              "recA",
+              "recB"
+            ],
+            "proliferation": {
+              "enabled": true,
+              "min_division_time": 22.0,
+              "min_division_time_unit": "hour"
+            },
+            "death": {
+              "enabled": true,
+              "min_death_time": 0.0,
+              "min_death_time_unit": "hour"
+            },
+            "differentiate": true,
+            "differentiate_targets": [
+              "A",
+              "B"
+            ],
+            "stem": true,
+            "clip_rates": null
+          },
+          "susceptibility": {
+            "surface": {},
+            "field": {}
+          },
+          "perturbations": {
+            "death_prob": 0.0,
+            "proliferation_prob": 0.0,
+            "mutations": {
+              "apply_at_initialization": false,
+              "surface": null,
+              "secreted": null,
+              "receptors": null,
+              "tf": null,
+              "observations": null,
+              "policy_mutation": null,
+              "lifecycle": null,
+              "action_scale": null
+            },
+            "sensing_noise": null,
+            "spontaneous_births": null,
+            "transient_population_pulse": {
+              "enabled": false,
+              "delta": {
+                "min": -2,
+                "max": 2
+              },
+              "interval_steps": {
+                "min": 48,
+                "max": 80
+              },
+              "clamp_after": {
+                "min_alive": 0,
+                "max_alive": 3
+              },
+              "step_windows": [],
+              "repeat": true,
+              "kind": "size",
+              "x": null,
+              "y": null,
+              "radius": null,
+              "width": null,
+              "height": null,
+              "angle_degrees": 0.0,
+              "x_range": null,
+              "y_range": null,
+              "event_group": null
+            }
+          },
+          "static_actions": {
+            "surface_prod": {},
+            "surface_decay": {},
+            "secreted_prod": {},
+            "secreted_decay": {},
+            "secreted_release": {},
+            "field_endocytosis": {},
+            "receptor_prod": {},
+            "receptor_decay": {},
+            "differentiate": {},
+            "random_move_scale": 0.0
+          },
+          "policy": {}
+        },
+        "A": {
+          "name": "A",
+          "max_agents": 32,
+          "trainable": true,
+          "init_params_path": null,
+          "init_params_type": null,
+          "init_count": null,
+          "min_initial": 2,
+          "max_initial": 28,
+          "initial_placement": {
+            "mode": "uniform",
+            "min": null,
+            "max": null,
+            "point": null,
+            "center": null,
+            "radius_min": null,
+            "radius_max": null,
+            "spacing": "random",
+            "fraction": null,
+            "placements": null
+          },
+          "physics": {
+            "stationary": true,
+            "vmax": 8.0,
+            "drag": 0.05,
+            "cell_radius": null,
+            "dt": null,
+            "contact_forces": true
+          },
+          "biochem": {
+            "surface": [],
+            "secreted": [
+              "secA"
+            ],
+            "receptors": [
+              "recA",
+              "recB"
+            ],
+            "tf_dim": 6,
+            "tf_init_mode": "orthogonal_by_type",
+            "tf_init_field": null,
+            "tf_init_state_count": null,
+            "tf_init_state_std": null,
+            "tf_update_alpha": 0.05
+          },
+          "contact": {
+            "radius": 25.0,
+            "neighbor_limit": 67,
+            "reducers": [
+              "mean",
+              "count"
+            ]
+          },
+          "observables": {
+            "features": [
+              "field:secA:mean"
+            ]
+          },
+          "actions": {
+            "velocity": false,
+            "locomotion_mode": "velocity",
+            "surface_prod_channels": [],
+            "surface_decay_channels": [],
+            "secreted_prod_channels": [
+              "secA"
+            ],
+            "secreted_decay_channels": [
+              "secA"
+            ],
+            "secreted_release_channels": [
+              "secA"
+            ],
+            "field_endocytosis_channels": [
+              "secA"
+            ],
+            "receptor_prod_channels": [
+              "recA",
+              "recB"
+            ],
+            "receptor_decay_channels": [
+              "recA",
+              "recB"
+            ],
+            "proliferation": {
+              "enabled": true,
+              "min_division_time": 22.0,
+              "min_division_time_unit": "hour"
+            },
+            "death": {
+              "enabled": true,
+              "min_death_time": 0.0,
+              "min_death_time_unit": "hour"
+            },
+            "differentiate": false,
+            "differentiate_targets": [],
+            "stem": false,
+            "clip_rates": null
+          },
+          "susceptibility": {
+            "surface": {},
+            "field": {}
+          },
+          "perturbations": {
+            "death_prob": 0.0,
+            "proliferation_prob": 0.0,
+            "mutations": {
+              "apply_at_initialization": false,
+              "surface": null,
+              "secreted": null,
+              "receptors": null,
+              "tf": null,
+              "observations": {
+                "mode": "scale",
+                "feature_scales": {
+                  "field:secA:mean": 100.0
+                },
+                "timing": "initialized",
+                "per_agent_prob": 0.1,
+                "per_step_prob": 1.0,
+                "allow_remutation": false
+              },
+              "policy_mutation": null,
+              "lifecycle": null,
+              "action_scale": null
+            },
+            "sensing_noise": null,
+            "spontaneous_births": null,
+            "transient_population_pulse": {
+              "enabled": true,
+              "delta": {
+                "min": -16,
+                "max": 16
+              },
+              "interval_steps": {
+                "min": 192,
+                "max": 320
+              },
+              "clamp_after": {
+                "min_alive": 0,
+                "max_alive": 32
+              },
+              "step_windows": [],
+              "repeat": true,
+              "kind": "size",
+              "x": null,
+              "y": null,
+              "radius": null,
+              "width": null,
+              "height": null,
+              "angle_degrees": 0.0,
+              "x_range": null,
+              "y_range": null,
+              "event_group": null
+            }
+          },
+          "static_actions": {
+            "surface_prod": {},
+            "surface_decay": {},
+            "secreted_prod": {
+              "secA": 1.0
+            },
+            "secreted_decay": {
+              "secA": 1.0
+            },
+            "secreted_release": {},
+            "field_endocytosis": {},
+            "receptor_prod": {},
+            "receptor_decay": {},
+            "differentiate": {},
+            "random_move_scale": 0.0
+          },
+          "policy": {}
+        },
+        "B": {
+          "name": "B",
+          "max_agents": 32,
+          "trainable": true,
+          "init_params_path": null,
+          "init_params_type": null,
+          "init_count": null,
+          "min_initial": 2,
+          "max_initial": 28,
+          "initial_placement": {
+            "mode": "uniform",
+            "min": null,
+            "max": null,
+            "point": null,
+            "center": null,
+            "radius_min": null,
+            "radius_max": null,
+            "spacing": "random",
+            "fraction": null,
+            "placements": null
+          },
+          "physics": {
+            "stationary": true,
+            "vmax": 8.0,
+            "drag": 0.05,
+            "cell_radius": null,
+            "dt": null,
+            "contact_forces": true
+          },
+          "biochem": {
+            "surface": [],
+            "secreted": [
+              "secA"
+            ],
+            "receptors": [
+              "recA",
+              "recB"
+            ],
+            "tf_dim": 6,
+            "tf_init_mode": "orthogonal_by_type",
+            "tf_init_field": null,
+            "tf_init_state_count": null,
+            "tf_init_state_std": null,
+            "tf_update_alpha": 0.05
+          },
+          "contact": {
+            "radius": 25.0,
+            "neighbor_limit": 67,
+            "reducers": [
+              "mean",
+              "count"
+            ]
+          },
+          "observables": {
+            "features": [
+              "field:secA:mean"
+            ]
+          },
+          "actions": {
+            "velocity": false,
+            "locomotion_mode": "velocity",
+            "surface_prod_channels": [],
+            "surface_decay_channels": [],
+            "secreted_prod_channels": [
+              "secA"
+            ],
+            "secreted_decay_channels": [
+              "secA"
+            ],
+            "secreted_release_channels": [
+              "secA"
+            ],
+            "field_endocytosis_channels": [
+              "secA"
+            ],
+            "receptor_prod_channels": [
+              "recA",
+              "recB"
+            ],
+            "receptor_decay_channels": [
+              "recA",
+              "recB"
+            ],
+            "proliferation": {
+              "enabled": true,
+              "min_division_time": 22.0,
+              "min_division_time_unit": "hour"
+            },
+            "death": {
+              "enabled": true,
+              "min_death_time": 0.0,
+              "min_death_time_unit": "hour"
+            },
+            "differentiate": false,
+            "differentiate_targets": [],
+            "stem": false,
+            "clip_rates": null
+          },
+          "susceptibility": {
+            "surface": {},
+            "field": {}
+          },
+          "perturbations": {
+            "death_prob": 0.0,
+            "proliferation_prob": 0.0,
+            "mutations": {
+              "apply_at_initialization": false,
+              "surface": null,
+              "secreted": null,
+              "receptors": null,
+              "tf": null,
+              "observations": {
+                "mode": "scale",
+                "feature_scales": {
+                  "field:secA:mean": 100.0
+                },
+                "timing": "initialized",
+                "per_agent_prob": 0.1,
+                "per_step_prob": 1.0,
+                "allow_remutation": false
+              },
+              "policy_mutation": null,
+              "lifecycle": null,
+              "action_scale": null
+            },
+            "sensing_noise": null,
+            "spontaneous_births": null,
+            "transient_population_pulse": {
+              "enabled": true,
+              "delta": {
+                "min": -16,
+                "max": 16
+              },
+              "interval_steps": {
+                "min": 192,
+                "max": 320
+              },
+              "clamp_after": {
+                "min_alive": 0,
+                "max_alive": 32
+              },
+              "step_windows": [],
+              "repeat": true,
+              "kind": "size",
+              "x": null,
+              "y": null,
+              "radius": null,
+              "width": null,
+              "height": null,
+              "angle_degrees": 0.0,
+              "x_range": null,
+              "y_range": null,
+              "event_group": null
+            }
+          },
+          "static_actions": {
+            "surface_prod": {},
+            "surface_decay": {},
+            "secreted_prod": {
+              "secA": 1.0
+            },
+            "secreted_decay": {
+              "secA": 1.0
+            },
+            "secreted_release": {},
+            "field_endocytosis": {},
+            "receptor_prod": {},
+            "receptor_decay": {},
+            "differentiate": {},
+            "random_move_scale": 0.0
+          },
+          "policy": {}
+        }
+      },
+      "rewards": {
+        "terms": {
+          "boundary": {
+            "kind": null,
+            "params": {},
+            "weight": 1.0,
+            "weight_seasonal": null,
+            "weight_mean": null,
+            "weight_residual": null,
+            "weight_variance_excess": null,
+            "weight_mass_residual": null,
+            "weight_roughness": null,
+            "variance_excess_start_days": null,
+            "seasonal_penalty_fields": null,
+            "variance_excess_fields": null,
+            "roughness_fields": null,
+            "baseline": null,
+            "weight_schedule": null,
+            "burn_in_steps": null,
+            "scope": "global",
+            "field": null,
+            "field_aggregation": null,
+            "radius": null,
+            "same_radius": null,
+            "different_radius": null,
+            "heterotypic_weight": null,
+            "heterotypic_weight_schedule": null,
+            "compatible_pairs": null,
+            "allow_unpaired_types": false,
+            "source_types": null,
+            "numerator_types": null,
+            "denominator_types": null,
+            "include_self": true,
+            "kernel": null,
+            "predator_type": null,
+            "prey_type": null,
+            "target_type": null,
+            "periodic": null,
+            "boundary_condition": "either",
+            "threshold": null,
+            "surface": null,
+            "types": [
+              "A",
+              "B"
+            ],
+            "target": null,
+            "objective": null,
+            "pair_targets": null,
+            "capacity": null,
+            "species": null,
+            "species_group": null,
+            "sensitivity": null,
+            "permissivity": null,
+            "window": null,
+            "embedding_dim": null,
+            "delay": null,
+            "prediction_horizon": null,
+            "theiler_window": null,
+            "top_k": null,
+            "normalization": null,
+            "lambda_clip": null,
+            "eps": null,
+            "beta": null,
+            "birth_cost": null,
+            "state_a": null,
+            "state_b": null,
+            "terms": null
+          },
+          "count_ratio": {
+            "kind": null,
+            "params": {},
+            "weight": 1.0,
+            "weight_seasonal": null,
+            "weight_mean": null,
+            "weight_residual": null,
+            "weight_variance_excess": null,
+            "weight_mass_residual": null,
+            "weight_roughness": null,
+            "variance_excess_start_days": null,
+            "seasonal_penalty_fields": null,
+            "variance_excess_fields": null,
+            "roughness_fields": null,
+            "baseline": null,
+            "weight_schedule": null,
+            "burn_in_steps": null,
+            "scope": "global",
+            "field": null,
+            "field_aggregation": null,
+            "radius": null,
+            "same_radius": null,
+            "different_radius": null,
+            "heterotypic_weight": null,
+            "heterotypic_weight_schedule": null,
+            "compatible_pairs": null,
+            "allow_unpaired_types": false,
+            "source_types": null,
+            "numerator_types": [
+              "A"
+            ],
+            "denominator_types": [
+              "A",
+              "B"
+            ],
+            "include_self": true,
+            "kernel": null,
+            "predator_type": null,
+            "prey_type": null,
+            "target_type": null,
+            "periodic": null,
+            "boundary_condition": null,
+            "threshold": null,
+            "surface": null,
+            "types": null,
+            "target": 0.5,
+            "objective": null,
+            "pair_targets": null,
+            "capacity": null,
+            "species": null,
+            "species_group": null,
+            "sensitivity": null,
+            "permissivity": 0.12,
+            "window": null,
+            "embedding_dim": null,
+            "delay": null,
+            "prediction_horizon": null,
+            "theiler_window": null,
+            "top_k": null,
+            "normalization": null,
+            "lambda_clip": null,
+            "eps": null,
+            "beta": null,
+            "birth_cost": null,
+            "state_a": null,
+            "state_b": null,
+            "terms": null
+          },
+          "proliferation": {
+            "kind": null,
+            "params": {},
+            "weight": 0.0,
+            "weight_seasonal": null,
+            "weight_mean": null,
+            "weight_residual": null,
+            "weight_variance_excess": null,
+            "weight_mass_residual": null,
+            "weight_roughness": null,
+            "variance_excess_start_days": null,
+            "seasonal_penalty_fields": null,
+            "variance_excess_fields": null,
+            "roughness_fields": null,
+            "baseline": null,
+            "weight_schedule": null,
+            "burn_in_steps": null,
+            "scope": "global",
+            "field": null,
+            "field_aggregation": null,
+            "radius": null,
+            "same_radius": null,
+            "different_radius": null,
+            "heterotypic_weight": null,
+            "heterotypic_weight_schedule": null,
+            "compatible_pairs": null,
+            "allow_unpaired_types": false,
+            "source_types": [
+              "A",
+              "B"
+            ],
+            "numerator_types": null,
+            "denominator_types": null,
+            "include_self": true,
+            "kernel": null,
+            "predator_type": null,
+            "prey_type": null,
+            "target_type": null,
+            "periodic": null,
+            "boundary_condition": null,
+            "threshold": null,
+            "surface": null,
+            "types": [
+              "A"
+            ],
+            "target": 32,
+            "objective": null,
+            "pair_targets": null,
+            "capacity": null,
+            "species": null,
+            "species_group": null,
+            "sensitivity": null,
+            "permissivity": 4.0,
+            "window": null,
+            "embedding_dim": null,
+            "delay": null,
+            "prediction_horizon": null,
+            "theiler_window": null,
+            "top_k": null,
+            "normalization": null,
+            "lambda_clip": null,
+            "eps": null,
+            "beta": null,
+            "birth_cost": null,
+            "state_a": null,
+            "state_b": null,
+            "terms": null
+          }
+        },
+        "burn_in_steps": 0,
+        "providers": []
+      },
+      "exogenous": {
+        "providers": [],
+        "functions": [],
+        "surface_density": {
+          "enabled": true,
+          "include_self": true,
+          "gaussian_sigma_scale": 0.5,
+          "normalize_kernel": true,
+          "normalize_by_occupancy": false
+        }
+      }
+    },
+    "logging": {
+      "flush_interval": 10,
+      "log_dir": "${hydra:runtime.output_dir}/logs",
+      "tensorboard": {
+        "enabled": false,
+        "subdir": "${hydra:runtime.output_dir}/tensorboard"
+      },
+      "wandb": {
+        "enabled": true,
+        "entity": "${oc.env:WANDB_ENTITY,null}",
+        "mode": "online",
+        "notes": null,
+        "project": "population-ratio-tradeoffs",
+        "run_name": null,
+        "sync_tensorboard": false,
+        "tags": []
+      }
+    },
+    "policy": {
+      "kind": "generic",
+      "params": {
+        "activation_mode": "hill",
+        "policy_hidden": [
+          16,
+          16
+        ],
+        "rate_cap": 10.0,
+        "rec_activation_hidden": [
+          4,
+          4
+        ],
+        "receptor_gate": false,
+        "value_hidden": [
+          32,
+          32
+        ],
+        "rate_mu_bias_init": 0.0,
+        "rate_logstd_init": -1.0
+      }
+    },
+    "run": {
+      "artifact_prefix": "population_control",
+      "artifact_root": "<cluster-home>/workspaces/dev/population_ratio/ratio-constraints-repl-shared1-ab-high-e1-t1-20261105-205659-a94ec4cc-4960eb/artifacts",
+      "checkpoint_interval": 128,
+      "description": "Population control multi-seed training run",
+      "keep_all_checkpoints": false,
+      "metadata": {
+        "campaign": "ratio-constraints-p100-seeds14-15-20261105",
+        "architecture": "shared1",
+        "sensing": "ab-high",
+        "endocytosis": true,
+        "tf_dynamics": true,
+        "initialization": "fresh",
+        "production_budget_normalized": false,
+        "replication_of_condition": "shared1-ab-high-e1-t1"
+      },
+      "name": "population-ratio-shared1-ab-high-e1-t1-p100-seed${run.seed}",
+      "save_params": true,
+      "save_train_state": true,
+      "seed": 15,
+      "seed_execution": "array",
+      "seeds": null,
+      "steps": 1024,
+      "tags": [
+        "population_control"
+      ],
+      "resume": null
+    },
+    "training": {
+      "c_G": 0.5,
+      "c_I": 0.5,
+      "clip_eps": 0.2,
+      "deterministic_birth_death": false,
+      "entropy_coef": 0.001,
+      "entropy_coef_schedule": {
+        "enabled": false,
+        "end": 0.0,
+        "kind": "linear",
+        "midpoint": 0.5,
+        "start": null,
+        "steepness": 3.0,
+        "steps": null
+      },
+      "epochs": 5,
+      "gamma": 0.9,
+      "horizon": 512,
+      "lam": 0.9,
+      "learning_rate": 0.0005,
+      "learning_rate_schedule": {
+        "enabled": false,
+        "end": null,
+        "kind": "linear",
+        "midpoint": 0.5,
+        "start": null,
+        "steepness": 3.0,
+        "steps": null
+      },
+      "mask_alive": true,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 131072,
+      "normalize_advantages": true,
+      "normalize_advantages_global": true,
+      "normalize_advantages_individual": true,
+      "reset_zero": true,
+      "seed": null,
+      "target_kl": 0.02,
+      "terminate_dead": false,
+      "use_two_stream_rewards": true,
+      "use_value_normalization": true,
+      "value_clip_eps": 0.2,
+      "value_clip_eps_global": 0.2,
+      "value_clip_eps_individual": 0.2,
+      "value_coef": 0.5,
+      "wG": 1.0,
+      "wG_schedule": {
+        "enabled": false,
+        "end": 1.0,
+        "kind": "linear",
+        "start": 0.0,
+        "steps": "${run.steps}"
+      },
+      "global_credit_mode": "env_shared",
+      "global_return_gamma": 0.9,
+      "policy_compute_dtype": "fp32",
+      "policy_dot_precision": "highest",
+      "init_params_base_dir": null
+    },
+    "experiment_file": null,
+    "experiment_choice": null
+  },
+  "wandb_mode": "online",
+  "wandb_sync_tensorboard": false,
+  "log_flush_interval": 10
+}

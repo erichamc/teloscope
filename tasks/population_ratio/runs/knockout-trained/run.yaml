@@ -1,0 +1,38 @@
+task: population_ratio
+paper_name: Cell-type ratio control
+run: knockout-trained
+source_run: population-ratio-distinct2-ab-ko-e0-t0-p100-seed14-20261105-213153392-c5a8fac31b4d
+used_in: Fig. 2R–T (trained with loss of own-signal sensing)
+training_seed: 14
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 7769acabc6b04ce892ea6bb123e3e72cb8aa4c184773c3ef7f0b764712821216
+  B_params.npz: 1dd35169a320b077d5da320b11a901196af6058219b3f5189522f3af7cb76173
+  SC_params.npz: 98365f57d58d056a5c5f94bec01920aab7690b554ee4e43430c2fc3836355196
+saved_json_sha256_before_export:
+  configs/experiment.json: 82831f4e046b6394c3ac96663a104b9e34f5460de2dbc118be2d5d4ccf5193c7
+  configs/training.json: 2cf1fb5b861a27c4200cd59998cb3aa6b79cd1e6c920189195f92739413e3158
+  metadata.json: 4f8dfbadb95a797dfc9a75f8d14ab8c5097828d5d57a2e9421cc9d8cc3f5d741
+mechanism:
+  README.md:
+    sha256: 684f1ea0d96825409b38538675432a4d230fa07dcd35abc8b78dee31a95e70fa
+    copy_of: paper/supplement_analyses/fig3_seed14_no_endocytosis/ko_model/README.md
+  contract.md:
+    sha256: 70311d4fe22e5eb49d6406c6a407832730cb66abb330bade3b56ee037d8778b0
+    copy_of: paper/supplement_analyses/fig3_seed14_no_endocytosis/ko_model/contract.md
+  symbolic_policy.py:
+    sha256: b7c93d9d1998a4636598ba95e064c39e3d77d7280929790351dce1744487cef7
+    copy_of: paper/supplement_analyses/fig3_seed14_no_endocytosis/ko_model/model.py
+    original_sha256: ab8a779d79ec7d2d7ce23cae2989e3dfef493faf9de60407a6c7bfd781cd31a9
+dropped_training_fields:
+  episode_mixture: null
+  record_episode_state: false
+commit_fields_removed_from_metadata:
+- provenance.framework_lock.record.repository
+- provenance.framework_lock.record.base_commit
+- provenance.framework_lock.record.head_commit
+training_identity:
+  framework_source_digest: sha256:57036c12ea9f82d511a114d113edd49bbdcc267412c33f00bed9a705ae26df07
+  package_digest: sha256:def14d00e56d9032d8a25daeba14bb4dbc4ea452d84d6e04cec705fe2368b555
+  task_source_digest: sha256:d9b5aa1317055172cbb9387ab368dd2ccbb194f33b63fc929c75976cf260e47b

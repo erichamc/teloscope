@@ -1,0 +1,21 @@
+task: traveling_waves
+paper_name: Traveling waves
+run: traveling-waves-s1024-seed0
+source_run: traveling-waves-traveling-waves-s1024-seed0-20260907-224746550-00ca7e20af39
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 0
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 57a053e4ab28b6736625842257af953ff519edbf3ac83e4166bbcc234aaa9f9f
+saved_json_sha256_before_export:
+  configs/experiment.json: 488c78fc427f1bb1b58172282d6412195e398ef55a5f786b577fde302f364bfe
+  configs/training.json: da59ca95d8232f6e7afc90f2ccb4a33bddf2cee5a0ad3b3d6c89b9581316ff9a
+  metadata.json: 29534dafc345afa6872b905956c23462defae7f6524a61212fe1a88d31022941
+mechanism: {}
+training_identity:
+  framework_source_digest: sha256:4e76a0b3e1226b2a20b43b6d785a2c22d9169608cfead2a69befcb37f26ea84b
+  package_digest: sha256:206596943125e1039ada213172dd0968316392af177347cc40e0d3dcf1f241e6
+  task_source_digest: sha256:a0da655c1e336b7a7540301f63eed7f8eee80ee6ddb619ec2c734b8dcca79499
+original_provider_digests:
+- sha256:25588eddf56cf88df8b3ceef8f7129a5a2d20c4cabaa956b3d0bc4b496072129

@@ -1,0 +1,11 @@
+[project]
+name = "teloscope-population-size"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["biomarl>=0.5,<0.6"]
+
+[tool.setuptools]
+packages = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "legacy_tests"]

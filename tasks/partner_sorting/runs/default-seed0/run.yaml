@@ -1,0 +1,30 @@
+task: partner_sorting
+paper_name: Partner sorting
+run: default-seed0
+source_run: default-20260818-014403970-75e1e728c40a
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 0
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 6a86fd3a398c3babf1f51f460f3d71805b2ac7516e6027d1a486c12112ca81d1
+  B_params.npz: d7f5cdf4789be1e6089ac657bf6f3915491a3b0f3b75b4bdba2db21371405de5
+saved_json_sha256_before_export:
+  configs/experiment.json: 9ab96024bfb87d76951133a33b829cebd627c510924bd36a66af059c4c48316d
+  configs/training.json: 7cd7405cb46e5a5041fb3c92427f5ac65bb462a8c23edf5cf895c8e86954356b
+  metadata.json: 8347c76073ccb8ad2cfd0f1e6e02ba53d4e6da7b785bb1dd684135ea5de3baf4
+mechanism: {}
+commit_fields_removed_from_metadata:
+- framework.commit
+- provenance.framework.repository
+- provenance.framework.base_commit
+- provenance.framework.head_commit
+- provenance.framework_lock.record.repository
+- provenance.framework_lock.record.base_commit
+- provenance.framework_lock.record.head_commit
+training_identity:
+  framework_source_digest: sha256:11d61fa52deab8536e6325cec24f311f41ecd1871f9649b2f3bcba17cfc79a1d
+  package_digest: sha256:c967ab3868d565de4a134e77804cf2a9563647814e304b8cc9f2642ba3a703cc
+  task_source_digest: sha256:08c71b87ace2b08fe10574419fddcd00c203fe8816959aa3adf1666c81f9ca38
+original_provider_digests:
+- sha256:5871a713e45cc61953bd8d1513ca507a314d3bfee205e92f0fff4772ec548730

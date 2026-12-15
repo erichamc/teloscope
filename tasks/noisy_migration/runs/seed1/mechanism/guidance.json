@@ -1,0 +1,25 @@
+{
+  "noisy_migration": {
+    "title": "Local recapture shapes a shared attractant",
+    "description": "Near an external source, cells build and release more B and D and recapture less of both. Extracellular B reinforces its own supply by increasing synthesis, slowing intracellular breakdown and suppressing uptake. D raises the source evidence needed for weak uptake. Cells move up the resulting B and D gradients and away from surfA-bearing contacts.",
+    "kind": "feedback-updated autonomous reconstruction",
+    "reference": "record.md",
+    "source_files": [
+      "mathematics.md",
+      "record.md",
+      "symbolic_policy.py"
+    ],
+    "local_files": [
+      "feedback/evidence/guidance/kinetics_v2.json",
+      "feedback/evidence/guidance/native_dose_grid.npz",
+      "feedback/evidence/guidance/source_dose.py",
+      "feedback/evidence/guidance/fit_v2.py"
+    ],
+    "variant_evidence": "The earlier autonomous rule used sharp thresholds in the external cue and constant intracellular synthesis and delivery. A preliminary rule added graded uptake and contact steering but generated little extracellular B. The current law calibrates the source threshold across B and D backgrounds and includes directly measured regulation of synthesis, breakdown and release. Both earlier versions remain archived.",
+    "feedback": "A stronger local reading of the external source increases B and D synthesis and membrane release and makes weak uptake more likely. B suppresses its own uptake, promotes its own synthesis and slows its breakdown. D promotes recapture of both signals and slows net delivery of B as source evidence falls. Provenance-tagged checkpoint runs identified other cells’ D as the main directional input. A selective surfA motor cut established contact repulsion with little change in the checkpoint’s ordinary proximity score.",
+    "cut": "Substitute B = 0.29, the native discovery mean, only in the B uptake switch. The B field still diffuses and guides motion. The independently measured effect of B on its own synthesis and turnover remains active.",
+    "calibration": "Four native discovery worlds supplied hourly cell states and intracellular stores. Increasing only composite source evidence h from 0 to 0.32, 0.60 and 1.60 raised the fraction of weak B uptake from 0.09 to 0.28, 0.46 and 0.74. At fixed h = 0.60 and B = 0, raising D from 0.15 to 1.90 lowered that fraction from 0.71 to 0.04. Raising B alone from 0 to 3 raised gross B delivery from 0.282 to 0.316 per cell-hour. Two saturating responses were calibrated against 180 combinations of source, B and D using only uptake, storage and release measurements. Source finding was assessed separately.",
+    "validation": "On four fresh common-state tests, raising local B increased weak B uptake by 0.202 in the checkpoint and 0.206 in the model, and raised physical B release by 0.018 and 0.015 units per cell-hour. Eight further complete worlds gave weak/strong-source net B export of −0.024/+0.076 for the checkpoint and −0.013/+0.084 for the model. Allowing B to regulate its own uptake increased B-gradient alignment by 0.123 (paired 95% interval 0.086 to 0.159). The proximity-score difference was 0.009 (−0.007 to 0.026). The model’s signed motor response to a D gradient remains larger than the checkpoint’s. See feedback/evidence/guidance/README.md.",
+    "equation": "Let h = A + (10/64)|∇A|. A cell compares source evidence with a threshold that rises with D. Its B switch is F_B = x^2.66/(1+x^2.66), where x = (h+0.217+0.124B)/(0.266+0.765D). Its D switch has exponent 1.53 and x = (h+0.002)/(0.243+0.405D). Uptake declines as the corresponding switch rises. B also directly suppresses its own uptake. F_B promotes B synthesis and slows B turnover. F_D promotes D synthesis, slows D turnover and opens both release channels. Cells climb ∇B and ∇D and turn away from surfA-directed contact."
+  }
+}

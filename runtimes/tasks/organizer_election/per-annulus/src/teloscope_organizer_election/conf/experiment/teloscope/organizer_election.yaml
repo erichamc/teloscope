@@ -1,0 +1,3 @@
+# Packaged Hydra choice mirrors the task-owned editable config.
+defaults: []
+experiment_file: ${oc.env:TELOSCOPE_ORGANIZER_ELECTION_CONFIG,configs/organizer_election_basic_environment.yaml}

@@ -1,0 +1,30 @@
+# Copy to framework/configs/local_config.yaml on the submitting computer.
+# Use site-approved absolute remote paths. Keep credentials in your SSH client.
+hpc:
+  ssh_host: "demo@cluster.example.invalid"
+  repo_dir: "/project/demo/teloscope"
+  log_dir: "logs"
+  uv_bin: "/opt/uv"
+  controller_python: "/project/demo/teloscope/.venv/bin/python"
+  platform_tag: "linux-x86_64"
+  python_version: "3.13"
+  # Use shared storage available to both the controller and compute workers.
+  capsule_roots: ["/project/demo/jobs"]
+  environment_roots: ["/project/demo/envs"]
+  output_roots: ["/project/demo/results"]
+  base_environment_store: "/project/demo/envs"
+  uv_cache_dir: "/project/demo/envs/.uv-cache"
+
+# Preferences for the agent. The launcher reads hpc above. The agent must
+# translate confirmed scheduler preferences into explicit variant resources.
+onboarding:
+  scheduler: slurm
+  partition: null
+  account: null
+  qos: null
+  constraint: null
+  gpu_type: null
+  cuda_extra: null
+  timeout_min: null
+  cpus_per_task: null
+  memory: null

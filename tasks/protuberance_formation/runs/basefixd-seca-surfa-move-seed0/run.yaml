@@ -1,0 +1,21 @@
+task: protuberance_formation
+paper_name: Protuberance formation
+run: basefixd-seca-surfa-move-seed0
+source_run: protuberance-formation-protrusion-basefixd-seca-surfa-move-seed0-20261123-195053717-2e222a8bcfed
+used_in: S_bud / Fig. 3 records
+training_seed: 0
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: d6bb648653994523093eb3d0dc73301bd4cf0367f77591ef49cd71e9179fd797
+saved_json_sha256_before_export:
+  configs/experiment.json: ff2db6417a178c361c845c970666ca54b7d64604237139360afe1996ac71f5b3
+  configs/training.json: 9759296c7e513619ad499d0ec62f038053614b95789dd5755f5a6781fe8f1e7f
+  metadata.json: 671c83ef7975060569cb730fde51f37aede146b765f0f8b03c2cee3792407e44
+mechanism: {}
+training_identity:
+  framework_source_digest: sha256:cfcf1689d47566cf3cfbc0db5310ee197fa47f529845f0f6d8620c81389a3938
+  package_digest: sha256:8039db4df4950d90a284d0b9cd5a7b08c19e605aa7f23051bd8a1e03d2135aa8
+  task_source_digest: sha256:df35844999336c640c6b6aec82a85344023378bc6138a9589d0dedae883f8ebd
+original_provider_digests:
+- sha256:3258afbc2cf3fb01dcd662414be9fa25fd75296df97b3b0f652a20f66b6b48ad

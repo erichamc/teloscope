@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mechanism Explainer"
+  short_description: "Extract compact mechanisms of collective behavior"
+  default_prompt: "Use $mechanism-explainer to extract a compact local strategy, explain it in one paragraph, and verify a simple mathematical model linking cells to collective behavior."

@@ -1,0 +1,328 @@
+{
+  "time": {
+    "step_duration": 1.0,
+    "step_unit": "hour"
+  },
+  "biophysics": {
+    "constraints": [
+      {
+        "scope": "global",
+        "type": null,
+        "category": "production",
+        "value": 10000000.0,
+        "unit": "molecule/hour"
+      }
+    ],
+    "adhesion_pad": 0.0,
+    "k_repulsion": 1.0,
+    "k_adhesion": 0.0
+  },
+  "world": {
+    "dim": 0,
+    "size": [
+      128.0,
+      128.0
+    ],
+    "boundary": "wrap",
+    "grid": [
+      128,
+      128
+    ],
+    "fields": {
+      "secA": {
+        "diffusion": 0.2,
+        "decay": 3.0,
+        "init": "proportional",
+        "init_min": null,
+        "init_max": null,
+        "init_integer": false,
+        "environment_noise": null,
+        "spatial_noise": null
+      },
+      "target": {
+        "diffusion": 0.0,
+        "decay": 0.0,
+        "init": "zero",
+        "init_min": 4.0,
+        "init_max": 16.0,
+        "init_integer": true,
+        "environment_noise": null,
+        "spatial_noise": null
+      }
+    },
+    "field_perturbation": null,
+    "field_solver": {
+      "method": "explicit",
+      "substep_duration": null,
+      "substep_unit": "hour"
+    },
+    "symmetry": null
+  },
+  "types": {
+    "A": {
+      "name": "A",
+      "max_agents": 24,
+      "trainable": true,
+      "init_params_path": null,
+      "init_params_type": null,
+      "init_count": null,
+      "min_initial": 6,
+      "max_initial": 18,
+      "initial_placement": {
+        "mode": "uniform",
+        "min": null,
+        "max": null,
+        "point": null,
+        "center": null,
+        "radius_min": null,
+        "radius_max": null
+      },
+      "physics": {
+        "stationary": true,
+        "vmax": 8.0,
+        "drag": 0.05,
+        "cell_radius": null,
+        "dt": null
+      },
+      "biochem": {
+        "surface": [],
+        "secreted": [
+          "secA"
+        ],
+        "receptors": [
+          "rec1"
+        ],
+        "tf_dim": 4,
+        "tf_init_mode": "orthogonal_by_type",
+        "tf_init_field": null,
+        "tf_update_alpha": 0.0
+      },
+      "contact": {
+        "radius": 25.0,
+        "neighbor_limit": 32,
+        "reducers": [
+          "mean",
+          "count"
+        ]
+      },
+      "observables": {
+        "features": [
+          "field:secA:mean",
+          "field:target:mean"
+        ]
+      },
+      "actions": {
+        "velocity": false,
+        "locomotion_mode": "velocity",
+        "surface_prod_channels": [],
+        "surface_decay_channels": [],
+        "secreted_prod_channels": [
+          "secA"
+        ],
+        "secreted_decay_channels": [
+          "secA"
+        ],
+        "secreted_release_channels": [
+          "secA"
+        ],
+        "field_endocytosis_channels": [],
+        "receptor_prod_channels": [
+          "rec1"
+        ],
+        "receptor_decay_channels": [
+          "rec1"
+        ],
+        "proliferation": {
+          "enabled": true,
+          "min_division_time": 16.0,
+          "min_division_time_unit": "hour"
+        },
+        "death": {
+          "enabled": true,
+          "min_death_time": 0.0,
+          "min_death_time_unit": "hour"
+        },
+        "differentiate": false,
+        "differentiate_targets": [],
+        "stem": false,
+        "clip_rates": null
+      },
+      "susceptibility": {
+        "surface": {},
+        "field": {}
+      },
+      "perturbations": {
+        "death_prob": 0.0005,
+        "proliferation_prob": 0.0005,
+        "mutations": {
+          "surface": null,
+          "secreted": null,
+          "receptors": {
+            "channels": [
+              "rec1"
+            ],
+            "per_agent_prob": 0.0,
+            "per_step_prob": 1.0,
+            "mode": "knockout",
+            "timing": "initialized",
+            "proliferation_only": false,
+            "allow_remutation": false,
+            "min_value": null,
+            "max_value": null
+          },
+          "tf": null,
+          "observations": null,
+          "policy_mutation": null
+        },
+        "sensing_noise": null,
+        "spontaneous_births": {
+          "probability": 0.0,
+          "count": 1
+        },
+        "transient_population_pulse": {
+          "enabled": true,
+          "delta": {
+            "min": -10,
+            "max": 10
+          },
+          "interval_steps": {
+            "min": 200,
+            "max": 200
+          },
+          "clamp_after": {
+            "min_alive": 1,
+            "max_alive": 24
+          }
+        }
+      },
+      "static_actions": {
+        "surface_prod": {},
+        "surface_decay": {},
+        "secreted_prod": {},
+        "secreted_decay": {},
+        "secreted_release": {},
+        "field_endocytosis": {},
+        "receptor_prod": {
+          "rec1": 1.0
+        },
+        "receptor_decay": {
+          "rec1": 1.0
+        },
+        "differentiate": {},
+        "random_move_scale": 0.3
+      },
+      "policy": {}
+    }
+  },
+  "rewards": {
+    "terms": {
+      "proliferation": {
+        "weight": 0.0,
+        "weight_seasonal": null,
+        "weight_mean": null,
+        "weight_residual": null,
+        "weight_variance_excess": null,
+        "weight_mass_residual": null,
+        "weight_roughness": null,
+        "variance_excess_start_days": null,
+        "seasonal_penalty_fields": null,
+        "variance_excess_fields": null,
+        "roughness_fields": null,
+        "baseline": null,
+        "weight_schedule": null,
+        "burn_in_steps": null,
+        "scope": "global",
+        "field": null,
+        "radius": null,
+        "same_radius": null,
+        "different_radius": null,
+        "heterotypic_weight": null,
+        "compatible_pairs": null,
+        "source_types": null,
+        "numerator_types": null,
+        "denominator_types": null,
+        "include_self": true,
+        "kernel": null,
+        "predator_type": null,
+        "prey_type": null,
+        "target_type": null,
+        "periodic": null,
+        "boundary_condition": null,
+        "threshold": null,
+        "surface": null,
+        "types": null,
+        "target": {
+          "A": 12
+        },
+        "capacity": null,
+        "species": null,
+        "species_group": null,
+        "sensitivity": null,
+        "permissivity": null,
+        "beta": null,
+        "birth_cost": null,
+        "state_a": null,
+        "state_b": null,
+        "terms": null
+      },
+      "variable_population_size": {
+        "weight": 1.0,
+        "weight_seasonal": null,
+        "weight_mean": null,
+        "weight_residual": null,
+        "weight_variance_excess": null,
+        "weight_mass_residual": null,
+        "weight_roughness": null,
+        "variance_excess_start_days": null,
+        "seasonal_penalty_fields": null,
+        "variance_excess_fields": null,
+        "roughness_fields": null,
+        "baseline": null,
+        "weight_schedule": null,
+        "burn_in_steps": null,
+        "scope": "global",
+        "field": "target",
+        "radius": null,
+        "same_radius": null,
+        "different_radius": null,
+        "heterotypic_weight": null,
+        "compatible_pairs": null,
+        "source_types": null,
+        "numerator_types": null,
+        "denominator_types": null,
+        "include_self": true,
+        "kernel": null,
+        "predator_type": null,
+        "prey_type": null,
+        "target_type": null,
+        "periodic": null,
+        "boundary_condition": null,
+        "threshold": null,
+        "surface": null,
+        "types": null,
+        "target": null,
+        "capacity": null,
+        "species": null,
+        "species_group": null,
+        "sensitivity": null,
+        "permissivity": null,
+        "beta": null,
+        "birth_cost": null,
+        "state_a": null,
+        "state_b": null,
+        "terms": null
+      }
+    },
+    "burn_in_steps": 50
+  },
+  "exogenous": {
+    "functions": [],
+    "surface_density": {
+      "enabled": true,
+      "include_self": true,
+      "gaussian_sigma_scale": 0.5,
+      "normalize_kernel": true,
+      "normalize_by_occupancy": false
+    }
+  }
+}

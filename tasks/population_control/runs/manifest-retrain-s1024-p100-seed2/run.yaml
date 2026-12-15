@@ -1,0 +1,19 @@
+task: population_control
+paper_name: Population control
+run: manifest-retrain-s1024-p100-seed2
+source_run: population-control-manifest-retrain-s1024-p100-seed2-20260911-062014738-f77c5b63d1c0
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 2
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 2a1f43cd1db6c7b3107090d011dc03c3eab39ec711c0fa95ed229297eb9c74f4
+saved_json_sha256_before_export:
+  configs/experiment.json: b6c7dcd3f91d6b9126c5c8d52b7647850b583db8210cf8fc0269884bd33a820a
+  configs/training.json: 1fb380358b23f37c6587c2dac481a66c755e6fa1ea0cae665c5820bebc62ca23
+  metadata.json: a04d29ef1f6e4a5b7f2f00ede62e7c49221c01e697ef064e5fe9f72b2eab9772
+mechanism: {}
+training_identity:
+  framework_source_digest: sha256:b8769af0a1db8159091c5f9dfd16c102e5dddb06d773862b411a2857384e5cf6
+  package_digest: sha256:aa3dea25900e4833bdf9f67d38c2f384f9418256ea83d846f84201b0c92d10c5
+  task_source_digest: sha256:7ca02769c9f7ab237d113ff85acb9bbd7327760faef6d67b0877a1164c0182ab

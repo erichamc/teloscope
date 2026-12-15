@@ -1,0 +1,44 @@
+algorithm: grpo
+variant: episodic_grpo
+group_size: 8
+horizon: 128
+# compute.num_envs is the authoritative physical trajectory count.
+num_envs: 64
+score_discount: 1.0
+advantage_estimator: grpo_standardized
+advantage_epsilon: 1.0e-6
+decision_weighting: per_type_trajectory_mean
+trajectory_sum_normalizer: null
+clip_eps: 0.2
+entropy_coef: 0.02
+entropy_coef_by_type: null
+entropy_coef_schedule:
+  enabled: true
+  kind: linear
+  start: null
+  end: 0.0
+  steps: ${run.steps}
+  midpoint: 0.5
+  steepness: 3.0
+entropy_reduction: joint_scoreable_action
+learning_rate: 0.0005
+learning_rate_schedule:
+  enabled: true
+  kind: linear
+  start: null
+  end: null
+  steps: ${run.steps}
+  midpoint: 0.5
+  steepness: 3.0
+max_grad_norm: 0.5
+minibatch_groups: 1
+epochs: 4
+target_kl: null
+reference_kl_coef: 0.0
+reference_policy_artifact: null
+environment_rng_mode: shared_within_group
+policy_compute_dtype: fp32
+policy_dot_precision: highest
+deterministic_birth_death: false
+reset_zero: true
+seed: null

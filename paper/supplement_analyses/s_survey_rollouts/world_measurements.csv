@@ -1,0 +1,433 @@
+survey,selected_seed,artifact,in_base_series,world,native_score,outcome,value
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67201,0.7506185016245581,"Nearby cells, weighted by cue level (neighbors, whole episode)",1.2677343388816527
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67202,0.6524412602593657,"Nearby cells, weighted by cue level (neighbors, whole episode)",1.3493942685190756
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67203,0.5731494979700074,"Nearby cells, weighted by cue level (neighbors, whole episode)",0.5948439718065671
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67204,0.5482377434964292,"Nearby cells, weighted by cue level (neighbors, whole episode)",2.1102702544351524
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67205,0.6831192265963182,"Nearby cells, weighted by cue level (neighbors, whole episode)",4.497170712696991
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67206,0.6653807880356908,"Nearby cells, weighted by cue level (neighbors, whole episode)",0.26472611284080727
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67207,0.7116000743117183,"Nearby cells, weighted by cue level (neighbors, whole episode)",1.3410232215537397
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67208,0.6155224004760385,"Nearby cells, weighted by cue level (neighbors, whole episode)",2.4586211661258592
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67209,0.7091953533818014,"Nearby cells, weighted by cue level (neighbors, whole episode)",4.189265121756171
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67210,0.6914984643226489,"Nearby cells, weighted by cue level (neighbors, whole episode)",0.01712990009191578
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67211,0.7152935275807977,"Nearby cells, weighted by cue level (neighbors, whole episode)",0.01714809967619606
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67212,0.5481458047870547,"Nearby cells, weighted by cue level (neighbors, whole episode)",1.5342603160238153
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67213,0.6433910263003781,"Nearby cells, weighted by cue level (neighbors, whole episode)",3.808992641764517
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67214,0.5803156947586103,"Nearby cells, weighted by cue level (neighbors, whole episode)",2.5764262761127426
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67215,0.6110206140438095,"Nearby cells, weighted by cue level (neighbors, whole episode)",1.44704966070178
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67216,0.6474514656001702,"Nearby cells, weighted by cue level (neighbors, whole episode)",4.893688570764997
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67217,0.6811692396295257,"Nearby cells, weighted by cue level (neighbors, whole episode)",1.0783924319992477
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67218,0.6812647288898006,"Nearby cells, weighted by cue level (neighbors, whole episode)",3.501716673299065
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67219,0.7247741796600167,"Nearby cells, weighted by cue level (neighbors, whole episode)",1.2412099300137114
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67220,0.6829152320715366,"Nearby cells, weighted by cue level (neighbors, whole episode)",2.616335967440038
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67221,0.5112165080499835,"Nearby cells, weighted by cue level (neighbors, whole episode)",2.297262973544204
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67222,0.560682481744152,"Nearby cells, weighted by cue level (neighbors, whole episode)",1.974827957147962
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67223,0.6299930245731957,"Nearby cells, weighted by cue level (neighbors, whole episode)",3.0624648003735917
+001,2,cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a,True,67224,0.5272030343185179,"Nearby cells, weighted by cue level (neighbors, whole episode)",1.9218666730356526
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67201,0.31296011089580134,"Cells in both target neighborhoods (%, final 128 h)",21.859499384299852
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67202,0.2196954190148972,"Cells in both target neighborhoods (%, final 128 h)",0.08680555765749887
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67203,0.20020448745344765,"Cells in both target neighborhoods (%, final 128 h)",2.9307689983397722
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67204,0.329105204960797,"Cells in both target neighborhoods (%, final 128 h)",14.388021116610616
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67205,0.24083772394806147,"Cells in both target neighborhoods (%, final 128 h)",1.8687042669625953
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67206,0.29030403011711314,"Cells in both target neighborhoods (%, final 128 h)",19.453124969732016
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67207,0.30709925619885325,"Cells in both target neighborhoods (%, final 128 h)",29.360310162883252
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67208,0.29387566808145493,"Cells in both target neighborhoods (%, final 128 h)",15.010687022004277
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67209,0.13958683307282627,"Cells in both target neighborhoods (%, final 128 h)",0.0
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67210,0.21143080899491906,"Cells in both target neighborhoods (%, final 128 h)",8.557413006201386
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67211,0.29449565341928974,"Cells in both target neighborhoods (%, final 128 h)",0.5242598665063269
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67212,0.3244274953030981,"Cells in both target neighborhoods (%, final 128 h)",0.10279605339746922
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67213,0.17143277713330463,"Cells in both target neighborhoods (%, final 128 h)",0.0
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67214,0.2265626797452569,"Cells in both target neighborhoods (%, final 128 h)",6.459603575058281
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67215,0.25683622615179047,"Cells in both target neighborhoods (%, final 128 h)",10.693359376455192
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67216,0.14991783135337755,"Cells in both target neighborhoods (%, final 128 h)",0.04006410308647901
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67217,0.16359910005121492,"Cells in both target neighborhoods (%, final 128 h)",5.962170971906744
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67218,0.31001239415491,"Cells in both target neighborhoods (%, final 128 h)",22.00520863989368
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67219,0.24554296670248732,"Cells in both target neighborhoods (%, final 128 h)",13.378906602156349
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67220,0.2577812576200813,"Cells in both target neighborhoods (%, final 128 h)",9.603658347623423
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67221,0.10493702477833722,"Cells in both target neighborhoods (%, final 128 h)",0.0
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67222,0.18081611100933515,"Cells in both target neighborhoods (%, final 128 h)",2.514185314066708
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67223,0.26241350115742534,"Cells in both target neighborhoods (%, final 128 h)",15.095029452641029
+002,1,group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616,True,67224,0.20978618576191366,"Cells in both target neighborhoods (%, final 128 h)",13.632812666764949
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67201,0.7540056106323997,"Dipole share of low-order angular modes (regularized %, final 96 h)",95.75474088390669
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67202,0.7214645426720381,"Dipole share of low-order angular modes (regularized %, final 96 h)",94.36216416458288
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67203,0.7646535706395904,"Dipole share of low-order angular modes (regularized %, final 96 h)",95.74938155710697
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67204,0.7521686799203356,"Dipole share of low-order angular modes (regularized %, final 96 h)",95.67039143294096
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67205,0.12183814990203246,"Dipole share of low-order angular modes (regularized %, final 96 h)",53.22205606692781
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67206,0.7064925546292216,"Dipole share of low-order angular modes (regularized %, final 96 h)",96.1786612868309
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67207,0.357574126356288,"Dipole share of low-order angular modes (regularized %, final 96 h)",79.92938564469418
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67208,0.27993281395871844,"Dipole share of low-order angular modes (regularized %, final 96 h)",50.04788557998836
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67209,0.7295682593248785,"Dipole share of low-order angular modes (regularized %, final 96 h)",95.3554105013609
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67210,0.4736623288143278,"Dipole share of low-order angular modes (regularized %, final 96 h)",92.72994262476763
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67211,0.4184433279961392,"Dipole share of low-order angular modes (regularized %, final 96 h)",51.20825803023763
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67212,0.7527574480821689,"Dipole share of low-order angular modes (regularized %, final 96 h)",95.8249424273769
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67213,0.7497432914872965,"Dipole share of low-order angular modes (regularized %, final 96 h)",96.28925391783318
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67214,0.36759523196360533,"Dipole share of low-order angular modes (regularized %, final 96 h)",90.17759008953968
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67215,0.6966988548325995,"Dipole share of low-order angular modes (regularized %, final 96 h)",95.755495938162
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67216,0.6477204031931857,"Dipole share of low-order angular modes (regularized %, final 96 h)",83.80085925261179
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67217,0.7236402329678336,"Dipole share of low-order angular modes (regularized %, final 96 h)",90.75296993056932
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67218,0.7529583613698682,"Dipole share of low-order angular modes (regularized %, final 96 h)",95.23601401597261
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67219,0.7627991130575538,"Dipole share of low-order angular modes (regularized %, final 96 h)",95.87991554290056
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67220,0.5143113114172593,"Dipole share of low-order angular modes (regularized %, final 96 h)",76.69526248549423
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67221,0.2222032525929194,"Dipole share of low-order angular modes (regularized %, final 96 h)",47.18102153468256
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67222,0.7171671924491724,"Dipole share of low-order angular modes (regularized %, final 96 h)",95.93707658350468
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67223,0.6754529474613568,"Dipole share of low-order angular modes (regularized %, final 96 h)",93.80371142178774
+009,0,axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672,False,67224,0.7581307382012407,"Dipole share of low-order angular modes (regularized %, final 96 h)",96.17546908557415
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67201,0.591982304576959,"Absolute fate imbalance (cells, final 256 h)",6.5078125
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67202,0.6166288550157333,"Absolute fate imbalance (cells, final 256 h)",4.71484375
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67203,0.6099345183647529,"Absolute fate imbalance (cells, final 256 h)",2.828125
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67204,0.6083249088769662,"Absolute fate imbalance (cells, final 256 h)",4.32421875
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67205,0.6148730695058475,"Absolute fate imbalance (cells, final 256 h)",6.33984375
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67206,0.596840236306889,"Absolute fate imbalance (cells, final 256 h)",5.8359375
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67207,0.5987522592040477,"Absolute fate imbalance (cells, final 256 h)",6.6875
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67208,0.4020162690831057,"Absolute fate imbalance (cells, final 256 h)",13.8125
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67209,0.600663297711435,"Absolute fate imbalance (cells, final 256 h)",7.453125
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67210,0.5452983225222852,"Absolute fate imbalance (cells, final 256 h)",6.42578125
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67211,0.5808775283039722,"Absolute fate imbalance (cells, final 256 h)",4.47265625
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67212,0.6391819992422825,"Absolute fate imbalance (cells, final 256 h)",4.39453125
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67213,0.5517896870805998,"Absolute fate imbalance (cells, final 256 h)",7.3828125
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67214,0.47082421637969674,"Absolute fate imbalance (cells, final 256 h)",11.02734375
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67215,0.38883853005972924,"Absolute fate imbalance (cells, final 256 h)",12.04296875
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67216,0.48709154081734596,"Absolute fate imbalance (cells, final 256 h)",9.9296875
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67217,0.46458031163274427,"Absolute fate imbalance (cells, final 256 h)",10.12890625
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67218,0.5220635597324872,"Absolute fate imbalance (cells, final 256 h)",9.30078125
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67219,0.6018184212007327,"Absolute fate imbalance (cells, final 256 h)",3.83203125
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67220,0.6286127930252405,"Absolute fate imbalance (cells, final 256 h)",5.03125
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67221,0.5090301872005512,"Absolute fate imbalance (cells, final 256 h)",7.0703125
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67222,0.6293150054698344,"Absolute fate imbalance (cells, final 256 h)",4.10546875
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67223,0.6030096371468971,"Absolute fate imbalance (cells, final 256 h)",6.3359375
+025,0,stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef,True,67224,0.5204118111505522,"Absolute fate imbalance (cells, final 256 h)",4.078125
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67201,0.7475074492394924,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",37.5
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67202,0.7482375002776583,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",62.5
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67203,0.7727460066477457,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",100.0
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67204,0.7664449010044336,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",100.0
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67205,0.7665649882207314,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",100.0
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67206,0.7403724296018481,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",62.5
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67207,0.7615405196944872,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",100.0
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67208,0.7370955292135477,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",100.0
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67209,0.7541944685702523,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",100.0
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67210,0.7690109635392824,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",100.0
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67211,0.7415681878725687,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",100.0
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67212,0.7554683244476715,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",100.0
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67213,0.7592104943469167,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",100.0
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67214,0.7385056391358376,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",62.5
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67215,0.7634892907614509,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",100.0
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67216,0.7619631780932347,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",100.0
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67217,0.7522754352539778,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",87.5
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67218,0.7613429840033253,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",75.0
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67219,0.739126676072677,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",25.0
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67220,0.7665720970059434,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",100.0
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67221,0.7348892313117782,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",0.0
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67222,0.7600674036269387,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",100.0
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67223,0.7589245444784561,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",100.0
+105,1,synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a,True,67224,0.7518100605035821,"Cycles with both halves active and within 1 h of phase (%, final 96 h)",75.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67201,2.991230357438326,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67202,2.927485884167254,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67203,2.99822998046875,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67204,2.9865990839898586,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67205,2.996672350913286,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67206,2.994110107421875,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67207,2.996977526694536,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67208,2.9966406002640724,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67209,2.981643202714622,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67210,2.9814529959112406,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67211,2.9957250729203224,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67212,2.99835205078125,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67213,2.9823876582086086,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67214,2.99013788998127,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67215,2.998138427734375,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67216,2.994476318359375,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67217,2.998260498046875,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67218,2.998106677085161,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67219,2.997008044272661,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67220,2.9842396629974246,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67221,2.9948693476617336,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67222,2.998991686850786,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67223,2.999481201171875,"Target cells remaining (cells, final hour)",0.0
+123,2,immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c,True,67224,2.98187255859375,"Target cells remaining (cells, final hour)",0.0
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67201,0.7306361753144301,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",99.12848505191505
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67202,0.5486712417914532,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",99.74822867661715
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67203,0.7135577999870293,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",98.36006057448685
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67204,0.6880465240683407,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",98.17120097577572
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67205,0.7206242039101198,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",98.33291443064809
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67206,0.727685741323512,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",99.4968565646559
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67207,0.6300139353843406,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",98.95090889185667
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67208,0.5683264806575608,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",97.66505481675267
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67209,0.48717860906617716,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",98.29852506518364
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67210,0.6606733340886422,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",97.87390152923763
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67211,0.7450832383474335,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",98.89763426035643
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67212,0.6871756720356643,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",97.97771978192031
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67213,0.6363629125407897,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",99.64744113385677
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67214,0.6756122609949671,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",99.39733217470348
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67215,0.68732270214241,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",98.57704760506749
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67216,0.7264159841579385,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",98.0225337203592
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67217,0.5749635837273672,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",96.13998173736036
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67218,0.6978767107939348,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",99.70328528434038
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67219,0.7022368378238752,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",97.98623854294419
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67220,0.5084222890145611,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",99.60066289640963
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67221,0.4790766480437014,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",96.16093025542796
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67222,0.7101637041778304,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",99.11685436964035
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67223,0.5466473606647924,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",99.37461223453283
+003,2,partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28,True,67224,0.5881414156756364,"Like-type share of nearby neighbors (distance-weighted %, final 128 h)",95.55966625921428
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67201,0.39970092040797073,"Core–shell pairs with the shell cell farther out (%, final 96 h)",99.462890625
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67202,0.36752410089441884,"Core–shell pairs with the shell cell farther out (%, final 96 h)",98.36018880208334
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67203,0.3849128495979433,"Core–shell pairs with the shell cell farther out (%, final 96 h)",99.12516276041666
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67204,0.4255949952251588,"Core–shell pairs with the shell cell farther out (%, final 96 h)",99.05598958333334
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67205,0.3634365340694785,"Core–shell pairs with the shell cell farther out (%, final 96 h)",94.17317708333334
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67206,0.40659406408667564,"Core–shell pairs with the shell cell farther out (%, final 96 h)",98.94205729166666
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67207,0.4104881195041041,"Core–shell pairs with the shell cell farther out (%, final 96 h)",98.49446614583334
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67208,0.4059100807644427,"Core–shell pairs with the shell cell farther out (%, final 96 h)",97.78238932291666
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67209,0.40940586873330176,"Core–shell pairs with the shell cell farther out (%, final 96 h)",96.20768229166666
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67210,0.4269931780484815,"Core–shell pairs with the shell cell farther out (%, final 96 h)",99.57682291666666
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67211,0.3752921587632348,"Core–shell pairs with the shell cell farther out (%, final 96 h)",99.54020182291666
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67212,0.4297548388907065,"Core–shell pairs with the shell cell farther out (%, final 96 h)",98.14860026041666
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67213,0.3912114445896198,"Core–shell pairs with the shell cell farther out (%, final 96 h)",97.1435546875
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67214,0.3583749146588768,"Core–shell pairs with the shell cell farther out (%, final 96 h)",97.63590494791666
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67215,0.37991417963833857,"Core–shell pairs with the shell cell farther out (%, final 96 h)",97.93701171875
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67216,0.38248612848110497,"Core–shell pairs with the shell cell farther out (%, final 96 h)",97.27376302083334
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67217,0.4181005747523159,"Core–shell pairs with the shell cell farther out (%, final 96 h)",99.79654947916666
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67218,0.3982179160617913,"Core–shell pairs with the shell cell farther out (%, final 96 h)",99.66227213541666
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67219,0.3885448236639301,"Core–shell pairs with the shell cell farther out (%, final 96 h)",99.01936848958334
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67220,0.4177460177646329,"Core–shell pairs with the shell cell farther out (%, final 96 h)",99.52799479166666
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67221,0.43398841928380233,"Core–shell pairs with the shell cell farther out (%, final 96 h)",98.53922526041666
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67222,0.43914722946162027,"Core–shell pairs with the shell cell farther out (%, final 96 h)",98.9501953125
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67223,0.4176376846929391,"Core–shell pairs with the shell cell farther out (%, final 96 h)",99.25944010416666
+004,1,core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8,True,67224,0.3951666893359895,"Core–shell pairs with the shell cell farther out (%, final 96 h)",98.92578125
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67201,0.7265625,"Niche-hours with exactly one organizer (%, whole episode)",74.47916666666666
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67202,0.7578125,"Niche-hours with exactly one organizer (%, whole episode)",76.82291666666666
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67203,0.6692708333333334,"Niche-hours with exactly one organizer (%, whole episode)",67.70833333333334
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67204,0.6692708333333334,"Niche-hours with exactly one organizer (%, whole episode)",69.01041666666666
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67205,0.3932291666666667,"Niche-hours with exactly one organizer (%, whole episode)",41.40625
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67206,0.8020833333333334,"Niche-hours with exactly one organizer (%, whole episode)",81.25
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67207,0.5807291666666666,"Niche-hours with exactly one organizer (%, whole episode)",61.458333333333336
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67208,0.7994791666666666,"Niche-hours with exactly one organizer (%, whole episode)",81.51041666666666
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67209,0.703125,"Niche-hours with exactly one organizer (%, whole episode)",71.875
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67210,0.3932291666666667,"Niche-hours with exactly one organizer (%, whole episode)",40.10416666666667
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67211,0.7109375,"Niche-hours with exactly one organizer (%, whole episode)",73.95833333333334
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67212,0.2786458333333333,"Niche-hours with exactly one organizer (%, whole episode)",28.90625
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67213,0.5755208333333334,"Niche-hours with exactly one organizer (%, whole episode)",58.333333333333336
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67214,0.5807291666666666,"Niche-hours with exactly one organizer (%, whole episode)",60.416666666666664
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67215,0.7369791666666666,"Niche-hours with exactly one organizer (%, whole episode)",75.0
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67216,0.4479166666666667,"Niche-hours with exactly one organizer (%, whole episode)",46.875
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67217,0.546875,"Niche-hours with exactly one organizer (%, whole episode)",56.770833333333336
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67218,0.3359375,"Niche-hours with exactly one organizer (%, whole episode)",34.11458333333333
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67219,0.6744791666666666,"Niche-hours with exactly one organizer (%, whole episode)",69.27083333333334
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67220,0.6171875,"Niche-hours with exactly one organizer (%, whole episode)",65.10416666666666
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67221,0.5104166666666666,"Niche-hours with exactly one organizer (%, whole episode)",52.34375
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67222,0.7005208333333334,"Niche-hours with exactly one organizer (%, whole episode)",70.57291666666666
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67223,0.5390625,"Niche-hours with exactly one organizer (%, whole episode)",56.510416666666664
+014,1,organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722,False,67224,0.7239583333333334,"Niche-hours with exactly one organizer (%, whole episode)",73.4375
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67201,0.9130539876641706,"Equivalent patch radius above half target (world units, final 128 h)",1.2651933999732137
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67202,0.9018836052855477,"Equivalent patch radius above half target (world units, final 128 h)",1.3322054911404848
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67203,0.9282448379090056,"Equivalent patch radius above half target (world units, final 128 h)",1.292794150300324
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67204,0.9334117529215291,"Equivalent patch radius above half target (world units, final 128 h)",1.3247528076171875
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67205,0.9074613088741899,"Equivalent patch radius above half target (world units, final 128 h)",1.318518660031259
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67206,0.8223105762153864,"Equivalent patch radius above half target (world units, final 128 h)",1.3274966776371002
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67207,0.8684493349865079,"Equivalent patch radius above half target (world units, final 128 h)",1.3701827516779304
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67208,0.8011842835694551,"Equivalent patch radius above half target (world units, final 128 h)",1.3134312462061644
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67209,0.721214534365572,"Equivalent patch radius above half target (world units, final 128 h)",1.3246103571727872
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67210,0.8001125289592892,"Equivalent patch radius above half target (world units, final 128 h)",1.3288771798834205
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67211,0.8790228138677776,"Equivalent patch radius above half target (world units, final 128 h)",1.3528371825814247
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67212,0.718550018966198,"Equivalent patch radius above half target (world units, final 128 h)",1.3557083765044808
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67213,0.9017150793224573,"Equivalent patch radius above half target (world units, final 128 h)",1.3853321364149451
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67214,0.9143591021420434,"Equivalent patch radius above half target (world units, final 128 h)",1.2836963320150971
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67215,0.9044826296158135,"Equivalent patch radius above half target (world units, final 128 h)",1.2632064884528518
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67216,0.8320667430525646,"Equivalent patch radius above half target (world units, final 128 h)",1.2939812513068318
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67217,0.9099918416468427,"Equivalent patch radius above half target (world units, final 128 h)",1.3161910027265549
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67218,0.7388700230512768,"Equivalent patch radius above half target (world units, final 128 h)",1.2827409375458956
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67219,0.9103457476012409,"Equivalent patch radius above half target (world units, final 128 h)",1.3659866880625486
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67220,0.7804589069564827,"Equivalent patch radius above half target (world units, final 128 h)",1.3145152926445007
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67221,0.9322738604387268,"Equivalent patch radius above half target (world units, final 128 h)",1.330498931929469
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67222,0.9262579720234498,"Equivalent patch radius above half target (world units, final 128 h)",1.3080252027139068
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67223,0.9055289011448622,"Equivalent patch radius above half target (world units, final 128 h)",1.3101893784478307
+023,1,scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e,True,67224,0.814855206059292,"Equivalent patch radius above half target (world units, final 128 h)",1.3005303647369146
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67201,0.636285205700915,"Colony size (cells, final 128 h)",62.078125
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67202,0.4862419308506105,"Colony size (cells, final 128 h)",63.0390625
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67203,0.7302544355625287,"Colony size (cells, final 128 h)",65.3125
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67204,0.6126899899318232,"Colony size (cells, final 128 h)",61.3203125
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67205,0.503138282578675,"Colony size (cells, final 128 h)",64.9609375
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67206,0.7001046992372721,"Colony size (cells, final 128 h)",63.328125
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67207,0.7118328792712418,"Colony size (cells, final 128 h)",62.78125
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67208,0.6694598849571776,"Colony size (cells, final 128 h)",61.453125
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67209,0.5079296273311229,"Colony size (cells, final 128 h)",65.5703125
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67210,0.5738301642991246,"Colony size (cells, final 128 h)",65.3515625
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67211,0.7457207537809154,"Colony size (cells, final 128 h)",63.390625
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67212,0.6188095542343035,"Colony size (cells, final 128 h)",64.3984375
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67213,0.700016104405222,"Colony size (cells, final 128 h)",64.921875
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67214,0.5114311842949064,"Colony size (cells, final 128 h)",62.2734375
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67215,0.7213325704797171,"Colony size (cells, final 128 h)",64.7578125
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67216,0.35353984065091026,"Colony size (cells, final 128 h)",64.3828125
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67217,0.603970843985735,"Colony size (cells, final 128 h)",64.4140625
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67218,0.5320474148852554,"Colony size (cells, final 128 h)",62.953125
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67219,0.507063070379445,"Colony size (cells, final 128 h)",63.84375
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67220,0.48395094187412724,"Colony size (cells, final 128 h)",63.8984375
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67221,0.3555100750922975,"Colony size (cells, final 128 h)",63.4453125
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67222,0.41828304038153874,"Colony size (cells, final 128 h)",65.5390625
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67223,0.43825437566192704,"Colony size (cells, final 128 h)",63.9765625
+032,1,population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9,True,67224,0.4350718367368245,"Colony size (cells, final 128 h)",62.6796875
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67201,0.5263616007675106,"Native directed wave power (unweighted, 0–1, final 96 h)",0.6449087305615345
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67202,0.5577138005367791,"Native directed wave power (unweighted, 0–1, final 96 h)",0.7455618108312289
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67203,0.5744057827008268,"Native directed wave power (unweighted, 0–1, final 96 h)",0.6746015505244335
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67204,0.559218809241429,"Native directed wave power (unweighted, 0–1, final 96 h)",0.659634088476499
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67205,0.5113214693653086,"Native directed wave power (unweighted, 0–1, final 96 h)",0.6464648172259331
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67206,0.5585907489682237,"Native directed wave power (unweighted, 0–1, final 96 h)",0.6504055786256989
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67207,0.5211461784783751,"Native directed wave power (unweighted, 0–1, final 96 h)",0.6776793763662378
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67208,0.6005399630327398,"Native directed wave power (unweighted, 0–1, final 96 h)",0.7470232440779606
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67209,0.5477736415729547,"Native directed wave power (unweighted, 0–1, final 96 h)",0.6826611664146185
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67210,0.5398478125377247,"Native directed wave power (unweighted, 0–1, final 96 h)",0.5941888789335886
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67211,0.5536925469059497,"Native directed wave power (unweighted, 0–1, final 96 h)",0.7043540508796772
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67212,0.48051327583380044,"Native directed wave power (unweighted, 0–1, final 96 h)",0.4879977923507492
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67213,0.5636459266146024,"Native directed wave power (unweighted, 0–1, final 96 h)",0.6451018676161766
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67214,0.5741493301466107,"Native directed wave power (unweighted, 0–1, final 96 h)",0.7106045596301556
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67215,0.5041948083865767,"Native directed wave power (unweighted, 0–1, final 96 h)",0.6303185727447271
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67216,0.5681672483527412,"Native directed wave power (unweighted, 0–1, final 96 h)",0.6606349088251591
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67217,0.539746559651879,"Native directed wave power (unweighted, 0–1, final 96 h)",0.6467322806517283
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67218,0.5838127243332565,"Native directed wave power (unweighted, 0–1, final 96 h)",0.7383223387102286
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67219,0.5803234565537423,"Native directed wave power (unweighted, 0–1, final 96 h)",0.7121984002490839
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67220,0.5701058891136199,"Native directed wave power (unweighted, 0–1, final 96 h)",0.7104198566327492
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67221,0.5869143046050643,"Native directed wave power (unweighted, 0–1, final 96 h)",0.7072418214132389
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67222,0.580282490196017,"Native directed wave power (unweighted, 0–1, final 96 h)",0.721920141329368
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67223,0.5787563906439269,"Native directed wave power (unweighted, 0–1, final 96 h)",0.723735274747014
+108,1,traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411,True,67224,0.5797323337756097,"Native directed wave power (unweighted, 0–1, final 96 h)",0.7177114691585302
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67201,0.41904138366226107,"Distance to source (world units, final 128 h)",2.2608211766928434
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67202,0.43799162231152877,"Distance to source (world units, final 128 h)",1.5192089984193444
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67203,0.39416069438448176,"Distance to source (world units, final 128 h)",1.7108713295310736
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67204,0.42936633463250473,"Distance to source (world units, final 128 h)",1.8405285086482763
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67205,0.5216939118690789,"Distance to source (world units, final 128 h)",1.0319555448368192
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67206,0.4442949717049487,"Distance to source (world units, final 128 h)",1.4970720000565052
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67207,0.4141335038584657,"Distance to source (world units, final 128 h)",1.7250773720443249
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67208,0.43449089070782065,"Distance to source (world units, final 128 h)",1.3985772067680955
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67209,0.42663673305651173,"Distance to source (world units, final 128 h)",1.5415475955232978
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67210,0.4212936746189371,"Distance to source (world units, final 128 h)",1.799568084999919
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67211,0.4073301837197505,"Distance to source (world units, final 128 h)",1.7860658280551434
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67212,0.48558983189286664,"Distance to source (world units, final 128 h)",1.160030985251069
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67213,0.4589130046078935,"Distance to source (world units, final 128 h)",1.5344621539115906
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67214,0.4215763714746572,"Distance to source (world units, final 128 h)",1.698298642411828
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67215,0.4256213497137651,"Distance to source (world units, final 128 h)",2.159402777440846
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67216,0.4801230197190307,"Distance to source (world units, final 128 h)",1.1760422084480524
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67217,0.4853076862054877,"Distance to source (world units, final 128 h)",1.1154455756768584
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67218,0.5117800829466432,"Distance to source (world units, final 128 h)",1.057259931229055
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67219,0.40113320777891204,"Distance to source (world units, final 128 h)",1.6801666151732206
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67220,0.4810161210480146,"Distance to source (world units, final 128 h)",1.097586185671389
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67221,0.39944902871502563,"Distance to source (world units, final 128 h)",1.8646931210532784
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67222,0.4586747629218735,"Distance to source (world units, final 128 h)",1.1095239827409387
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67223,0.4337937295786105,"Distance to source (world units, final 128 h)",1.9069556491449475
+109,1,noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee,True,67224,0.43727809796109796,"Distance to source (world units, final 128 h)",1.4401582702994347
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67201,0.26163877225189935,"Isolated spot cells (cells, final 128 h)",34.484375
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67202,0.26198172752629034,"Isolated spot cells (cells, final 128 h)",34.796875
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67203,0.25846763722074684,"Isolated spot cells (cells, final 128 h)",33.8203125
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67204,0.2669245110155316,"Isolated spot cells (cells, final 128 h)",34.6640625
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67205,0.26621554176017526,"Isolated spot cells (cells, final 128 h)",34.5625
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67206,0.25242064184567425,"Isolated spot cells (cells, final 128 h)",32.5078125
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67207,0.2592719578387914,"Isolated spot cells (cells, final 128 h)",34.375
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67208,0.25265901543025393,"Isolated spot cells (cells, final 128 h)",32.65625
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67209,0.2537293886562111,"Isolated spot cells (cells, final 128 h)",33.4765625
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67210,0.230178092038841,"Isolated spot cells (cells, final 128 h)",29.6328125
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67211,0.2521038355625933,"Isolated spot cells (cells, final 128 h)",32.6640625
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67212,0.2537632223975379,"Isolated spot cells (cells, final 128 h)",32.8203125
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67213,0.2597317854379071,"Isolated spot cells (cells, final 128 h)",33.59375
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67214,0.22245632082922384,"Isolated spot cells (cells, final 128 h)",28.578125
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67215,0.28334615752100945,"Isolated spot cells (cells, final 128 h)",36.6875
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67216,0.2560716001171386,"Isolated spot cells (cells, final 128 h)",33.203125
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67217,0.25240833884163294,"Isolated spot cells (cells, final 128 h)",32.6015625
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67218,0.2558839771809289,"Isolated spot cells (cells, final 128 h)",33.3671875
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67219,0.26461920902875136,"Isolated spot cells (cells, final 128 h)",34.640625
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67220,0.26430240528134163,"Isolated spot cells (cells, final 128 h)",34.796875
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67221,0.24034202788607217,"Isolated spot cells (cells, final 128 h)",32.03125
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67222,0.2589843691093847,"Isolated spot cells (cells, final 128 h)",33.609375
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67223,0.2504690555651905,"Isolated spot cells (cells, final 128 h)",32.46875
+017,1,spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2,False,67224,0.25914277249830775,"Isolated spot cells (cells, final 128 h)",33.390625
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67201,0.7553897011384834,"Error from target concentration profile (RMS field units, final 128 h)",0.11247190553694963
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67202,0.7487490047642495,"Error from target concentration profile (RMS field units, final 128 h)",0.11218597978586331
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67203,0.7649375082401093,"Error from target concentration profile (RMS field units, final 128 h)",0.11154727532994002
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67204,0.7660668159660418,"Error from target concentration profile (RMS field units, final 128 h)",0.11108329496346414
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67205,0.754938048979966,"Error from target concentration profile (RMS field units, final 128 h)",0.11514724913286045
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67206,0.7205903896538075,"Error from target concentration profile (RMS field units, final 128 h)",0.11730597692076117
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67207,0.7522066636302043,"Error from target concentration profile (RMS field units, final 128 h)",0.11204479407751933
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67208,0.746591941715451,"Error from target concentration profile (RMS field units, final 128 h)",0.11132786574307829
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67209,0.7329686889715958,"Error from target concentration profile (RMS field units, final 128 h)",0.11262341315159574
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67210,0.7441790821321774,"Error from target concentration profile (RMS field units, final 128 h)",0.10951099370140582
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67211,0.7592236224736553,"Error from target concentration profile (RMS field units, final 128 h)",0.10944603435928002
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67212,0.7391882017545868,"Error from target concentration profile (RMS field units, final 128 h)",0.11235011165263131
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67213,0.7573119284934364,"Error from target concentration profile (RMS field units, final 128 h)",0.10894183878554031
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67214,0.7618693451513536,"Error from target concentration profile (RMS field units, final 128 h)",0.11407179629895836
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67215,0.7645663927542046,"Error from target concentration profile (RMS field units, final 128 h)",0.1121481858426705
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67216,0.7403254712407943,"Error from target concentration profile (RMS field units, final 128 h)",0.11158276902278885
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67217,0.7338875144778285,"Error from target concentration profile (RMS field units, final 128 h)",0.12292894237907603
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67218,0.7460136563749984,"Error from target concentration profile (RMS field units, final 128 h)",0.11115151207195595
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67219,0.7597018515807576,"Error from target concentration profile (RMS field units, final 128 h)",0.11055433045839891
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67220,0.7356517822190654,"Error from target concentration profile (RMS field units, final 128 h)",0.11102668143576011
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67221,0.7655499754473567,"Error from target concentration profile (RMS field units, final 128 h)",0.1135375295416452
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67222,0.7514855662884656,"Error from target concentration profile (RMS field units, final 128 h)",0.11715308984275907
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67223,0.7515888868947513,"Error from target concentration profile (RMS field units, final 128 h)",0.11716465215431526
+104,2,scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797,True,67224,0.7507520599174313,"Error from target concentration profile (RMS field units, final 128 h)",0.11123162176227197
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67201,0.07275192874658387,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",8.569010416666666
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67202,0.15534795825078618,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",6.37890625
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67203,0.10763296161894687,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",10.666666666666666
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67204,0.14908760976686608,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",5.846354166666667
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67205,0.2609551568166353,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",4.647135416666667
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67206,0.11905147651850712,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",7.62890625
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67207,0.23508615633181762,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",5.171875
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67208,0.054358621695428155,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",9.98046875
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67209,0.2558169335825369,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",4.768229166666667
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67210,0.2079662250034744,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",5.361979166666667
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67211,0.036576221566065215,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",11.986979166666666
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67212,0.10816161532420665,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",7.348958333333333
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67213,0.3691751076839864,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",4.15625
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67214,0.2951520195638295,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",4.552083333333333
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67215,0.196010960280546,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",5.645833333333333
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67216,0.11916234758973587,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",6.375
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67217,0.29383577062981203,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",3.4934895833333335
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67218,0.16099406805005856,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",7.1796875
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67219,0.2133862771152053,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",6.373697916666667
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67220,0.26133474307425786,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",5.505208333333333
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67221,0.2931219757447252,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",4.072916666666667
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67222,0.04435254003328737,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",9.180989583333334
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67223,0.16027659838437103,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",9.373697916666666
+101,0,developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be,True,67224,0.12178733623295557,"Regional fate-count error (sum of both absolute errors per zone, final 256 h)",6.739583333333333
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67201,0.3060926813864001,"Selected common delay (h, terminal native criterion)",21.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67202,0.3636308618088403,"Selected common delay (h, terminal native criterion)",21.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67203,0.1568900993333025,"Selected common delay (h, terminal native criterion)",9.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67204,0.3658281985655367,"Selected common delay (h, terminal native criterion)",7.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67205,0.21659700067531507,"Selected common delay (h, terminal native criterion)",0.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67206,0.4070206385464885,"Selected common delay (h, terminal native criterion)",4.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67207,0.1953740995628066,"Selected common delay (h, terminal native criterion)",7.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67208,0.4142966414774701,"Selected common delay (h, terminal native criterion)",0.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67209,0.277573017644964,"Selected common delay (h, terminal native criterion)",23.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67210,0.22682297029729515,"Selected common delay (h, terminal native criterion)",7.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67211,0.2665862954349759,"Selected common delay (h, terminal native criterion)",0.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67212,0.10867771647119898,"Selected common delay (h, terminal native criterion)",12.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67213,0.3240128187602087,"Selected common delay (h, terminal native criterion)",21.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67214,0.10615401494546861,"Selected common delay (h, terminal native criterion)",21.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67215,0.19829379687839968,"Selected common delay (h, terminal native criterion)",23.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67216,0.26221802909453584,"Selected common delay (h, terminal native criterion)",18.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67217,0.2980960309937321,"Selected common delay (h, terminal native criterion)",7.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67218,0.2132510234205456,"Selected common delay (h, terminal native criterion)",24.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67219,0.46381383589856745,"Selected common delay (h, terminal native criterion)",0.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67220,0.2614862530576219,"Selected common delay (h, terminal native criterion)",4.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67221,0.3015994589318241,"Selected common delay (h, terminal native criterion)",23.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67222,0.19696224647695426,"Selected common delay (h, terminal native criterion)",0.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67223,0.29165387949051774,"Selected common delay (h, terminal native criterion)",18.0
+110,2,signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34,True,67224,0.28581178057037604,"Selected common delay (h, terminal native criterion)",24.0
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67201,0.8690993352793157,"Correct extracellular marker (%, final 128 h)",91.73248675651848
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67202,0.8785905055701733,"Correct extracellular marker (%, final 128 h)",97.60473915375769
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67203,0.8656981983222067,"Correct extracellular marker (%, final 128 h)",94.86607173457742
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67204,0.8803721684962511,"Correct extracellular marker (%, final 128 h)",98.0425825342536
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67205,0.8737307330593467,"Correct extracellular marker (%, final 128 h)",96.5916897635907
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67206,0.8626063577830791,"Correct extracellular marker (%, final 128 h)",94.96050854213536
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67207,0.8660533798392862,"Correct extracellular marker (%, final 128 h)",94.63427229784429
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67208,0.8372641266323626,"Correct extracellular marker (%, final 128 h)",89.67204731889069
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67209,0.8711950341239572,"Correct extracellular marker (%, final 128 h)",96.04223924688995
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67210,0.8691864113789052,"Correct extracellular marker (%, final 128 h)",96.58310459926724
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67211,0.8739201340358704,"Correct extracellular marker (%, final 128 h)",95.5958107020706
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67212,0.8639757852070034,"Correct extracellular marker (%, final 128 h)",92.46222572401166
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67213,0.8705706063192338,"Correct extracellular marker (%, final 128 h)",95.60439586639404
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67214,0.8706093984656036,"Correct extracellular marker (%, final 128 h)",96.23111286200583
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67215,0.8667128286324441,"Correct extracellular marker (%, final 128 h)",93.24347567744553
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67216,0.8606672761961818,"Correct extracellular marker (%, final 128 h)",92.14457464404404
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67217,0.8836215753108263,"Correct extracellular marker (%, final 128 h)",96.37706065550447
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67218,0.873804148635827,"Correct extracellular marker (%, final 128 h)",97.14972544461489
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67219,0.8787264400161803,"Correct extracellular marker (%, final 128 h)",97.43303586728871
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67220,0.8575370379257947,"Correct extracellular marker (%, final 128 h)",93.34649764932692
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67221,0.8754567103460431,"Correct extracellular marker (%, final 128 h)",94.9690937064588
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67222,0.8719638688489795,"Correct extracellular marker (%, final 128 h)",96.28262384794652
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67223,0.8895928047131747,"Correct extracellular marker (%, final 128 h)",97.99965671263635
+020,1,positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd,True,67224,0.8712442126125097,"Correct extracellular marker (%, final 128 h)",95.31250027939677

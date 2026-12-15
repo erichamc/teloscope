@@ -1,0 +1,42 @@
+profile: gpu
+
+profiles:
+  cpu:
+    device: cpu
+    num_envs: 16
+    slurm:
+      account: ${oc.env:SLURM_ACCOUNT,null}
+      partition: ${oc.env:SLURM_PARTITION,cpu}
+      qos: ${oc.env:SLURM_QOS,null}
+      constraint: ${oc.env:SLURM_CONSTRAINT,null}
+      time: 04:00:00
+      nodes: 1
+      tasks_per_node: null
+      gpus_per_node: 0
+      cpus_per_task: 24
+      array_parallelism: null
+      comment: BioMARL sweep
+      additional_parameters:
+        mem: 48GB
+  gpu:
+    device: gpu
+    num_envs: 16
+    slurm:
+      account: ${oc.env:SLURM_ACCOUNT,null}
+      partition: gpu
+      qos: null
+      constraint: null
+      time: 00:30:00
+      nodes: 1
+      tasks_per_node: 1
+      gpus_per_node: 1
+      cpus_per_task: null
+      array_parallelism: null
+      comment: null
+      additional_parameters:
+        mem: 48GB
+        gres: "gpu:1"
+
+device: ${oc.select:.profiles.${.profile}.device,cpu}
+num_envs: ${oc.select:.profiles.${.profile}.num_envs,1}
+slurm: ${oc.select:.profiles.${.profile}.slurm,null}

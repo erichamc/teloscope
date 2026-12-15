@@ -1,0 +1,4 @@
+interface:
+  display_name: "BioMARL Run Assessor"
+  short_description: "Assess task-owned BioMARL artifacts and behavior"
+  default_prompt: "Use $biomarl-run-assessor to verify provenance and assess learning behavior from a task-owned BioMARL artifact."

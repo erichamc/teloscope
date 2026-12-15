@@ -1,0 +1,330 @@
+{
+  "tasks/organizer_election/runs/canonical-clean-tfoff-s1024-seed0": {
+    "framework": "runtimes/frameworks/42a1130ce9df",
+    "framework_source_digest": "sha256:42a1130ce9df087007f299c489ac0a79def468e2238a7fdc96b9e4b44204b42e",
+    "package_digest": "sha256:7f725dd63e5d6a1f8f4f5a7368524faa81b3ade971c0e8565b55fa34fcdd91e0",
+    "task_code": "runtimes/tasks/organizer_election/per-annulus",
+    "task_source_digest": "sha256:55702a936e297e259306fc561113b6e092507d829bed4d332addde51a1a942b9",
+    "tree_digest": "sha256:5d74e8466da5c99e0d8446e15f360be7084c260b540cd17d29642e7b1ba633ed"
+  },
+  "tasks/organizer_election/runs/canonical-clean-tfoff-s1024-seed1": {
+    "framework": "runtimes/frameworks/42a1130ce9df",
+    "framework_source_digest": "sha256:42a1130ce9df087007f299c489ac0a79def468e2238a7fdc96b9e4b44204b42e",
+    "package_digest": "sha256:7f725dd63e5d6a1f8f4f5a7368524faa81b3ade971c0e8565b55fa34fcdd91e0",
+    "task_code": "runtimes/tasks/organizer_election/per-annulus",
+    "task_source_digest": "sha256:55702a936e297e259306fc561113b6e092507d829bed4d332addde51a1a942b9",
+    "tree_digest": "sha256:5d74e8466da5c99e0d8446e15f360be7084c260b540cd17d29642e7b1ba633ed"
+  },
+  "tasks/organizer_election/runs/canonical-clean-tfoff-s1024-seed2": {
+    "framework": "runtimes/frameworks/42a1130ce9df",
+    "framework_source_digest": "sha256:42a1130ce9df087007f299c489ac0a79def468e2238a7fdc96b9e4b44204b42e",
+    "package_digest": "sha256:7f725dd63e5d6a1f8f4f5a7368524faa81b3ade971c0e8565b55fa34fcdd91e0",
+    "task_code": "runtimes/tasks/organizer_election/per-annulus",
+    "task_source_digest": "sha256:55702a936e297e259306fc561113b6e092507d829bed4d332addde51a1a942b9",
+    "tree_digest": "sha256:5d74e8466da5c99e0d8446e15f360be7084c260b540cd17d29642e7b1ba633ed"
+  },
+  "tasks/organizer_election/runs/seed1": {
+    "framework": "runtimes/frameworks/6fb1a0ddd409",
+    "framework_source_digest": "sha256:6fb1a0ddd4097e79f25e92c9e7c8fc693a34197bddac001c709770c16f15ecac",
+    "package_digest": "sha256:ae81723b034119476d4b693aff392bfb07f6f202975724410f7724eb6e3ad936",
+    "task_code": "runtimes/tasks/organizer_election/per-annulus",
+    "task_source_digest": "sha256:55702a936e297e259306fc561113b6e092507d829bed4d332addde51a1a942b9",
+    "tree_digest": "sha256:cf9b8e22874ce3aed3fa9629311e5e762e9aea71f1ad8db187c07c0775369245"
+  },
+  "tasks/protuberance_formation/runs/anchor-newreward-h256-seed0": {
+    "framework": "runtimes/frameworks/863025ddb9a7",
+    "framework_source_digest": "sha256:863025ddb9a7d62364438223dae26dd3c96d25963b77406cab725f2a034c88b1",
+    "package_digest": "sha256:408d7d8dc09b0c9005113a1f46a21ffce00145056474616dd00980cc047b642b",
+    "task_code": "runtimes/tasks/protuberance_formation/b2817842873d",
+    "task_source_digest": "sha256:b6d59ce7f6dbbdbf2ac12d4c196804d2439a9914e3ee41095291059a690c7214",
+    "tree_digest": "sha256:305acfcdf54244b7143cb034a6b7b6338b9b0d16a0b091a943ad23e58159cc1b"
+  },
+  "tasks/protuberance_formation/runs/base-adha-ppo-mb32768-founder-ko-seed0": {
+    "framework": "runtimes/frameworks/fe830424b9f4",
+    "framework_source_digest": "sha256:fe830424b9f42fccf00d59ea04df27b84392f468a1d230132863726739ee736e",
+    "package_digest": "sha256:14f5a9fdae7f73d9b18b44fd4f8538c9ffacdbdcde14e7f0ca5e98fb86c44da5",
+    "task_code": "runtimes/tasks/protuberance_formation/2dd2a152cd86",
+    "task_source_digest": "sha256:8d91f77b153bb014538235d448f61be1d94a54b293e219c6afb72e4ec90f83dc",
+    "tree_digest": "sha256:4ef585ff5da6e9ed52c99f2442379e0b25f2b689522b2d3ac45848e022ebca36"
+  },
+  "tasks/protuberance_formation/runs/base-adha-ppo-mb32768-founder-ko-seed1": {
+    "framework": "runtimes/frameworks/fe830424b9f4",
+    "framework_source_digest": "sha256:fe830424b9f42fccf00d59ea04df27b84392f468a1d230132863726739ee736e",
+    "package_digest": "sha256:14f5a9fdae7f73d9b18b44fd4f8538c9ffacdbdcde14e7f0ca5e98fb86c44da5",
+    "task_code": "runtimes/tasks/protuberance_formation/2dd2a152cd86",
+    "task_source_digest": "sha256:8d91f77b153bb014538235d448f61be1d94a54b293e219c6afb72e4ec90f83dc",
+    "tree_digest": "sha256:4ef585ff5da6e9ed52c99f2442379e0b25f2b689522b2d3ac45848e022ebca36"
+  },
+  "tasks/protuberance_formation/runs/base-adha-ppo-mb32768-founder-ko-seed2": {
+    "framework": "runtimes/frameworks/fe830424b9f4",
+    "framework_source_digest": "sha256:fe830424b9f42fccf00d59ea04df27b84392f468a1d230132863726739ee736e",
+    "package_digest": "sha256:14f5a9fdae7f73d9b18b44fd4f8538c9ffacdbdcde14e7f0ca5e98fb86c44da5",
+    "task_code": "runtimes/tasks/protuberance_formation/2dd2a152cd86",
+    "task_source_digest": "sha256:8d91f77b153bb014538235d448f61be1d94a54b293e219c6afb72e4ec90f83dc",
+    "tree_digest": "sha256:4ef585ff5da6e9ed52c99f2442379e0b25f2b689522b2d3ac45848e022ebca36"
+  },
+  "tasks/protuberance_formation/runs/base-adha-ppo-mb32768-founder-noise-seed0": {
+    "framework": "runtimes/frameworks/fe830424b9f4",
+    "framework_source_digest": "sha256:fe830424b9f42fccf00d59ea04df27b84392f468a1d230132863726739ee736e",
+    "package_digest": "sha256:14f5a9fdae7f73d9b18b44fd4f8538c9ffacdbdcde14e7f0ca5e98fb86c44da5",
+    "task_code": "runtimes/tasks/protuberance_formation/2dd2a152cd86",
+    "task_source_digest": "sha256:8d91f77b153bb014538235d448f61be1d94a54b293e219c6afb72e4ec90f83dc",
+    "tree_digest": "sha256:4ef585ff5da6e9ed52c99f2442379e0b25f2b689522b2d3ac45848e022ebca36"
+  },
+  "tasks/protuberance_formation/runs/base-adha-ppo-mb32768-founder-noise-seed1": {
+    "framework": "runtimes/frameworks/fe830424b9f4",
+    "framework_source_digest": "sha256:fe830424b9f42fccf00d59ea04df27b84392f468a1d230132863726739ee736e",
+    "package_digest": "sha256:14f5a9fdae7f73d9b18b44fd4f8538c9ffacdbdcde14e7f0ca5e98fb86c44da5",
+    "task_code": "runtimes/tasks/protuberance_formation/2dd2a152cd86",
+    "task_source_digest": "sha256:8d91f77b153bb014538235d448f61be1d94a54b293e219c6afb72e4ec90f83dc",
+    "tree_digest": "sha256:4ef585ff5da6e9ed52c99f2442379e0b25f2b689522b2d3ac45848e022ebca36"
+  },
+  "tasks/protuberance_formation/runs/base-adha-ppo-mb32768-founder-noise-seed2": {
+    "framework": "runtimes/frameworks/fe830424b9f4",
+    "framework_source_digest": "sha256:fe830424b9f42fccf00d59ea04df27b84392f468a1d230132863726739ee736e",
+    "package_digest": "sha256:14f5a9fdae7f73d9b18b44fd4f8538c9ffacdbdcde14e7f0ca5e98fb86c44da5",
+    "task_code": "runtimes/tasks/protuberance_formation/2dd2a152cd86",
+    "task_source_digest": "sha256:8d91f77b153bb014538235d448f61be1d94a54b293e219c6afb72e4ec90f83dc",
+    "tree_digest": "sha256:4ef585ff5da6e9ed52c99f2442379e0b25f2b689522b2d3ac45848e022ebca36"
+  },
+  "tasks/protuberance_formation/runs/contact-noadha-basesec-founder-ko-seed0": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/contact-noadha-basesec-founder-ko-seed1": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/contact-noadha-basesec-founder-ko-seed2": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/contact-noadha-basesec-founder-noise-seed0": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/contact-noadha-basesec-founder-noise-seed1": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/contact-noadha-basesec-founder-noise-seed2": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/contact-nobasesec-founder-ko-seed0": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/contact-nobasesec-founder-ko-seed1": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/contact-nobasesec-founder-ko-seed2": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/contact-nobasesec-founder-noise-seed0": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/contact-nobasesec-founder-noise-seed1": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/contact-nobasesec-founder-noise-seed2": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/contact-v01-founder-ko-seed0": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/contact-v01-founder-ko-seed1": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/contact-v01-founder-ko-seed2": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/contact-v01-founder-noise-seed0": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/contact-v01-founder-noise-seed1": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/contact-v01-founder-noise-seed2": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/corrected-reward-founder-ko-seed0": {
+    "framework": "runtimes/frameworks/fe830424b9f4",
+    "framework_source_digest": "sha256:fe830424b9f42fccf00d59ea04df27b84392f468a1d230132863726739ee736e",
+    "package_digest": "sha256:14f5a9fdae7f73d9b18b44fd4f8538c9ffacdbdcde14e7f0ca5e98fb86c44da5",
+    "task_code": "runtimes/tasks/protuberance_formation/b2817842873d",
+    "task_source_digest": "sha256:b6d59ce7f6dbbdbf2ac12d4c196804d2439a9914e3ee41095291059a690c7214",
+    "tree_digest": "sha256:4ef585ff5da6e9ed52c99f2442379e0b25f2b689522b2d3ac45848e022ebca36"
+  },
+  "tasks/protuberance_formation/runs/corrected-reward-founder-ko-seed1": {
+    "framework": "runtimes/frameworks/fe830424b9f4",
+    "framework_source_digest": "sha256:fe830424b9f42fccf00d59ea04df27b84392f468a1d230132863726739ee736e",
+    "package_digest": "sha256:14f5a9fdae7f73d9b18b44fd4f8538c9ffacdbdcde14e7f0ca5e98fb86c44da5",
+    "task_code": "runtimes/tasks/protuberance_formation/b2817842873d",
+    "task_source_digest": "sha256:b6d59ce7f6dbbdbf2ac12d4c196804d2439a9914e3ee41095291059a690c7214",
+    "tree_digest": "sha256:4ef585ff5da6e9ed52c99f2442379e0b25f2b689522b2d3ac45848e022ebca36"
+  },
+  "tasks/protuberance_formation/runs/corrected-reward-founder-ko-seed2": {
+    "framework": "runtimes/frameworks/fe830424b9f4",
+    "framework_source_digest": "sha256:fe830424b9f42fccf00d59ea04df27b84392f468a1d230132863726739ee736e",
+    "package_digest": "sha256:14f5a9fdae7f73d9b18b44fd4f8538c9ffacdbdcde14e7f0ca5e98fb86c44da5",
+    "task_code": "runtimes/tasks/protuberance_formation/b2817842873d",
+    "task_source_digest": "sha256:b6d59ce7f6dbbdbf2ac12d4c196804d2439a9914e3ee41095291059a690c7214",
+    "tree_digest": "sha256:4ef585ff5da6e9ed52c99f2442379e0b25f2b689522b2d3ac45848e022ebca36"
+  },
+  "tasks/protuberance_formation/runs/corrected-reward-founder-noise-seed0": {
+    "framework": "runtimes/frameworks/fe830424b9f4",
+    "framework_source_digest": "sha256:fe830424b9f42fccf00d59ea04df27b84392f468a1d230132863726739ee736e",
+    "package_digest": "sha256:14f5a9fdae7f73d9b18b44fd4f8538c9ffacdbdcde14e7f0ca5e98fb86c44da5",
+    "task_code": "runtimes/tasks/protuberance_formation/b2817842873d",
+    "task_source_digest": "sha256:b6d59ce7f6dbbdbf2ac12d4c196804d2439a9914e3ee41095291059a690c7214",
+    "tree_digest": "sha256:4ef585ff5da6e9ed52c99f2442379e0b25f2b689522b2d3ac45848e022ebca36"
+  },
+  "tasks/protuberance_formation/runs/corrected-reward-founder-noise-seed1": {
+    "framework": "runtimes/frameworks/fe830424b9f4",
+    "framework_source_digest": "sha256:fe830424b9f42fccf00d59ea04df27b84392f468a1d230132863726739ee736e",
+    "package_digest": "sha256:14f5a9fdae7f73d9b18b44fd4f8538c9ffacdbdcde14e7f0ca5e98fb86c44da5",
+    "task_code": "runtimes/tasks/protuberance_formation/b2817842873d",
+    "task_source_digest": "sha256:b6d59ce7f6dbbdbf2ac12d4c196804d2439a9914e3ee41095291059a690c7214",
+    "tree_digest": "sha256:4ef585ff5da6e9ed52c99f2442379e0b25f2b689522b2d3ac45848e022ebca36"
+  },
+  "tasks/protuberance_formation/runs/corrected-reward-founder-noise-seed2": {
+    "framework": "runtimes/frameworks/fe830424b9f4",
+    "framework_source_digest": "sha256:fe830424b9f42fccf00d59ea04df27b84392f468a1d230132863726739ee736e",
+    "package_digest": "sha256:14f5a9fdae7f73d9b18b44fd4f8538c9ffacdbdcde14e7f0ca5e98fb86c44da5",
+    "task_code": "runtimes/tasks/protuberance_formation/b2817842873d",
+    "task_source_digest": "sha256:b6d59ce7f6dbbdbf2ac12d4c196804d2439a9914e3ee41095291059a690c7214",
+    "tree_digest": "sha256:4ef585ff5da6e9ed52c99f2442379e0b25f2b689522b2d3ac45848e022ebca36"
+  },
+  "tasks/protuberance_formation/runs/no-motility-noadha-basesec-founder-ko-seed0": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/no-motility-noadha-basesec-founder-ko-seed1": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/no-motility-noadha-basesec-founder-ko-seed2": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/no-motility-noadha-basesec-founder-noise-seed0": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/no-motility-noadha-basesec-founder-noise-seed1": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  },
+  "tasks/protuberance_formation/runs/no-motility-noadha-basesec-founder-noise-seed2": {
+    "framework": "runtimes/frameworks/6eba267d6538",
+    "framework_source_digest": "sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10",
+    "package_digest": "sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e",
+    "task_code": "runtimes/tasks/protuberance_formation/df3584499933",
+    "task_source_digest": "sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09",
+    "tree_digest": "sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6"
+  }
+}

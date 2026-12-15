@@ -1,0 +1,31 @@
+task: population_size
+paper_name: Population size control
+run: naive
+source_run: 3c3qu818 · popsize_varfield_t4_16_nomut_gateoff_mindiv16_schedlin_prod1e7_l40s
+used_in: Fig. 1M, Fig. 2A–E (trained without mutation)
+training_seed: 101
+updates: 512
+artifact_version: '1.0'
+weights_sha256:
+  A_params.npz: 508b92e7e5dddb1dc8e63c6e7177f37431090d4b12dfd5c776d5c67d6d9e1754
+saved_json_sha256_before_export:
+  configs/experiment.json: 3a57e7a9928c467438af7b0e786a4f967365cca9d49b552b8200e52cd69d5e02
+  configs/training.json: 774b6f7521fec20d067f28f4e8baeec6bf12e37e389fd0d2270996cf41413a51
+  metadata.json: 5dec15a801162eff94d4cbbe5a81356ebf3f75d716b4827e8f2026b436a237ed
+mechanism:
+  README.md:
+    sha256: 722f73de44dd9206e41b84503a65af6d11cfdd978891ce22eea96acb3e223738
+    sha256_before_links_were_rewritten: 1705e3a96e6a747aa0d565c9aa6eddc76805420dd7760df911c291376cb28929
+    original_sha256: 482bbd0b33bdc0f81b527120ea95daa720f8a6b2b2d789ed2e24d870806d313a
+    adapted_from: paper/supplement_analyses/fig2e_symbolic_refit/README.md
+  fit.json:
+    sha256: 61d87c4f3333aa9f6fb7da099ac7d4fa7533257361ef95e8063574232fc9cbff
+    copy_of: paper/supplement_analyses/fig2e_symbolic_refit/fit.json
+  symbolic_fit.py:
+    sha256: 7f21eb36375b81001609ae65145c555fb462efa65839bdcf0a0a39070ce79700
+    copy_of: paper/supplement_analyses/fig2e_symbolic_refit/refit.py
+    original_sha256: 7acd87575c9eac546e7fbad6444afacf77708782cb6d0dff1a9c2d5fc5bb6e61
+training_identity:
+  framework_source_digest: null
+  package_digest: null
+  task_source_digest: null

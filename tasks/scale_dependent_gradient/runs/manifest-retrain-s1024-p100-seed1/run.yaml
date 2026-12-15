@@ -1,0 +1,22 @@
+task: scale_dependent_gradient
+paper_name: Scale-dependent gradient
+run: manifest-retrain-s1024-p100-seed1
+source_run: scale-dependent-gradient-manifest-retrain-s1024-p100-seed1-20260911-063742123-748daf41bb06
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 1
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 8dd785516864d11850b075aef885de7b1a1d10399d608aa3ae95c52633a6ef49
+  S_params.npz: bf37582a07b13d794050aaf2f46ddf3303252dddc4aacd6547ec94fbfd9fc414
+saved_json_sha256_before_export:
+  configs/experiment.json: ea29487fb83e4ef29347b3826adb46dab84d51183b0c94c1c25b5e4db1bebf7b
+  configs/training.json: 1275dfb18313a60c0973d6c2542d992dee949b6c4217ba2cbffea876fdd175ed
+  metadata.json: 2090dbb4e9ec8a78907e8a33065e1abb8e54e341399a6586f4ea2ada3b977650
+mechanism: {}
+training_identity:
+  framework_source_digest: sha256:b8769af0a1db8159091c5f9dfd16c102e5dddb06d773862b411a2857384e5cf6
+  package_digest: sha256:aa3dea25900e4833bdf9f67d38c2f384f9418256ea83d846f84201b0c92d10c5
+  task_source_digest: sha256:1ef81565f4b7a7432e65b097fa1abceaf15e87cd99adfe8ce17dca6702ad3039
+original_provider_digests:
+- sha256:4b2a8982a9144fbd78e6b5fb79c9f23fc46ecd05b2d4490edd596cd0132598a2

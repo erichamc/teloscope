@@ -1,0 +1,26 @@
+task: core_shell_assembly
+paper_name: Core–shell assembly
+run: manifest-retrain-s1024-p100-seed2
+source_run: core-shell-assembly-manifest-retrain-s1024-p100-seed2-20260911-054919910-63efc9d85507
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 2
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 995fbcd5fb2ad7c49f9573ea5168c5173cedcce341fee266b79338f5900294d9
+  B_params.npz: ad60029188bdbc24799b23ca50af55067dce2759ad6ce517326a0ac11c1d492f
+saved_json_sha256_before_export:
+  configs/experiment.json: a039254e1a236a4b1ecf62a88f5045e597f335c97397b49182aebd83a275eff4
+  configs/training.json: 4a5f74f6c1c679508c187863e7ed95fea035dc589f195bcab1cc3d7d661b208e
+  metadata.json: 669deda928b1ba9c7f23c092bd308cf0e2c8b779ef9838e6391153d56d24304f
+mechanism: {}
+commit_fields_removed_from_metadata:
+- provenance.framework_lock.record.repository
+- provenance.framework_lock.record.base_commit
+- provenance.framework_lock.record.head_commit
+training_identity:
+  framework_source_digest: sha256:b8769af0a1db8159091c5f9dfd16c102e5dddb06d773862b411a2857384e5cf6
+  package_digest: sha256:aa3dea25900e4833bdf9f67d38c2f384f9418256ea83d846f84201b0c92d10c5
+  task_source_digest: sha256:5e27c190a5d98a1ee0067b803f1ea874d8e61182232c4ccbd8fafd1a6ebedb5f
+original_provider_digests:
+- sha256:d5aca60618acd2e9a330d1a58c5526ac214548cdf4c5483a47295e3f07284b5e

@@ -1,0 +1,34 @@
+task: scale_dependent_gradient
+paper_name: Scale-dependent gradient
+run: seed2
+source_run: scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797
+used_in: Fig. 4 and Fig. S_survey_mechanisms (checkpoint the mechanism was extracted from and scored against)
+training_seed: 2
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 2e5dcb5fd53361b2b3a6545526be35fc31d041b20c0a7fddc2c4e64778c9d75e
+  S_params.npz: 50af67d3711151af630773006e75245ddcd54cdf6b17ca95ba3e812958e021be
+saved_json_sha256_before_export:
+  configs/experiment.json: ea29487fb83e4ef29347b3826adb46dab84d51183b0c94c1c25b5e4db1bebf7b
+  configs/training.json: 911c758fc3f7a6467d7cadaf5b97f70e89d5577075ba55f4f3e3ec7c916c2e39
+  metadata.json: 01858b32011ae7920cd3a4d65a0ae3a1deff28bd222c4b916fcba3292f093831
+mechanism:
+  symbolic_policy.py:
+    sha256: 2d7e0fbc8e913eab8c39e6c1fa1302ffcefda6da36cd83f2037f65f6728acb31
+    copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_scale_dependent_gradient.py
+    original_sha256: d17bd07795f50794d47c3f5a349bfe19d4106b134d0dec4a282db0b28a18bf53
+  record.md:
+    sha256: 7c5ea56fafc4012aca73f904b2f8b556f85877eefa61f52fbd59b2287b4aa36f
+    original_sha256: f76534d3d45a2cdfa4b4de01979577c7d578c43ba48b375cb7e203d3fb88eb7d
+    adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_scale_dependent_gradient.md
+  mathematics.md:
+    sha256: 292162e244a616b9678282910d21cfa5ec40302fb46de28cb1dd636e104fa569
+    original_sha256: a3309a9027c5b13e3c47a77a61ef5c35f616fd8beaa428d556529364ae633cd7
+    adapted_from: paper/supplement_analyses/survey_mechanisms/math/scale_dependent_gradient.md
+training_identity:
+  framework_source_digest: sha256:b8769af0a1db8159091c5f9dfd16c102e5dddb06d773862b411a2857384e5cf6
+  package_digest: sha256:aa3dea25900e4833bdf9f67d38c2f384f9418256ea83d846f84201b0c92d10c5
+  task_source_digest: sha256:1ef81565f4b7a7432e65b097fa1abceaf15e87cd99adfe8ce17dca6702ad3039
+original_provider_digests:
+- sha256:4b2a8982a9144fbd78e6b5fb79c9f23fc46ecd05b2d4490edd596cd0132598a2

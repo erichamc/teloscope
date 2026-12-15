@@ -1,0 +1,112 @@
+{
+  "artifact": "tasks/protuberance_formation/runs/two-signal",
+  "variant_id": "secad-move-s2-l40s-20261123-190029-7963dc3f-377cef",
+  "condition": "secad-move",
+  "training_seed": 2,
+  "key": "secad-move-train2",
+  "rollout_count": 16,
+  "rollout_score_mean": 0.27683383837575093,
+  "rollout_score_sd": 0.04408653572624748,
+  "rollout_score_se": 0.01102163393156187,
+  "best_rollout_seed": 3,
+  "best_rollout_score": 0.33730211353395134,
+  "movie": "secad-move-train2-replay3.mp4",
+  "replays": [
+    {
+      "seed": 0,
+      "score": 0.28463801060570404,
+      "peak_height": 6.450844764709473,
+      "time_to_peak_h": 208
+    },
+    {
+      "seed": 1,
+      "score": 0.2549498485168442,
+      "peak_height": 5.600343704223633,
+      "time_to_peak_h": 215
+    },
+    {
+      "seed": 2,
+      "score": 0.25015619525220245,
+      "peak_height": 5.18595027923584,
+      "time_to_peak_h": 248
+    },
+    {
+      "seed": 3,
+      "score": 0.33730211353395134,
+      "peak_height": 6.161411762237549,
+      "time_to_peak_h": 217
+    },
+    {
+      "seed": 4,
+      "score": 0.3130193045944907,
+      "peak_height": 6.059001445770264,
+      "time_to_peak_h": 233
+    },
+    {
+      "seed": 5,
+      "score": 0.2632258147932589,
+      "peak_height": 5.908639907836914,
+      "time_to_peak_h": 213
+    },
+    {
+      "seed": 6,
+      "score": 0.32869213446974754,
+      "peak_height": 5.863801002502441,
+      "time_to_peak_h": 242
+    },
+    {
+      "seed": 7,
+      "score": 0.33476975467056036,
+      "peak_height": 6.225102424621582,
+      "time_to_peak_h": 233
+    },
+    {
+      "seed": 8,
+      "score": 0.28357481135753915,
+      "peak_height": 5.869688510894775,
+      "time_to_peak_h": 249
+    },
+    {
+      "seed": 9,
+      "score": 0.2424953777808696,
+      "peak_height": 5.461424350738525,
+      "time_to_peak_h": 246
+    },
+    {
+      "seed": 10,
+      "score": 0.2546717406366952,
+      "peak_height": 5.5635857582092285,
+      "time_to_peak_h": 189
+    },
+    {
+      "seed": 11,
+      "score": 0.2033064223942347,
+      "peak_height": 2.5047965049743652,
+      "time_to_peak_h": 77
+    },
+    {
+      "seed": 12,
+      "score": 0.33306294900830835,
+      "peak_height": 6.1799187660217285,
+      "time_to_peak_h": 212
+    },
+    {
+      "seed": 13,
+      "score": 0.20424494671169668,
+      "peak_height": 2.110433578491211,
+      "time_to_peak_h": 205
+    },
+    {
+      "seed": 14,
+      "score": 0.24742328497814015,
+      "peak_height": 5.499344348907471,
+      "time_to_peak_h": 207
+    },
+    {
+      "seed": 15,
+      "score": 0.29380870470777154,
+      "peak_height": 5.80385160446167,
+      "time_to_peak_h": 188
+    }
+  ]
+}

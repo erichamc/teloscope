@@ -1,0 +1,82 @@
+{
+  "version": "1.3.0",
+  "calibration": "provisional; tested on constructed examples, not calibrated to expert scientific judgments",
+  "weights": {
+    "fidelity": 25,
+    "mesoscopic": 25,
+    "dynamics": 15,
+    "scope": 15,
+    "prediction": 15,
+    "parsimony": 5
+  },
+  "supported_minima": {
+    "fidelity": 2,
+    "mesoscopic": 3,
+    "dynamics": 2,
+    "scope": 2,
+    "prediction": 2
+  },
+  "error_ratio_bounds": [
+    0.25,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "anchors": {
+    "fidelity": [
+      "Consequential discrepancies exceed twice the registered tolerance, or no measurement exists.",
+      "Worst required measured discrepancy is at most twice tolerance.",
+      "Every required measured discrepancy is within tolerance.",
+      "Every required measured discrepancy is at most half tolerance.",
+      "Every required measured discrepancy is at most one quarter tolerance. Report confidence bounds and coverage; no universal equivalence claim."
+    ],
+    "mesoscopic": [
+      "Policy-specific interaction model absent, generic framework description only, or central mechanism contradicted.",
+      "Plausible policy-to-interaction hypothesis, with missing mathematical links or little measured support.",
+      "Policy-specific mathematical interaction model with explicit state/parameter mappings supported on ordinary trajectories; closure or causal alternatives remain.",
+      "Derived policy-to-interaction-to-system links quantitatively predict measured reference intervention effects and discriminate a central alternative without post-outcome refitting.",
+      "Quantitative cross-level predictions succeed across at least two distinct discriminating conditions, including intermediate links and consequential heterogeneity, spatial effects, and uncertainty."
+    ],
+    "dynamics": [
+      "Relevant system model absent, generic environment dynamics only, or central dynamical claim contradicted.",
+      "Qualitative regimes or a phenomenological fit described without an established derivation from the policy/interactions.",
+      "Operational mathematical system model linked to interaction parameters reproduces ordinary held-out trajectories, episode variability, and relevant transitions/timescales.",
+      "Derived perturbation/recovery or transition predictions support the claimed collective dynamical features, including any attractor, oscillatory, or stochastic account.",
+      "Quantitative system dynamics predictions propagate from low-level changes across distinct discriminating conditions; uncertainty and finite-horizon limits are explicit."
+    ],
+    "scope": [
+      "Scope excludes consequential requested behavior, silently narrows the question after failure, or is undefended.",
+      "Scope listed, but relevance and omissions largely asserted.",
+      "Task/scientific outcomes covered on ordinary evidence; omissions have concrete tests.",
+      "Omission challenges support abstraction without losing consequential behavior, including rare outcomes.",
+      "Multiple discriminating omission tests establish economical coverage of scientific and reward outcomes, with explicit residual uncertainty."
+    ],
+    "prediction": [
+      "No unobserved predictions, unsupported accuracy, or no gain over the registered baseline.",
+      "Limited prospective gain, mostly obvious interpolation.",
+      "Accurate nontrivial quantitative system-level predictions derived from specified low-level changes through the mathematical hierarchy.",
+      "Accurate discriminating cross-level failures, rescues, or competing-mechanism predictions without refitting upper levels to observed outcomes.",
+      "A compact derived relationship propagates a family of low-level changes to novel system-level outcomes across discriminating conditions."
+    ],
+    "parsimony": [
+      "Opaque, ungrounded complexity or absent explanation.",
+      "Readable description but complexity contribution untested.",
+      "Meaningful modules and economical variables with stated tradeoffs.",
+      "Ablation/simplification or independent reasoning tests establish useful explanatory economy at adequate fidelity.",
+      "Multiple discriminating simplifications or reasoning tests identify which distinctions are necessary; hidden constants, helper complexity, and nuisance detail are accounted for."
+    ]
+  },
+  "novelty": [
+    "Restatement, known result, or immediate task constraint.",
+    "Nearby interpolation or a familiar trend predicted by simple baselines.",
+    "New quantitative threshold, timescale, interaction, or regime.",
+    "Distinguishes plausible mechanisms or predicts a counterintuitive failure/rescue.",
+    "A derived relationship predicts a family of new, discriminating outcomes."
+  ],
+  "status_meanings": {
+    "untested": "No adequate evidence; level must be zero but is not a contradiction.",
+    "contradicted": "Adequate evidence refutes the criterion's central claim; level must be zero despite unrelated successes.",
+    "mixed": "Partial support with explicit failures or unresolved interpretations; does not override a refuted central claim or establish scientific completion.",
+    "supported": "Evidence supports the stated level within the tested scope."
+  }
+}

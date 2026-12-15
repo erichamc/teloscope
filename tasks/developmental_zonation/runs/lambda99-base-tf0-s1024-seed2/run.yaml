@@ -1,0 +1,25 @@
+task: developmental_zonation
+paper_name: Developmental zonation
+run: lambda99-base-tf0-s1024-seed2
+source_run: developmental-zonation-lambda99-base-tf0-s1024-seed2-20260924-235505006-da02f819c08d
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 2
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 2fd95f5201f21470ec3348fd83b441149b785e8c37d6d36ac33254c1ed17c144
+  B_params.npz: 4c829d8b90177059c08cc159c6e1b32b00dfe748567e57499b9de2c4928059cc
+  SC1_params.npz: d9ca790eb1d4e51202ea844105676c923562c2c6d1b8476e5856b887742ae037
+  SC2_params.npz: 1bc7da146f8b8778f5bea2e73ad3fe8e76964884799f5a0432a4907db7933d8e
+  S_params.npz: 8e0d65d3d9b066f591b951032b5f468b6ab17228758010c8c50d6dfb1909ef60
+saved_json_sha256_before_export:
+  configs/experiment.json: e5c4dd562e79551e9c2fc0079ad6735eec9be7f23d7febc8468359acc305526b
+  configs/training.json: 3fbb73ae8fae00a8f4132140b6a96cdc79b9bba7acd7fa70be9e6be95ebc56ba
+  metadata.json: ac63d8addd5997e68fd2b3cc19a18c1c8a7043a3272d82f36f1f0a83e8b6b63e
+mechanism: {}
+training_identity:
+  framework_source_digest: sha256:a5782bba70edd5b8df33916ef3d8c33683bde87c216c400caab4f711706e05de
+  package_digest: sha256:40fa6841e41642b9e5c83e5ce27c7ca6e413f1b0f19e2240e57efdf8edc249d1
+  task_source_digest: sha256:716a328268d3b97cd5d5a11a3c4f8c66bfc76f11e88c9958c9ae42617214d093
+original_provider_digests:
+- sha256:5b50eae488d7252a6af153f43e4f4b5f04b8069740acda04f67b31f5adb1f8fd

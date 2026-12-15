@@ -1,0 +1,205 @@
+schema_version: 2
+time:
+  step_duration: 1.0
+  step_unit: hour
+biophysics:
+  constraints: []
+  adhesion_pad: 0.0
+  k_repulsion: 0.3
+  k_adhesion: 0.0
+  machinery:
+    production:
+      enabled: false
+    secretion:
+      enabled: false
+    endocytosis:
+      enabled: false
+  surface_mechanics:
+    enabled: false
+    molecules: []
+    adhesion_affinity: {}
+    repulsion_affinity: {}
+world:
+  dim: 2
+  size:
+  - 10
+  - 10
+  grid:
+  - 64
+  - 64
+  boundary: clamp
+  symmetry: all
+  fields:
+    secA:
+      diffusion: 0.02
+      decay: 0.2
+      init: zero
+    secB:
+      diffusion: 0.02
+      decay: 0.02
+      init: zero
+    secC:
+      diffusion: 0.2
+      decay: 0.2
+      init: zero
+    secD:
+      diffusion: 0.2
+      decay: 0.02
+      init: zero
+  field_solver:
+    method: spectral_neumann
+types:
+  A:
+    name: A
+    trainable: true
+    max_agents: 104
+    min_initial: 104
+    max_initial: 104
+    initial_placement:
+      placements:
+      - mode: box
+        min:
+        - 0.0
+        - 0.0
+        max:
+        - 10.0
+        - 10.0
+        spacing: equal
+        fraction: 0.9615384615384616
+      - mode: box
+        min:
+        - 1.0
+        - 1.0
+        max:
+        - 9.0
+        - 9.0
+        spacing: equal
+        fraction: 0.038461538461538464
+    physics:
+      stationary: false
+      vmax: 0.0
+      drag: 0.05
+      cell_radius: 0.5
+    biochem:
+      surface:
+      - surfA
+      - surfB
+      secreted:
+      - secA
+      - secB
+      - secC
+      - secD
+      receptors: []
+      tf_dim: 2
+      tf_init_mode: orthogonal_by_type
+      tf_update_alpha: 0.0
+    contact:
+      radius: 0.5
+      neighbor_limit: 80
+      reducers:
+      - sum
+    observables:
+      features:
+      - contact:surfA:sum
+      - contactdir:surfA:x
+      - contactdir:surfA:y
+      - contact:surfB:sum
+      - contactdir:surfB:x
+      - contactdir:surfB:y
+      - field:secA:mean
+      - grad:secA:x
+      - grad:secA:y
+      - field:secB:mean
+      - grad:secB:x
+      - grad:secB:y
+      - field:secC:mean
+      - grad:secC:x
+      - grad:secC:y
+      - field:secD:mean
+      - grad:secD:x
+      - grad:secD:y
+    actions:
+      velocity: false
+      locomotion_mode: velocity
+      surface_prod_channels:
+      - surfA
+      - surfB
+      surface_decay_channels:
+      - surfA
+      - surfB
+      secreted_prod_channels:
+      - secA
+      - secB
+      - secC
+      - secD
+      secreted_decay_channels:
+      - secA
+      - secB
+      - secC
+      - secD
+      secreted_release_channels:
+      - secA
+      - secB
+      - secC
+      - secD
+      field_endocytosis_channels: []
+      receptor_prod_channels: []
+      receptor_decay_channels: []
+      proliferation:
+        enabled: false
+        min_division_time: 12.0
+        min_division_time_unit: hour
+      death:
+        enabled: false
+        min_death_time: 0.0
+        min_death_time_unit: hour
+      differentiate: false
+      differentiate_targets: []
+      stem: false
+      clip_rates: 1.0
+    susceptibility:
+      surface: {}
+      field: {}
+    perturbations:
+      death_prob: 0.0
+      proliferation_prob: 0.0
+      spontaneous_births:
+        probability: 0.0
+        count: 0
+    static_actions:
+      surface_prod: {}
+      surface_decay: {}
+      secreted_prod: {}
+      secreted_decay: {}
+      secreted_release: {}
+      field_endocytosis: {}
+      receptor_prod: {}
+      receptor_decay: {}
+      differentiate: {}
+      random_move_scale: 0.0
+    policy:
+      kind: generic
+      params:
+        rate_cap: 1.0
+rewards:
+  providers:
+  - teloscope.synchronized-oscillation
+  burn_in_steps: 0
+  terms:
+    synchronized_secretion:
+      kind: teloscope.synchronized-oscillation.oscillation_v1
+      scope: global
+      weight: 1.0
+      types:
+      - A
+      params:
+        type_name: A
+        field_name: secA
+        period_hours: 12.0
+        window_cycles: 3
+        amplitude_scale: 0.1
+        participation_floor: 0.01
+exogenous:
+  functions: []
+  surface_density:
+    enabled: false

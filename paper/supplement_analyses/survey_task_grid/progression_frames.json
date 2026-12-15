@@ -1,0 +1,21 @@
+{
+  "001": {"frames": [128, 173, 250], "reason": "Strong cue with compact groups, near-zero cue with dispersed individuals, then reaggregation after the cue returns."},
+  "002": {"frames": [0, 24, 192], "reason": "Scattered cells coalesce into small groups, then reach a mean local group size near the target of six."},
+  "003": {"frames": [0, 8, 256], "reason": "Mixed cells start pairing with like types and subsequently assemble into type-sorted clusters. The fraction with a same-type nearest neighbor rises from 0.41 to 0.84 to 1.00."},
+  "004": {"frames": [0, 16, 192], "reason": "An initially mixed population aggregates, develops radial sorting, and forms a core enriched in A with B farther out on average."},
+  "009": {"frames": [0, 4, 40], "reason": "An initially silent tissue starts secreting secA and develops an asymmetric field concentrated toward one side."},
+  "014": {"frames": [0, 40, 64], "reason": "The two rings start without B organizers. One organizer is visible at 40 h and one per ring at 64 h. Counts continue to fluctuate later."},
+  "017": {"frames": [0, 2, 256], "reason": "The all-A tissue produces 51 B cells by 2 h, only one of which is isolated. At 256 h all 34 B cells are isolated."},
+  "020": {"frames": [0, 8, 256], "reason": "Initially silent output channels develop positional differences during the 64-hour cue, and spatially differentiated output remains long after cue withdrawal. The renderer shows the three outputs."},
+  "023": {"label": "Scale-invariant morphogen", "frames": [12, 55, 256], "reason": "A central secA domain appears in a small colony and remains centrally concentrated as the population grows from 6 to 34 to 128 cells."},
+  "025": {"frames": [0, 32, 512], "reason": "Five stem cells give rise to a small, A-biased differentiated population and eventually a near-equal mixture of 48 A and 49 B cells."},
+  "032": {"frames": [0, 24, 256], "reason": "The population grows from 29 through 50 to 62 cells, near the target of 64."},
+  "101": {"frames": [0, 64, 512], "reason": "From the initial tissue edge, differentiated cells fill part of the field and later form regions with different fate compositions."},
+  "102": {"frames": [0, 128, 256], "reason": "The nearly round seed grows from 16 to 128 A cells before contracting to 30. Its final aspect ratio is 1.84."},
+  "104": {"frames": [0, 32, 256], "reason": "A narrow source-adjacent cell layer expands partway across the domain, followed by an extended tissue with a longitudinal secA gradient."},
+  "105": {"frames": [68, 74, 80], "reason": "Two successive tissue-wide secA peaks flank the intervening trough. Spatial means are 3.13, 1.41, and 3.06."},
+  "108": {"frames": [140, 143, 146], "reason": "Three closely spaced phases of an established traveling secA pattern show bright regions shifting across a nearly stationary cell lattice."},
+  "109": {"frames": [0, 56, 256], "reason": "An initially separated cell group approaches the emitter and accumulates near it."},
+  "110": {"rollout_seed": 111, "frames": [0, 20, 32], "reason": "The first top-edge cue is present at reset with zero secA throughout the sheet. After cue withdrawal at 12 h, the secA band crosses the middle at 20 h and reaches the far edge at 32 h. The next cue begins at 79 h."},
+  "123": {"frames": [68, 136, 189], "extra_render_args": ["--cell-type-colors", "ffa07a,76bcff,ff00ff"], "reason": "First appearance of two type-C cells, peak burden of 29, then the first frame with none after clearance."}
+}

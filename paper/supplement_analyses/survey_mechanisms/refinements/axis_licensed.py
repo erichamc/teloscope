@@ -1,0 +1,31 @@
+# Teloscope
+# Copyright 2025-2026 California Institute of Technology (Caltech)
+# Author: Ethan Richman
+# If you find this work useful, please cite Richman and Elowitz (2026).
+# Licensed under the Apache License, Version 2.0 (see LICENSE).
+# SPDX-License-Identifier: Apache-2.0
+
+"""Autonomous scalar pole rule. Each row contains one cell's current readings."""
+import jax
+import jax.numpy as jnp
+from jax.nn import sigmoid
+
+
+def actions(cell_type, obs, tf, rec, key):
+    contact_a, contact_b, a, _, c, d = obs.T
+    source_key, marker_key = jax.random.split(key)
+    contact = (contact_a - contact_b) / jnp.maximum(contact_a + contact_b, 1.e-6)
+    drive = a - 1.9*c + 2.52*contact
+    noise = (.28 + jnp.exp(-d)) * jax.random.normal(source_key, a.shape)
+    active = sigmoid(.8*drive + noise)
+    initial_marker = sigmoid(2*jax.random.normal(marker_key, a.shape))
+    marker = jnp.where(contact_a + contact_b > 0, active, initial_marker)
+    # A young sheet can seed D before appreciable A accumulates. Later,
+    # positive feedback from D itself maintains competence to polarize.
+    competence = sigmoid(10*(d-.50))
+    d_source = .001 + .48*sigmoid(6*(.55-a)) + .35*competence
+    source = .14 + (.02 + .36*active - .14)*(.25 + .75*competence)
+    soluble = jnp.stack((source, jnp.zeros_like(a), source, d_source), axis=1)
+    surface = jnp.stack((marker, 1-marker), axis=1)
+    return dict(surf_prod=surface, surf_decay=jnp.ones_like(surface),
+                sec_prod=soluble, sec_decay=jnp.zeros_like(soluble).at[:,3].set(1.), sec_release=jnp.ones_like(soluble))

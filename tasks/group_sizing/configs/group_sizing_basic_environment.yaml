@@ -1,0 +1,189 @@
+# User-directed 2026-08-17 geometry amendment: a wrapped 64 x 64 field grid
+# and the grid-resolution-independent field semantics of BioMARL.
+# Binding 2026-08-14 spatial-scale correction: literal body contact is audited separately from the interaction shell.
+# Any lower numeric geometry comment describes the superseded profile; the executable scalars and binding task-spec amendment control.
+# Native random placement remains visualization-only where it cannot enforce the task-owned close-packed reset gate.
+# The task-owned size-score provider implements the two-radius local census
+# specified in task_spec.md.  Both streams optimize the same phenotype: the
+# individual term supplies local credit while the global term retains the
+# population objective.
+
+schema_version: 2
+
+time:
+  step_duration: 1.0
+  step_unit: hour
+
+biophysics:
+  constraints: []
+  adhesion_pad: 0
+  k_repulsion: 0.30
+  k_adhesion: 0.0
+  machinery:
+    production:
+      enabled: false
+    secretion:
+      enabled: false
+    endocytosis:
+      enabled: false
+  surface_mechanics:
+    enabled: false
+    molecules: []
+    adhesion_affinity: {}
+    repulsion_affinity: {}
+
+world:
+  dim: 2
+  size: [10, 10]
+  grid: [64, 64]
+  boundary: wrap
+  symmetry: all
+  fields:
+    secA:
+      # local diffusion, fast decay
+      diffusion: 0.02
+      decay: 0.20
+      init: zero
+    secB:
+      # local diffusion, slow decay
+      diffusion: 0.02
+      decay: 0.02
+      init: zero
+    secC:
+      # broad diffusion, fast decay
+      diffusion: 0.20
+      decay: 0.20
+      init: zero
+    secD:
+      # broad diffusion, slow decay
+      diffusion: 0.20
+      decay: 0.02
+      init: zero
+  field_solver:
+    method: spectral_wrap
+
+types:
+  A:
+    name: A
+    trainable: true
+    max_agents: 48
+    min_initial: 36
+    max_initial: 42
+    initial_placement:
+      mode: uniform
+      spacing: random
+    physics:
+      stationary: false
+      vmax: 0.1458333333
+      cell_radius: 0.25
+      drag: 0.05
+    biochem:
+      surface: [surfA, surfB]
+      secreted: [secA, secB, secC, secD]
+      receptors: []
+      tf_dim: 2
+      tf_init_mode: orthogonal_by_type
+      tf_update_alpha: 0.0
+    contact:
+      radius: 0.5
+      neighbor_limit: 16
+      reducers: [sum]
+    observables:
+      features:
+        - field:secA:mean
+        - grad:secA:x
+        - grad:secA:y
+        - field:secB:mean
+        - grad:secB:x
+        - grad:secB:y
+        - field:secC:mean
+        - grad:secC:x
+        - grad:secC:y
+        - field:secD:mean
+        - grad:secD:x
+        - grad:secD:y
+        - contact:surfA:sum
+        - contactdir:surfA:x
+        - contactdir:surfA:y
+        - contact:surfB:sum
+        - contactdir:surfB:x
+        - contactdir:surfB:y
+    actions:
+      velocity: true
+      locomotion_mode: velocity
+      surface_prod_channels: [surfA, surfB]
+      surface_decay_channels: [surfA, surfB]
+      secreted_prod_channels: [secA, secB, secC, secD]
+      secreted_decay_channels: [secA, secB, secC, secD]
+      secreted_release_channels: [secA, secB, secC, secD]
+      field_endocytosis_channels: []
+      receptor_prod_channels: []
+      receptor_decay_channels: []
+      proliferation:
+        enabled: false
+        min_division_time: 0.0
+        min_division_time_unit: hour
+      death:
+        enabled: false
+        min_death_time: 0.0
+        min_death_time_unit: hour
+      differentiate: false
+      differentiate_targets: []
+      stem: false
+    susceptibility:
+      surface: {}
+      field: {}
+    perturbations:
+      death_prob: 0.0
+      proliferation_prob: 0.0
+      spontaneous_births:
+        probability: 0.0
+        count: 0
+      transient_population_pulse:
+        enabled: true
+        delta:
+          min: -6
+          max: 6
+        interval_steps:
+          min: 112
+          max: 144
+        clamp_after:
+          min_alive: 36
+          max_alive: 48
+        repeat: false
+    policy: {}
+
+rewards:
+  providers:
+    - teloscope.group-sizing
+  burn_in_steps: 0
+  terms:
+    size_limited_group_individual:
+      kind: teloscope.group-sizing.size_limited_group_score
+      scope: individual
+      weight: 1.0
+      types: [A]
+      params:
+        types: [A]
+        core_radius: 0.83333334
+        isolation_radius: 1.66666668
+        smooth_width: 0.10416667
+        target_size: 6.0
+        error_scale: 1.5
+    size_limited_group_global:
+      kind: teloscope.group-sizing.size_limited_group_score
+      scope: global
+      weight: 1.0
+      types: [A]
+      params:
+        types: [A]
+        core_radius: 0.83333334
+        isolation_radius: 1.66666668
+        smooth_width: 0.10416667
+        target_size: 6.0
+        error_scale: 1.5
+
+exogenous:
+  functions: []
+  surface_density:
+    enabled: false

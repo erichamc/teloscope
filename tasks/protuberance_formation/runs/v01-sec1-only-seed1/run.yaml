@@ -1,0 +1,22 @@
+task: protuberance_formation
+paper_name: Protuberance formation
+run: v01-sec1-only-seed1
+source_run: protuberance-formation-protrusion-v01-sec1-only-seed1-20261122-032456351-d59cd6d297ca
+used_in: S_bud / Fig. 3 records
+training_seed: 1
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: dc690d12dba1f993560d032ccaa5a12b015ec1f91f680312bbe7c72219cdf952
+  Base_params.npz: 118621e559d00a6b6e63a5f769bdb2ee4f5ec64a7cdb9322fb5a01acbe94b4e2
+saved_json_sha256_before_export:
+  configs/experiment.json: a37d43f2cd46b7de963eea7717de032c30b9c2878230862bbb3c8cf39bdab730
+  configs/training.json: 811f3357da02a6c92a5a318de186f2872502468628a12858b8ecc75c9aca4ef7
+  metadata.json: 0127ea9dd702f1bbffd1b0517cdc1ed48b4aa789e1deef5b2cd0fd9387f1f215
+mechanism: {}
+training_identity:
+  framework_source_digest: sha256:cfcf1689d47566cf3cfbc0db5310ee197fa47f529845f0f6d8620c81389a3938
+  package_digest: sha256:8039db4df4950d90a284d0b9cd5a7b08c19e605aa7f23051bd8a1e03d2135aa8
+  task_source_digest: sha256:df35844999336c640c6b6aec82a85344023378bc6138a9589d0dedae883f8ebd
+original_provider_digests:
+- sha256:3258afbc2cf3fb01dcd662414be9fa25fd75296df97b3b0f652a20f66b6b48ad

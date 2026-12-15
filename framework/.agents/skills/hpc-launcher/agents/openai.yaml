@@ -1,0 +1,4 @@
+interface:
+  display_name: "Teloscope HPC launcher"
+  short_description: "Configure a Slurm site and prepare a training plan"
+  default_prompt: "Use $hpc-launcher to check my site settings and show me a Teloscope launch plan before submission."

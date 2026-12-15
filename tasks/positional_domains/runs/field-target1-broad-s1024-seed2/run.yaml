@@ -1,0 +1,26 @@
+task: positional_domains
+paper_name: Positional domains
+run: field-target1-broad-s1024-seed2
+source_run: positional-domains-field-target1-broad-s1024-seed2-20261129-005000123-749bda29b861
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 2
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  Tissue_params.npz: 190b214bf92eb1b0b86b0512a6ddf668fb015e773073e73157eff947e7c9b9b5
+saved_json_sha256_before_export:
+  configs/experiment.json: f218d3b360c50faf3fa92562c2c4831a5f8c5e9118e5aac5c1d74324e5a21f8a
+  configs/training.json: d1c519572db777b830798118b2797dccc9df3eef407c0ca95af306fea232c0f1
+  metadata.json: 07e385c8698aba73777b8c1d1e31565070e3d29e8bf493bfe562f669bf8ba67a
+mechanism: {}
+commit_fields_removed_from_metadata:
+- provenance.framework_lock.record.repository
+- provenance.framework_lock.record.base_commit
+- provenance.framework_lock.record.head_commit
+- provenance.framework_lock.record.diff_digest
+training_identity:
+  framework_source_digest: sha256:59a6d86304e7153b43a80589b1f8a09b6d55562c9c498e913a12277e012af890
+  package_digest: sha256:5149c4de7e25d03228eb3acf06386b2a3d15404f2686a727bbd23b04f0f2664f
+  task_source_digest: sha256:47c124b684a91cc936f71c495cd6c024a8e853c2bfb44584f3ed5acbc5d03210
+original_provider_digests:
+- sha256:3ee9eae3ff87ad56d74b7d5481c2fd9d84f66436073617b1f70b24ef8550631b

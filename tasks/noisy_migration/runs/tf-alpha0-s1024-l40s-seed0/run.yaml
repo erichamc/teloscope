@@ -1,0 +1,19 @@
+task: noisy_migration
+paper_name: Noisy migration
+run: tf-alpha0-s1024-l40s-seed0
+source_run: noisy-migration-tf-alpha0-s1024-l40s-seed0-20260911-185727140-ee50d530de16
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 0
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 9733e258c825be55be7cae2f1d177ee26743079f0ccacae4ec9093694d1418d9
+saved_json_sha256_before_export:
+  configs/experiment.json: 86ca0000b696f795a27fab9a10b6b5fe4dfa1348dd47621db812b15be9412922
+  configs/training.json: de6a6c638bdb891aab71431d1f3a0a769e7862e535892659407b8e669e9b6e3d
+  metadata.json: d29ff67d6ee15958056b40d596a3ba6c5ebc1b123631c21521b2d1f54a5302e1
+mechanism: {}
+training_identity:
+  framework_source_digest: sha256:b8769af0a1db8159091c5f9dfd16c102e5dddb06d773862b411a2857384e5cf6
+  package_digest: sha256:aa3dea25900e4833bdf9f67d38c2f384f9418256ea83d846f84201b0c92d10c5
+  task_source_digest: sha256:b3facef0f62f8812902669b81e6100aa4e040beb719aade68b47513eebaa63c6

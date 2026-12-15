@@ -1,0 +1,16 @@
+name: population_control
+instance_id: null
+description: "Population control multi-seed training run"
+steps: 256
+seed: null
+seeds: null
+seed_execution: auto
+artifact_root: runs/artifacts
+artifact_prefix: population_control
+save_train_state: true
+save_params: true
+checkpoint_interval: null
+keep_all_checkpoints: false
+metadata: {}
+tags:
+  - population_control

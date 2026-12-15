@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visualization"
+  short_description: "Create consistent BioMARL static plots"
+  default_prompt: "Use $visualization whenever generating or revising a static BioMARL plot or manuscript figure so the output follows biomarl/viz/styleguide_README.md and biomarl/viz/plotting.py."

@@ -1,0 +1,44 @@
+task: stem_proportioning
+paper_name: Stem proportioning
+run: seed0
+source_run: stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef
+used_in: Fig. 4 and Fig. S_survey_mechanisms (checkpoint the mechanism was extracted from and scored against)
+training_seed: 0
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 7575b5b51242252459af817af780c442cb0f35c1028e706b24c3a23e5f939ce5
+  B_params.npz: a937c9fbec3e64cf668418f78f9e30241f12a9da0de62abd13874c9402f5f7f3
+  SC_params.npz: cc99c281f72c2e546fe7bb4f5a598698eacc559fd1b547a33dac4eaacc33d4ca
+saved_json_sha256_before_export:
+  configs/experiment.json: 562e0dc37a17fbec47a8610c4ccb1c105899176e809bfbd92d4a29bbd19e1fe1
+  configs/training.json: 2bd207de844e3f2c0e3e78d6b82cda1d645c0ccda246f23b8ebdb7b07dbbe2d4
+  metadata.json: 0f954fe8ee0be6e9983f07b93723e0499290f538927ad7f2e8d22510e30e8676
+mechanism:
+  symbolic_policy.py:
+    sha256: 2563b86a5c93fb63258e1bd43ce190510608fec822cc00cbeecaefbe026df538
+    copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_stem_proportioning.py
+    original_sha256: 1a3ef46cd879d3695b364719e4cd2809e2af80d57fcc6cbe6527b26531b8c213
+  record.md:
+    sha256: 2f887051485a5871a1de57481e31ad0fdb2e5fa5092a652eb909a222407d7cbc
+    original_sha256: 3443bf7db1e45884c918239bf1812c9b2ea774f846ee409777928613da023875
+    adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_stem_proportioning.md
+  mathematics.md:
+    sha256: 894f11e2759235e72e1bbf81a9168052b998bc00c6b7bd19f2fd78650e195647
+    copy_of: paper/supplement_analyses/survey_mechanisms/math/stem_proportioning.md
+commit_fields_removed_from_metadata:
+- framework.commit
+- provenance.framework.repository
+- provenance.framework.base_commit
+- provenance.framework.head_commit
+- provenance.framework.diff_digest
+- provenance.framework_lock.record.repository
+- provenance.framework_lock.record.base_commit
+- provenance.framework_lock.record.head_commit
+- provenance.framework_lock.record.diff_digest
+training_identity:
+  framework_source_digest: sha256:e79993e08fd4a48988b3df51280f1eb67636c6d2b9d9c5fb36866433cdc9bb4f
+  package_digest: sha256:f07b69987aa21f95040040c4e40f5d4b3d470ed7101b43a5d124c888f17ebb34
+  task_source_digest: sha256:a56a5ed0eefb759d2662e56d1cc4ea8b90d5c3e597665af58f2158bc4c2c4aa3
+original_provider_digests:
+- sha256:aa3de1d8467cb57964531521aafda7f40157b0cf10734d51fdbae08f831149cb

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Teloscope experiments"
+  short_description: "Prepare a task variant using the chosen compute setup"
+  default_prompt: "Use $experimentor to prepare my Teloscope variant with the compute settings we discussed. Show me the proposed changes and checks."

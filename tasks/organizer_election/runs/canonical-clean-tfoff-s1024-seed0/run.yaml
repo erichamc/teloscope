@@ -1,0 +1,35 @@
+task: organizer_election
+paper_name: Organizer election
+run: canonical-clean-tfoff-s1024-seed0
+source_run: organizer-election-canonical-clean-tfoff-s1024-seed0-20260930-014532472-3597806670c5
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 0
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 36ba19a7e6ad59836b82580b19dfef46630b3580f661329a77472f0b1e457e44
+  B_params.npz: a550a7a6d13f70ae2bbbeb560e6148ce544451c5ced1f177999927d4681383ec
+saved_json_sha256_before_export:
+  configs/experiment.json: 332a14798fbb084f2f4e5eb10cc400b0b7b569b793538563152ec0357905e144
+  configs/training.json: 5f03dbfcbe7ff7f24969737b5ae1fea06b396396b38b7c20d717b198e2ba2d1a
+  metadata.json: fccf8a07f5537cd44b257863d04adef02d426ac4e107b83afbbb91b982710de7
+mechanism: {}
+dropped_training_fields:
+  reset_fate_curriculum: null
+commit_fields_removed_from_metadata:
+- provenance.framework_lock.record.repository
+- provenance.framework_lock.record.base_commit
+- provenance.framework_lock.record.head_commit
+training_identity:
+  framework_source_digest: sha256:42a1130ce9df087007f299c489ac0a79def468e2238a7fdc96b9e4b44204b42e
+  package_digest: sha256:7f725dd63e5d6a1f8f4f5a7368524faa81b3ade971c0e8565b55fa34fcdd91e0
+  task_source_digest: sha256:a1ad33bcd30de0a27a118572de5b9bb9d819f3f30d23f812b38497b5ab5b7984
+runtime:
+  framework: runtimes/frameworks/42a1130ce9df
+  framework_source_digest: sha256:42a1130ce9df087007f299c489ac0a79def468e2238a7fdc96b9e4b44204b42e
+  task_code: runtimes/tasks/organizer_election/per-annulus
+  task_source_digest: sha256:55702a936e297e259306fc561113b6e092507d829bed4d332addde51a1a942b9
+  package_digest: sha256:7f725dd63e5d6a1f8f4f5a7368524faa81b3ade971c0e8565b55fa34fcdd91e0
+  tree_digest: sha256:5d74e8466da5c99e0d8446e15f360be7084c260b540cd17d29642e7b1ba633ed
+original_provider_digests:
+- sha256:9b2c3eda63aba8d3d16715096d631228cd4bd63fa453cdda04b9b6de7fdc781c

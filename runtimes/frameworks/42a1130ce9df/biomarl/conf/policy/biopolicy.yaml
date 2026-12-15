@@ -1,0 +1,10 @@
+kind: biopolicy
+params:
+  rate_cap: 10.0
+  n1_hidden: [64, 64]
+  n2_hidden: [64, 64]
+  activation_mode: hill
+  n3_hidden: [64, 64]
+  n4_hidden: [64, 64]
+  n5_hidden: [16, 16]
+  value_hidden: [128, 128]

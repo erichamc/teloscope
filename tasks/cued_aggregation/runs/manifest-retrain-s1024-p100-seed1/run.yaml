@@ -1,0 +1,25 @@
+task: cued_aggregation
+paper_name: Cued aggregation
+run: manifest-retrain-s1024-p100-seed1
+source_run: cued-aggregation-manifest-retrain-s1024-p100-seed1-20260911-053207821-2fde71d3efbf
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 1
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 9aeb6b98be9038f6e0173b47a7341cf605f24697d383c25afe9d70194ab5c659
+saved_json_sha256_before_export:
+  configs/experiment.json: 2d8998923530a451c8cfaf222df8bd880055351150c5249d7dcb013168bb990c
+  configs/training.json: d2af4aa354be89a505f79aab9644c63652cc2da9a052129eb4243e5b764011ba
+  metadata.json: c842c775778d4385508bf88513e113743911cf8398ef0eac982486b2b125642a
+mechanism: {}
+commit_fields_removed_from_metadata:
+- provenance.framework_lock.record.repository
+- provenance.framework_lock.record.base_commit
+- provenance.framework_lock.record.head_commit
+training_identity:
+  framework_source_digest: sha256:b8769af0a1db8159091c5f9dfd16c102e5dddb06d773862b411a2857384e5cf6
+  package_digest: sha256:aa3dea25900e4833bdf9f67d38c2f384f9418256ea83d846f84201b0c92d10c5
+  task_source_digest: sha256:87dbe14fc2a2120d252951999d461d74f06813ea54d7a31e4fc4c8d54b29c23a
+original_provider_digests:
+- sha256:f0ce3d294e9cdbf676da656fc3b3ee17f1c726280f9f661631efdddc951579fb

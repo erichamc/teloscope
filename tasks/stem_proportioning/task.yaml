@@ -1,0 +1,23 @@
+schema_version: 1
+task:
+  id: teloscope.stem_proportioning
+  version: 0.2.0
+  maturity: executable
+package:
+  distribution: teloscope-stem-proportioning
+  import_package: teloscope_stem_proportioning
+  providers: [teloscope.stem-proportioning]
+  hydra_choices: [teloscope/stem_proportioning]
+framework:
+  distribution: biomarl
+  requires: ">=0.5,<0.6"
+  capabilities:
+    [artifact-v2, experiment-schema-v2, installed-runner-v1, isolated-task-workspace-v1, reward-provider-api-v1, variant-workflow-v1]
+data_manifest: data/manifest.yaml
+paths:
+  {configs: configs, analysis: analysis, launches: launches, assessments: assessments, runs: runs}
+execution:
+  inputs:
+    - configs/stem_proportioning_basic_environment.yaml
+    - configs/stem_proportioning_trainable_ab_environment.yaml
+    - configs/stem_proportioning_p100_runner.yaml

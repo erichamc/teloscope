@@ -1,0 +1,65 @@
+experiment_file: configs/noisy_migration_basic_environment.yaml
+compute:
+  device: cpu
+  num_envs: 64
+logging:
+  wandb:
+    mode: disabled
+policy:
+  kind: generic
+  params:
+    policy_hidden:
+    - 32
+    - 32
+    rate_cap: 1.0
+    value_hidden:
+    - 128
+    - 128
+run:
+  artifact_root: runs/artifacts
+  name: noisy-migration-noisy-migration-g099-s1024-seed0
+  seed: 0
+  steps: 1024
+training:
+  agent_global_critic_hidden:
+  - 128
+  - 128
+  agent_global_critic_input_profile: compact_state
+  algorithm: mappo
+  clip_eps: 0.2
+  entropy_coef: 0.002
+  entropy_coef_schedule:
+    enabled: true
+    end: 0.0
+    kind: linear
+    start: 0.002
+    steps: 1024
+  epochs: 4
+  gamma: 0.99
+  global_credit_mode: agent_life_gae
+  global_critic_hidden:
+  - 128
+  - 128
+  global_return_gamma: 0.99
+  horizon: 256
+  lam: 0.95
+  learning_rate: 0.0005
+  learning_rate_schedule:
+    enabled: true
+    end: 5.0e-06
+    kind: linear
+    start: 0.0005
+    steps: 1024
+  max_grad_norm: 0.5
+  minibatch_size: 8192
+  normalize_advantages: true
+  policy_compute_dtype: fp32
+  policy_dot_precision: highest
+  use_two_stream_rewards: true
+  use_value_normalization: true
+  value_clip_eps: 0.2
+  value_coef: 0.5
+  value_norm_algorithm: centered
+  wG: 1.0
+  wG_schedule:
+    enabled: false

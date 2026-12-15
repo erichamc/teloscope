@@ -1,0 +1,36 @@
+schema_version: 1
+task:
+  id: teloscope.synchronized_oscillation
+  version: 0.1.0
+  maturity: executable
+package:
+  distribution: teloscope-synchronized-oscillation
+  import_package: teloscope_synchronized_oscillation
+  providers:
+  - teloscope.synchronized-oscillation
+  hydra_choices:
+  - teloscope/synchronized_oscillation
+framework:
+  distribution: biomarl
+  requires: '>=0.5,<0.6'
+  capabilities:
+  - artifact-v2
+  - experiment-schema-v2
+  - installed-runner-v1
+  - isolated-task-workspace-v1
+  - reward-provider-api-v1
+  - variant-workflow-v1
+data_manifest: data/manifest.yaml
+paths:
+  configs: configs
+  analysis: analysis
+  launches: launches
+  assessments: assessments
+  runs: runs
+execution:
+  inputs:
+  - README.md
+  - task_spec.md
+  - configs/synchronized_oscillation_basic_environment.yaml
+  - configs/synchronized_oscillation_runner.yaml
+  - analysis/analyze_synchronized_oscillation_environment.py

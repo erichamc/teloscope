@@ -1,0 +1,5782 @@
+{
+  "artifact_version": "2.0",
+  "experiment_schema_version": 2,
+  "created_at": "2026-09-25T05:24:22.928607+00:00",
+  "run_id": "developmental-zonation-lambda99-base-tf0-s1024-seed2-20260924-235505006-da02f819c08d",
+  "paths": {
+    "configs": "configs",
+    "metrics": "metrics",
+    "params": "params",
+    "checkpoints": "checkpoints"
+  },
+  "environment": {
+    "adapter": "biomarl.envs.adapter.marl_env.BioMAREnv",
+    "adapter_file": "<cluster-home>/.cache/biomarl/environments/env-630195828b34ed3a138a/site-packages/biomarl/envs/adapter/marl_env.py",
+    "config_source": "<cluster-home>/.cache/biomarl/environments/env-630195828b34ed3a138a/site-packages/teloscope_developmental_zonation/conf/experiment/teloscope/developmental_zonation.yaml",
+    "type_order": [
+      "S",
+      "SC1",
+      "SC2",
+      "A",
+      "B"
+    ],
+    "population_features": {
+      "dimension": 552,
+      "layout": {
+        "S": {
+          "count_index": 0,
+          "mean_block": [
+            1,
+            54
+          ],
+          "var_block": [
+            54,
+            107
+          ],
+          "initial_count_index": 107,
+          "features": [
+            {
+              "name": "alive",
+              "start": 1,
+              "stop": 2
+            },
+            {
+              "name": "pos",
+              "start": 2,
+              "stop": 4
+            },
+            {
+              "name": "vel",
+              "start": 4,
+              "stop": 6
+            },
+            {
+              "name": "surf",
+              "start": 6,
+              "stop": 8
+            },
+            {
+              "name": "sec",
+              "start": 8,
+              "stop": 12
+            },
+            {
+              "name": "tf",
+              "start": 12,
+              "stop": 17
+            },
+            {
+              "name": "mut_surf_mask",
+              "start": 17,
+              "stop": 19
+            },
+            {
+              "name": "mut_surf_val",
+              "start": 19,
+              "stop": 21
+            },
+            {
+              "name": "mut_sec_mask",
+              "start": 21,
+              "stop": 25
+            },
+            {
+              "name": "mut_sec_val",
+              "start": 25,
+              "stop": 29
+            },
+            {
+              "name": "mut_tf_mask",
+              "start": 29,
+              "stop": 34
+            },
+            {
+              "name": "mut_tf_val",
+              "start": 34,
+              "stop": 39
+            },
+            {
+              "name": "reward:overcrowding_penalty:weight",
+              "start": 39,
+              "stop": 40
+            },
+            {
+              "name": "reward:overcrowding_penalty:target",
+              "start": 40,
+              "stop": 41
+            },
+            {
+              "name": "reward:overcrowding_penalty:threshold",
+              "start": 41,
+              "stop": 42
+            },
+            {
+              "name": "reward:overcrowding_penalty:radius",
+              "start": 42,
+              "stop": 43
+            },
+            {
+              "name": "reward:overcrowding_penalty:birth_cost",
+              "start": 43,
+              "stop": 44
+            },
+            {
+              "name": "reward:regional_fate_zonation:weight",
+              "start": 44,
+              "stop": 45
+            },
+            {
+              "name": "reward:regional_fate_zonation:target",
+              "start": 45,
+              "stop": 46
+            },
+            {
+              "name": "reward:regional_fate_zonation:threshold",
+              "start": 46,
+              "stop": 47
+            },
+            {
+              "name": "reward:regional_fate_zonation:radius",
+              "start": 47,
+              "stop": 48
+            },
+            {
+              "name": "reward:regional_fate_zonation:birth_cost",
+              "start": 48,
+              "stop": 49
+            },
+            {
+              "name": "reward:residual_stem_penalty:weight",
+              "start": 49,
+              "stop": 50
+            },
+            {
+              "name": "reward:residual_stem_penalty:target",
+              "start": 50,
+              "stop": 51
+            },
+            {
+              "name": "reward:residual_stem_penalty:threshold",
+              "start": 51,
+              "stop": 52
+            },
+            {
+              "name": "reward:residual_stem_penalty:radius",
+              "start": 52,
+              "stop": 53
+            },
+            {
+              "name": "reward:residual_stem_penalty:birth_cost",
+              "start": 53,
+              "stop": 54
+            }
+          ],
+          "feature_lengths": {
+            "alive": 1,
+            "pos": 2,
+            "vel": 2,
+            "surf": 2,
+            "sec": 4,
+            "tf": 5,
+            "mut_surf_mask": 2,
+            "mut_surf_val": 2,
+            "mut_sec_mask": 4,
+            "mut_sec_val": 4,
+            "mut_tf_mask": 5,
+            "mut_tf_val": 5,
+            "reward:overcrowding_penalty:weight": 1,
+            "reward:overcrowding_penalty:target": 1,
+            "reward:overcrowding_penalty:threshold": 1,
+            "reward:overcrowding_penalty:radius": 1,
+            "reward:overcrowding_penalty:birth_cost": 1,
+            "reward:regional_fate_zonation:weight": 1,
+            "reward:regional_fate_zonation:target": 1,
+            "reward:regional_fate_zonation:threshold": 1,
+            "reward:regional_fate_zonation:radius": 1,
+            "reward:regional_fate_zonation:birth_cost": 1,
+            "reward:residual_stem_penalty:weight": 1,
+            "reward:residual_stem_penalty:target": 1,
+            "reward:residual_stem_penalty:threshold": 1,
+            "reward:residual_stem_penalty:radius": 1,
+            "reward:residual_stem_penalty:birth_cost": 1
+          }
+        },
+        "SC1": {
+          "count_index": 0,
+          "mean_block": [
+            1,
+            54
+          ],
+          "var_block": [
+            54,
+            107
+          ],
+          "initial_count_index": 107,
+          "features": [
+            {
+              "name": "alive",
+              "start": 1,
+              "stop": 2
+            },
+            {
+              "name": "pos",
+              "start": 2,
+              "stop": 4
+            },
+            {
+              "name": "vel",
+              "start": 4,
+              "stop": 6
+            },
+            {
+              "name": "surf",
+              "start": 6,
+              "stop": 8
+            },
+            {
+              "name": "sec",
+              "start": 8,
+              "stop": 12
+            },
+            {
+              "name": "tf",
+              "start": 12,
+              "stop": 17
+            },
+            {
+              "name": "mut_surf_mask",
+              "start": 17,
+              "stop": 19
+            },
+            {
+              "name": "mut_surf_val",
+              "start": 19,
+              "stop": 21
+            },
+            {
+              "name": "mut_sec_mask",
+              "start": 21,
+              "stop": 25
+            },
+            {
+              "name": "mut_sec_val",
+              "start": 25,
+              "stop": 29
+            },
+            {
+              "name": "mut_tf_mask",
+              "start": 29,
+              "stop": 34
+            },
+            {
+              "name": "mut_tf_val",
+              "start": 34,
+              "stop": 39
+            },
+            {
+              "name": "reward:overcrowding_penalty:weight",
+              "start": 39,
+              "stop": 40
+            },
+            {
+              "name": "reward:overcrowding_penalty:target",
+              "start": 40,
+              "stop": 41
+            },
+            {
+              "name": "reward:overcrowding_penalty:threshold",
+              "start": 41,
+              "stop": 42
+            },
+            {
+              "name": "reward:overcrowding_penalty:radius",
+              "start": 42,
+              "stop": 43
+            },
+            {
+              "name": "reward:overcrowding_penalty:birth_cost",
+              "start": 43,
+              "stop": 44
+            },
+            {
+              "name": "reward:regional_fate_zonation:weight",
+              "start": 44,
+              "stop": 45
+            },
+            {
+              "name": "reward:regional_fate_zonation:target",
+              "start": 45,
+              "stop": 46
+            },
+            {
+              "name": "reward:regional_fate_zonation:threshold",
+              "start": 46,
+              "stop": 47
+            },
+            {
+              "name": "reward:regional_fate_zonation:radius",
+              "start": 47,
+              "stop": 48
+            },
+            {
+              "name": "reward:regional_fate_zonation:birth_cost",
+              "start": 48,
+              "stop": 49
+            },
+            {
+              "name": "reward:residual_stem_penalty:weight",
+              "start": 49,
+              "stop": 50
+            },
+            {
+              "name": "reward:residual_stem_penalty:target",
+              "start": 50,
+              "stop": 51
+            },
+            {
+              "name": "reward:residual_stem_penalty:threshold",
+              "start": 51,
+              "stop": 52
+            },
+            {
+              "name": "reward:residual_stem_penalty:radius",
+              "start": 52,
+              "stop": 53
+            },
+            {
+              "name": "reward:residual_stem_penalty:birth_cost",
+              "start": 53,
+              "stop": 54
+            }
+          ],
+          "feature_lengths": {
+            "alive": 1,
+            "pos": 2,
+            "vel": 2,
+            "surf": 2,
+            "sec": 4,
+            "tf": 5,
+            "mut_surf_mask": 2,
+            "mut_surf_val": 2,
+            "mut_sec_mask": 4,
+            "mut_sec_val": 4,
+            "mut_tf_mask": 5,
+            "mut_tf_val": 5,
+            "reward:overcrowding_penalty:weight": 1,
+            "reward:overcrowding_penalty:target": 1,
+            "reward:overcrowding_penalty:threshold": 1,
+            "reward:overcrowding_penalty:radius": 1,
+            "reward:overcrowding_penalty:birth_cost": 1,
+            "reward:regional_fate_zonation:weight": 1,
+            "reward:regional_fate_zonation:target": 1,
+            "reward:regional_fate_zonation:threshold": 1,
+            "reward:regional_fate_zonation:radius": 1,
+            "reward:regional_fate_zonation:birth_cost": 1,
+            "reward:residual_stem_penalty:weight": 1,
+            "reward:residual_stem_penalty:target": 1,
+            "reward:residual_stem_penalty:threshold": 1,
+            "reward:residual_stem_penalty:radius": 1,
+            "reward:residual_stem_penalty:birth_cost": 1
+          }
+        },
+        "SC2": {
+          "count_index": 0,
+          "mean_block": [
+            1,
+            54
+          ],
+          "var_block": [
+            54,
+            107
+          ],
+          "initial_count_index": 107,
+          "features": [
+            {
+              "name": "alive",
+              "start": 1,
+              "stop": 2
+            },
+            {
+              "name": "pos",
+              "start": 2,
+              "stop": 4
+            },
+            {
+              "name": "vel",
+              "start": 4,
+              "stop": 6
+            },
+            {
+              "name": "surf",
+              "start": 6,
+              "stop": 8
+            },
+            {
+              "name": "sec",
+              "start": 8,
+              "stop": 12
+            },
+            {
+              "name": "tf",
+              "start": 12,
+              "stop": 17
+            },
+            {
+              "name": "mut_surf_mask",
+              "start": 17,
+              "stop": 19
+            },
+            {
+              "name": "mut_surf_val",
+              "start": 19,
+              "stop": 21
+            },
+            {
+              "name": "mut_sec_mask",
+              "start": 21,
+              "stop": 25
+            },
+            {
+              "name": "mut_sec_val",
+              "start": 25,
+              "stop": 29
+            },
+            {
+              "name": "mut_tf_mask",
+              "start": 29,
+              "stop": 34
+            },
+            {
+              "name": "mut_tf_val",
+              "start": 34,
+              "stop": 39
+            },
+            {
+              "name": "reward:overcrowding_penalty:weight",
+              "start": 39,
+              "stop": 40
+            },
+            {
+              "name": "reward:overcrowding_penalty:target",
+              "start": 40,
+              "stop": 41
+            },
+            {
+              "name": "reward:overcrowding_penalty:threshold",
+              "start": 41,
+              "stop": 42
+            },
+            {
+              "name": "reward:overcrowding_penalty:radius",
+              "start": 42,
+              "stop": 43
+            },
+            {
+              "name": "reward:overcrowding_penalty:birth_cost",
+              "start": 43,
+              "stop": 44
+            },
+            {
+              "name": "reward:regional_fate_zonation:weight",
+              "start": 44,
+              "stop": 45
+            },
+            {
+              "name": "reward:regional_fate_zonation:target",
+              "start": 45,
+              "stop": 46
+            },
+            {
+              "name": "reward:regional_fate_zonation:threshold",
+              "start": 46,
+              "stop": 47
+            },
+            {
+              "name": "reward:regional_fate_zonation:radius",
+              "start": 47,
+              "stop": 48
+            },
+            {
+              "name": "reward:regional_fate_zonation:birth_cost",
+              "start": 48,
+              "stop": 49
+            },
+            {
+              "name": "reward:residual_stem_penalty:weight",
+              "start": 49,
+              "stop": 50
+            },
+            {
+              "name": "reward:residual_stem_penalty:target",
+              "start": 50,
+              "stop": 51
+            },
+            {
+              "name": "reward:residual_stem_penalty:threshold",
+              "start": 51,
+              "stop": 52
+            },
+            {
+              "name": "reward:residual_stem_penalty:radius",
+              "start": 52,
+              "stop": 53
+            },
+            {
+              "name": "reward:residual_stem_penalty:birth_cost",
+              "start": 53,
+              "stop": 54
+            }
+          ],
+          "feature_lengths": {
+            "alive": 1,
+            "pos": 2,
+            "vel": 2,
+            "surf": 2,
+            "sec": 4,
+            "tf": 5,
+            "mut_surf_mask": 2,
+            "mut_surf_val": 2,
+            "mut_sec_mask": 4,
+            "mut_sec_val": 4,
+            "mut_tf_mask": 5,
+            "mut_tf_val": 5,
+            "reward:overcrowding_penalty:weight": 1,
+            "reward:overcrowding_penalty:target": 1,
+            "reward:overcrowding_penalty:threshold": 1,
+            "reward:overcrowding_penalty:radius": 1,
+            "reward:overcrowding_penalty:birth_cost": 1,
+            "reward:regional_fate_zonation:weight": 1,
+            "reward:regional_fate_zonation:target": 1,
+            "reward:regional_fate_zonation:threshold": 1,
+            "reward:regional_fate_zonation:radius": 1,
+            "reward:regional_fate_zonation:birth_cost": 1,
+            "reward:residual_stem_penalty:weight": 1,
+            "reward:residual_stem_penalty:target": 1,
+            "reward:residual_stem_penalty:threshold": 1,
+            "reward:residual_stem_penalty:radius": 1,
+            "reward:residual_stem_penalty:birth_cost": 1
+          }
+        },
+        "A": {
+          "count_index": 0,
+          "mean_block": [
+            1,
+            54
+          ],
+          "var_block": [
+            54,
+            107
+          ],
+          "initial_count_index": 107,
+          "features": [
+            {
+              "name": "alive",
+              "start": 1,
+              "stop": 2
+            },
+            {
+              "name": "pos",
+              "start": 2,
+              "stop": 4
+            },
+            {
+              "name": "vel",
+              "start": 4,
+              "stop": 6
+            },
+            {
+              "name": "surf",
+              "start": 6,
+              "stop": 8
+            },
+            {
+              "name": "sec",
+              "start": 8,
+              "stop": 12
+            },
+            {
+              "name": "tf",
+              "start": 12,
+              "stop": 17
+            },
+            {
+              "name": "mut_surf_mask",
+              "start": 17,
+              "stop": 19
+            },
+            {
+              "name": "mut_surf_val",
+              "start": 19,
+              "stop": 21
+            },
+            {
+              "name": "mut_sec_mask",
+              "start": 21,
+              "stop": 25
+            },
+            {
+              "name": "mut_sec_val",
+              "start": 25,
+              "stop": 29
+            },
+            {
+              "name": "mut_tf_mask",
+              "start": 29,
+              "stop": 34
+            },
+            {
+              "name": "mut_tf_val",
+              "start": 34,
+              "stop": 39
+            },
+            {
+              "name": "reward:overcrowding_penalty:weight",
+              "start": 39,
+              "stop": 40
+            },
+            {
+              "name": "reward:overcrowding_penalty:target",
+              "start": 40,
+              "stop": 41
+            },
+            {
+              "name": "reward:overcrowding_penalty:threshold",
+              "start": 41,
+              "stop": 42
+            },
+            {
+              "name": "reward:overcrowding_penalty:radius",
+              "start": 42,
+              "stop": 43
+            },
+            {
+              "name": "reward:overcrowding_penalty:birth_cost",
+              "start": 43,
+              "stop": 44
+            },
+            {
+              "name": "reward:regional_fate_zonation:weight",
+              "start": 44,
+              "stop": 45
+            },
+            {
+              "name": "reward:regional_fate_zonation:target",
+              "start": 45,
+              "stop": 46
+            },
+            {
+              "name": "reward:regional_fate_zonation:threshold",
+              "start": 46,
+              "stop": 47
+            },
+            {
+              "name": "reward:regional_fate_zonation:radius",
+              "start": 47,
+              "stop": 48
+            },
+            {
+              "name": "reward:regional_fate_zonation:birth_cost",
+              "start": 48,
+              "stop": 49
+            },
+            {
+              "name": "reward:residual_stem_penalty:weight",
+              "start": 49,
+              "stop": 50
+            },
+            {
+              "name": "reward:residual_stem_penalty:target",
+              "start": 50,
+              "stop": 51
+            },
+            {
+              "name": "reward:residual_stem_penalty:threshold",
+              "start": 51,
+              "stop": 52
+            },
+            {
+              "name": "reward:residual_stem_penalty:radius",
+              "start": 52,
+              "stop": 53
+            },
+            {
+              "name": "reward:residual_stem_penalty:birth_cost",
+              "start": 53,
+              "stop": 54
+            }
+          ],
+          "feature_lengths": {
+            "alive": 1,
+            "pos": 2,
+            "vel": 2,
+            "surf": 2,
+            "sec": 4,
+            "tf": 5,
+            "mut_surf_mask": 2,
+            "mut_surf_val": 2,
+            "mut_sec_mask": 4,
+            "mut_sec_val": 4,
+            "mut_tf_mask": 5,
+            "mut_tf_val": 5,
+            "reward:overcrowding_penalty:weight": 1,
+            "reward:overcrowding_penalty:target": 1,
+            "reward:overcrowding_penalty:threshold": 1,
+            "reward:overcrowding_penalty:radius": 1,
+            "reward:overcrowding_penalty:birth_cost": 1,
+            "reward:regional_fate_zonation:weight": 1,
+            "reward:regional_fate_zonation:target": 1,
+            "reward:regional_fate_zonation:threshold": 1,
+            "reward:regional_fate_zonation:radius": 1,
+            "reward:regional_fate_zonation:birth_cost": 1,
+            "reward:residual_stem_penalty:weight": 1,
+            "reward:residual_stem_penalty:target": 1,
+            "reward:residual_stem_penalty:threshold": 1,
+            "reward:residual_stem_penalty:radius": 1,
+            "reward:residual_stem_penalty:birth_cost": 1
+          }
+        },
+        "B": {
+          "count_index": 0,
+          "mean_block": [
+            1,
+            54
+          ],
+          "var_block": [
+            54,
+            107
+          ],
+          "initial_count_index": 107,
+          "features": [
+            {
+              "name": "alive",
+              "start": 1,
+              "stop": 2
+            },
+            {
+              "name": "pos",
+              "start": 2,
+              "stop": 4
+            },
+            {
+              "name": "vel",
+              "start": 4,
+              "stop": 6
+            },
+            {
+              "name": "surf",
+              "start": 6,
+              "stop": 8
+            },
+            {
+              "name": "sec",
+              "start": 8,
+              "stop": 12
+            },
+            {
+              "name": "tf",
+              "start": 12,
+              "stop": 17
+            },
+            {
+              "name": "mut_surf_mask",
+              "start": 17,
+              "stop": 19
+            },
+            {
+              "name": "mut_surf_val",
+              "start": 19,
+              "stop": 21
+            },
+            {
+              "name": "mut_sec_mask",
+              "start": 21,
+              "stop": 25
+            },
+            {
+              "name": "mut_sec_val",
+              "start": 25,
+              "stop": 29
+            },
+            {
+              "name": "mut_tf_mask",
+              "start": 29,
+              "stop": 34
+            },
+            {
+              "name": "mut_tf_val",
+              "start": 34,
+              "stop": 39
+            },
+            {
+              "name": "reward:overcrowding_penalty:weight",
+              "start": 39,
+              "stop": 40
+            },
+            {
+              "name": "reward:overcrowding_penalty:target",
+              "start": 40,
+              "stop": 41
+            },
+            {
+              "name": "reward:overcrowding_penalty:threshold",
+              "start": 41,
+              "stop": 42
+            },
+            {
+              "name": "reward:overcrowding_penalty:radius",
+              "start": 42,
+              "stop": 43
+            },
+            {
+              "name": "reward:overcrowding_penalty:birth_cost",
+              "start": 43,
+              "stop": 44
+            },
+            {
+              "name": "reward:regional_fate_zonation:weight",
+              "start": 44,
+              "stop": 45
+            },
+            {
+              "name": "reward:regional_fate_zonation:target",
+              "start": 45,
+              "stop": 46
+            },
+            {
+              "name": "reward:regional_fate_zonation:threshold",
+              "start": 46,
+              "stop": 47
+            },
+            {
+              "name": "reward:regional_fate_zonation:radius",
+              "start": 47,
+              "stop": 48
+            },
+            {
+              "name": "reward:regional_fate_zonation:birth_cost",
+              "start": 48,
+              "stop": 49
+            },
+            {
+              "name": "reward:residual_stem_penalty:weight",
+              "start": 49,
+              "stop": 50
+            },
+            {
+              "name": "reward:residual_stem_penalty:target",
+              "start": 50,
+              "stop": 51
+            },
+            {
+              "name": "reward:residual_stem_penalty:threshold",
+              "start": 51,
+              "stop": 52
+            },
+            {
+              "name": "reward:residual_stem_penalty:radius",
+              "start": 52,
+              "stop": 53
+            },
+            {
+              "name": "reward:residual_stem_penalty:birth_cost",
+              "start": 53,
+              "stop": 54
+            }
+          ],
+          "feature_lengths": {
+            "alive": 1,
+            "pos": 2,
+            "vel": 2,
+            "surf": 2,
+            "sec": 4,
+            "tf": 5,
+            "mut_surf_mask": 2,
+            "mut_surf_val": 2,
+            "mut_sec_mask": 4,
+            "mut_sec_val": 4,
+            "mut_tf_mask": 5,
+            "mut_tf_val": 5,
+            "reward:overcrowding_penalty:weight": 1,
+            "reward:overcrowding_penalty:target": 1,
+            "reward:overcrowding_penalty:threshold": 1,
+            "reward:overcrowding_penalty:radius": 1,
+            "reward:overcrowding_penalty:birth_cost": 1,
+            "reward:regional_fate_zonation:weight": 1,
+            "reward:regional_fate_zonation:target": 1,
+            "reward:regional_fate_zonation:threshold": 1,
+            "reward:regional_fate_zonation:radius": 1,
+            "reward:regional_fate_zonation:birth_cost": 1,
+            "reward:residual_stem_penalty:weight": 1,
+            "reward:residual_stem_penalty:target": 1,
+            "reward:residual_stem_penalty:threshold": 1,
+            "reward:residual_stem_penalty:radius": 1,
+            "reward:residual_stem_penalty:birth_cost": 1
+          }
+        }
+      },
+      "shared_layout": {
+        "start_index": 540,
+        "stop_index": 552,
+        "features": [
+          {
+            "name": "field_mean:secA",
+            "start": 540,
+            "stop": 541
+          },
+          {
+            "name": "field_efflux:secA",
+            "start": 541,
+            "stop": 542
+          },
+          {
+            "name": "field_decay:secA",
+            "start": 542,
+            "stop": 543
+          },
+          {
+            "name": "field_mean:secB",
+            "start": 543,
+            "stop": 544
+          },
+          {
+            "name": "field_efflux:secB",
+            "start": 544,
+            "stop": 545
+          },
+          {
+            "name": "field_decay:secB",
+            "start": 545,
+            "stop": 546
+          },
+          {
+            "name": "field_mean:secC",
+            "start": 546,
+            "stop": 547
+          },
+          {
+            "name": "field_efflux:secC",
+            "start": 547,
+            "stop": 548
+          },
+          {
+            "name": "field_decay:secC",
+            "start": 548,
+            "stop": 549
+          },
+          {
+            "name": "field_mean:secD",
+            "start": 549,
+            "stop": 550
+          },
+          {
+            "name": "field_efflux:secD",
+            "start": 550,
+            "stop": 551
+          },
+          {
+            "name": "field_decay:secD",
+            "start": 551,
+            "stop": 552
+          }
+        ],
+        "feature_lengths": {
+          "field_mean:secA": 1,
+          "field_efflux:secA": 1,
+          "field_decay:secA": 1,
+          "field_mean:secB": 1,
+          "field_efflux:secB": 1,
+          "field_decay:secB": 1,
+          "field_mean:secC": 1,
+          "field_efflux:secC": 1,
+          "field_decay:secC": 1,
+          "field_mean:secD": 1,
+          "field_efflux:secD": 1,
+          "field_decay:secD": 1
+        }
+      }
+    },
+    "biophysical_units": {
+      "time": {
+        "step_duration": 1.0,
+        "step_unit": "hour",
+        "seconds_per_step_unit": 3600.0,
+        "seconds_per_step": 3600.0,
+        "elapsed_time_per_step": 1.0,
+        "elapsed_time_unit": "hour"
+      },
+      "state_quantities": {
+        "material_amount": {
+          "numeric_to_real_multiplier": null,
+          "real_unit": null
+        },
+        "distance": {
+          "numeric_to_real_multiplier": null,
+          "real_unit": null
+        },
+        "cell_radius": {
+          "numeric_to_real_multiplier": null,
+          "real_unit": null
+        }
+      },
+      "action_families": {
+        "production": {
+          "numeric_to_real_multiplier": null,
+          "real_unit": null
+        },
+        "decay": {
+          "numeric_to_real_multiplier": 1.0,
+          "real_unit": "1/hour"
+        },
+        "secreted_release": {
+          "head_numeric_to_real_multiplier": 1.0,
+          "head_real_unit": "1/hour",
+          "realized_flux_amount_multiplier": null,
+          "realized_flux_unit": null,
+          "realized_flux_state_quantity": "secreted_internal_amount"
+        },
+        "endocytosis": {
+          "head_numeric_to_real_multiplier": 1.0,
+          "head_real_unit": "1/hour",
+          "realized_flux_amount_multiplier": null,
+          "realized_flux_unit": null,
+          "realized_flux_state_quantity": "sampled_field_amount"
+        },
+        "velocity": {
+          "numeric_to_real_multiplier": null,
+          "real_unit": null
+        }
+      },
+      "resolved": {
+        "material_unit": null,
+        "distance_unit": null,
+        "base_rate_cap": 1.0,
+        "base_velocity_caps": {
+          "S": 0.0,
+          "SC1": 0.0,
+          "SC2": 0.25,
+          "A": 0.0,
+          "B": 0.0
+        },
+        "base_cell_radii": {
+          "S": 0.5,
+          "SC1": 0.5,
+          "SC2": 0.5,
+          "A": 0.5,
+          "B": 0.5
+        },
+        "types": {
+          "S": {
+            "production_cap": 1.0,
+            "decay_cap": 1.0,
+            "secreted_release_cap": 1.0,
+            "endocytosis_cap": 1.0,
+            "velocity_cap": 0.0,
+            "cell_radius": 0.5
+          },
+          "SC1": {
+            "production_cap": 1.0,
+            "decay_cap": 1.0,
+            "secreted_release_cap": 1.0,
+            "endocytosis_cap": 1.0,
+            "velocity_cap": 0.0,
+            "cell_radius": 0.5
+          },
+          "SC2": {
+            "production_cap": 1.0,
+            "decay_cap": 1.0,
+            "secreted_release_cap": 1.0,
+            "endocytosis_cap": 1.0,
+            "velocity_cap": 0.25,
+            "cell_radius": 0.5
+          },
+          "A": {
+            "production_cap": 1.0,
+            "decay_cap": 1.0,
+            "secreted_release_cap": 1.0,
+            "endocytosis_cap": 1.0,
+            "velocity_cap": 0.0,
+            "cell_radius": 0.5
+          },
+          "B": {
+            "production_cap": 1.0,
+            "decay_cap": 1.0,
+            "secreted_release_cap": 1.0,
+            "endocytosis_cap": 1.0,
+            "velocity_cap": 0.0,
+            "cell_radius": 0.5
+          }
+        },
+        "constraints": [],
+        "field_grid": {
+          "semantics_version": 2,
+          "grid_spacing_world": 0.15625,
+          "voxel_measure_world": 0.0244140625,
+          "diffusion_config_units": "world_unit^2/hour",
+          "field_value_units": "physical_amount/world_measure",
+          "field_efflux_decay_units": "physical_amount",
+          "scatter_gather": "cell_centered_cloud_in_cell"
+        }
+      }
+    },
+    "initial_alive": {
+      "A": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "capacity": 80,
+        "fractions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "B": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "capacity": 80,
+        "fractions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "S": {
+        "counts": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "capacity": 10,
+        "fractions": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "SC1": {
+        "counts": [
+          8,
+          8,
+          7,
+          6,
+          6,
+          7,
+          7,
+          6,
+          10,
+          5,
+          10,
+          9,
+          5,
+          7,
+          9,
+          5,
+          7,
+          10,
+          10,
+          7,
+          10,
+          10,
+          10,
+          8,
+          8,
+          6,
+          6,
+          5,
+          10,
+          7,
+          10,
+          7,
+          10,
+          6,
+          5,
+          7,
+          8,
+          7,
+          8,
+          6,
+          6,
+          9,
+          8,
+          5,
+          10,
+          8,
+          9,
+          6,
+          10,
+          8,
+          9,
+          7,
+          8,
+          7,
+          10,
+          10,
+          8,
+          10,
+          8,
+          10,
+          8,
+          5,
+          7,
+          5
+        ],
+        "capacity": 24,
+        "fractions": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.2916666666666667,
+          0.25,
+          0.25,
+          0.2916666666666667,
+          0.2916666666666667,
+          0.25,
+          0.4166666666666667,
+          0.20833333333333334,
+          0.4166666666666667,
+          0.375,
+          0.20833333333333334,
+          0.2916666666666667,
+          0.375,
+          0.20833333333333334,
+          0.2916666666666667,
+          0.4166666666666667,
+          0.4166666666666667,
+          0.2916666666666667,
+          0.4166666666666667,
+          0.4166666666666667,
+          0.4166666666666667,
+          0.3333333333333333,
+          0.3333333333333333,
+          0.25,
+          0.25,
+          0.20833333333333334,
+          0.4166666666666667,
+          0.2916666666666667,
+          0.4166666666666667,
+          0.2916666666666667,
+          0.4166666666666667,
+          0.25,
+          0.20833333333333334,
+          0.2916666666666667,
+          0.3333333333333333,
+          0.2916666666666667,
+          0.3333333333333333,
+          0.25,
+          0.25,
+          0.375,
+          0.3333333333333333,
+          0.20833333333333334,
+          0.4166666666666667,
+          0.3333333333333333,
+          0.375,
+          0.25,
+          0.4166666666666667,
+          0.3333333333333333,
+          0.375,
+          0.2916666666666667,
+          0.3333333333333333,
+          0.2916666666666667,
+          0.4166666666666667,
+          0.4166666666666667,
+          0.3333333333333333,
+          0.4166666666666667,
+          0.3333333333333333,
+          0.4166666666666667,
+          0.3333333333333333,
+          0.20833333333333334,
+          0.2916666666666667,
+          0.20833333333333334
+        ]
+      },
+      "SC2": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "capacity": 80,
+        "fractions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "training": {
+    "algorithm": "mappo",
+    "config": {
+      "algorithm": "mappo",
+      "gamma": 0.99,
+      "global_return_gamma": 0.99,
+      "lam": 0.99,
+      "clip_eps": 0.2,
+      "value_clip_eps": 0.2,
+      "entropy_coef": 0.002,
+      "entropy_coef_schedule": {
+        "enabled": true,
+        "end": 0.0,
+        "kind": "linear",
+        "start": 0.002,
+        "steps": 1024
+      },
+      "value_coef": 0.5,
+      "learning_rate": 0.0005,
+      "learning_rate_schedule": {
+        "enabled": true,
+        "end": 5e-06,
+        "kind": "linear",
+        "start": 0.0005,
+        "steps": 1024
+      },
+      "max_grad_norm": 0.5,
+      "horizon": 512,
+      "minibatch_size": 16384,
+      "epochs": 4,
+      "target_kl": null,
+      "terminate_dead": false,
+      "mask_alive": true,
+      "normalize_advantages": true,
+      "policy_compute_dtype": "fp32",
+      "policy_dot_precision": "highest",
+      "use_bfloat16": null,
+      "deterministic_birth_death": false,
+      "reset_zero": true,
+      "seed": 2,
+      "use_value_normalization": true,
+      "value_norm_beta": 0.99999,
+      "value_norm_epsilon": 1e-05,
+      "value_norm_min_variance": 0.01,
+      "value_norm_per_element_update": false,
+      "value_norm_algorithm": "centered",
+      "use_two_stream_rewards": true,
+      "wG": 1.0,
+      "wG_schedule": {
+        "enabled": false
+      },
+      "c_I": null,
+      "c_G": null,
+      "value_clip_eps_individual": null,
+      "value_clip_eps_global": null,
+      "normalize_advantages_individual": null,
+      "normalize_advantages_global": null,
+      "actor_advantage_mode": "split_loss",
+      "global_critic_hidden": [
+        128,
+        128
+      ],
+      "global_credit_mode": "agent_life_gae",
+      "agent_global_critic_hidden": null,
+      "agent_global_critic_input_profile": "compact_state",
+      "individual_critic_input_profile": "existing",
+      "num_envs": 64,
+      "policy_ctor": null,
+      "init_params_base_dir": "<cluster-home>/.cache/biomarl/environments/env-630195828b34ed3a138a/site-packages/teloscope_developmental_zonation/conf/experiment/teloscope",
+      "persistent_cache_dir": null,
+      "donate_env_state": true,
+      "donate_trainstate": true,
+      "episode_reward_fn": null,
+      "log_dir": null,
+      "log_to_tensorboard": false,
+      "log_to_wandb": true,
+      "wandb_project": null,
+      "wandb_entity": null,
+      "wandb_run_name": "developmental-zonation-lambda99-base-tf0-s1024-seed2",
+      "wandb_notes": null,
+      "wandb_tags": null,
+      "wandb_config": {
+        "compute": {
+          "device": "gpu",
+          "num_envs": 64,
+          "profile": "gpu",
+          "slurm": {
+            "additional_parameters": {
+              "mem": "48GB"
+            },
+            "gpus_per_node": null,
+            "nodes": 1,
+            "partition": "gpu",
+            "tasks_per_node": 1,
+            "time": "04:00:00"
+          }
+        },
+        "experiment": {
+          "schema_version": 2,
+          "time": {
+            "step_duration": 1.0,
+            "step_unit": "hour"
+          },
+          "biophysics": {
+            "constraints": [],
+            "machinery": {
+              "production": {
+                "enabled": false,
+                "capacity": null,
+                "per_type_capacity": {},
+                "sharpness": 4.0,
+                "interference_strength": 0.0,
+                "channels": null
+              },
+              "secretion": {
+                "enabled": false,
+                "capacity": null,
+                "per_type_capacity": {},
+                "sharpness": 4.0,
+                "interference_strength": 0.0,
+                "channels": null
+              },
+              "endocytosis": {
+                "enabled": false,
+                "capacity": null,
+                "per_type_capacity": {},
+                "sharpness": 4.0,
+                "interference_strength": 0.0,
+                "channels": null
+              },
+              "stress": {}
+            },
+            "adhesion_pad": 0.0,
+            "k_repulsion": 0.3,
+            "k_adhesion": 0.0,
+            "surface_mechanics": {
+              "enabled": false,
+              "molecules": [],
+              "adhesion_affinity": {},
+              "repulsion_affinity": {},
+              "adhesion_scale": 1.0,
+              "repulsion_scale": 1.0,
+              "max_pair_strength": null
+            }
+          },
+          "world": {
+            "dim": 2,
+            "size": [
+              10,
+              10
+            ],
+            "boundary": "clamp",
+            "grid": [
+              64,
+              64
+            ],
+            "fields": {
+              "secA": {
+                "diffusion": 0.02,
+                "decay": 0.2,
+                "init": "zero",
+                "init_min": null,
+                "init_max": null,
+                "init_integer": false,
+                "environment_noise": null,
+                "spatial_noise": null
+              },
+              "secB": {
+                "diffusion": 0.02,
+                "decay": 0.02,
+                "init": "zero",
+                "init_min": null,
+                "init_max": null,
+                "init_integer": false,
+                "environment_noise": null,
+                "spatial_noise": null
+              },
+              "secC": {
+                "diffusion": 0.2,
+                "decay": 0.2,
+                "init": "zero",
+                "init_min": null,
+                "init_max": null,
+                "init_integer": false,
+                "environment_noise": null,
+                "spatial_noise": null
+              },
+              "secD": {
+                "diffusion": 0.2,
+                "decay": 0.02,
+                "init": "zero",
+                "init_min": null,
+                "init_max": null,
+                "init_integer": false,
+                "environment_noise": null,
+                "spatial_noise": null
+              }
+            },
+            "field_perturbation": null,
+            "field_solver": {
+              "method": "spectral_neumann",
+              "substep_duration": null,
+              "substep_unit": "hour"
+            },
+            "symmetry": "y"
+          },
+          "types": {
+            "S": {
+              "name": "S",
+              "max_agents": 10,
+              "trainable": true,
+              "init_params_path": null,
+              "init_params_type": null,
+              "init_count": null,
+              "min_initial": 10,
+              "max_initial": 10,
+              "initial_placement": {
+                "mode": "box",
+                "min": [
+                  0.0,
+                  0.5
+                ],
+                "max": [
+                  10.0,
+                  0.5
+                ],
+                "point": null,
+                "center": null,
+                "radius_min": null,
+                "radius_max": null,
+                "spacing": "equal",
+                "fraction": null,
+                "placements": null
+              },
+              "physics": {
+                "stationary": true,
+                "vmax": 0.0,
+                "drag": 0.05,
+                "cell_radius": 0.5,
+                "dt": null
+              },
+              "biochem": {
+                "surface": [
+                  "surfA",
+                  "surfB"
+                ],
+                "secreted": [
+                  "secA",
+                  "secB",
+                  "secC",
+                  "secD"
+                ],
+                "receptors": [],
+                "tf_dim": 5,
+                "tf_init_mode": "orthogonal_by_type",
+                "tf_init_field": null,
+                "tf_init_state_count": null,
+                "tf_init_state_std": null,
+                "tf_update_alpha": 0.0
+              },
+              "contact": {
+                "radius": 0.5,
+                "neighbor_limit": 80,
+                "reducers": [
+                  "sum"
+                ]
+              },
+              "observables": {
+                "features": [
+                  "contact:surfA:sum",
+                  "contactdir:surfA:x",
+                  "contactdir:surfA:y",
+                  "contact:surfB:sum",
+                  "contactdir:surfB:x",
+                  "contactdir:surfB:y",
+                  "field:secA:mean",
+                  "grad:secA:x",
+                  "grad:secA:y",
+                  "field:secB:mean",
+                  "grad:secB:x",
+                  "grad:secB:y",
+                  "field:secC:mean",
+                  "grad:secC:x",
+                  "grad:secC:y",
+                  "field:secD:mean",
+                  "grad:secD:x",
+                  "grad:secD:y"
+                ]
+              },
+              "actions": {
+                "velocity": false,
+                "locomotion_mode": "velocity",
+                "surface_prod_channels": [
+                  "surfA",
+                  "surfB"
+                ],
+                "surface_decay_channels": [
+                  "surfA",
+                  "surfB"
+                ],
+                "secreted_prod_channels": [
+                  "secA",
+                  "secB",
+                  "secC",
+                  "secD"
+                ],
+                "secreted_decay_channels": [
+                  "secA",
+                  "secB",
+                  "secC",
+                  "secD"
+                ],
+                "secreted_release_channels": [
+                  "secA",
+                  "secB",
+                  "secC",
+                  "secD"
+                ],
+                "field_endocytosis_channels": [],
+                "receptor_prod_channels": [],
+                "receptor_decay_channels": [],
+                "proliferation": {
+                  "enabled": false,
+                  "min_division_time": 12.0,
+                  "min_division_time_unit": "hour"
+                },
+                "death": {
+                  "enabled": false,
+                  "min_death_time": 0.0,
+                  "min_death_time_unit": "hour"
+                },
+                "differentiate": false,
+                "differentiate_targets": [],
+                "stem": false,
+                "clip_rates": 1.0
+              },
+              "susceptibility": {
+                "surface": {},
+                "field": {}
+              },
+              "perturbations": {
+                "death_prob": 0.0,
+                "proliferation_prob": 0.0,
+                "mutations": {
+                  "apply_at_initialization": false,
+                  "surface": null,
+                  "secreted": null,
+                  "receptors": null,
+                  "tf": null,
+                  "observations": null,
+                  "policy_mutation": null,
+                  "lifecycle": null,
+                  "action_scale": null
+                },
+                "sensing_noise": null,
+                "spontaneous_births": {
+                  "probability": 0.0,
+                  "count": 0
+                },
+                "transient_population_pulse": null
+              },
+              "static_actions": {
+                "surface_prod": {},
+                "surface_decay": {},
+                "secreted_prod": {},
+                "secreted_decay": {},
+                "secreted_release": {},
+                "field_endocytosis": {},
+                "receptor_prod": {},
+                "receptor_decay": {},
+                "differentiate": {},
+                "random_move_scale": 0.0
+              },
+              "policy": {
+                "kind": "generic",
+                "params": {
+                  "rate_cap": 1.0
+                }
+              }
+            },
+            "SC1": {
+              "name": "SC1",
+              "max_agents": 24,
+              "trainable": true,
+              "init_params_path": null,
+              "init_params_type": null,
+              "init_count": null,
+              "min_initial": 5,
+              "max_initial": 10,
+              "initial_placement": {
+                "mode": "box",
+                "min": [
+                  0.0,
+                  1.35
+                ],
+                "max": [
+                  10.0,
+                  1.35
+                ],
+                "point": null,
+                "center": null,
+                "radius_min": null,
+                "radius_max": null,
+                "spacing": "equal",
+                "fraction": null,
+                "placements": null
+              },
+              "physics": {
+                "stationary": false,
+                "vmax": 0.0,
+                "drag": 0.05,
+                "cell_radius": 0.5,
+                "dt": null
+              },
+              "biochem": {
+                "surface": [
+                  "surfA",
+                  "surfB"
+                ],
+                "secreted": [
+                  "secA",
+                  "secB",
+                  "secC",
+                  "secD"
+                ],
+                "receptors": [],
+                "tf_dim": 5,
+                "tf_init_mode": "orthogonal_by_type",
+                "tf_init_field": null,
+                "tf_init_state_count": null,
+                "tf_init_state_std": null,
+                "tf_update_alpha": 0.0
+              },
+              "contact": {
+                "radius": 0.5,
+                "neighbor_limit": 80,
+                "reducers": [
+                  "sum"
+                ]
+              },
+              "observables": {
+                "features": [
+                  "contact:surfA:sum",
+                  "contactdir:surfA:x",
+                  "contactdir:surfA:y",
+                  "contact:surfB:sum",
+                  "contactdir:surfB:x",
+                  "contactdir:surfB:y",
+                  "field:secA:mean",
+                  "grad:secA:x",
+                  "grad:secA:y",
+                  "field:secB:mean",
+                  "grad:secB:x",
+                  "grad:secB:y",
+                  "field:secC:mean",
+                  "grad:secC:x",
+                  "grad:secC:y",
+                  "field:secD:mean",
+                  "grad:secD:x",
+                  "grad:secD:y"
+                ]
+              },
+              "actions": {
+                "velocity": false,
+                "locomotion_mode": "velocity",
+                "surface_prod_channels": [
+                  "surfA",
+                  "surfB"
+                ],
+                "surface_decay_channels": [
+                  "surfA",
+                  "surfB"
+                ],
+                "secreted_prod_channels": [
+                  "secA",
+                  "secB",
+                  "secC",
+                  "secD"
+                ],
+                "secreted_decay_channels": [
+                  "secA",
+                  "secB",
+                  "secC",
+                  "secD"
+                ],
+                "secreted_release_channels": [
+                  "secA",
+                  "secB",
+                  "secC",
+                  "secD"
+                ],
+                "field_endocytosis_channels": [],
+                "receptor_prod_channels": [],
+                "receptor_decay_channels": [],
+                "proliferation": {
+                  "enabled": true,
+                  "min_division_time": 12.0,
+                  "min_division_time_unit": "hour"
+                },
+                "death": {
+                  "enabled": false,
+                  "min_death_time": 0.0,
+                  "min_death_time_unit": "hour"
+                },
+                "differentiate": true,
+                "differentiate_targets": [
+                  "SC2",
+                  "A",
+                  "B"
+                ],
+                "stem": true,
+                "clip_rates": 1.0
+              },
+              "susceptibility": {
+                "surface": {},
+                "field": {}
+              },
+              "perturbations": {
+                "death_prob": 0.0,
+                "proliferation_prob": 0.0,
+                "mutations": {
+                  "apply_at_initialization": false,
+                  "surface": null,
+                  "secreted": null,
+                  "receptors": null,
+                  "tf": null,
+                  "observations": null,
+                  "policy_mutation": null,
+                  "lifecycle": null,
+                  "action_scale": null
+                },
+                "sensing_noise": null,
+                "spontaneous_births": {
+                  "probability": 0.0,
+                  "count": 0
+                },
+                "transient_population_pulse": null
+              },
+              "static_actions": {
+                "surface_prod": {},
+                "surface_decay": {},
+                "secreted_prod": {},
+                "secreted_decay": {},
+                "secreted_release": {},
+                "field_endocytosis": {},
+                "receptor_prod": {},
+                "receptor_decay": {},
+                "differentiate": {},
+                "random_move_scale": 0.0
+              },
+              "policy": {
+                "kind": "generic",
+                "params": {
+                  "rate_cap": 1.0
+                }
+              }
+            },
+            "SC2": {
+              "name": "SC2",
+              "max_agents": 80,
+              "trainable": true,
+              "init_params_path": null,
+              "init_params_type": null,
+              "init_count": null,
+              "min_initial": 0,
+              "max_initial": 0,
+              "initial_placement": {
+                "mode": "uniform",
+                "min": null,
+                "max": null,
+                "point": null,
+                "center": null,
+                "radius_min": null,
+                "radius_max": null,
+                "spacing": "random",
+                "fraction": null,
+                "placements": null
+              },
+              "physics": {
+                "stationary": false,
+                "vmax": 0.25,
+                "drag": 0.05,
+                "cell_radius": 0.5,
+                "dt": null
+              },
+              "biochem": {
+                "surface": [
+                  "surfA",
+                  "surfB"
+                ],
+                "secreted": [
+                  "secA",
+                  "secB",
+                  "secC",
+                  "secD"
+                ],
+                "receptors": [],
+                "tf_dim": 5,
+                "tf_init_mode": "orthogonal_by_type",
+                "tf_init_field": null,
+                "tf_init_state_count": null,
+                "tf_init_state_std": null,
+                "tf_update_alpha": 0.0
+              },
+              "contact": {
+                "radius": 0.5,
+                "neighbor_limit": 80,
+                "reducers": [
+                  "sum"
+                ]
+              },
+              "observables": {
+                "features": [
+                  "contact:surfA:sum",
+                  "contactdir:surfA:x",
+                  "contactdir:surfA:y",
+                  "contact:surfB:sum",
+                  "contactdir:surfB:x",
+                  "contactdir:surfB:y",
+                  "field:secA:mean",
+                  "grad:secA:x",
+                  "grad:secA:y",
+                  "field:secB:mean",
+                  "grad:secB:x",
+                  "grad:secB:y",
+                  "field:secC:mean",
+                  "grad:secC:x",
+                  "grad:secC:y",
+                  "field:secD:mean",
+                  "grad:secD:x",
+                  "grad:secD:y"
+                ]
+              },
+              "actions": {
+                "velocity": true,
+                "locomotion_mode": "velocity",
+                "surface_prod_channels": [
+                  "surfA",
+                  "surfB"
+                ],
+                "surface_decay_channels": [
+                  "surfA",
+                  "surfB"
+                ],
+                "secreted_prod_channels": [
+                  "secA",
+                  "secB",
+                  "secC",
+                  "secD"
+                ],
+                "secreted_decay_channels": [
+                  "secA",
+                  "secB",
+                  "secC",
+                  "secD"
+                ],
+                "secreted_release_channels": [
+                  "secA",
+                  "secB",
+                  "secC",
+                  "secD"
+                ],
+                "field_endocytosis_channels": [],
+                "receptor_prod_channels": [],
+                "receptor_decay_channels": [],
+                "proliferation": {
+                  "enabled": true,
+                  "min_division_time": 12.0,
+                  "min_division_time_unit": "hour"
+                },
+                "death": {
+                  "enabled": true,
+                  "min_death_time": 0.0,
+                  "min_death_time_unit": "hour"
+                },
+                "differentiate": true,
+                "differentiate_targets": [
+                  "A",
+                  "B"
+                ],
+                "stem": true,
+                "clip_rates": 1.0
+              },
+              "susceptibility": {
+                "surface": {},
+                "field": {}
+              },
+              "perturbations": {
+                "death_prob": 0.0,
+                "proliferation_prob": 0.0,
+                "mutations": {
+                  "apply_at_initialization": false,
+                  "surface": null,
+                  "secreted": null,
+                  "receptors": null,
+                  "tf": null,
+                  "observations": null,
+                  "policy_mutation": null,
+                  "lifecycle": null,
+                  "action_scale": null
+                },
+                "sensing_noise": null,
+                "spontaneous_births": {
+                  "probability": 0.0,
+                  "count": 0
+                },
+                "transient_population_pulse": null
+              },
+              "static_actions": {
+                "surface_prod": {},
+                "surface_decay": {},
+                "secreted_prod": {},
+                "secreted_decay": {},
+                "secreted_release": {},
+                "field_endocytosis": {},
+                "receptor_prod": {},
+                "receptor_decay": {},
+                "differentiate": {},
+                "random_move_scale": 0.0
+              },
+              "policy": {
+                "kind": "generic",
+                "params": {
+                  "rate_cap": 1.0
+                }
+              }
+            },
+            "A": {
+              "name": "A",
+              "max_agents": 80,
+              "trainable": true,
+              "init_params_path": null,
+              "init_params_type": null,
+              "init_count": null,
+              "min_initial": 0,
+              "max_initial": 0,
+              "initial_placement": {
+                "mode": "uniform",
+                "min": null,
+                "max": null,
+                "point": null,
+                "center": null,
+                "radius_min": null,
+                "radius_max": null,
+                "spacing": "random",
+                "fraction": null,
+                "placements": null
+              },
+              "physics": {
+                "stationary": false,
+                "vmax": 0.0,
+                "drag": 0.05,
+                "cell_radius": 0.5,
+                "dt": null
+              },
+              "biochem": {
+                "surface": [
+                  "surfA",
+                  "surfB"
+                ],
+                "secreted": [
+                  "secA",
+                  "secB",
+                  "secC",
+                  "secD"
+                ],
+                "receptors": [],
+                "tf_dim": 5,
+                "tf_init_mode": "orthogonal_by_type",
+                "tf_init_field": null,
+                "tf_init_state_count": null,
+                "tf_init_state_std": null,
+                "tf_update_alpha": 0.0
+              },
+              "contact": {
+                "radius": 0.5,
+                "neighbor_limit": 80,
+                "reducers": [
+                  "sum"
+                ]
+              },
+              "observables": {
+                "features": [
+                  "contact:surfA:sum",
+                  "contactdir:surfA:x",
+                  "contactdir:surfA:y",
+                  "contact:surfB:sum",
+                  "contactdir:surfB:x",
+                  "contactdir:surfB:y",
+                  "field:secA:mean",
+                  "grad:secA:x",
+                  "grad:secA:y",
+                  "field:secB:mean",
+                  "grad:secB:x",
+                  "grad:secB:y",
+                  "field:secC:mean",
+                  "grad:secC:x",
+                  "grad:secC:y",
+                  "field:secD:mean",
+                  "grad:secD:x",
+                  "grad:secD:y"
+                ]
+              },
+              "actions": {
+                "velocity": false,
+                "locomotion_mode": "velocity",
+                "surface_prod_channels": [
+                  "surfA",
+                  "surfB"
+                ],
+                "surface_decay_channels": [
+                  "surfA",
+                  "surfB"
+                ],
+                "secreted_prod_channels": [
+                  "secA",
+                  "secB",
+                  "secC",
+                  "secD"
+                ],
+                "secreted_decay_channels": [
+                  "secA",
+                  "secB",
+                  "secC",
+                  "secD"
+                ],
+                "secreted_release_channels": [
+                  "secA",
+                  "secB",
+                  "secC",
+                  "secD"
+                ],
+                "field_endocytosis_channels": [],
+                "receptor_prod_channels": [],
+                "receptor_decay_channels": [],
+                "proliferation": {
+                  "enabled": false,
+                  "min_division_time": 12.0,
+                  "min_division_time_unit": "hour"
+                },
+                "death": {
+                  "enabled": true,
+                  "min_death_time": 0.0,
+                  "min_death_time_unit": "hour"
+                },
+                "differentiate": false,
+                "differentiate_targets": [],
+                "stem": false,
+                "clip_rates": 1.0
+              },
+              "susceptibility": {
+                "surface": {},
+                "field": {}
+              },
+              "perturbations": {
+                "death_prob": 0.0,
+                "proliferation_prob": 0.0,
+                "mutations": {
+                  "apply_at_initialization": false,
+                  "surface": null,
+                  "secreted": null,
+                  "receptors": null,
+                  "tf": null,
+                  "observations": null,
+                  "policy_mutation": null,
+                  "lifecycle": null,
+                  "action_scale": null
+                },
+                "sensing_noise": null,
+                "spontaneous_births": {
+                  "probability": 0.0,
+                  "count": 0
+                },
+                "transient_population_pulse": null
+              },
+              "static_actions": {
+                "surface_prod": {},
+                "surface_decay": {},
+                "secreted_prod": {},
+                "secreted_decay": {},
+                "secreted_release": {},
+                "field_endocytosis": {},
+                "receptor_prod": {},
+                "receptor_decay": {},
+                "differentiate": {},
+                "random_move_scale": 0.0
+              },
+              "policy": {
+                "kind": "generic",
+                "params": {
+                  "rate_cap": 1.0
+                }
+              }
+            },
+            "B": {
+              "name": "B",
+              "max_agents": 80,
+              "trainable": true,
+              "init_params_path": null,
+              "init_params_type": null,
+              "init_count": null,
+              "min_initial": 0,
+              "max_initial": 0,
+              "initial_placement": {
+                "mode": "uniform",
+                "min": null,
+                "max": null,
+                "point": null,
+                "center": null,
+                "radius_min": null,
+                "radius_max": null,
+                "spacing": "random",
+                "fraction": null,
+                "placements": null
+              },
+              "physics": {
+                "stationary": false,
+                "vmax": 0.0,
+                "drag": 0.05,
+                "cell_radius": 0.5,
+                "dt": null
+              },
+              "biochem": {
+                "surface": [
+                  "surfA",
+                  "surfB"
+                ],
+                "secreted": [
+                  "secA",
+                  "secB",
+                  "secC",
+                  "secD"
+                ],
+                "receptors": [],
+                "tf_dim": 5,
+                "tf_init_mode": "orthogonal_by_type",
+                "tf_init_field": null,
+                "tf_init_state_count": null,
+                "tf_init_state_std": null,
+                "tf_update_alpha": 0.0
+              },
+              "contact": {
+                "radius": 0.5,
+                "neighbor_limit": 80,
+                "reducers": [
+                  "sum"
+                ]
+              },
+              "observables": {
+                "features": [
+                  "contact:surfA:sum",
+                  "contactdir:surfA:x",
+                  "contactdir:surfA:y",
+                  "contact:surfB:sum",
+                  "contactdir:surfB:x",
+                  "contactdir:surfB:y",
+                  "field:secA:mean",
+                  "grad:secA:x",
+                  "grad:secA:y",
+                  "field:secB:mean",
+                  "grad:secB:x",
+                  "grad:secB:y",
+                  "field:secC:mean",
+                  "grad:secC:x",
+                  "grad:secC:y",
+                  "field:secD:mean",
+                  "grad:secD:x",
+                  "grad:secD:y"
+                ]
+              },
+              "actions": {
+                "velocity": false,
+                "locomotion_mode": "velocity",
+                "surface_prod_channels": [
+                  "surfA",
+                  "surfB"
+                ],
+                "surface_decay_channels": [
+                  "surfA",
+                  "surfB"
+                ],
+                "secreted_prod_channels": [
+                  "secA",
+                  "secB",
+                  "secC",
+                  "secD"
+                ],
+                "secreted_decay_channels": [
+                  "secA",
+                  "secB",
+                  "secC",
+                  "secD"
+                ],
+                "secreted_release_channels": [
+                  "secA",
+                  "secB",
+                  "secC",
+                  "secD"
+                ],
+                "field_endocytosis_channels": [],
+                "receptor_prod_channels": [],
+                "receptor_decay_channels": [],
+                "proliferation": {
+                  "enabled": false,
+                  "min_division_time": 12.0,
+                  "min_division_time_unit": "hour"
+                },
+                "death": {
+                  "enabled": true,
+                  "min_death_time": 0.0,
+                  "min_death_time_unit": "hour"
+                },
+                "differentiate": false,
+                "differentiate_targets": [],
+                "stem": false,
+                "clip_rates": 1.0
+              },
+              "susceptibility": {
+                "surface": {},
+                "field": {}
+              },
+              "perturbations": {
+                "death_prob": 0.0,
+                "proliferation_prob": 0.0,
+                "mutations": {
+                  "apply_at_initialization": false,
+                  "surface": null,
+                  "secreted": null,
+                  "receptors": null,
+                  "tf": null,
+                  "observations": null,
+                  "policy_mutation": null,
+                  "lifecycle": null,
+                  "action_scale": null
+                },
+                "sensing_noise": null,
+                "spontaneous_births": {
+                  "probability": 0.0,
+                  "count": 0
+                },
+                "transient_population_pulse": null
+              },
+              "static_actions": {
+                "surface_prod": {},
+                "surface_decay": {},
+                "secreted_prod": {},
+                "secreted_decay": {},
+                "secreted_release": {},
+                "field_endocytosis": {},
+                "receptor_prod": {},
+                "receptor_decay": {},
+                "differentiate": {},
+                "random_move_scale": 0.0
+              },
+              "policy": {
+                "kind": "generic",
+                "params": {
+                  "rate_cap": 1.0
+                }
+              }
+            }
+          },
+          "rewards": {
+            "terms": {
+              "regional_fate_zonation": {
+                "kind": "teloscope.developmental-zonation.regional_fate_zonation_v1",
+                "params": {
+                  "type_a": "A",
+                  "type_b": "B",
+                  "axis": 1,
+                  "coordinate_min": 0.0,
+                  "coordinate_max": 10.0,
+                  "target_totals": [
+                    30,
+                    30,
+                    30
+                  ],
+                  "target_a_fractions": [
+                    0.2,
+                    0.5,
+                    0.8
+                  ],
+                  "total_width": 10.0,
+                  "composition_width": 4.0
+                },
+                "weight": 1.0,
+                "weight_seasonal": null,
+                "weight_mean": null,
+                "weight_residual": null,
+                "weight_variance_excess": null,
+                "weight_mass_residual": null,
+                "weight_roughness": null,
+                "variance_excess_start_days": null,
+                "seasonal_penalty_fields": null,
+                "variance_excess_fields": null,
+                "roughness_fields": null,
+                "baseline": null,
+                "weight_schedule": null,
+                "burn_in_steps": null,
+                "scope": "global",
+                "field": null,
+                "field_aggregation": null,
+                "radius": null,
+                "same_radius": null,
+                "different_radius": null,
+                "heterotypic_weight": null,
+                "heterotypic_weight_schedule": null,
+                "compatible_pairs": null,
+                "allow_unpaired_types": false,
+                "source_types": null,
+                "numerator_types": null,
+                "denominator_types": null,
+                "include_self": true,
+                "kernel": null,
+                "predator_type": null,
+                "prey_type": null,
+                "target_type": null,
+                "periodic": null,
+                "boundary_condition": null,
+                "threshold": null,
+                "surface": null,
+                "types": [
+                  "A",
+                  "B"
+                ],
+                "target": null,
+                "objective": null,
+                "pair_targets": null,
+                "capacity": null,
+                "species": null,
+                "species_group": null,
+                "sensitivity": null,
+                "permissivity": null,
+                "window": null,
+                "embedding_dim": null,
+                "delay": null,
+                "prediction_horizon": null,
+                "theiler_window": null,
+                "top_k": null,
+                "normalization": null,
+                "lambda_clip": null,
+                "eps": null,
+                "beta": null,
+                "birth_cost": null,
+                "state_a": null,
+                "state_b": null,
+                "terms": null
+              },
+              "residual_stem_penalty": {
+                "kind": "teloscope.developmental-zonation.residual_stem_penalty_v1",
+                "params": {
+                  "stem_types": [
+                    "SC1",
+                    "SC2"
+                  ],
+                  "count_width": 4.0
+                },
+                "weight": 0.5,
+                "weight_seasonal": null,
+                "weight_mean": null,
+                "weight_residual": null,
+                "weight_variance_excess": null,
+                "weight_mass_residual": null,
+                "weight_roughness": null,
+                "variance_excess_start_days": null,
+                "seasonal_penalty_fields": null,
+                "variance_excess_fields": null,
+                "roughness_fields": null,
+                "baseline": null,
+                "weight_schedule": null,
+                "burn_in_steps": null,
+                "scope": "global",
+                "field": null,
+                "field_aggregation": null,
+                "radius": null,
+                "same_radius": null,
+                "different_radius": null,
+                "heterotypic_weight": null,
+                "heterotypic_weight_schedule": null,
+                "compatible_pairs": null,
+                "allow_unpaired_types": false,
+                "source_types": null,
+                "numerator_types": null,
+                "denominator_types": null,
+                "include_self": true,
+                "kernel": null,
+                "predator_type": null,
+                "prey_type": null,
+                "target_type": null,
+                "periodic": null,
+                "boundary_condition": null,
+                "threshold": null,
+                "surface": null,
+                "types": [
+                  "SC1",
+                  "SC2"
+                ],
+                "target": null,
+                "objective": null,
+                "pair_targets": null,
+                "capacity": null,
+                "species": null,
+                "species_group": null,
+                "sensitivity": null,
+                "permissivity": null,
+                "window": null,
+                "embedding_dim": null,
+                "delay": null,
+                "prediction_horizon": null,
+                "theiler_window": null,
+                "top_k": null,
+                "normalization": null,
+                "lambda_clip": null,
+                "eps": null,
+                "beta": null,
+                "birth_cost": null,
+                "state_a": null,
+                "state_b": null,
+                "terms": null
+              },
+              "overcrowding_penalty": {
+                "kind": "teloscope.developmental-zonation.contact_overcrowding_penalty_v1",
+                "params": {
+                  "target_types": [
+                    "SC1",
+                    "SC2",
+                    "A",
+                    "B"
+                  ],
+                  "max_neighbors": 6.0,
+                  "overflow_width": 2.0
+                },
+                "weight": 0.5,
+                "weight_seasonal": null,
+                "weight_mean": null,
+                "weight_residual": null,
+                "weight_variance_excess": null,
+                "weight_mass_residual": null,
+                "weight_roughness": null,
+                "variance_excess_start_days": null,
+                "seasonal_penalty_fields": null,
+                "variance_excess_fields": null,
+                "roughness_fields": null,
+                "baseline": null,
+                "weight_schedule": null,
+                "burn_in_steps": null,
+                "scope": "global",
+                "field": null,
+                "field_aggregation": null,
+                "radius": null,
+                "same_radius": null,
+                "different_radius": null,
+                "heterotypic_weight": null,
+                "heterotypic_weight_schedule": null,
+                "compatible_pairs": null,
+                "allow_unpaired_types": false,
+                "source_types": null,
+                "numerator_types": null,
+                "denominator_types": null,
+                "include_self": true,
+                "kernel": null,
+                "predator_type": null,
+                "prey_type": null,
+                "target_type": null,
+                "periodic": null,
+                "boundary_condition": null,
+                "threshold": null,
+                "surface": null,
+                "types": [
+                  "SC1",
+                  "SC2",
+                  "A",
+                  "B"
+                ],
+                "target": null,
+                "objective": null,
+                "pair_targets": null,
+                "capacity": null,
+                "species": null,
+                "species_group": null,
+                "sensitivity": null,
+                "permissivity": null,
+                "window": null,
+                "embedding_dim": null,
+                "delay": null,
+                "prediction_horizon": null,
+                "theiler_window": null,
+                "top_k": null,
+                "normalization": null,
+                "lambda_clip": null,
+                "eps": null,
+                "beta": null,
+                "birth_cost": null,
+                "state_a": null,
+                "state_b": null,
+                "terms": null
+              }
+            },
+            "burn_in_steps": 0,
+            "providers": [
+              "teloscope.developmental-zonation"
+            ]
+          },
+          "exogenous": {
+            "providers": [],
+            "functions": [],
+            "surface_density": {
+              "enabled": false,
+              "include_self": true,
+              "gaussian_sigma_scale": 0.5,
+              "normalize_kernel": true,
+              "normalize_by_occupancy": false
+            }
+          }
+        },
+        "experiment_choice": "teloscope/developmental_zonation",
+        "logging": {
+          "wandb": {
+            "mode": "online"
+          }
+        },
+        "policy": {
+          "kind": "generic",
+          "params": {
+            "policy_hidden": [
+              64,
+              64
+            ],
+            "rate_cap": 1.0,
+            "value_hidden": [
+              128,
+              128
+            ]
+          }
+        },
+        "run": {
+          "artifact_root": "<cluster-home>/workspaces/dev/developmental_zonation/developmental-zonation-lambda99-base-tf0-20260924-195246-fd9a70ec-ff8aea/artifacts",
+          "name": "developmental-zonation-lambda99-base-tf0-s1024-seed${run.seed}",
+          "seed": 2,
+          "steps": 1024
+        },
+        "training": {
+          "agent_global_critic_input_profile": "compact_state",
+          "algorithm": "mappo",
+          "entropy_coef": 0.002,
+          "entropy_coef_schedule": {
+            "enabled": true,
+            "end": 0.0,
+            "kind": "linear",
+            "start": 0.002,
+            "steps": 1024
+          },
+          "gamma": 0.99,
+          "global_credit_mode": "agent_life_gae",
+          "global_return_gamma": 0.99,
+          "horizon": 512,
+          "lam": 0.99,
+          "learning_rate": 0.0005,
+          "learning_rate_schedule": {
+            "enabled": true,
+            "end": 5e-06,
+            "kind": "linear",
+            "start": 0.0005,
+            "steps": 1024
+          },
+          "minibatch_size": 16384,
+          "policy_compute_dtype": "fp32",
+          "use_two_stream_rewards": true,
+          "wG": 1.0,
+          "wG_schedule": {
+            "enabled": false
+          }
+        }
+      },
+      "wandb_mode": "online",
+      "wandb_sync_tensorboard": false,
+      "log_flush_interval": 10
+    },
+    "num_updates": 1024
+  },
+  "logging": {
+    "tensorboard_log_dir": null,
+    "configured_log_dir": null,
+    "log_to_tensorboard": false,
+    "log_to_wandb": true,
+    "wandb_project": null,
+    "wandb_entity": null,
+    "wandb_run_name": "developmental-zonation-lambda99-base-tf0-s1024-seed2",
+    "wandb_notes": null,
+    "wandb_tags": null
+  },
+  "metrics": {
+    "metrics_time_env": "metrics/metrics_time_env.npz"
+  },
+  "trainer": {
+    "kind": "mappo",
+    "variant": "agent_life_gae",
+    "objective_version": "agent_life_gae_compact_state_v1",
+    "global_credit": {
+      "mode": "agent_life_gae",
+      "target": "life_safe_agent_td_lambda_return",
+      "return_gamma": 0.99,
+      "environment_global_critic_role": "lambda_return_generator_and_post_death_bootstrap",
+      "agent_global_critic_hidden_by_type": {
+        "S": [
+          128,
+          128
+        ],
+        "SC1": [
+          128,
+          128
+        ],
+        "SC2": [
+          128,
+          128
+        ],
+        "A": [
+          128,
+          128
+        ],
+        "B": [
+          128,
+          128
+        ]
+      },
+      "agent_global_critic_input_profile": "compact_state",
+      "objective_version": "agent_life_gae_compact_state_v1",
+      "agent_global_critic_features": {
+        "S": {
+          "version": 1,
+          "type_name": "S",
+          "boundary": "clamp",
+          "world_dim": 2,
+          "axis_order": [
+            0,
+            1
+          ],
+          "world_size": [
+            10.0,
+            10.0
+          ],
+          "type_order": [
+            "S",
+            "SC1",
+            "SC2",
+            "A",
+            "B"
+          ],
+          "type_max_populations": [
+            10,
+            24,
+            80,
+            80,
+            80
+          ],
+          "blocks": [
+            {
+              "name": "position",
+              "source": "PopulationState.pos",
+              "width": 2,
+              "transform": "2*clip(x,0,L)/L-1",
+              "scale": [
+                1.0,
+                1.0
+              ],
+              "units_source": "world.size; environment coordinate order",
+              "indices": []
+            },
+            {
+              "name": "surface_concentrations",
+              "source": "AgentBiochem.surf",
+              "width": 2,
+              "transform": "identity",
+              "scale": [
+                1.0,
+                1.0
+              ],
+              "units_source": "no declared natural bound; simulator concentration dtype",
+              "indices": []
+            },
+            {
+              "name": "secreted_concentrations",
+              "source": "AgentBiochem.sec",
+              "width": 4,
+              "transform": "identity",
+              "scale": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "units_source": "no declared natural bound; simulator concentration dtype",
+              "indices": []
+            },
+            {
+              "name": "typed_contacts",
+              "source": "StepCache.geometry_{idx,mask,dx,d}",
+              "width": 20,
+              "transform": "for each type: count/max_population, mean_distance/max_interaction_range, mean_unit_direction",
+              "scale": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "units_source": "shared physical contact geometry; env.types order",
+              "indices": []
+            }
+          ],
+          "inventory": [
+            {
+              "source": "ActionScaleMutationState.field_endocytosis_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "field_endocytosis action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.field_endocytosis_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "field_endocytosis action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.receptor_decay_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "receptor_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.receptor_decay_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "receptor_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.receptor_prod_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "receptor_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.receptor_prod_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "receptor_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_decay_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_decay_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_prod_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_prod_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_release_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_release action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_release_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_release action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.surface_decay_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surface_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.surface_decay_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surface_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.surface_prod_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surface_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.surface_prod_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surface_prod action-scale mutation disabled"
+            },
+            {
+              "source": "AgentBiochem.rec",
+              "decision": "reuse_existing_rollout_tensor",
+              "status": "reused",
+              "detail": "existing TypeBuffers.rec tensor appended at the global-head boundary"
+            },
+            {
+              "source": "AgentBiochem.rec_act",
+              "decision": "include",
+              "status": "disabled",
+              "detail": "zero-width biochemical group"
+            },
+            {
+              "source": "AgentBiochem.sec",
+              "decision": "include",
+              "status": "included",
+              "detail": "identity concentration scale"
+            },
+            {
+              "source": "AgentBiochem.surf",
+              "decision": "include",
+              "status": "included",
+              "detail": "identity concentration scale"
+            },
+            {
+              "source": "AgentBiochem.tf",
+              "decision": "reuse_existing_rollout_tensor",
+              "status": "reused",
+              "detail": "already present in the existing value input"
+            },
+            {
+              "source": "MutationState.lifecycle_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "lifecycle mutation group disabled"
+            },
+            {
+              "source": "MutationState.lifecycle_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "lifecycle mutation group disabled"
+            },
+            {
+              "source": "MutationState.obs_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "obs mutation group disabled"
+            },
+            {
+              "source": "MutationState.obs_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "obs mutation group disabled"
+            },
+            {
+              "source": "MutationState.rec_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "rec mutation group disabled"
+            },
+            {
+              "source": "MutationState.rec_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "rec mutation group disabled"
+            },
+            {
+              "source": "MutationState.sec_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "sec mutation group disabled"
+            },
+            {
+              "source": "MutationState.sec_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "sec mutation group disabled"
+            },
+            {
+              "source": "MutationState.surf_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surf mutation group disabled"
+            },
+            {
+              "source": "MutationState.surf_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surf mutation group disabled"
+            },
+            {
+              "source": "MutationState.tf_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "tf mutation group disabled"
+            },
+            {
+              "source": "MutationState.tf_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "tf mutation group disabled"
+            },
+            {
+              "source": "PolicyMutationState.active",
+              "decision": "reuse_in_active_gated_scale",
+              "status": "reused",
+              "detail": "active gate in existing scalar policy-mutation feature"
+            },
+            {
+              "source": "PolicyMutationState.scale",
+              "decision": "reuse_in_active_gated_scale",
+              "status": "reused",
+              "detail": "existing scalar policy-mutation feature"
+            },
+            {
+              "source": "PolicyMutationState.seed",
+              "decision": "omit_raw_identifier",
+              "status": "deliberately_omitted",
+              "detail": "raw mutation seed is an identifier, not semantic geometry"
+            },
+            {
+              "source": "PopulationState.alive",
+              "decision": "reuse_as_mask",
+              "status": "reused",
+              "detail": "alive mask"
+            },
+            {
+              "source": "PopulationState.alive_count",
+              "decision": "omit_aggregate_bookkeeping",
+              "status": "deliberately_omitted",
+              "detail": "bookkeeping"
+            },
+            {
+              "source": "PopulationState.alive_idx",
+              "decision": "omit_slot_bookkeeping",
+              "status": "deliberately_omitted",
+              "detail": "bookkeeping"
+            },
+            {
+              "source": "PopulationState.cell_radius",
+              "decision": "statically_elide_while_type_invariant",
+              "status": "statically_elided",
+              "detail": "current environment initializes and inherits one invariant radius per type"
+            },
+            {
+              "source": "PopulationState.clone_id",
+              "decision": "omit_identifier",
+              "status": "deliberately_omitted",
+              "detail": "raw identifier"
+            },
+            {
+              "source": "PopulationState.death_elapsed",
+              "decision": "include_as_threshold_progress_when_enabled",
+              "status": "disabled",
+              "detail": "constant readiness or death mechanism disabled"
+            },
+            {
+              "source": "PopulationState.division_elapsed",
+              "decision": "include_as_threshold_progress_when_enabled",
+              "status": "disabled",
+              "detail": "constant readiness or division mechanism disabled"
+            },
+            {
+              "source": "PopulationState.life_id",
+              "decision": "omit_identifier",
+              "status": "deliberately_omitted",
+              "detail": "raw identifier"
+            },
+            {
+              "source": "PopulationState.parent_id",
+              "decision": "omit_identifier",
+              "status": "deliberately_omitted",
+              "detail": "raw identifier"
+            },
+            {
+              "source": "PopulationState.pos",
+              "decision": "include_when_spatial",
+              "status": "included",
+              "detail": "boundary-aware clamp encoding"
+            },
+            {
+              "source": "PopulationState.vel",
+              "decision": "include_when_dynamic",
+              "status": "statically_elided",
+              "detail": "velocity is structurally zero for this type"
+            }
+          ],
+          "width": 28,
+          "max_interaction_range": 1.0,
+          "geometry_mode": "binned",
+          "contact_semantics": "distance <= focal_radius + neighbor_radius + adhesion_pad; self excluded; dead agents excluded; shared overflow semantics",
+          "fingerprint": "sha256:6dadce2c3de72ca8c12aefe76aba95f35d3349e2e2ec2e69ebdf97dce3d9e622",
+          "resource_estimate": {
+            "type_name": "S",
+            "feature_width": 28,
+            "receptor_reuse_width": 0,
+            "time_to_go_width": 1,
+            "added_global_head_input_width": 29,
+            "storage_dtype": "float32",
+            "storage_itemsize": 4,
+            "rollout_extras_bytes": 36700160,
+            "receptor_rollout_increment_bytes": 0,
+            "time_to_go_rollout_increment_bytes": 0,
+            "geometry_cache_delta_bytes": 0,
+            "estimated_added_first_layer_macs": 1216348160,
+            "spec_fingerprint": "sha256:6dadce2c3de72ca8c12aefe76aba95f35d3349e2e2ec2e69ebdf97dce3d9e622"
+          },
+          "existing_global_input_width": 575,
+          "effective_global_input_width": 604
+        },
+        "SC1": {
+          "version": 1,
+          "type_name": "SC1",
+          "boundary": "clamp",
+          "world_dim": 2,
+          "axis_order": [
+            0,
+            1
+          ],
+          "world_size": [
+            10.0,
+            10.0
+          ],
+          "type_order": [
+            "S",
+            "SC1",
+            "SC2",
+            "A",
+            "B"
+          ],
+          "type_max_populations": [
+            10,
+            24,
+            80,
+            80,
+            80
+          ],
+          "blocks": [
+            {
+              "name": "position",
+              "source": "PopulationState.pos",
+              "width": 2,
+              "transform": "2*clip(x,0,L)/L-1",
+              "scale": [
+                1.0,
+                1.0
+              ],
+              "units_source": "world.size; environment coordinate order",
+              "indices": []
+            },
+            {
+              "name": "division_progress",
+              "source": "PopulationState.division_elapsed",
+              "width": 1,
+              "transform": "clip(elapsed/threshold,0,1)",
+              "scale": [
+                12.0
+              ],
+              "units_source": "resolved lifecycle threshold",
+              "indices": []
+            },
+            {
+              "name": "surface_concentrations",
+              "source": "AgentBiochem.surf",
+              "width": 2,
+              "transform": "identity",
+              "scale": [
+                1.0,
+                1.0
+              ],
+              "units_source": "no declared natural bound; simulator concentration dtype",
+              "indices": []
+            },
+            {
+              "name": "secreted_concentrations",
+              "source": "AgentBiochem.sec",
+              "width": 4,
+              "transform": "identity",
+              "scale": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "units_source": "no declared natural bound; simulator concentration dtype",
+              "indices": []
+            },
+            {
+              "name": "typed_contacts",
+              "source": "StepCache.geometry_{idx,mask,dx,d}",
+              "width": 20,
+              "transform": "for each type: count/max_population, mean_distance/max_interaction_range, mean_unit_direction",
+              "scale": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "units_source": "shared physical contact geometry; env.types order",
+              "indices": []
+            }
+          ],
+          "inventory": [
+            {
+              "source": "ActionScaleMutationState.field_endocytosis_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "field_endocytosis action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.field_endocytosis_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "field_endocytosis action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.receptor_decay_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "receptor_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.receptor_decay_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "receptor_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.receptor_prod_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "receptor_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.receptor_prod_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "receptor_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_decay_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_decay_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_prod_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_prod_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_release_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_release action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_release_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_release action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.surface_decay_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surface_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.surface_decay_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surface_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.surface_prod_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surface_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.surface_prod_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surface_prod action-scale mutation disabled"
+            },
+            {
+              "source": "AgentBiochem.rec",
+              "decision": "reuse_existing_rollout_tensor",
+              "status": "reused",
+              "detail": "existing TypeBuffers.rec tensor appended at the global-head boundary"
+            },
+            {
+              "source": "AgentBiochem.rec_act",
+              "decision": "include",
+              "status": "disabled",
+              "detail": "zero-width biochemical group"
+            },
+            {
+              "source": "AgentBiochem.sec",
+              "decision": "include",
+              "status": "included",
+              "detail": "identity concentration scale"
+            },
+            {
+              "source": "AgentBiochem.surf",
+              "decision": "include",
+              "status": "included",
+              "detail": "identity concentration scale"
+            },
+            {
+              "source": "AgentBiochem.tf",
+              "decision": "reuse_existing_rollout_tensor",
+              "status": "reused",
+              "detail": "already present in the existing value input"
+            },
+            {
+              "source": "MutationState.lifecycle_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "lifecycle mutation group disabled"
+            },
+            {
+              "source": "MutationState.lifecycle_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "lifecycle mutation group disabled"
+            },
+            {
+              "source": "MutationState.obs_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "obs mutation group disabled"
+            },
+            {
+              "source": "MutationState.obs_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "obs mutation group disabled"
+            },
+            {
+              "source": "MutationState.rec_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "rec mutation group disabled"
+            },
+            {
+              "source": "MutationState.rec_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "rec mutation group disabled"
+            },
+            {
+              "source": "MutationState.sec_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "sec mutation group disabled"
+            },
+            {
+              "source": "MutationState.sec_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "sec mutation group disabled"
+            },
+            {
+              "source": "MutationState.surf_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surf mutation group disabled"
+            },
+            {
+              "source": "MutationState.surf_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surf mutation group disabled"
+            },
+            {
+              "source": "MutationState.tf_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "tf mutation group disabled"
+            },
+            {
+              "source": "MutationState.tf_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "tf mutation group disabled"
+            },
+            {
+              "source": "PolicyMutationState.active",
+              "decision": "reuse_in_active_gated_scale",
+              "status": "reused",
+              "detail": "active gate in existing scalar policy-mutation feature"
+            },
+            {
+              "source": "PolicyMutationState.scale",
+              "decision": "reuse_in_active_gated_scale",
+              "status": "reused",
+              "detail": "existing scalar policy-mutation feature"
+            },
+            {
+              "source": "PolicyMutationState.seed",
+              "decision": "omit_raw_identifier",
+              "status": "deliberately_omitted",
+              "detail": "raw mutation seed is an identifier, not semantic geometry"
+            },
+            {
+              "source": "PopulationState.alive",
+              "decision": "reuse_as_mask",
+              "status": "reused",
+              "detail": "alive mask"
+            },
+            {
+              "source": "PopulationState.alive_count",
+              "decision": "omit_aggregate_bookkeeping",
+              "status": "deliberately_omitted",
+              "detail": "bookkeeping"
+            },
+            {
+              "source": "PopulationState.alive_idx",
+              "decision": "omit_slot_bookkeeping",
+              "status": "deliberately_omitted",
+              "detail": "bookkeeping"
+            },
+            {
+              "source": "PopulationState.cell_radius",
+              "decision": "statically_elide_while_type_invariant",
+              "status": "statically_elided",
+              "detail": "current environment initializes and inherits one invariant radius per type"
+            },
+            {
+              "source": "PopulationState.clone_id",
+              "decision": "omit_identifier",
+              "status": "deliberately_omitted",
+              "detail": "raw identifier"
+            },
+            {
+              "source": "PopulationState.death_elapsed",
+              "decision": "include_as_threshold_progress_when_enabled",
+              "status": "disabled",
+              "detail": "constant readiness or death mechanism disabled"
+            },
+            {
+              "source": "PopulationState.division_elapsed",
+              "decision": "include_as_threshold_progress_when_enabled",
+              "status": "included",
+              "detail": "clipped readiness progress"
+            },
+            {
+              "source": "PopulationState.life_id",
+              "decision": "omit_identifier",
+              "status": "deliberately_omitted",
+              "detail": "raw identifier"
+            },
+            {
+              "source": "PopulationState.parent_id",
+              "decision": "omit_identifier",
+              "status": "deliberately_omitted",
+              "detail": "raw identifier"
+            },
+            {
+              "source": "PopulationState.pos",
+              "decision": "include_when_spatial",
+              "status": "included",
+              "detail": "boundary-aware clamp encoding"
+            },
+            {
+              "source": "PopulationState.vel",
+              "decision": "include_when_dynamic",
+              "status": "statically_elided",
+              "detail": "velocity is structurally zero for this type"
+            }
+          ],
+          "width": 29,
+          "max_interaction_range": 1.0,
+          "geometry_mode": "binned",
+          "contact_semantics": "distance <= focal_radius + neighbor_radius + adhesion_pad; self excluded; dead agents excluded; shared overflow semantics",
+          "fingerprint": "sha256:096cd12ad38ffabb9c4a50d22e12c4c6099a49d1c3a73c18d827ddd8cbea995b",
+          "resource_estimate": {
+            "type_name": "SC1",
+            "feature_width": 29,
+            "receptor_reuse_width": 0,
+            "time_to_go_width": 1,
+            "added_global_head_input_width": 30,
+            "storage_dtype": "float32",
+            "storage_itemsize": 4,
+            "rollout_extras_bytes": 91226112,
+            "receptor_rollout_increment_bytes": 0,
+            "time_to_go_rollout_increment_bytes": 0,
+            "geometry_cache_delta_bytes": 0,
+            "estimated_added_first_layer_macs": 3019898880,
+            "spec_fingerprint": "sha256:096cd12ad38ffabb9c4a50d22e12c4c6099a49d1c3a73c18d827ddd8cbea995b"
+          },
+          "existing_global_input_width": 575,
+          "effective_global_input_width": 605
+        },
+        "SC2": {
+          "version": 1,
+          "type_name": "SC2",
+          "boundary": "clamp",
+          "world_dim": 2,
+          "axis_order": [
+            0,
+            1
+          ],
+          "world_size": [
+            10.0,
+            10.0
+          ],
+          "type_order": [
+            "S",
+            "SC1",
+            "SC2",
+            "A",
+            "B"
+          ],
+          "type_max_populations": [
+            10,
+            24,
+            80,
+            80,
+            80
+          ],
+          "blocks": [
+            {
+              "name": "position",
+              "source": "PopulationState.pos",
+              "width": 2,
+              "transform": "2*clip(x,0,L)/L-1",
+              "scale": [
+                1.0,
+                1.0
+              ],
+              "units_source": "world.size; environment coordinate order",
+              "indices": []
+            },
+            {
+              "name": "velocity",
+              "source": "PopulationState.vel",
+              "width": 2,
+              "transform": "divide_by_static_scale",
+              "scale": [
+                0.25,
+                0.25
+              ],
+              "units_source": "resolved per-type velocity cap",
+              "indices": []
+            },
+            {
+              "name": "division_progress",
+              "source": "PopulationState.division_elapsed",
+              "width": 1,
+              "transform": "clip(elapsed/threshold,0,1)",
+              "scale": [
+                12.0
+              ],
+              "units_source": "resolved lifecycle threshold",
+              "indices": []
+            },
+            {
+              "name": "surface_concentrations",
+              "source": "AgentBiochem.surf",
+              "width": 2,
+              "transform": "identity",
+              "scale": [
+                1.0,
+                1.0
+              ],
+              "units_source": "no declared natural bound; simulator concentration dtype",
+              "indices": []
+            },
+            {
+              "name": "secreted_concentrations",
+              "source": "AgentBiochem.sec",
+              "width": 4,
+              "transform": "identity",
+              "scale": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "units_source": "no declared natural bound; simulator concentration dtype",
+              "indices": []
+            },
+            {
+              "name": "typed_contacts",
+              "source": "StepCache.geometry_{idx,mask,dx,d}",
+              "width": 20,
+              "transform": "for each type: count/max_population, mean_distance/max_interaction_range, mean_unit_direction",
+              "scale": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "units_source": "shared physical contact geometry; env.types order",
+              "indices": []
+            }
+          ],
+          "inventory": [
+            {
+              "source": "ActionScaleMutationState.field_endocytosis_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "field_endocytosis action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.field_endocytosis_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "field_endocytosis action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.receptor_decay_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "receptor_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.receptor_decay_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "receptor_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.receptor_prod_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "receptor_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.receptor_prod_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "receptor_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_decay_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_decay_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_prod_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_prod_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_release_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_release action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_release_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_release action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.surface_decay_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surface_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.surface_decay_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surface_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.surface_prod_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surface_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.surface_prod_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surface_prod action-scale mutation disabled"
+            },
+            {
+              "source": "AgentBiochem.rec",
+              "decision": "reuse_existing_rollout_tensor",
+              "status": "reused",
+              "detail": "existing TypeBuffers.rec tensor appended at the global-head boundary"
+            },
+            {
+              "source": "AgentBiochem.rec_act",
+              "decision": "include",
+              "status": "disabled",
+              "detail": "zero-width biochemical group"
+            },
+            {
+              "source": "AgentBiochem.sec",
+              "decision": "include",
+              "status": "included",
+              "detail": "identity concentration scale"
+            },
+            {
+              "source": "AgentBiochem.surf",
+              "decision": "include",
+              "status": "included",
+              "detail": "identity concentration scale"
+            },
+            {
+              "source": "AgentBiochem.tf",
+              "decision": "reuse_existing_rollout_tensor",
+              "status": "reused",
+              "detail": "already present in the existing value input"
+            },
+            {
+              "source": "MutationState.lifecycle_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "lifecycle mutation group disabled"
+            },
+            {
+              "source": "MutationState.lifecycle_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "lifecycle mutation group disabled"
+            },
+            {
+              "source": "MutationState.obs_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "obs mutation group disabled"
+            },
+            {
+              "source": "MutationState.obs_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "obs mutation group disabled"
+            },
+            {
+              "source": "MutationState.rec_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "rec mutation group disabled"
+            },
+            {
+              "source": "MutationState.rec_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "rec mutation group disabled"
+            },
+            {
+              "source": "MutationState.sec_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "sec mutation group disabled"
+            },
+            {
+              "source": "MutationState.sec_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "sec mutation group disabled"
+            },
+            {
+              "source": "MutationState.surf_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surf mutation group disabled"
+            },
+            {
+              "source": "MutationState.surf_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surf mutation group disabled"
+            },
+            {
+              "source": "MutationState.tf_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "tf mutation group disabled"
+            },
+            {
+              "source": "MutationState.tf_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "tf mutation group disabled"
+            },
+            {
+              "source": "PolicyMutationState.active",
+              "decision": "reuse_in_active_gated_scale",
+              "status": "reused",
+              "detail": "active gate in existing scalar policy-mutation feature"
+            },
+            {
+              "source": "PolicyMutationState.scale",
+              "decision": "reuse_in_active_gated_scale",
+              "status": "reused",
+              "detail": "existing scalar policy-mutation feature"
+            },
+            {
+              "source": "PolicyMutationState.seed",
+              "decision": "omit_raw_identifier",
+              "status": "deliberately_omitted",
+              "detail": "raw mutation seed is an identifier, not semantic geometry"
+            },
+            {
+              "source": "PopulationState.alive",
+              "decision": "reuse_as_mask",
+              "status": "reused",
+              "detail": "alive mask"
+            },
+            {
+              "source": "PopulationState.alive_count",
+              "decision": "omit_aggregate_bookkeeping",
+              "status": "deliberately_omitted",
+              "detail": "bookkeeping"
+            },
+            {
+              "source": "PopulationState.alive_idx",
+              "decision": "omit_slot_bookkeeping",
+              "status": "deliberately_omitted",
+              "detail": "bookkeeping"
+            },
+            {
+              "source": "PopulationState.cell_radius",
+              "decision": "statically_elide_while_type_invariant",
+              "status": "statically_elided",
+              "detail": "current environment initializes and inherits one invariant radius per type"
+            },
+            {
+              "source": "PopulationState.clone_id",
+              "decision": "omit_identifier",
+              "status": "deliberately_omitted",
+              "detail": "raw identifier"
+            },
+            {
+              "source": "PopulationState.death_elapsed",
+              "decision": "include_as_threshold_progress_when_enabled",
+              "status": "statically_elided",
+              "detail": "constant readiness or death mechanism disabled"
+            },
+            {
+              "source": "PopulationState.division_elapsed",
+              "decision": "include_as_threshold_progress_when_enabled",
+              "status": "included",
+              "detail": "clipped readiness progress"
+            },
+            {
+              "source": "PopulationState.life_id",
+              "decision": "omit_identifier",
+              "status": "deliberately_omitted",
+              "detail": "raw identifier"
+            },
+            {
+              "source": "PopulationState.parent_id",
+              "decision": "omit_identifier",
+              "status": "deliberately_omitted",
+              "detail": "raw identifier"
+            },
+            {
+              "source": "PopulationState.pos",
+              "decision": "include_when_spatial",
+              "status": "included",
+              "detail": "boundary-aware clamp encoding"
+            },
+            {
+              "source": "PopulationState.vel",
+              "decision": "include_when_dynamic",
+              "status": "included",
+              "detail": "scaled by resolved velocity cap"
+            }
+          ],
+          "width": 31,
+          "max_interaction_range": 1.0,
+          "geometry_mode": "binned",
+          "contact_semantics": "distance <= focal_radius + neighbor_radius + adhesion_pad; self excluded; dead agents excluded; shared overflow semantics",
+          "fingerprint": "sha256:c7ffbbdd9b0c154f274850058c822b2a663bbabe631b98e790849adcee8c61a8",
+          "resource_estimate": {
+            "type_name": "SC2",
+            "feature_width": 31,
+            "receptor_reuse_width": 0,
+            "time_to_go_width": 1,
+            "added_global_head_input_width": 32,
+            "storage_dtype": "float32",
+            "storage_itemsize": 4,
+            "rollout_extras_bytes": 325058560,
+            "receptor_rollout_increment_bytes": 0,
+            "time_to_go_rollout_increment_bytes": 0,
+            "geometry_cache_delta_bytes": 0,
+            "estimated_added_first_layer_macs": 10737418240,
+            "spec_fingerprint": "sha256:c7ffbbdd9b0c154f274850058c822b2a663bbabe631b98e790849adcee8c61a8"
+          },
+          "existing_global_input_width": 575,
+          "effective_global_input_width": 607
+        },
+        "A": {
+          "version": 1,
+          "type_name": "A",
+          "boundary": "clamp",
+          "world_dim": 2,
+          "axis_order": [
+            0,
+            1
+          ],
+          "world_size": [
+            10.0,
+            10.0
+          ],
+          "type_order": [
+            "S",
+            "SC1",
+            "SC2",
+            "A",
+            "B"
+          ],
+          "type_max_populations": [
+            10,
+            24,
+            80,
+            80,
+            80
+          ],
+          "blocks": [
+            {
+              "name": "position",
+              "source": "PopulationState.pos",
+              "width": 2,
+              "transform": "2*clip(x,0,L)/L-1",
+              "scale": [
+                1.0,
+                1.0
+              ],
+              "units_source": "world.size; environment coordinate order",
+              "indices": []
+            },
+            {
+              "name": "surface_concentrations",
+              "source": "AgentBiochem.surf",
+              "width": 2,
+              "transform": "identity",
+              "scale": [
+                1.0,
+                1.0
+              ],
+              "units_source": "no declared natural bound; simulator concentration dtype",
+              "indices": []
+            },
+            {
+              "name": "secreted_concentrations",
+              "source": "AgentBiochem.sec",
+              "width": 4,
+              "transform": "identity",
+              "scale": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "units_source": "no declared natural bound; simulator concentration dtype",
+              "indices": []
+            },
+            {
+              "name": "typed_contacts",
+              "source": "StepCache.geometry_{idx,mask,dx,d}",
+              "width": 20,
+              "transform": "for each type: count/max_population, mean_distance/max_interaction_range, mean_unit_direction",
+              "scale": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "units_source": "shared physical contact geometry; env.types order",
+              "indices": []
+            }
+          ],
+          "inventory": [
+            {
+              "source": "ActionScaleMutationState.field_endocytosis_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "field_endocytosis action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.field_endocytosis_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "field_endocytosis action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.receptor_decay_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "receptor_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.receptor_decay_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "receptor_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.receptor_prod_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "receptor_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.receptor_prod_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "receptor_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_decay_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_decay_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_prod_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_prod_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_release_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_release action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_release_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_release action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.surface_decay_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surface_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.surface_decay_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surface_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.surface_prod_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surface_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.surface_prod_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surface_prod action-scale mutation disabled"
+            },
+            {
+              "source": "AgentBiochem.rec",
+              "decision": "reuse_existing_rollout_tensor",
+              "status": "reused",
+              "detail": "existing TypeBuffers.rec tensor appended at the global-head boundary"
+            },
+            {
+              "source": "AgentBiochem.rec_act",
+              "decision": "include",
+              "status": "disabled",
+              "detail": "zero-width biochemical group"
+            },
+            {
+              "source": "AgentBiochem.sec",
+              "decision": "include",
+              "status": "included",
+              "detail": "identity concentration scale"
+            },
+            {
+              "source": "AgentBiochem.surf",
+              "decision": "include",
+              "status": "included",
+              "detail": "identity concentration scale"
+            },
+            {
+              "source": "AgentBiochem.tf",
+              "decision": "reuse_existing_rollout_tensor",
+              "status": "reused",
+              "detail": "already present in the existing value input"
+            },
+            {
+              "source": "MutationState.lifecycle_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "lifecycle mutation group disabled"
+            },
+            {
+              "source": "MutationState.lifecycle_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "lifecycle mutation group disabled"
+            },
+            {
+              "source": "MutationState.obs_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "obs mutation group disabled"
+            },
+            {
+              "source": "MutationState.obs_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "obs mutation group disabled"
+            },
+            {
+              "source": "MutationState.rec_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "rec mutation group disabled"
+            },
+            {
+              "source": "MutationState.rec_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "rec mutation group disabled"
+            },
+            {
+              "source": "MutationState.sec_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "sec mutation group disabled"
+            },
+            {
+              "source": "MutationState.sec_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "sec mutation group disabled"
+            },
+            {
+              "source": "MutationState.surf_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surf mutation group disabled"
+            },
+            {
+              "source": "MutationState.surf_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surf mutation group disabled"
+            },
+            {
+              "source": "MutationState.tf_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "tf mutation group disabled"
+            },
+            {
+              "source": "MutationState.tf_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "tf mutation group disabled"
+            },
+            {
+              "source": "PolicyMutationState.active",
+              "decision": "reuse_in_active_gated_scale",
+              "status": "reused",
+              "detail": "active gate in existing scalar policy-mutation feature"
+            },
+            {
+              "source": "PolicyMutationState.scale",
+              "decision": "reuse_in_active_gated_scale",
+              "status": "reused",
+              "detail": "existing scalar policy-mutation feature"
+            },
+            {
+              "source": "PolicyMutationState.seed",
+              "decision": "omit_raw_identifier",
+              "status": "deliberately_omitted",
+              "detail": "raw mutation seed is an identifier, not semantic geometry"
+            },
+            {
+              "source": "PopulationState.alive",
+              "decision": "reuse_as_mask",
+              "status": "reused",
+              "detail": "alive mask"
+            },
+            {
+              "source": "PopulationState.alive_count",
+              "decision": "omit_aggregate_bookkeeping",
+              "status": "deliberately_omitted",
+              "detail": "bookkeeping"
+            },
+            {
+              "source": "PopulationState.alive_idx",
+              "decision": "omit_slot_bookkeeping",
+              "status": "deliberately_omitted",
+              "detail": "bookkeeping"
+            },
+            {
+              "source": "PopulationState.cell_radius",
+              "decision": "statically_elide_while_type_invariant",
+              "status": "statically_elided",
+              "detail": "current environment initializes and inherits one invariant radius per type"
+            },
+            {
+              "source": "PopulationState.clone_id",
+              "decision": "omit_identifier",
+              "status": "deliberately_omitted",
+              "detail": "raw identifier"
+            },
+            {
+              "source": "PopulationState.death_elapsed",
+              "decision": "include_as_threshold_progress_when_enabled",
+              "status": "statically_elided",
+              "detail": "constant readiness or death mechanism disabled"
+            },
+            {
+              "source": "PopulationState.division_elapsed",
+              "decision": "include_as_threshold_progress_when_enabled",
+              "status": "disabled",
+              "detail": "constant readiness or division mechanism disabled"
+            },
+            {
+              "source": "PopulationState.life_id",
+              "decision": "omit_identifier",
+              "status": "deliberately_omitted",
+              "detail": "raw identifier"
+            },
+            {
+              "source": "PopulationState.parent_id",
+              "decision": "omit_identifier",
+              "status": "deliberately_omitted",
+              "detail": "raw identifier"
+            },
+            {
+              "source": "PopulationState.pos",
+              "decision": "include_when_spatial",
+              "status": "included",
+              "detail": "boundary-aware clamp encoding"
+            },
+            {
+              "source": "PopulationState.vel",
+              "decision": "include_when_dynamic",
+              "status": "statically_elided",
+              "detail": "velocity is structurally zero for this type"
+            }
+          ],
+          "width": 28,
+          "max_interaction_range": 1.0,
+          "geometry_mode": "binned",
+          "contact_semantics": "distance <= focal_radius + neighbor_radius + adhesion_pad; self excluded; dead agents excluded; shared overflow semantics",
+          "fingerprint": "sha256:e13cdb5b8e45ef6a1d5cb40f0d15493c32004b98890c6b74adf41fcfa62ec72c",
+          "resource_estimate": {
+            "type_name": "A",
+            "feature_width": 28,
+            "receptor_reuse_width": 0,
+            "time_to_go_width": 1,
+            "added_global_head_input_width": 29,
+            "storage_dtype": "float32",
+            "storage_itemsize": 4,
+            "rollout_extras_bytes": 293601280,
+            "receptor_rollout_increment_bytes": 0,
+            "time_to_go_rollout_increment_bytes": 0,
+            "geometry_cache_delta_bytes": 0,
+            "estimated_added_first_layer_macs": 9730785280,
+            "spec_fingerprint": "sha256:e13cdb5b8e45ef6a1d5cb40f0d15493c32004b98890c6b74adf41fcfa62ec72c"
+          },
+          "existing_global_input_width": 575,
+          "effective_global_input_width": 604
+        },
+        "B": {
+          "version": 1,
+          "type_name": "B",
+          "boundary": "clamp",
+          "world_dim": 2,
+          "axis_order": [
+            0,
+            1
+          ],
+          "world_size": [
+            10.0,
+            10.0
+          ],
+          "type_order": [
+            "S",
+            "SC1",
+            "SC2",
+            "A",
+            "B"
+          ],
+          "type_max_populations": [
+            10,
+            24,
+            80,
+            80,
+            80
+          ],
+          "blocks": [
+            {
+              "name": "position",
+              "source": "PopulationState.pos",
+              "width": 2,
+              "transform": "2*clip(x,0,L)/L-1",
+              "scale": [
+                1.0,
+                1.0
+              ],
+              "units_source": "world.size; environment coordinate order",
+              "indices": []
+            },
+            {
+              "name": "surface_concentrations",
+              "source": "AgentBiochem.surf",
+              "width": 2,
+              "transform": "identity",
+              "scale": [
+                1.0,
+                1.0
+              ],
+              "units_source": "no declared natural bound; simulator concentration dtype",
+              "indices": []
+            },
+            {
+              "name": "secreted_concentrations",
+              "source": "AgentBiochem.sec",
+              "width": 4,
+              "transform": "identity",
+              "scale": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "units_source": "no declared natural bound; simulator concentration dtype",
+              "indices": []
+            },
+            {
+              "name": "typed_contacts",
+              "source": "StepCache.geometry_{idx,mask,dx,d}",
+              "width": 20,
+              "transform": "for each type: count/max_population, mean_distance/max_interaction_range, mean_unit_direction",
+              "scale": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "units_source": "shared physical contact geometry; env.types order",
+              "indices": []
+            }
+          ],
+          "inventory": [
+            {
+              "source": "ActionScaleMutationState.field_endocytosis_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "field_endocytosis action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.field_endocytosis_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "field_endocytosis action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.receptor_decay_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "receptor_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.receptor_decay_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "receptor_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.receptor_prod_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "receptor_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.receptor_prod_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "receptor_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_decay_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_decay_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_prod_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_prod_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_release_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_release action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.secreted_release_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "secreted_release action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.surface_decay_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surface_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.surface_decay_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surface_decay action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.surface_prod_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surface_prod action-scale mutation disabled"
+            },
+            {
+              "source": "ActionScaleMutationState.surface_prod_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surface_prod action-scale mutation disabled"
+            },
+            {
+              "source": "AgentBiochem.rec",
+              "decision": "reuse_existing_rollout_tensor",
+              "status": "reused",
+              "detail": "existing TypeBuffers.rec tensor appended at the global-head boundary"
+            },
+            {
+              "source": "AgentBiochem.rec_act",
+              "decision": "include",
+              "status": "disabled",
+              "detail": "zero-width biochemical group"
+            },
+            {
+              "source": "AgentBiochem.sec",
+              "decision": "include",
+              "status": "included",
+              "detail": "identity concentration scale"
+            },
+            {
+              "source": "AgentBiochem.surf",
+              "decision": "include",
+              "status": "included",
+              "detail": "identity concentration scale"
+            },
+            {
+              "source": "AgentBiochem.tf",
+              "decision": "reuse_existing_rollout_tensor",
+              "status": "reused",
+              "detail": "already present in the existing value input"
+            },
+            {
+              "source": "MutationState.lifecycle_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "lifecycle mutation group disabled"
+            },
+            {
+              "source": "MutationState.lifecycle_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "lifecycle mutation group disabled"
+            },
+            {
+              "source": "MutationState.obs_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "obs mutation group disabled"
+            },
+            {
+              "source": "MutationState.obs_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "obs mutation group disabled"
+            },
+            {
+              "source": "MutationState.rec_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "rec mutation group disabled"
+            },
+            {
+              "source": "MutationState.rec_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "rec mutation group disabled"
+            },
+            {
+              "source": "MutationState.sec_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "sec mutation group disabled"
+            },
+            {
+              "source": "MutationState.sec_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "sec mutation group disabled"
+            },
+            {
+              "source": "MutationState.surf_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surf mutation group disabled"
+            },
+            {
+              "source": "MutationState.surf_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "surf mutation group disabled"
+            },
+            {
+              "source": "MutationState.tf_mask",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "tf mutation group disabled"
+            },
+            {
+              "source": "MutationState.tf_val",
+              "decision": "include_when_group_enabled",
+              "status": "disabled",
+              "detail": "tf mutation group disabled"
+            },
+            {
+              "source": "PolicyMutationState.active",
+              "decision": "reuse_in_active_gated_scale",
+              "status": "reused",
+              "detail": "active gate in existing scalar policy-mutation feature"
+            },
+            {
+              "source": "PolicyMutationState.scale",
+              "decision": "reuse_in_active_gated_scale",
+              "status": "reused",
+              "detail": "existing scalar policy-mutation feature"
+            },
+            {
+              "source": "PolicyMutationState.seed",
+              "decision": "omit_raw_identifier",
+              "status": "deliberately_omitted",
+              "detail": "raw mutation seed is an identifier, not semantic geometry"
+            },
+            {
+              "source": "PopulationState.alive",
+              "decision": "reuse_as_mask",
+              "status": "reused",
+              "detail": "alive mask"
+            },
+            {
+              "source": "PopulationState.alive_count",
+              "decision": "omit_aggregate_bookkeeping",
+              "status": "deliberately_omitted",
+              "detail": "bookkeeping"
+            },
+            {
+              "source": "PopulationState.alive_idx",
+              "decision": "omit_slot_bookkeeping",
+              "status": "deliberately_omitted",
+              "detail": "bookkeeping"
+            },
+            {
+              "source": "PopulationState.cell_radius",
+              "decision": "statically_elide_while_type_invariant",
+              "status": "statically_elided",
+              "detail": "current environment initializes and inherits one invariant radius per type"
+            },
+            {
+              "source": "PopulationState.clone_id",
+              "decision": "omit_identifier",
+              "status": "deliberately_omitted",
+              "detail": "raw identifier"
+            },
+            {
+              "source": "PopulationState.death_elapsed",
+              "decision": "include_as_threshold_progress_when_enabled",
+              "status": "statically_elided",
+              "detail": "constant readiness or death mechanism disabled"
+            },
+            {
+              "source": "PopulationState.division_elapsed",
+              "decision": "include_as_threshold_progress_when_enabled",
+              "status": "disabled",
+              "detail": "constant readiness or division mechanism disabled"
+            },
+            {
+              "source": "PopulationState.life_id",
+              "decision": "omit_identifier",
+              "status": "deliberately_omitted",
+              "detail": "raw identifier"
+            },
+            {
+              "source": "PopulationState.parent_id",
+              "decision": "omit_identifier",
+              "status": "deliberately_omitted",
+              "detail": "raw identifier"
+            },
+            {
+              "source": "PopulationState.pos",
+              "decision": "include_when_spatial",
+              "status": "included",
+              "detail": "boundary-aware clamp encoding"
+            },
+            {
+              "source": "PopulationState.vel",
+              "decision": "include_when_dynamic",
+              "status": "statically_elided",
+              "detail": "velocity is structurally zero for this type"
+            }
+          ],
+          "width": 28,
+          "max_interaction_range": 1.0,
+          "geometry_mode": "binned",
+          "contact_semantics": "distance <= focal_radius + neighbor_radius + adhesion_pad; self excluded; dead agents excluded; shared overflow semantics",
+          "fingerprint": "sha256:f18660b2027e2164a501634f3b3524bd818ba65955571e6bd8c1aed5f82724c6",
+          "resource_estimate": {
+            "type_name": "B",
+            "feature_width": 28,
+            "receptor_reuse_width": 0,
+            "time_to_go_width": 1,
+            "added_global_head_input_width": 29,
+            "storage_dtype": "float32",
+            "storage_itemsize": 4,
+            "rollout_extras_bytes": 293601280,
+            "receptor_rollout_increment_bytes": 0,
+            "time_to_go_rollout_increment_bytes": 0,
+            "geometry_cache_delta_bytes": 0,
+            "estimated_added_first_layer_macs": 9730785280,
+            "spec_fingerprint": "sha256:f18660b2027e2164a501634f3b3524bd818ba65955571e6bd8c1aed5f82724c6"
+          },
+          "existing_global_input_width": 575,
+          "effective_global_input_width": 604
+        }
+      },
+      "geometry_cache_delta_bytes": 0,
+      "geometry_overflow_diagnostic": "StepCache.geometry_overflow",
+      "post_death_lane": "environment_global_critic",
+      "environment_value_mask": "fixed_horizon_valid",
+      "lambda": 0.99
+    }
+  },
+  "framework": {
+    "distribution": "biomarl",
+    "version": "0.5.0",
+    "commit": null
+  },
+  "provenance": {
+    "workspace_id": null,
+    "environment_id": "env-630195828b34ed3a138a",
+    "variant_id": "developmental-zonation-lambda99-base-tf0-20260924-195246-fd9a70ec-ff8aea",
+    "submission_id": "418b12f5af6b4d85b61b4661868f3796",
+    "framework": {
+      "root": "<cluster-home>/workspaces/frameworks/biomarl-a5782bba70ed",
+      "repository": null,
+      "base_commit": null,
+      "head_commit": null,
+      "dirty": true,
+      "diff_digest": null,
+      "distribution": "biomarl",
+      "version": "0.5.0",
+      "package_digest": "sha256:40fa6841e41642b9e5c83e5ce27c7ca6e413f1b0f19e2240e57efdf8edc249d1",
+      "runtime_source_digest": "sha256:a5782bba70edd5b8df33916ef3d8c33683bde87c216c400caab4f711706e05de",
+      "capabilities": [
+        "artifact-v2",
+        "episode-program-ppo-v1",
+        "exogenous-function-provider-v1",
+        "experiment-schema-v2",
+        "hex-packed-placement-v1",
+        "hierarchical-control-v1",
+        "installed-runner-v1",
+        "isolated-task-workspace-v1",
+        "reward-provider-api-v1",
+        "reward-signal-population-fractions-v1",
+        "task-assets-v1",
+        "variant-workflow-v1"
+      ],
+      "identity_source": "runtime_source_digest"
+    },
+    "task": {
+      "root": "<cluster-home>/workspaces/dev/9cf6848f7cd18b4c0cd5/developmental_zonation",
+      "repository": null,
+      "base_commit": null,
+      "head_commit": null,
+      "dirty": null,
+      "diff_digest": null,
+      "git_available": false,
+      "identity_source": "capsule_source_digest",
+      "task_id": "teloscope.developmental_zonation",
+      "version": "0.2.0",
+      "manifest_path": "<cluster-home>/workspaces/dev/9cf6848f7cd18b4c0cd5/developmental_zonation/task.yaml",
+      "manifest_digest": "sha256:37cf865bb99d66b13ecdae89b93acd5c6fec4862f4c3e316b9f6dd6b8e215fcd",
+      "source_digest": "sha256:716a328268d3b97cd5d5a11a3c4f8c66bfc76f11e88c9958c9ae42617214d093",
+      "required_capabilities": [
+        "artifact-v2",
+        "experiment-schema-v2",
+        "installed-runner-v1",
+        "isolated-task-workspace-v1",
+        "reward-provider-api-v1",
+        "variant-workflow-v1"
+      ]
+    },
+    "framework_lock": null,
+    "data_manifest": {
+      "path": "<cluster-home>/workspaces/dev/9cf6848f7cd18b4c0cd5/developmental_zonation/data/manifest.yaml",
+      "digest": "sha256:f922ea7e7efc3069a75cd8d4b9436551b2732d578d561d301c06e2f013f5b337",
+      "input_digest": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "document": {
+        "schema_version": 1,
+        "task": "teloscope.developmental_zonation",
+        "assets": {},
+        "policies": {
+          "input": "immutable files required to compose a variant",
+          "external": "large immutable inputs require a digest",
+          "generated": "generated inputs require source digests",
+          "local": "run outputs stay below runs/"
+        }
+      },
+      "resolved_assets": {},
+      "input_assets": {}
+    },
+    "environment_lock": {
+      "path": "<cluster-home>/workspaces/dev/9cf6848f7cd18b4c0cd5/developmental_zonation/pyproject.toml",
+      "digest": "sha256:8d81092214bb5f5879b7c1595c3b9f32cf033bb32d2c5419db803a6ea1ca4ef8"
+    },
+    "launch_request": {
+      "path": null,
+      "digest": "sha256:5a03915d8acd35dcfec4d277a17dbd2ec13790149eaaaad051105e59d23674ff"
+    },
+    "execution_capsule": {
+      "root": "<cluster-home>/workspaces/dev/9cf6848f7cd18b4c0cd5/developmental_zonation",
+      "manifest_path": "<cluster-home>/workspaces/dev/9cf6848f7cd18b4c0cd5/developmental_zonation/variants/developmental-zonation-lambda99-base-tf0-20260924-195246-fd9a70ec-ff8aea/capsule.json",
+      "manifest_digest": "sha256:f32d4ae8289e01c48239df148404768c948c65b286c61eedd1984973c61bec11",
+      "bundle_digest": "sha256:9cf6848f7cd18b4c0cd5af323f99c50d8d3d6e0ea7914f250e3f0e27c91c6b59",
+      "config_path": "<cluster-home>/workspaces/dev/9cf6848f7cd18b4c0cd5/developmental_zonation/variants/developmental-zonation-lambda99-base-tf0-20260924-195246-fd9a70ec-ff8aea/resolved_runner.yaml",
+      "config_digest": "sha256:966d9aff4f7a45a7ca36068b3b44dfb8862aae788add164af8035dee4dd4604c",
+      "executed_config_digest": "sha256:425d32558f88e1873e2a55c2b0349b35b79ea21e6f788017817392126cac445b",
+      "environment_id": "env-630195828b34ed3a138a"
+    },
+    "runtime": {
+      "python": "3.13.7",
+      "jax": "0.7.2",
+      "platform": "Linux-5.14.0-427.13.1.el9_4.x86_64-x86_64-with-glibc2.34"
+    }
+  },
+  "reward_definitions": [
+    {
+      "instance": "regional_fate_zonation",
+      "kind": "teloscope.developmental-zonation.regional_fate_zonation_v1",
+      "provider": "teloscope.developmental-zonation",
+      "provider_api_version": 1,
+      "semantic_version": "1"
+    },
+    {
+      "instance": "residual_stem_penalty",
+      "kind": "teloscope.developmental-zonation.residual_stem_penalty_v1",
+      "provider": "teloscope.developmental-zonation",
+      "provider_api_version": 1,
+      "semantic_version": "1"
+    },
+    {
+      "instance": "overcrowding_penalty",
+      "kind": "teloscope.developmental-zonation.contact_overcrowding_penalty_v1",
+      "provider": "teloscope.developmental-zonation",
+      "provider_api_version": 1,
+      "semantic_version": "1"
+    }
+  ],
+  "task": {
+    "provider": "teloscope",
+    "name": "teloscope/developmental_zonation",
+    "version": "0.2.0",
+    "source_uri": "pkg://teloscope_developmental_zonation.conf/experiment/teloscope/developmental_zonation.yaml",
+    "digest": "sha256:33260c968979f5c37f67009b0bb7cdb83fa492c5bf4b4524fe7933488f962a5e"
+  },
+  "providers": [
+    {
+      "name": "biomarl",
+      "api_version": 1,
+      "version": "0.5.0",
+      "capabilities": [],
+      "reward_semantic_versions": {
+        "biomarl.boundary": "1",
+        "biomarl.bystander_clearance_penalty": "1",
+        "biomarl.capacity_count_ratio": "1",
+        "biomarl.chemotaxis": "1",
+        "biomarl.clonal_diversity": "1",
+        "biomarl.clonal_entropy": "1",
+        "biomarl.combined_rewards": "1",
+        "biomarl.count_ratio": "1",
+        "biomarl.damage_deaths": "1",
+        "biomarl.damage_penalty": "1",
+        "biomarl.death_rate": "1",
+        "biomarl.directional_drift": "1",
+        "biomarl.dynamic_population_size": "1",
+        "biomarl.efflux": "1",
+        "biomarl.elimination_deaths": "1",
+        "biomarl.elimination_fraction": "1",
+        "biomarl.endocytosis_overuse": "1",
+        "biomarl.energy": "1",
+        "biomarl.expression_target": "1",
+        "biomarl.field": "1",
+        "biomarl.field_exponential": "1",
+        "biomarl.global_fraction_near_target": "1",
+        "biomarl.global_homotypic_aggregation": "1",
+        "biomarl.global_local_density": "1",
+        "biomarl.global_local_density_ratio": "1",
+        "biomarl.global_paired_aggregation": "1",
+        "biomarl.global_proximity": "1",
+        "biomarl.global_ratio": "1",
+        "biomarl.global_spatial_density_deviation": "1",
+        "biomarl.homeostasis": "1",
+        "biomarl.homotypic_aggregation": "1",
+        "biomarl.lifecycle_mutant_death_bonus": "1",
+        "biomarl.local_density": "1",
+        "biomarl.local_density_ratio": "1",
+        "biomarl.lyapunov_population": "1",
+        "biomarl.neighbor_damage_penalty": "1",
+        "biomarl.neighbor_elimination_credit": "1",
+        "biomarl.neighbor_state_ratio": "1",
+        "biomarl.paired_aggregation": "1",
+        "biomarl.population_band": "1",
+        "biomarl.population_correlation": "1",
+        "biomarl.population_damage_hinge": "1",
+        "biomarl.predator_capture": "1",
+        "biomarl.prey_escape": "1",
+        "biomarl.production_cost": "1",
+        "biomarl.proliferation": "1",
+        "biomarl.proliferation_rate": "1",
+        "biomarl.proximity": "1",
+        "biomarl.quorum": "1",
+        "biomarl.secreted_production_target": "1",
+        "biomarl.state_activation": "1",
+        "biomarl.state_commitment": "1",
+        "biomarl.survival": "1",
+        "biomarl.target_alive_penalty": "1",
+        "biomarl.target_capacity_penalty": "1",
+        "biomarl.variable_capacity_count_ratio": "1",
+        "biomarl.variable_count_ratio": "1",
+        "biomarl.variable_population_size": "1",
+        "biomarl.wildtype_purity": "1",
+        "biomarl.xor": "1",
+        "biomarl.zero_bistable_control": "1"
+      },
+      "source_files": {
+        "biomarl.rewards.episode:episode.py": "sha256:705fe367b16d6e1733abcac2577630f3f83217abb3de3581f815d05ba0fac6db",
+        "biomarl.rewards.registry:registry.py": "sha256:7ca2d407d6bd368af8ddd4cc41d1841b7bab3790eb4479ea1c877cd97ccaeafd",
+        "biomarl.rewards.terms.agent_reward.expression:expression.py": "sha256:605a5b97167e0b8e391ca6c7152a87085d07c8dd4bacd1abb82564fadba85aa4",
+        "biomarl.rewards.terms.agent_reward.fields:fields.py": "sha256:81a950656ccf4a0cf02308e419fad027ed4777021649184ac823e2ff7c294d05",
+        "biomarl.rewards.terms.agent_reward.interaction:interaction.py": "sha256:1a477e387e9de89c8a3036c4867c0b7f33ee07af299278a90217ff4d449b6bed",
+        "biomarl.rewards.terms.agent_reward.movement:movement.py": "sha256:95489ab4a91c5f53c2e36cb2addd189b5b4a9c99277ad19adcf54fcb3dc728cf",
+        "biomarl.rewards.terms.agent_reward.population:population.py": "sha256:ea6dcbf2a317e6bdbf40cee25ac4313566028b5a7493bb39f20b51d037fe9b21",
+        "biomarl.rewards.terms.agent_reward.predator_prey:predator_prey.py": "sha256:b20b59f103b49d57e8046c857c77188de72ece5ad38dbd406356c7bfe8098927",
+        "biomarl.rewards.terms.global_reward.expression:expression.py": "sha256:37b7a07a48d68df211a72ab0003e4d0c6f321ba8eaee0bd0cafda0905f626abc",
+        "biomarl.rewards.terms.global_reward.interaction:interaction.py": "sha256:142339adffaf124fd6e17763546a86c015d00824e28488a520ef6b9cf668ed18",
+        "biomarl.rewards.terms.global_reward.lyapunov:lyapunov.py": "sha256:0493e52b0a8e575c9e19bedf18023e150602315c4dc7ab66660ae20380e2289f",
+        "biomarl.rewards.terms.global_reward.movement:movement.py": "sha256:71b260285d726caa08fec560001fc95eaeb883149087eb572fadb3a0aa67e56d",
+        "biomarl.rewards.terms.global_reward.population:population.py": "sha256:b95975e9d07f0f1cae01cf7a3c01e8b3aa6e0525eaf268df513d3edb65dc2821",
+        "biomarl.rewards.terms.global_reward.population_correlation:population_correlation.py": "sha256:9f979e45e9dfbeb1f083aaad2ec58fdd146e809339909b8ab59e123404b65759"
+      },
+      "implementation_digest": "sha256:772e4f6a0ea8b2a2795f25a3e5fdc2b3f9e5a424aebf7a9db07058feeef49c78"
+    },
+    {
+      "name": "teloscope.developmental-zonation",
+      "api_version": 1,
+      "version": "0.3.0",
+      "capabilities": [],
+      "reward_semantic_versions": {
+        "teloscope.developmental-zonation.contact_overcrowding_penalty_v1": "1",
+        "teloscope.developmental-zonation.regional_fate_zonation_v1": "1",
+        "teloscope.developmental-zonation.regional_target_count_v1": "1",
+        "teloscope.developmental-zonation.residual_stem_penalty_v1": "1"
+      },
+      "source_files": {
+        "teloscope_developmental_zonation.rewards:rewards.py": "sha256:39dc488fbc1fdd315ffa6d7d61f0fbf17a271604210fc59db912e7a8a5af4578"
+      },
+      "implementation_digest": "sha256:91180ce220b1575df988774a50acd52137b405dbc404abfe347265d6050936ef"
+    }
+  ],
+  "assets": [],
+  "performance": {
+    "reward": {
+      "mean": 0.0,
+      "ci_lower": 0.0,
+      "ci_upper": 0.0,
+      "confidence_level": 0.95,
+      "num_envs": 64,
+      "num_types": 5,
+      "num_updates": 1024,
+      "sample_axis": "env"
+    }
+  },
+  "checkpoint": {
+    "latest": "checkpoints/step_00001024",
+    "step": 1024,
+    "format": "orbax.PyTreeCheckpointer",
+    "payload": "legacy_train_state_by_type",
+    "trainer": "mappo"
+  },
+  "extra": {
+    "run": {
+      "label": "developmental-zonation-lambda99-base-tf0-s1024-seed2",
+      "description": "",
+      "tags": [],
+      "steps": 1024,
+      "seed_execution": "auto",
+      "seed": 2
+    },
+    "hydra": {
+      "job": {
+        "name": null
+      },
+      "output_dir": "<cluster-home>/workspaces/dev/developmental_zonation/developmental-zonation-lambda99-base-tf0-20260924-195246-fd9a70ec-ff8aea/multirun/dev-68ef3375ab951b9f-418b12f5af6b-20260924_165448358/0"
+    },
+    "compute": {
+      "device": "gpu",
+      "num_envs": 64,
+      "slurm": {
+        "account": null,
+        "partition": "gpu",
+        "qos": null,
+        "constraint": null,
+        "time": "04:00:00",
+        "nodes": 1,
+        "tasks_per_node": 1,
+        "gpus_per_node": null,
+        "cpus_per_task": 8,
+        "array_parallelism": null,
+        "comment": null,
+        "additional_parameters": {
+          "mem": "48GB"
+        }
+      }
+    },
+    "policy": {
+      "kind": "generic",
+      "params": {
+        "policy_hidden": [
+          64,
+          64
+        ],
+        "rate_cap": 1.0,
+        "value_hidden": [
+          128,
+          128
+        ]
+      }
+    },
+    "paths": {
+      "artifact_dir": "<cluster-home>/workspaces/dev/developmental_zonation/developmental-zonation-lambda99-base-tf0-20260924-195246-fd9a70ec-ff8aea/multirun/dev-68ef3375ab951b9f-418b12f5af6b-20260924_165448358/0/wandb/run-20260924_165510-8hlk5cp1/files/artifacts/developmental-zonation-lambda99-base-tf0-s1024-seed2-20260924-235505006-da02f819c08d"
+    },
+    "task": {
+      "name": "teloscope/developmental_zonation",
+      "source_uri": "pkg://teloscope_developmental_zonation.conf/experiment/teloscope/developmental_zonation.yaml",
+      "digest": "sha256:33260c968979f5c37f67009b0bb7cdb83fa492c5bf4b4524fe7933488f962a5e",
+      "providers": [
+        {
+          "name": "biomarl",
+          "api_version": 1,
+          "version": "0.5.0",
+          "capabilities": [],
+          "reward_semantic_versions": {
+            "biomarl.boundary": "1",
+            "biomarl.bystander_clearance_penalty": "1",
+            "biomarl.capacity_count_ratio": "1",
+            "biomarl.chemotaxis": "1",
+            "biomarl.clonal_diversity": "1",
+            "biomarl.clonal_entropy": "1",
+            "biomarl.combined_rewards": "1",
+            "biomarl.count_ratio": "1",
+            "biomarl.damage_deaths": "1",
+            "biomarl.damage_penalty": "1",
+            "biomarl.death_rate": "1",
+            "biomarl.directional_drift": "1",
+            "biomarl.dynamic_population_size": "1",
+            "biomarl.efflux": "1",
+            "biomarl.elimination_deaths": "1",
+            "biomarl.elimination_fraction": "1",
+            "biomarl.endocytosis_overuse": "1",
+            "biomarl.energy": "1",
+            "biomarl.expression_target": "1",
+            "biomarl.field": "1",
+            "biomarl.field_exponential": "1",
+            "biomarl.global_fraction_near_target": "1",
+            "biomarl.global_homotypic_aggregation": "1",
+            "biomarl.global_local_density": "1",
+            "biomarl.global_local_density_ratio": "1",
+            "biomarl.global_paired_aggregation": "1",
+            "biomarl.global_proximity": "1",
+            "biomarl.global_ratio": "1",
+            "biomarl.global_spatial_density_deviation": "1",
+            "biomarl.homeostasis": "1",
+            "biomarl.homotypic_aggregation": "1",
+            "biomarl.lifecycle_mutant_death_bonus": "1",
+            "biomarl.local_density": "1",
+            "biomarl.local_density_ratio": "1",
+            "biomarl.lyapunov_population": "1",
+            "biomarl.neighbor_damage_penalty": "1",
+            "biomarl.neighbor_elimination_credit": "1",
+            "biomarl.neighbor_state_ratio": "1",
+            "biomarl.paired_aggregation": "1",
+            "biomarl.population_band": "1",
+            "biomarl.population_correlation": "1",
+            "biomarl.population_damage_hinge": "1",
+            "biomarl.predator_capture": "1",
+            "biomarl.prey_escape": "1",
+            "biomarl.production_cost": "1",
+            "biomarl.proliferation": "1",
+            "biomarl.proliferation_rate": "1",
+            "biomarl.proximity": "1",
+            "biomarl.quorum": "1",
+            "biomarl.secreted_production_target": "1",
+            "biomarl.state_activation": "1",
+            "biomarl.state_commitment": "1",
+            "biomarl.survival": "1",
+            "biomarl.target_alive_penalty": "1",
+            "biomarl.target_capacity_penalty": "1",
+            "biomarl.variable_capacity_count_ratio": "1",
+            "biomarl.variable_count_ratio": "1",
+            "biomarl.variable_population_size": "1",
+            "biomarl.wildtype_purity": "1",
+            "biomarl.xor": "1",
+            "biomarl.zero_bistable_control": "1"
+          },
+          "source_files": {
+            "biomarl.rewards.episode:episode.py": "sha256:705fe367b16d6e1733abcac2577630f3f83217abb3de3581f815d05ba0fac6db",
+            "biomarl.rewards.registry:registry.py": "sha256:7ca2d407d6bd368af8ddd4cc41d1841b7bab3790eb4479ea1c877cd97ccaeafd",
+            "biomarl.rewards.terms.agent_reward.expression:expression.py": "sha256:605a5b97167e0b8e391ca6c7152a87085d07c8dd4bacd1abb82564fadba85aa4",
+            "biomarl.rewards.terms.agent_reward.fields:fields.py": "sha256:81a950656ccf4a0cf02308e419fad027ed4777021649184ac823e2ff7c294d05",
+            "biomarl.rewards.terms.agent_reward.interaction:interaction.py": "sha256:1a477e387e9de89c8a3036c4867c0b7f33ee07af299278a90217ff4d449b6bed",
+            "biomarl.rewards.terms.agent_reward.movement:movement.py": "sha256:95489ab4a91c5f53c2e36cb2addd189b5b4a9c99277ad19adcf54fcb3dc728cf",
+            "biomarl.rewards.terms.agent_reward.population:population.py": "sha256:ea6dcbf2a317e6bdbf40cee25ac4313566028b5a7493bb39f20b51d037fe9b21",
+            "biomarl.rewards.terms.agent_reward.predator_prey:predator_prey.py": "sha256:b20b59f103b49d57e8046c857c77188de72ece5ad38dbd406356c7bfe8098927",
+            "biomarl.rewards.terms.global_reward.expression:expression.py": "sha256:37b7a07a48d68df211a72ab0003e4d0c6f321ba8eaee0bd0cafda0905f626abc",
+            "biomarl.rewards.terms.global_reward.interaction:interaction.py": "sha256:142339adffaf124fd6e17763546a86c015d00824e28488a520ef6b9cf668ed18",
+            "biomarl.rewards.terms.global_reward.lyapunov:lyapunov.py": "sha256:0493e52b0a8e575c9e19bedf18023e150602315c4dc7ab66660ae20380e2289f",
+            "biomarl.rewards.terms.global_reward.movement:movement.py": "sha256:71b260285d726caa08fec560001fc95eaeb883149087eb572fadb3a0aa67e56d",
+            "biomarl.rewards.terms.global_reward.population:population.py": "sha256:b95975e9d07f0f1cae01cf7a3c01e8b3aa6e0525eaf268df513d3edb65dc2821",
+            "biomarl.rewards.terms.global_reward.population_correlation:population_correlation.py": "sha256:9f979e45e9dfbeb1f083aaad2ec58fdd146e809339909b8ab59e123404b65759"
+          },
+          "implementation_digest": "sha256:772e4f6a0ea8b2a2795f25a3e5fdc2b3f9e5a424aebf7a9db07058feeef49c78"
+        },
+        {
+          "name": "teloscope.developmental-zonation",
+          "api_version": 1,
+          "version": "0.3.0",
+          "capabilities": [],
+          "reward_semantic_versions": {
+            "teloscope.developmental-zonation.contact_overcrowding_penalty_v1": "1",
+            "teloscope.developmental-zonation.regional_fate_zonation_v1": "1",
+            "teloscope.developmental-zonation.regional_target_count_v1": "1",
+            "teloscope.developmental-zonation.residual_stem_penalty_v1": "1"
+          },
+          "source_files": {
+            "teloscope_developmental_zonation.rewards:rewards.py": "sha256:39dc488fbc1fdd315ffa6d7d61f0fbf17a271604210fc59db912e7a8a5af4578"
+          },
+          "implementation_digest": "sha256:91180ce220b1575df988774a50acd52137b405dbc404abfe347265d6050936ef"
+        }
+      ]
+    },
+    "assets": [],
+    "biophysics": {
+      "resolved": {
+        "material_unit": null,
+        "distance_unit": null,
+        "base_rate_cap": 1.0,
+        "base_velocity_caps": {
+          "S": 0.0,
+          "SC1": 0.0,
+          "SC2": 0.25,
+          "A": 0.0,
+          "B": 0.0
+        },
+        "base_cell_radii": {
+          "S": 0.5,
+          "SC1": 0.5,
+          "SC2": 0.5,
+          "A": 0.5,
+          "B": 0.5
+        },
+        "types": {
+          "S": {
+            "production_cap": 1.0,
+            "decay_cap": 1.0,
+            "secreted_release_cap": 1.0,
+            "endocytosis_cap": 1.0,
+            "velocity_cap": 0.0,
+            "cell_radius": 0.5
+          },
+          "SC1": {
+            "production_cap": 1.0,
+            "decay_cap": 1.0,
+            "secreted_release_cap": 1.0,
+            "endocytosis_cap": 1.0,
+            "velocity_cap": 0.0,
+            "cell_radius": 0.5
+          },
+          "SC2": {
+            "production_cap": 1.0,
+            "decay_cap": 1.0,
+            "secreted_release_cap": 1.0,
+            "endocytosis_cap": 1.0,
+            "velocity_cap": 0.25,
+            "cell_radius": 0.5
+          },
+          "A": {
+            "production_cap": 1.0,
+            "decay_cap": 1.0,
+            "secreted_release_cap": 1.0,
+            "endocytosis_cap": 1.0,
+            "velocity_cap": 0.0,
+            "cell_radius": 0.5
+          },
+          "B": {
+            "production_cap": 1.0,
+            "decay_cap": 1.0,
+            "secreted_release_cap": 1.0,
+            "endocytosis_cap": 1.0,
+            "velocity_cap": 0.0,
+            "cell_radius": 0.5
+          }
+        },
+        "constraints": [],
+        "field_grid": {
+          "semantics_version": 2,
+          "grid_spacing_world": 0.15625,
+          "voxel_measure_world": 0.0244140625,
+          "diffusion_config_units": "world_unit^2/hour",
+          "field_value_units": "physical_amount/world_measure",
+          "field_efflux_decay_units": "physical_amount",
+          "scatter_gather": "cell_centered_cloud_in_cell"
+        }
+      }
+    }
+  }
+}

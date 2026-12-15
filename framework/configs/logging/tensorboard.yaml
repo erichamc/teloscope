@@ -1,0 +1,15 @@
+tensorboard:
+  enabled: true
+  subdir: ${hydra:runtime.output_dir}/tensorboard
+wandb:
+  enabled: false
+  project: null
+  entity: null
+  run_name: null
+  notes: null
+  tags: []
+  mode: null
+  sync_tensorboard: true
+log_dir: ${hydra:runtime.output_dir}/logs
+flush_interval: 10
+progress: true

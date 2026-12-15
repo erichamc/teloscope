@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mechanism Grader"
+  short_description: "Test and score learned-policy mechanisms"
+  default_prompt: "Use $mechanism-grader to construct an assessment and grade the proposed mechanism using measured evidence."

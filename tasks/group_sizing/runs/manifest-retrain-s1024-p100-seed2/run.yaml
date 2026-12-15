@@ -1,0 +1,25 @@
+task: group_sizing
+paper_name: Group sizing
+run: manifest-retrain-s1024-p100-seed2
+source_run: group-sizing-manifest-retrain-s1024-p100-seed2-20260911-054919679-c5c0f21eb5f4
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 2
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: ae9bba343a85f011181b910cbb379a3c61b1b3ff21d13ba560ba89f7e0f644ab
+saved_json_sha256_before_export:
+  configs/experiment.json: cbb64d0b12b35dd6a658284f348f358140d083ade4f44585a9206c859f778bbf
+  configs/training.json: c48c2acb9a91e43dcbf6a0a376af78e4c92729eb3e01626d6a3277a91d9bdf9c
+  metadata.json: 4534ee91c6c3aff6041fe9a9b0466475eebdd8549356acebcc63ae62d9e93b35
+mechanism: {}
+commit_fields_removed_from_metadata:
+- provenance.framework_lock.record.repository
+- provenance.framework_lock.record.base_commit
+- provenance.framework_lock.record.head_commit
+training_identity:
+  framework_source_digest: sha256:b8769af0a1db8159091c5f9dfd16c102e5dddb06d773862b411a2857384e5cf6
+  package_digest: sha256:aa3dea25900e4833bdf9f67d38c2f384f9418256ea83d846f84201b0c92d10c5
+  task_source_digest: sha256:c7fe27e498a785ff15c93425cc968c0841975de56c7fb4024c474362a45da252
+original_provider_digests:
+- sha256:633a1b910b772561cfcc7c68ad530c33cc4b6099bec073952ba3997ede96fcee

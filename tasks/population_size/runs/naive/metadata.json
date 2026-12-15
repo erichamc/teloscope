@@ -1,0 +1,1100 @@
+{
+  "artifact_version": "1.0",
+  "checkpoint": {
+    "format": "orbax.PyTreeCheckpointer",
+    "latest": "checkpoints/step_00000512",
+    "step": 512
+  },
+  "created_at": "2026-04-14T16:58:59.861891+00:00",
+  "environment": {
+    "adapter": "biomarl.envs.adapter.marl_env.BioMAREnv",
+    "adapter_file": "<cluster-home>/src/biomarl/biomarl/envs/adapter/marl_env.py",
+    "biophysical_units": {
+      "action_families": {
+        "decay": {
+          "numeric_to_real_multiplier": 1.0,
+          "real_unit": "1/hour"
+        },
+        "endocytosis": {
+          "head_numeric_to_real_multiplier": 1.0,
+          "head_real_unit": "1/hour",
+          "realized_flux_amount_multiplier": 1000000.0,
+          "realized_flux_state_quantity": "sampled_field_amount",
+          "realized_flux_unit": "molecule/hour"
+        },
+        "production": {
+          "numeric_to_real_multiplier": 1000000.0,
+          "real_unit": "molecule/hour"
+        },
+        "secreted_release": {
+          "head_numeric_to_real_multiplier": 1.0,
+          "head_real_unit": "1/hour",
+          "realized_flux_amount_multiplier": 1000000.0,
+          "realized_flux_state_quantity": "secreted_internal_amount",
+          "realized_flux_unit": "molecule/hour"
+        },
+        "velocity": {
+          "numeric_to_real_multiplier": null,
+          "real_unit": null
+        }
+      },
+      "resolved": {
+        "base_cell_radii": {
+          "A": 0.0
+        },
+        "base_rate_cap": 10.0,
+        "base_velocity_caps": {
+          "A": 8.0
+        },
+        "constraints": [
+          {
+            "anchor_type": "A",
+            "anchored_unit": "material_unit",
+            "applied_types": [
+              "A"
+            ],
+            "category": "production",
+            "index": 0,
+            "scope": "global",
+            "type": null,
+            "unit": "molecule/hour",
+            "value": 10000000.0
+          }
+        ],
+        "distance_unit": null,
+        "material_unit": 1000000.0,
+        "types": {
+          "A": {
+            "cell_radius": 0.0,
+            "decay_cap": 10.0,
+            "endocytosis_cap": 10.0,
+            "production_cap": 10.0,
+            "secreted_release_cap": 10.0,
+            "velocity_cap": 8.0
+          }
+        }
+      },
+      "state_quantities": {
+        "cell_radius": {
+          "numeric_to_real_multiplier": null,
+          "real_unit": null
+        },
+        "distance": {
+          "numeric_to_real_multiplier": null,
+          "real_unit": null
+        },
+        "material_amount": {
+          "numeric_to_real_multiplier": 1000000.0,
+          "real_unit": "molecule"
+        }
+      },
+      "time": {
+        "elapsed_time_per_step": 1.0,
+        "elapsed_time_unit": "hour",
+        "seconds_per_step": 3600.0,
+        "seconds_per_step_unit": 3600.0,
+        "step_duration": 1.0,
+        "step_unit": "hour"
+      }
+    },
+    "config_source": null,
+    "initial_alive": {
+      "A": {
+        "capacity": 24,
+        "counts": [
+          8,
+          11,
+          12,
+          14,
+          12,
+          14,
+          11,
+          14,
+          7,
+          11,
+          9,
+          14,
+          6,
+          18,
+          6,
+          10,
+          9,
+          10,
+          6,
+          13,
+          8,
+          14,
+          7,
+          18,
+          6,
+          9,
+          15,
+          15,
+          17,
+          10,
+          16,
+          13,
+          7,
+          9,
+          6,
+          7,
+          13,
+          12,
+          17,
+          17,
+          18,
+          16,
+          15,
+          13,
+          14,
+          11,
+          18,
+          15,
+          13,
+          9,
+          10,
+          17,
+          17,
+          9,
+          9,
+          8,
+          9,
+          14,
+          9,
+          9,
+          14,
+          6,
+          10,
+          13,
+          16,
+          18,
+          9,
+          10,
+          9,
+          14,
+          17,
+          14,
+          17,
+          17,
+          17,
+          12,
+          12,
+          10,
+          10,
+          15,
+          13,
+          16,
+          8,
+          10,
+          7,
+          12,
+          13,
+          18,
+          11,
+          15,
+          7,
+          11,
+          6,
+          13,
+          13,
+          14,
+          7,
+          14,
+          14,
+          10,
+          9,
+          17,
+          8,
+          9,
+          7,
+          15,
+          11,
+          13,
+          18,
+          13,
+          9,
+          10,
+          16,
+          7,
+          12,
+          16,
+          12,
+          17,
+          13,
+          15,
+          16,
+          15,
+          17,
+          16,
+          17,
+          7,
+          9,
+          7
+        ],
+        "fractions": [
+          0.3333333333333333,
+          0.4583333333333333,
+          0.5,
+          0.5833333333333334,
+          0.5,
+          0.5833333333333334,
+          0.4583333333333333,
+          0.5833333333333334,
+          0.2916666666666667,
+          0.4583333333333333,
+          0.375,
+          0.5833333333333334,
+          0.25,
+          0.75,
+          0.25,
+          0.4166666666666667,
+          0.375,
+          0.4166666666666667,
+          0.25,
+          0.5416666666666666,
+          0.3333333333333333,
+          0.5833333333333334,
+          0.2916666666666667,
+          0.75,
+          0.25,
+          0.375,
+          0.625,
+          0.625,
+          0.7083333333333334,
+          0.4166666666666667,
+          0.6666666666666666,
+          0.5416666666666666,
+          0.2916666666666667,
+          0.375,
+          0.25,
+          0.2916666666666667,
+          0.5416666666666666,
+          0.5,
+          0.7083333333333334,
+          0.7083333333333334,
+          0.75,
+          0.6666666666666666,
+          0.625,
+          0.5416666666666666,
+          0.5833333333333334,
+          0.4583333333333333,
+          0.75,
+          0.625,
+          0.5416666666666666,
+          0.375,
+          0.4166666666666667,
+          0.7083333333333334,
+          0.7083333333333334,
+          0.375,
+          0.375,
+          0.3333333333333333,
+          0.375,
+          0.5833333333333334,
+          0.375,
+          0.375,
+          0.5833333333333334,
+          0.25,
+          0.4166666666666667,
+          0.5416666666666666,
+          0.6666666666666666,
+          0.75,
+          0.375,
+          0.4166666666666667,
+          0.375,
+          0.5833333333333334,
+          0.7083333333333334,
+          0.5833333333333334,
+          0.7083333333333334,
+          0.7083333333333334,
+          0.7083333333333334,
+          0.5,
+          0.5,
+          0.4166666666666667,
+          0.4166666666666667,
+          0.625,
+          0.5416666666666666,
+          0.6666666666666666,
+          0.3333333333333333,
+          0.4166666666666667,
+          0.2916666666666667,
+          0.5,
+          0.5416666666666666,
+          0.75,
+          0.4583333333333333,
+          0.625,
+          0.2916666666666667,
+          0.4583333333333333,
+          0.25,
+          0.5416666666666666,
+          0.5416666666666666,
+          0.5833333333333334,
+          0.2916666666666667,
+          0.5833333333333334,
+          0.5833333333333334,
+          0.4166666666666667,
+          0.375,
+          0.7083333333333334,
+          0.3333333333333333,
+          0.375,
+          0.2916666666666667,
+          0.625,
+          0.4583333333333333,
+          0.5416666666666666,
+          0.75,
+          0.5416666666666666,
+          0.375,
+          0.4166666666666667,
+          0.6666666666666666,
+          0.2916666666666667,
+          0.5,
+          0.6666666666666666,
+          0.5,
+          0.7083333333333334,
+          0.5416666666666666,
+          0.625,
+          0.6666666666666666,
+          0.625,
+          0.7083333333333334,
+          0.6666666666666666,
+          0.7083333333333334,
+          0.2916666666666667,
+          0.375,
+          0.2916666666666667
+        ]
+      }
+    },
+    "population_features": {
+      "dimension": 68,
+      "layout": {
+        "A": {
+          "count_index": 0,
+          "feature_lengths": {
+            "alive": 1,
+            "mut_rec_mask": 1,
+            "mut_rec_val": 1,
+            "mut_sec_mask": 1,
+            "mut_sec_val": 1,
+            "mut_tf_mask": 4,
+            "mut_tf_val": 4,
+            "rec": 1,
+            "rec_act": 1,
+            "reward:proliferation:birth_cost": 1,
+            "reward:proliferation:radius": 1,
+            "reward:proliferation:target": 1,
+            "reward:proliferation:threshold": 1,
+            "reward:proliferation:weight": 1,
+            "reward:variable_population_size:birth_cost": 1,
+            "reward:variable_population_size:radius": 1,
+            "reward:variable_population_size:target": 1,
+            "reward:variable_population_size:threshold": 1,
+            "reward:variable_population_size:weight": 1,
+            "sec": 1,
+            "tf": 4
+          },
+          "features": [
+            {
+              "name": "alive",
+              "start": 1,
+              "stop": 2
+            },
+            {
+              "name": "sec",
+              "start": 2,
+              "stop": 3
+            },
+            {
+              "name": "rec",
+              "start": 3,
+              "stop": 4
+            },
+            {
+              "name": "rec_act",
+              "start": 4,
+              "stop": 5
+            },
+            {
+              "name": "tf",
+              "start": 5,
+              "stop": 9
+            },
+            {
+              "name": "mut_sec_mask",
+              "start": 9,
+              "stop": 10
+            },
+            {
+              "name": "mut_sec_val",
+              "start": 10,
+              "stop": 11
+            },
+            {
+              "name": "mut_rec_mask",
+              "start": 11,
+              "stop": 12
+            },
+            {
+              "name": "mut_rec_val",
+              "start": 12,
+              "stop": 13
+            },
+            {
+              "name": "mut_tf_mask",
+              "start": 13,
+              "stop": 17
+            },
+            {
+              "name": "mut_tf_val",
+              "start": 17,
+              "stop": 21
+            },
+            {
+              "name": "reward:proliferation:weight",
+              "start": 21,
+              "stop": 22
+            },
+            {
+              "name": "reward:proliferation:target",
+              "start": 22,
+              "stop": 23
+            },
+            {
+              "name": "reward:proliferation:threshold",
+              "start": 23,
+              "stop": 24
+            },
+            {
+              "name": "reward:proliferation:radius",
+              "start": 24,
+              "stop": 25
+            },
+            {
+              "name": "reward:proliferation:birth_cost",
+              "start": 25,
+              "stop": 26
+            },
+            {
+              "name": "reward:variable_population_size:weight",
+              "start": 26,
+              "stop": 27
+            },
+            {
+              "name": "reward:variable_population_size:target",
+              "start": 27,
+              "stop": 28
+            },
+            {
+              "name": "reward:variable_population_size:threshold",
+              "start": 28,
+              "stop": 29
+            },
+            {
+              "name": "reward:variable_population_size:radius",
+              "start": 29,
+              "stop": 30
+            },
+            {
+              "name": "reward:variable_population_size:birth_cost",
+              "start": 30,
+              "stop": 31
+            }
+          ],
+          "initial_count_index": 61,
+          "mean_block": [
+            1,
+            31
+          ],
+          "var_block": [
+            31,
+            61
+          ]
+        }
+      },
+      "shared_layout": {
+        "feature_lengths": {
+          "field_decay:secA": 1,
+          "field_decay:target": 1,
+          "field_efflux:secA": 1,
+          "field_efflux:target": 1,
+          "field_mean:secA": 1,
+          "field_mean:target": 1
+        },
+        "features": [
+          {
+            "name": "field_mean:secA",
+            "start": 62,
+            "stop": 63
+          },
+          {
+            "name": "field_efflux:secA",
+            "start": 63,
+            "stop": 64
+          },
+          {
+            "name": "field_decay:secA",
+            "start": 64,
+            "stop": 65
+          },
+          {
+            "name": "field_mean:target",
+            "start": 65,
+            "stop": 66
+          },
+          {
+            "name": "field_efflux:target",
+            "start": 66,
+            "stop": 67
+          },
+          {
+            "name": "field_decay:target",
+            "start": 67,
+            "stop": 68
+          }
+        ],
+        "start_index": 62,
+        "stop_index": 68
+      }
+    }
+  },
+  "extra": {
+    "biophysics": {
+      "resolved": {
+        "base_cell_radii": {
+          "A": 0.0
+        },
+        "base_rate_cap": 10.0,
+        "base_velocity_caps": {
+          "A": 8.0
+        },
+        "constraints": [
+          {
+            "anchor_type": "A",
+            "anchored_unit": "material_unit",
+            "applied_types": [
+              "A"
+            ],
+            "category": "production",
+            "index": 0,
+            "scope": "global",
+            "type": null,
+            "unit": "molecule/hour",
+            "value": 10000000.0
+          }
+        ],
+        "distance_unit": null,
+        "material_unit": 1000000.0,
+        "types": {
+          "A": {
+            "cell_radius": 0.0,
+            "decay_cap": 10.0,
+            "endocytosis_cap": 10.0,
+            "production_cap": 10.0,
+            "secreted_release_cap": 10.0,
+            "velocity_cap": 8.0
+          }
+        }
+      }
+    },
+    "compute": {
+      "device": "gpu",
+      "num_envs": 128,
+      "slurm": {
+        "account": "${oc.env:SLURM_ACCOUNT,null}",
+        "additional_parameters": {
+          "gres": "gpu:1",
+          "mem": "48GB"
+        },
+        "array_parallelism": null,
+        "comment": null,
+        "constraint": null,
+        "cpus_per_task": null,
+        "gpus_per_node": 1,
+        "nodes": 1,
+        "partition": "gpu",
+        "qos": null,
+        "tasks_per_node": 1,
+        "time": "00:30:00"
+      }
+    },
+    "hydra": {
+      "job": {
+        "name": null
+      },
+      "output_dir": "<cluster-home>/src/biomarl/multirun/20260414_095320351/0"
+    },
+    "paths": {
+      "artifact_dir": "<cluster-home>/src/biomarl/multirun/20260414_095320351/0/wandb/run-20260414_095345-3c3qu818/files/artifacts/popsize_varfield_t4_16_nomut_gateoff_mindiv16_schedlin_prod1e7_l40s"
+    },
+    "policy": {
+      "kind": "generic",
+      "params": {
+        "activation_mode": "hill",
+        "policy_hidden": [
+          16,
+          16
+        ],
+        "rate_cap": 10.0,
+        "rec_activation_hidden": [
+          4,
+          4
+        ],
+        "receptor_gate": false,
+        "value_hidden": [
+          32,
+          32
+        ]
+      }
+    },
+    "run": {
+      "checkpoint_interval": 512,
+      "description": "Population control multi-seed training run",
+      "seed": 101,
+      "seed_execution": "auto",
+      "steps": 512,
+      "tags": [
+        "population_control"
+      ]
+    }
+  },
+  "logging": {
+    "configured_log_dir": "<cluster-home>/src/biomarl/multirun/20260414_095320351/0/logs",
+    "log_to_tensorboard": false,
+    "log_to_wandb": true,
+    "tensorboard_log_dir": "<cluster-home>/src/biomarl/multirun/20260414_095320351/0/logs",
+    "wandb_entity": null,
+    "wandb_notes": null,
+    "wandb_project": null,
+    "wandb_run_name": "popsize_varfield_t4_16_nomut_gateoff_mindiv16_schedlin_prod1e7_l40s",
+    "wandb_tags": null
+  },
+  "metrics": {
+    "metrics_time_env": "metrics/metrics_time_env.npz"
+  },
+  "paths": {
+    "checkpoints": "checkpoints",
+    "configs": "configs",
+    "metrics": "metrics",
+    "params": "params"
+  },
+  "performance": {
+    "reward": {
+      "ci_lower": 0.0,
+      "ci_upper": 0.0,
+      "confidence_level": 0.95,
+      "mean": 0.0,
+      "num_envs": 128,
+      "num_types": 1,
+      "num_updates": 512,
+      "sample_axis": "env"
+    }
+  },
+  "run_id": "popsize_varfield_t4_16_nomut_gateoff_mindiv16_schedlin_prod1e7_l40s",
+  "training": {
+    "config": {
+      "c_G": 0.5,
+      "c_I": 0.5,
+      "clip_eps": 0.2,
+      "deterministic_birth_death": false,
+      "donate_env_state": true,
+      "donate_trainstate": true,
+      "entropy_coef": 0.002,
+      "entropy_coef_schedule": {
+        "enabled": true,
+        "end": 0.0,
+        "kind": "linear",
+        "midpoint": 0.5,
+        "start": null,
+        "steepness": 3.0,
+        "steps": null
+      },
+      "episode_reward_fn": null,
+      "epochs": 4,
+      "gamma": 0.9,
+      "horizon": 512,
+      "init_params_base_dir": "<cluster-home>/src/biomarl",
+      "lam": 0.95,
+      "learning_rate": 0.0005,
+      "learning_rate_schedule": {
+        "enabled": true,
+        "end": null,
+        "kind": "linear",
+        "midpoint": 0.5,
+        "start": null,
+        "steepness": 3.0,
+        "steps": null
+      },
+      "log_dir": "<cluster-home>/src/biomarl/multirun/20260414_095320351/0/logs",
+      "log_flush_interval": 10,
+      "log_to_tensorboard": false,
+      "log_to_wandb": true,
+      "mask_alive": true,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 8192,
+      "normalize_advantages": true,
+      "normalize_advantages_global": true,
+      "normalize_advantages_individual": true,
+      "num_envs": 128,
+      "persistent_cache_dir": null,
+      "policy_ctor": null,
+      "reset_zero": true,
+      "seed": 101,
+      "target_kl": 0.02,
+      "terminate_dead": false,
+      "use_bfloat16": false,
+      "use_two_stream_rewards": true,
+      "use_value_normalization": true,
+      "value_clip_eps": 0.2,
+      "value_clip_eps_global": 0.2,
+      "value_clip_eps_individual": 0.2,
+      "value_coef": 0.5,
+      "value_norm_beta": 0.99999,
+      "value_norm_epsilon": 1e-05,
+      "value_norm_min_variance": 0.01,
+      "value_norm_per_element_update": false,
+      "wG": 1.0,
+      "wG_schedule": {
+        "enabled": false,
+        "end": 1.0,
+        "kind": "linear",
+        "start": 0.0,
+        "steps": 512
+      },
+      "wandb_config": {
+        "compute": {
+          "device": "gpu",
+          "num_envs": 128,
+          "profile": "gpu",
+          "profiles": {
+            "cpu": {
+              "device": "cpu",
+              "num_envs": 16,
+              "slurm": {
+                "account": "${oc.env:SLURM_ACCOUNT,null}",
+                "additional_parameters": {
+                  "mem": "48GB"
+                },
+                "array_parallelism": null,
+                "comment": "BioMARL sweep",
+                "constraint": "${oc.env:SLURM_CONSTRAINT,null}",
+                "cpus_per_task": 24,
+                "gpus_per_node": 0,
+                "nodes": 1,
+                "partition": "${oc.env:SLURM_PARTITION,cpu}",
+                "qos": "${oc.env:SLURM_QOS,null}",
+                "tasks_per_node": null,
+                "time": "04:00:00"
+              }
+            },
+            "gpu": {
+              "device": "gpu",
+              "num_envs": 16,
+              "slurm": {
+                "account": "${oc.env:SLURM_ACCOUNT,null}",
+                "additional_parameters": {
+                  "gres": "gpu:1",
+                  "mem": "48GB"
+                },
+                "array_parallelism": null,
+                "comment": null,
+                "constraint": null,
+                "cpus_per_task": null,
+                "gpus_per_node": 1,
+                "nodes": 1,
+                "partition": "gpu",
+                "qos": null,
+                "tasks_per_node": 1,
+                "time": "00:30:00"
+              }
+            }
+          },
+          "slurm": "${oc.select:profiles.${profile}.slurm,null}"
+        },
+        "experiment": {
+          "biophysics": {
+            "constraints": [
+              {
+                "category": "production",
+                "scope": "global",
+                "unit": "molecule/hour",
+                "value": 10000000.0
+              }
+            ]
+          },
+          "rewards": {
+            "burn_in_steps": 50,
+            "terms": {
+              "proliferation": {
+                "scope": "global",
+                "target": {
+                  "A": 12
+                },
+                "weight": 0.0
+              },
+              "variable_population_size": {
+                "field": "target",
+                "scope": "global",
+                "weight": 1.0
+              }
+            }
+          },
+          "time": {
+            "step_duration": 1.0,
+            "step_unit": "hour"
+          },
+          "types": {
+            "A": {
+              "actions": {
+                "death": {
+                  "enabled": true,
+                  "min_death_time": 0.0,
+                  "min_death_time_unit": "hour"
+                },
+                "field_endocytosis_channels": [],
+                "proliferation": {
+                  "enabled": true,
+                  "min_division_time": 16.0,
+                  "min_division_time_unit": "hour"
+                },
+                "receptor_decay_channels": [
+                  "rec1"
+                ],
+                "receptor_prod_channels": [
+                  "rec1"
+                ],
+                "secreted_decay_channels": [
+                  "secA"
+                ],
+                "secreted_prod_channels": [
+                  "secA"
+                ],
+                "secreted_release_channels": [
+                  "secA"
+                ],
+                "surface_decay_channels": [],
+                "surface_prod_channels": [],
+                "velocity": false
+              },
+              "biochem": {
+                "receptors": [
+                  "rec1"
+                ],
+                "secreted": [
+                  "secA"
+                ],
+                "surface": [],
+                "tf_dim": 4
+              },
+              "contact": {
+                "neighbor_limit": 32,
+                "radius": 25.0,
+                "reducers": [
+                  "mean",
+                  "count"
+                ]
+              },
+              "max_agents": 24,
+              "max_initial": 18,
+              "min_initial": 6,
+              "name": "A",
+              "observables": {
+                "features": [
+                  "field:secA:mean",
+                  "field:target:mean"
+                ]
+              },
+              "perturbations": {
+                "death_prob": 0.0005,
+                "mutations": {
+                  "receptors": {
+                    "channels": [
+                      "rec1"
+                    ],
+                    "mode": "knockout",
+                    "per_agent_prob": 0.0,
+                    "per_step_prob": 1.0,
+                    "timing": "initialized"
+                  }
+                },
+                "proliferation_prob": 0.0005,
+                "spontaneous_births": {
+                  "count": 1,
+                  "probability": 0.0
+                },
+                "transient_population_pulse": {
+                  "clamp_after": {
+                    "max_alive": 24,
+                    "min_alive": 1
+                  },
+                  "delta": {
+                    "max": 10,
+                    "min": -10
+                  },
+                  "enabled": true,
+                  "interval_steps": {
+                    "max": 200,
+                    "min": 200
+                  }
+                }
+              },
+              "physics": {
+                "drag": 0.05,
+                "stationary": true,
+                "vmax": 8.0
+              },
+              "static_actions": {
+                "random_move_scale": 0.3,
+                "receptor_decay": {
+                  "rec1": 1.0
+                },
+                "receptor_prod": {
+                  "rec1": 1.0
+                },
+                "secreted_decay": {},
+                "secreted_prod": {},
+                "secreted_release": {},
+                "surface_decay": {},
+                "surface_prod": {}
+              }
+            }
+          },
+          "world": {
+            "dim": 0,
+            "fields": {
+              "secA": {
+                "decay": 3.0,
+                "diffusion": 0.2,
+                "init": "proportional"
+              },
+              "target": {
+                "decay": 0.0,
+                "diffusion": 0.0,
+                "init": "zero",
+                "init_integer": true,
+                "init_max": 16,
+                "init_min": 4
+              }
+            }
+          }
+        },
+        "logging": {
+          "flush_interval": 10,
+          "log_dir": "${hydra:runtime.output_dir}/logs",
+          "tensorboard": {
+            "enabled": false,
+            "subdir": "${hydra:runtime.output_dir}/tensorboard"
+          },
+          "wandb": {
+            "enabled": true,
+            "entity": "${oc.env:WANDB_ENTITY,null}",
+            "mode": "online",
+            "notes": null,
+            "project": "${oc.env:WANDB_PROJECT,null}",
+            "run_name": null,
+            "sync_tensorboard": false,
+            "tags": []
+          }
+        },
+        "policy": {
+          "kind": "generic",
+          "params": {
+            "activation_mode": "hill",
+            "policy_hidden": [
+              16,
+              16
+            ],
+            "rate_cap": 10.0,
+            "rec_activation_hidden": [
+              4,
+              4
+            ],
+            "receptor_gate": false,
+            "value_hidden": [
+              32,
+              32
+            ]
+          }
+        },
+        "run": {
+          "artifact_prefix": "population_control",
+          "artifact_root": "runs/artifacts",
+          "checkpoint_interval": 512,
+          "description": "Population control multi-seed training run",
+          "keep_all_checkpoints": false,
+          "metadata": {},
+          "name": "popsize_varfield_t4_16_nomut_gateoff_mindiv16_schedlin_prod1e7_l40s",
+          "save_params": true,
+          "save_train_state": true,
+          "seed": 101,
+          "seed_execution": "auto",
+          "seeds": null,
+          "steps": 512,
+          "tags": [
+            "population_control"
+          ]
+        },
+        "training": {
+          "c_G": 0.5,
+          "c_I": 0.5,
+          "clip_eps": 0.2,
+          "deterministic_birth_death": false,
+          "entropy_coef": 0.002,
+          "entropy_coef_schedule": {
+            "enabled": true,
+            "end": 0.0,
+            "kind": "linear",
+            "midpoint": 0.5,
+            "start": null,
+            "steepness": 3.0,
+            "steps": null
+          },
+          "epochs": 4,
+          "gamma": 0.9,
+          "horizon": 512,
+          "lam": 0.95,
+          "learning_rate": 0.0005,
+          "learning_rate_schedule": {
+            "enabled": true,
+            "end": null,
+            "kind": "linear",
+            "midpoint": 0.5,
+            "start": null,
+            "steepness": 3.0,
+            "steps": null
+          },
+          "mask_alive": true,
+          "max_grad_norm": 0.5,
+          "minibatch_size": 8192,
+          "normalize_advantages": true,
+          "normalize_advantages_global": true,
+          "normalize_advantages_individual": true,
+          "reset_zero": true,
+          "seed": null,
+          "target_kl": 0.02,
+          "terminate_dead": false,
+          "use_bfloat16": false,
+          "use_two_stream_rewards": true,
+          "use_value_normalization": true,
+          "value_clip_eps": 0.2,
+          "value_clip_eps_global": 0.2,
+          "value_clip_eps_individual": 0.2,
+          "value_coef": 0.5,
+          "wG": 1.0,
+          "wG_schedule": {
+            "enabled": false,
+            "end": 1.0,
+            "kind": "linear",
+            "start": 0.0,
+            "steps": "${run.steps}"
+          }
+        }
+      },
+      "wandb_entity": null,
+      "wandb_mode": "online",
+      "wandb_notes": null,
+      "wandb_project": null,
+      "wandb_run_name": "popsize_varfield_t4_16_nomut_gateoff_mindiv16_schedlin_prod1e7_l40s",
+      "wandb_sync_tensorboard": false,
+      "wandb_tags": null
+    },
+    "num_updates": 512
+  }
+}

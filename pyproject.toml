@@ -1,0 +1,32 @@
+# Include packages explicitly so files and local work folders are never workspace members.
+[tool.uv.workspace]
+members = [
+  "framework",
+  "tasks/population_ratio",
+  "tasks/population_size",
+  "tasks/cued_aggregation",
+  "tasks/group_sizing",
+  "tasks/partner_sorting",
+  "tasks/core_shell_assembly",
+  "tasks/axis_selection",
+  "tasks/organizer_election",
+  "tasks/spot_spacing",
+  "tasks/positional_domains",
+  "tasks/scale_invariant_morphogen",
+  "tasks/stem_proportioning",
+  "tasks/population_control",
+  "tasks/developmental_zonation",
+  "tasks/protuberance_formation",
+  "tasks/scale_dependent_gradient",
+  "tasks/synchronized_oscillation",
+  "tasks/traveling_waves",
+  "tasks/noisy_migration",
+  "tasks/signal_relay",
+  "tasks/immune_surveillance",
+]
+
+[tool.uv.sources]
+biomarl = { workspace = true }
+
+[dependency-groups]
+paper = ["markdown-it-py>=3", "pypdf>=5", "pypdfium2>=4", "reportlab>=4"]

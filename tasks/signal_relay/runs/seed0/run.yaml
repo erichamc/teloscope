@@ -1,0 +1,21 @@
+task: signal_relay
+paper_name: Signal relay
+run: seed0
+source_run: signal-relay-fast-relay-correlation-h96-e512-s1024-seed0-20260909-230628004-f09060786b8c
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 0
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: ca9c0ddc69ea6ae7391f27098a1569b53174ce12327e18eff371b03608ac78b9
+saved_json_sha256_before_export:
+  configs/experiment.json: 6750aecb23b456de5a14c9ef31c1316205b1f879c101259a4e31670b84a49659
+  configs/training.json: 3abeeec375d2db2ed23dbc6268b0c4b5da84bff32d91675d15160e093c7e6dbf
+  metadata.json: 2b217d2908d74162d8dafec135659c8eb9327cbeb64aa0a9e65870f4559be7f4
+mechanism: {}
+training_identity:
+  framework_source_digest: sha256:4e76a0b3e1226b2a20b43b6d785a2c22d9169608cfead2a69befcb37f26ea84b
+  package_digest: sha256:206596943125e1039ada213172dd0968316392af177347cc40e0d3dcf1f241e6
+  task_source_digest: sha256:5688bf2fa6870393a791209dae562cb9cc2ccb3d4a042f985bfdff2b6c96dc77
+original_provider_digests:
+- sha256:fd315922ff94ad63534440de97c0b665fa53e2a01c05dea91fe5f6917835ac0a

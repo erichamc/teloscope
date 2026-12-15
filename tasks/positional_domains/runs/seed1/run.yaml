@@ -1,0 +1,38 @@
+task: positional_domains
+paper_name: Positional domains
+run: seed1
+source_run: positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd
+used_in: Fig. 4 and Fig. S_survey_mechanisms (checkpoint the mechanism was extracted from and scored against)
+training_seed: 1
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  Tissue_params.npz: 8d4457570d103d4a97cfafc378e88553792361af3c0bd6ef627bc54b9bb19ba4
+saved_json_sha256_before_export:
+  configs/experiment.json: f218d3b360c50faf3fa92562c2c4831a5f8c5e9118e5aac5c1d74324e5a21f8a
+  configs/training.json: 5bf8f2de0ebd28b45bc23144a5de9a1d1f5973af7445dcae7b6079f51a4b87cc
+  metadata.json: c13f99bd99395960ad37d6262e0b924e93d5c187ceba74a087bb0fd888864c38
+mechanism:
+  symbolic_policy.py:
+    sha256: db9092c088de34043feae2c70dd2ca505d80799bb40fd5f9bc4a15686c1e91ad
+    copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_positional_domains.py
+    original_sha256: 3046587af89002719ebc8c4935304a90862168f2dda8441a75ae18bd7be410b1
+  record.md:
+    sha256: db3f26e7a8eab8cf68ee9636015fb654f49f965e5e12e0fd6b6846a9c9532362
+    original_sha256: 83ef49f814ea80301fab6a7b5aeed26f054215288699fb21fd1cef309cbdea62
+    adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_positional_domains.md
+  mathematics.md:
+    sha256: 6c702da49de12004635aa310da7304630dcc9cd3818b2db6bddbf286c3e2bbcf
+    original_sha256: 088036fe6148269e7d4710d09e653679ac668686195e82b2875e3c365eb1559e
+    adapted_from: paper/supplement_analyses/survey_mechanisms/math/positional_domains.md
+commit_fields_removed_from_metadata:
+- provenance.framework_lock.record.repository
+- provenance.framework_lock.record.base_commit
+- provenance.framework_lock.record.head_commit
+- provenance.framework_lock.record.diff_digest
+training_identity:
+  framework_source_digest: sha256:59a6d86304e7153b43a80589b1f8a09b6d55562c9c498e913a12277e012af890
+  package_digest: sha256:5149c4de7e25d03228eb3acf06386b2a3d15404f2686a727bbd23b04f0f2664f
+  task_source_digest: sha256:47c124b684a91cc936f71c495cd6c024a8e853c2bfb44584f3ed5acbc5d03210
+original_provider_digests:
+- sha256:3ee9eae3ff87ad56d74b7d5481c2fd9d84f66436073617b1f70b24ef8550631b

@@ -1,0 +1,21 @@
+task: synchronized_oscillation
+paper_name: Synchronized oscillation
+run: individual-global-endocytosis-s1024-seed0
+source_run: synchronized-oscillation-individual-global-endocytosis-s1024-seed0-20260907-215253458-076b15a905b7
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 0
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: e9c0ca0168bb59837d1737e0252b667ebcc8d60347a8518b4bba3ca3b2f404e3
+saved_json_sha256_before_export:
+  configs/experiment.json: 866584df2028a5b09dde05b1beb1c83262a9b99bb040f4f8a99efc7a1f72b8b3
+  configs/training.json: 62c91b167084714aebad7f8557a18fa23bfbce0a8eb1a9385a44d275941907ae
+  metadata.json: 181063120236109076bfe07ada34c1c0b9e47f38c298c83d49967fc3cb8222c0
+mechanism: {}
+training_identity:
+  framework_source_digest: sha256:4e76a0b3e1226b2a20b43b6d785a2c22d9169608cfead2a69befcb37f26ea84b
+  package_digest: sha256:206596943125e1039ada213172dd0968316392af177347cc40e0d3dcf1f241e6
+  task_source_digest: sha256:8934de4f88afdc6181ce69a79a20447721063e0d9da77e7d4917e135da9fdb6f
+original_provider_digests:
+- sha256:dc3a717631dc77dbaec14f002f05c74a5f248e987fbea56e2f104259c7700f0f

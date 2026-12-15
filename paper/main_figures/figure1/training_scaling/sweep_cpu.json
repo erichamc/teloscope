@@ -1,0 +1,1996 @@
+{
+  "metadata": {
+    "hardware": [
+      "Chip: Apple M4 Pro",
+      "Total Number of Cores: 14 (10 Performance and 4 Efficiency)",
+      "Memory: 48 GB"
+    ],
+    "host": null,
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "backend": "cpu",
+    "device": "cpu",
+    "python": "3.13.2",
+    "jax": "0.7.2",
+    "jaxlib": "0.7.2",
+    "flax": "0.11.2",
+    "optax": "0.2.6",
+    "job": null,
+    "framework_sha256": "d80b240cca0baaf7a043caad04b60f12eb729cc71fe5955662103bcd9bfee0a6",
+    "benchmark_sha256": "2afa64e951c9c60c30ed2379ca1eeae85e424d6af57540fa66f8a47d628cb38d",
+    "input_sha256": "3701a71fc8e7ec446d159a4fcb0e782b30f8696d9e3b0aad0ca49d1adb75ee18",
+    "sweep_driver_sha256": "0b2dfd7d2d1e14dabbbf2bd30816eb7fc4c5a65f46a32a3f673c049bbe038656",
+    "recorded_benchmark_sha256": "332c2c08b4bfdce0bcd27d884de9f9b2b7c2b18b93339d2b5a5eac866b25f68c",
+    "recorded_sweep_driver_sha256": "76d75fde29bbddb884be0776014b37d510b7862cc7f15b27d4d2494396ea4263"
+  },
+  "horizon": 512,
+  "epochs": 4,
+  "minibatch": 8192,
+  "cases": [
+    {
+      "case": {
+        "types": 8,
+        "founders": 16,
+        "envs": 128,
+        "refractory_hours": 16
+      },
+      "job": null,
+      "samples": [
+        {
+          "seed": 101,
+          "update": 1,
+          "seconds": 6.377557249972597,
+          "world_steps": 65536,
+          "acting_cell_steps": 1211763,
+          "births": 15123,
+          "deaths": 15011,
+          "final_alive": 2160,
+          "actor_minibatches": {
+            "A": 96,
+            "B": 96,
+            "C": 96,
+            "D": 96,
+            "E": 96,
+            "F": 96,
+            "G": 96,
+            "H": 96
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 101,
+          "update": 2,
+          "seconds": 6.382749541895464,
+          "world_steps": 65536,
+          "acting_cell_steps": 1150338,
+          "births": 15104,
+          "deaths": 15154,
+          "final_alive": 1998,
+          "actor_minibatches": {
+            "A": 96,
+            "B": 96,
+            "C": 96,
+            "D": 96,
+            "E": 96,
+            "F": 96,
+            "G": 96,
+            "H": 96
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 1,
+          "seconds": 6.352196000050753,
+          "world_steps": 65536,
+          "acting_cell_steps": 1226123,
+          "births": 15439,
+          "deaths": 15311,
+          "final_alive": 2176,
+          "actor_minibatches": {
+            "A": 96,
+            "B": 96,
+            "C": 96,
+            "D": 96,
+            "E": 96,
+            "F": 96,
+            "G": 96,
+            "H": 96
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 2,
+          "seconds": 6.125785207841545,
+          "world_steps": 65536,
+          "acting_cell_steps": 1131438,
+          "births": 14408,
+          "deaths": 14483,
+          "final_alive": 1973,
+          "actor_minibatches": {
+            "A": 96,
+            "B": 96,
+            "C": 96,
+            "D": 96,
+            "E": 96,
+            "F": 96,
+            "G": 96,
+            "H": 96
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 1,
+          "seconds": 6.104166624834761,
+          "world_steps": 65536,
+          "acting_cell_steps": 1224565,
+          "births": 15508,
+          "deaths": 15372,
+          "final_alive": 2184,
+          "actor_minibatches": {
+            "A": 96,
+            "B": 96,
+            "C": 96,
+            "D": 96,
+            "E": 96,
+            "F": 96,
+            "G": 96,
+            "H": 96
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 2,
+          "seconds": 6.07358670909889,
+          "world_steps": 65536,
+          "acting_cell_steps": 1159572,
+          "births": 15111,
+          "deaths": 15137,
+          "final_alive": 2022,
+          "actor_minibatches": {
+            "A": 96,
+            "B": 96,
+            "C": 96,
+            "D": 96,
+            "E": 96,
+            "F": 96,
+            "G": 96,
+            "H": 96
+          },
+          "critic_minibatches": 32
+        }
+      ]
+    },
+    {
+      "case": {
+        "types": 1,
+        "founders": 16,
+        "envs": 4,
+        "refractory_hours": 16
+      },
+      "job": null,
+      "samples": [
+        {
+          "seed": 101,
+          "update": 1,
+          "seconds": 0.1622110828757286,
+          "world_steps": 2048,
+          "acting_cell_steps": 48901,
+          "births": 375,
+          "deaths": 343,
+          "final_alive": 96,
+          "actor_minibatches": {
+            "A": 24
+          },
+          "critic_minibatches": 4
+        },
+        {
+          "seed": 101,
+          "update": 2,
+          "seconds": 0.16511841700412333,
+          "world_steps": 2048,
+          "acting_cell_steps": 48885,
+          "births": 394,
+          "deaths": 362,
+          "final_alive": 96,
+          "actor_minibatches": {
+            "A": 24
+          },
+          "critic_minibatches": 4
+        },
+        {
+          "seed": 211,
+          "update": 1,
+          "seconds": 0.1600603749975562,
+          "world_steps": 2048,
+          "acting_cell_steps": 48919,
+          "births": 351,
+          "deaths": 319,
+          "final_alive": 96,
+          "actor_minibatches": {
+            "A": 24
+          },
+          "critic_minibatches": 4
+        },
+        {
+          "seed": 211,
+          "update": 2,
+          "seconds": 0.16820366610772908,
+          "world_steps": 2048,
+          "acting_cell_steps": 48926,
+          "births": 369,
+          "deaths": 337,
+          "final_alive": 96,
+          "actor_minibatches": {
+            "A": 24
+          },
+          "critic_minibatches": 4
+        },
+        {
+          "seed": 307,
+          "update": 1,
+          "seconds": 0.17089075013063848,
+          "world_steps": 2048,
+          "acting_cell_steps": 48905,
+          "births": 359,
+          "deaths": 327,
+          "final_alive": 96,
+          "actor_minibatches": {
+            "A": 24
+          },
+          "critic_minibatches": 4
+        },
+        {
+          "seed": 307,
+          "update": 2,
+          "seconds": 0.15937591600231826,
+          "world_steps": 2048,
+          "acting_cell_steps": 48935,
+          "births": 326,
+          "deaths": 294,
+          "final_alive": 96,
+          "actor_minibatches": {
+            "A": 24
+          },
+          "critic_minibatches": 4
+        }
+      ]
+    },
+    {
+      "case": {
+        "types": 1,
+        "founders": 16,
+        "envs": 128,
+        "refractory_hours": 32
+      },
+      "job": null,
+      "samples": [
+        {
+          "seed": 101,
+          "update": 1,
+          "seconds": 4.670801708009094,
+          "world_steps": 65536,
+          "acting_cell_steps": 1560786,
+          "births": 6499,
+          "deaths": 5478,
+          "final_alive": 3069,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 101,
+          "update": 2,
+          "seconds": 4.722135084215552,
+          "world_steps": 65536,
+          "acting_cell_steps": 1560898,
+          "births": 6391,
+          "deaths": 5368,
+          "final_alive": 3071,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 1,
+          "seconds": 4.659963249927387,
+          "world_steps": 65536,
+          "acting_cell_steps": 1560937,
+          "births": 6617,
+          "deaths": 5595,
+          "final_alive": 3070,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 2,
+          "seconds": 4.783891666913405,
+          "world_steps": 65536,
+          "acting_cell_steps": 1561383,
+          "births": 6344,
+          "deaths": 5322,
+          "final_alive": 3070,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 1,
+          "seconds": 4.604445707984269,
+          "world_steps": 65536,
+          "acting_cell_steps": 1560896,
+          "births": 6538,
+          "deaths": 5514,
+          "final_alive": 3072,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 2,
+          "seconds": 4.6680150830652565,
+          "world_steps": 65536,
+          "acting_cell_steps": 1560703,
+          "births": 6035,
+          "deaths": 5012,
+          "final_alive": 3071,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        }
+      ]
+    },
+    {
+      "case": {
+        "types": 1,
+        "founders": 32,
+        "envs": 128,
+        "refractory_hours": 16
+      },
+      "job": null,
+      "samples": [
+        {
+          "seed": 101,
+          "update": 1,
+          "seconds": 10.39703212492168,
+          "world_steps": 65536,
+          "acting_cell_steps": 3131205,
+          "births": 23509,
+          "deaths": 21463,
+          "final_alive": 6142,
+          "actor_minibatches": {
+            "A": 1536
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 101,
+          "update": 2,
+          "seconds": 10.507206707959995,
+          "world_steps": 65536,
+          "acting_cell_steps": 3131049,
+          "births": 23160,
+          "deaths": 21114,
+          "final_alive": 6142,
+          "actor_minibatches": {
+            "A": 1536
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 1,
+          "seconds": 11.272168915951625,
+          "world_steps": 65536,
+          "acting_cell_steps": 3130925,
+          "births": 23722,
+          "deaths": 21677,
+          "final_alive": 6141,
+          "actor_minibatches": {
+            "A": 1536
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 2,
+          "seconds": 10.634035249939188,
+          "world_steps": 65536,
+          "acting_cell_steps": 3131236,
+          "births": 21936,
+          "deaths": 19891,
+          "final_alive": 6141,
+          "actor_minibatches": {
+            "A": 1536
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 1,
+          "seconds": 10.602251749951392,
+          "world_steps": 65536,
+          "acting_cell_steps": 3131167,
+          "births": 23341,
+          "deaths": 21293,
+          "final_alive": 6144,
+          "actor_minibatches": {
+            "A": 1536
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 2,
+          "seconds": 10.979542165994644,
+          "world_steps": 65536,
+          "acting_cell_steps": 3130941,
+          "births": 22820,
+          "deaths": 20775,
+          "final_alive": 6141,
+          "actor_minibatches": {
+            "A": 1536
+          },
+          "critic_minibatches": 32
+        }
+      ]
+    },
+    {
+      "case": {
+        "types": 1,
+        "founders": 64,
+        "envs": 128,
+        "refractory_hours": 16
+      },
+      "job": null,
+      "samples": [
+        {
+          "seed": 101,
+          "update": 1,
+          "seconds": 26.889281667070463,
+          "world_steps": 65536,
+          "acting_cell_steps": 6262546,
+          "births": 47112,
+          "deaths": 43020,
+          "final_alive": 12284,
+          "actor_minibatches": {
+            "A": 3072
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 101,
+          "update": 2,
+          "seconds": 24.302104416070506,
+          "world_steps": 65536,
+          "acting_cell_steps": 6262159,
+          "births": 46659,
+          "deaths": 42566,
+          "final_alive": 12285,
+          "actor_minibatches": {
+            "A": 3072
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 1,
+          "seconds": 23.161881417036057,
+          "world_steps": 65536,
+          "acting_cell_steps": 6261949,
+          "births": 47453,
+          "deaths": 43365,
+          "final_alive": 12280,
+          "actor_minibatches": {
+            "A": 3072
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 2,
+          "seconds": 22.018489707959816,
+          "world_steps": 65536,
+          "acting_cell_steps": 6262794,
+          "births": 46177,
+          "deaths": 42086,
+          "final_alive": 12283,
+          "actor_minibatches": {
+            "A": 3072
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 1,
+          "seconds": 21.744575415970758,
+          "world_steps": 65536,
+          "acting_cell_steps": 6262440,
+          "births": 47166,
+          "deaths": 43071,
+          "final_alive": 12287,
+          "actor_minibatches": {
+            "A": 3072
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 2,
+          "seconds": 21.827629042090848,
+          "world_steps": 65536,
+          "acting_cell_steps": 6262377,
+          "births": 48565,
+          "deaths": 44474,
+          "final_alive": 12283,
+          "actor_minibatches": {
+            "A": 3072
+          },
+          "critic_minibatches": 32
+        }
+      ]
+    },
+    {
+      "case": {
+        "types": 1,
+        "founders": 256,
+        "envs": 128,
+        "refractory_hours": 16
+      },
+      "job": null,
+      "samples": [
+        {
+          "seed": 101,
+          "update": 1,
+          "seconds": 90.84169450006448,
+          "world_steps": 65536,
+          "acting_cell_steps": 25052051,
+          "births": 189355,
+          "deaths": 172987,
+          "final_alive": 49136,
+          "actor_minibatches": {
+            "A": 12288
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 101,
+          "update": 2,
+          "seconds": 93.92530629178509,
+          "world_steps": 65536,
+          "acting_cell_steps": 25052105,
+          "births": 199360,
+          "deaths": 182988,
+          "final_alive": 49140,
+          "actor_minibatches": {
+            "A": 12288
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 1,
+          "seconds": 91.53381695901044,
+          "world_steps": 65536,
+          "acting_cell_steps": 25052028,
+          "births": 189872,
+          "deaths": 173502,
+          "final_alive": 49138,
+          "actor_minibatches": {
+            "A": 12288
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 2,
+          "seconds": 91.91892191697843,
+          "world_steps": 65536,
+          "acting_cell_steps": 25051590,
+          "births": 194639,
+          "deaths": 178278,
+          "final_alive": 49129,
+          "actor_minibatches": {
+            "A": 12288
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 1,
+          "seconds": 89.9971654578112,
+          "world_steps": 65536,
+          "acting_cell_steps": 25053073,
+          "births": 189933,
+          "deaths": 173567,
+          "final_alive": 49134,
+          "actor_minibatches": {
+            "A": 12288
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 2,
+          "seconds": 99.6974300830625,
+          "world_steps": 65536,
+          "acting_cell_steps": 25052379,
+          "births": 175639,
+          "deaths": 159273,
+          "final_alive": 49134,
+          "actor_minibatches": {
+            "A": 12288
+          },
+          "critic_minibatches": 32
+        }
+      ]
+    },
+    {
+      "case": {
+        "types": 2,
+        "founders": 16,
+        "envs": 128,
+        "refractory_hours": 16
+      },
+      "job": null,
+      "samples": [
+        {
+          "seed": 101,
+          "update": 1,
+          "seconds": 4.572774291969836,
+          "world_steps": 65536,
+          "acting_cell_steps": 1564095,
+          "births": 13316,
+          "deaths": 12295,
+          "final_alive": 3069,
+          "actor_minibatches": {
+            "A": 384,
+            "B": 384
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 101,
+          "update": 2,
+          "seconds": 4.585110082989559,
+          "world_steps": 65536,
+          "acting_cell_steps": 1564661,
+          "births": 12983,
+          "deaths": 11963,
+          "final_alive": 3068,
+          "actor_minibatches": {
+            "A": 384,
+            "B": 384
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 1,
+          "seconds": 4.514637083048001,
+          "world_steps": 65536,
+          "acting_cell_steps": 1564403,
+          "births": 13474,
+          "deaths": 12452,
+          "final_alive": 3070,
+          "actor_minibatches": {
+            "A": 384,
+            "B": 384
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 2,
+          "seconds": 4.5018418750260025,
+          "world_steps": 65536,
+          "acting_cell_steps": 1563939,
+          "births": 13552,
+          "deaths": 12529,
+          "final_alive": 3071,
+          "actor_minibatches": {
+            "A": 384,
+            "B": 384
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 1,
+          "seconds": 4.6177402078174055,
+          "world_steps": 65536,
+          "acting_cell_steps": 1564163,
+          "births": 13415,
+          "deaths": 12396,
+          "final_alive": 3067,
+          "actor_minibatches": {
+            "A": 384,
+            "B": 384
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 2,
+          "seconds": 4.515873542055488,
+          "world_steps": 65536,
+          "acting_cell_steps": 1564139,
+          "births": 12922,
+          "deaths": 11898,
+          "final_alive": 3072,
+          "actor_minibatches": {
+            "A": 384,
+            "B": 384
+          },
+          "critic_minibatches": 32
+        }
+      ]
+    },
+    {
+      "case": {
+        "types": 1,
+        "founders": 16,
+        "envs": 128,
+        "refractory_hours": 2
+      },
+      "job": null,
+      "samples": [
+        {
+          "seed": 101,
+          "update": 1,
+          "seconds": 4.756212582811713,
+          "world_steps": 65536,
+          "acting_cell_steps": 1569088,
+          "births": 98750,
+          "deaths": 97733,
+          "final_alive": 3065,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 101,
+          "update": 2,
+          "seconds": 4.775736999930814,
+          "world_steps": 65536,
+          "acting_cell_steps": 1569095,
+          "births": 99224,
+          "deaths": 98200,
+          "final_alive": 3072,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 1,
+          "seconds": 4.764617000008002,
+          "world_steps": 65536,
+          "acting_cell_steps": 1569169,
+          "births": 98602,
+          "deaths": 97582,
+          "final_alive": 3068,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 2,
+          "seconds": 4.685556499985978,
+          "world_steps": 65536,
+          "acting_cell_steps": 1569148,
+          "births": 94404,
+          "deaths": 93386,
+          "final_alive": 3066,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 1,
+          "seconds": 4.724564249860123,
+          "world_steps": 65536,
+          "acting_cell_steps": 1569227,
+          "births": 98888,
+          "deaths": 97866,
+          "final_alive": 3070,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 2,
+          "seconds": 4.754412999842316,
+          "world_steps": 65536,
+          "acting_cell_steps": 1569121,
+          "births": 98766,
+          "deaths": 97743,
+          "final_alive": 3071,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        }
+      ]
+    },
+    {
+      "case": {
+        "types": 1,
+        "founders": 16,
+        "envs": 128,
+        "refractory_hours": 64
+      },
+      "job": null,
+      "samples": [
+        {
+          "seed": 101,
+          "update": 1,
+          "seconds": 4.619452624814585,
+          "world_steps": 65536,
+          "acting_cell_steps": 1551793,
+          "births": 3964,
+          "deaths": 2943,
+          "final_alive": 3069,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 101,
+          "update": 2,
+          "seconds": 4.621704500168562,
+          "world_steps": 65536,
+          "acting_cell_steps": 1552148,
+          "births": 3834,
+          "deaths": 2811,
+          "final_alive": 3071,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 1,
+          "seconds": 4.6561734159477055,
+          "world_steps": 65536,
+          "acting_cell_steps": 1552006,
+          "births": 3973,
+          "deaths": 2951,
+          "final_alive": 3070,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 2,
+          "seconds": 4.6796644169371575,
+          "world_steps": 65536,
+          "acting_cell_steps": 1552795,
+          "births": 3881,
+          "deaths": 2859,
+          "final_alive": 3070,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 1,
+          "seconds": 4.699152916902676,
+          "world_steps": 65536,
+          "acting_cell_steps": 1552058,
+          "births": 3971,
+          "deaths": 2947,
+          "final_alive": 3072,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 2,
+          "seconds": 4.745866499841213,
+          "world_steps": 65536,
+          "acting_cell_steps": 1551604,
+          "births": 3753,
+          "deaths": 2730,
+          "final_alive": 3071,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        }
+      ]
+    },
+    {
+      "case": {
+        "types": 1,
+        "founders": 16,
+        "envs": 256,
+        "refractory_hours": 16
+      },
+      "job": null,
+      "samples": [
+        {
+          "seed": 101,
+          "update": 1,
+          "seconds": 10.471392415929586,
+          "world_steps": 131072,
+          "acting_cell_steps": 3130681,
+          "births": 23335,
+          "deaths": 21291,
+          "final_alive": 6140,
+          "actor_minibatches": {
+            "A": 1536
+          },
+          "critic_minibatches": 64
+        },
+        {
+          "seed": 101,
+          "update": 2,
+          "seconds": 10.474743459140882,
+          "world_steps": 131072,
+          "acting_cell_steps": 3130771,
+          "births": 21891,
+          "deaths": 19847,
+          "final_alive": 6140,
+          "actor_minibatches": {
+            "A": 1536
+          },
+          "critic_minibatches": 64
+        },
+        {
+          "seed": 211,
+          "update": 1,
+          "seconds": 10.473899457836524,
+          "world_steps": 131072,
+          "acting_cell_steps": 3130914,
+          "births": 23362,
+          "deaths": 21317,
+          "final_alive": 6141,
+          "actor_minibatches": {
+            "A": 1536
+          },
+          "critic_minibatches": 64
+        },
+        {
+          "seed": 211,
+          "update": 2,
+          "seconds": 10.493101665982977,
+          "world_steps": 131072,
+          "acting_cell_steps": 3131133,
+          "births": 23307,
+          "deaths": 21265,
+          "final_alive": 6138,
+          "actor_minibatches": {
+            "A": 1536
+          },
+          "critic_minibatches": 64
+        },
+        {
+          "seed": 307,
+          "update": 1,
+          "seconds": 10.452021666103974,
+          "world_steps": 131072,
+          "acting_cell_steps": 3131034,
+          "births": 23466,
+          "deaths": 21419,
+          "final_alive": 6143,
+          "actor_minibatches": {
+            "A": 1536
+          },
+          "critic_minibatches": 64
+        },
+        {
+          "seed": 307,
+          "update": 2,
+          "seconds": 10.576670832931995,
+          "world_steps": 131072,
+          "acting_cell_steps": 3130591,
+          "births": 21846,
+          "deaths": 19800,
+          "final_alive": 6142,
+          "actor_minibatches": {
+            "A": 1536
+          },
+          "critic_minibatches": 64
+        }
+      ]
+    },
+    {
+      "case": {
+        "types": 1,
+        "founders": 16,
+        "envs": 1,
+        "refractory_hours": 16
+      },
+      "job": null,
+      "samples": [
+        {
+          "seed": 101,
+          "update": 1,
+          "seconds": 0.05162929208017886,
+          "world_steps": 512,
+          "acting_cell_steps": 12222,
+          "births": 97,
+          "deaths": 89,
+          "final_alive": 24,
+          "actor_minibatches": {
+            "A": 4
+          },
+          "critic_minibatches": 4
+        },
+        {
+          "seed": 101,
+          "update": 2,
+          "seconds": 0.052179374964907765,
+          "world_steps": 512,
+          "acting_cell_steps": 12227,
+          "births": 94,
+          "deaths": 86,
+          "final_alive": 24,
+          "actor_minibatches": {
+            "A": 4
+          },
+          "critic_minibatches": 4
+        },
+        {
+          "seed": 211,
+          "update": 1,
+          "seconds": 0.050888333003968,
+          "world_steps": 512,
+          "acting_cell_steps": 12222,
+          "births": 82,
+          "deaths": 74,
+          "final_alive": 24,
+          "actor_minibatches": {
+            "A": 4
+          },
+          "critic_minibatches": 4
+        },
+        {
+          "seed": 211,
+          "update": 2,
+          "seconds": 0.048879207810387015,
+          "world_steps": 512,
+          "acting_cell_steps": 12232,
+          "births": 86,
+          "deaths": 78,
+          "final_alive": 24,
+          "actor_minibatches": {
+            "A": 4
+          },
+          "critic_minibatches": 4
+        },
+        {
+          "seed": 307,
+          "update": 1,
+          "seconds": 0.05023241601884365,
+          "world_steps": 512,
+          "acting_cell_steps": 12216,
+          "births": 85,
+          "deaths": 77,
+          "final_alive": 24,
+          "actor_minibatches": {
+            "A": 4
+          },
+          "critic_minibatches": 4
+        },
+        {
+          "seed": 307,
+          "update": 2,
+          "seconds": 0.04977758298628032,
+          "world_steps": 512,
+          "acting_cell_steps": 12233,
+          "births": 85,
+          "deaths": 77,
+          "final_alive": 24,
+          "actor_minibatches": {
+            "A": 4
+          },
+          "critic_minibatches": 4
+        }
+      ]
+    },
+    {
+      "case": {
+        "types": 4,
+        "founders": 16,
+        "envs": 128,
+        "refractory_hours": 16
+      },
+      "job": null,
+      "samples": [
+        {
+          "seed": 101,
+          "update": 1,
+          "seconds": 5.66704412503168,
+          "world_steps": 65536,
+          "acting_cell_steps": 1286294,
+          "births": 15606,
+          "deaths": 15296,
+          "final_alive": 2358,
+          "actor_minibatches": {
+            "A": 192,
+            "B": 192,
+            "C": 192,
+            "D": 192
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 101,
+          "update": 2,
+          "seconds": 5.640288542024791,
+          "world_steps": 65536,
+          "acting_cell_steps": 1232749,
+          "births": 14082,
+          "deaths": 13821,
+          "final_alive": 2309,
+          "actor_minibatches": {
+            "A": 192,
+            "B": 192,
+            "C": 192,
+            "D": 192
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 1,
+          "seconds": 5.546156874857843,
+          "world_steps": 65536,
+          "acting_cell_steps": 1289168,
+          "births": 15832,
+          "deaths": 15504,
+          "final_alive": 2376,
+          "actor_minibatches": {
+            "A": 192,
+            "B": 192,
+            "C": 192,
+            "D": 192
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 2,
+          "seconds": 5.564206457929686,
+          "world_steps": 65536,
+          "acting_cell_steps": 1235933,
+          "births": 14309,
+          "deaths": 14051,
+          "final_alive": 2306,
+          "actor_minibatches": {
+            "A": 192,
+            "B": 192,
+            "C": 192,
+            "D": 192
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 1,
+          "seconds": 5.56827325001359,
+          "world_steps": 65536,
+          "acting_cell_steps": 1282235,
+          "births": 15723,
+          "deaths": 15436,
+          "final_alive": 2335,
+          "actor_minibatches": {
+            "A": 192,
+            "B": 192,
+            "C": 192,
+            "D": 192
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 2,
+          "seconds": 5.575339084025472,
+          "world_steps": 65536,
+          "acting_cell_steps": 1246622,
+          "births": 14571,
+          "deaths": 14315,
+          "final_alive": 2304,
+          "actor_minibatches": {
+            "A": 192,
+            "B": 192,
+            "C": 192,
+            "D": 192
+          },
+          "critic_minibatches": 32
+        }
+      ]
+    },
+    {
+      "case": {
+        "types": 1,
+        "founders": 512,
+        "envs": 128,
+        "refractory_hours": 16
+      },
+      "job": null,
+      "samples": [
+        {
+          "seed": 101,
+          "update": 1,
+          "seconds": 175.46548795793205,
+          "world_steps": 65536,
+          "acting_cell_steps": 50105802,
+          "births": 378544,
+          "deaths": 345807,
+          "final_alive": 98273,
+          "actor_minibatches": {
+            "A": 24576
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 101,
+          "update": 2,
+          "seconds": 169.44573300005868,
+          "world_steps": 65536,
+          "acting_cell_steps": 50105923,
+          "births": 380740,
+          "deaths": 348000,
+          "final_alive": 98276,
+          "actor_minibatches": {
+            "A": 24576
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 1,
+          "seconds": 173.41265924996696,
+          "world_steps": 65536,
+          "acting_cell_steps": 50106538,
+          "births": 379617,
+          "deaths": 346881,
+          "final_alive": 98272,
+          "actor_minibatches": {
+            "A": 24576
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 2,
+          "seconds": 178.53561641694978,
+          "world_steps": 65536,
+          "acting_cell_steps": 50105826,
+          "births": 392308,
+          "deaths": 359581,
+          "final_alive": 98263,
+          "actor_minibatches": {
+            "A": 24576
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 1,
+          "seconds": 167.10122508415952,
+          "world_steps": 65536,
+          "acting_cell_steps": 50106987,
+          "births": 379116,
+          "deaths": 346379,
+          "final_alive": 98273,
+          "actor_minibatches": {
+            "A": 24576
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 2,
+          "seconds": 165.55008562514558,
+          "world_steps": 65536,
+          "acting_cell_steps": 50106515,
+          "births": 381265,
+          "deaths": 348524,
+          "final_alive": 98277,
+          "actor_minibatches": {
+            "A": 24576
+          },
+          "critic_minibatches": 32
+        }
+      ]
+    },
+    {
+      "case": {
+        "types": 1,
+        "founders": 16,
+        "envs": 128,
+        "refractory_hours": 4
+      },
+      "job": null,
+      "samples": [
+        {
+          "seed": 101,
+          "update": 1,
+          "seconds": 4.442417416954413,
+          "world_steps": 65536,
+          "acting_cell_steps": 1568876,
+          "births": 45409,
+          "deaths": 44388,
+          "final_alive": 3069,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 101,
+          "update": 2,
+          "seconds": 4.455186750041321,
+          "world_steps": 65536,
+          "acting_cell_steps": 1568915,
+          "births": 44261,
+          "deaths": 43238,
+          "final_alive": 3071,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 1,
+          "seconds": 4.46209504106082,
+          "world_steps": 65536,
+          "acting_cell_steps": 1568844,
+          "births": 45837,
+          "deaths": 44814,
+          "final_alive": 3071,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 2,
+          "seconds": 4.459377999883145,
+          "world_steps": 65536,
+          "acting_cell_steps": 1568908,
+          "births": 43985,
+          "deaths": 42963,
+          "final_alive": 3070,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 1,
+          "seconds": 4.445041874889284,
+          "world_steps": 65536,
+          "acting_cell_steps": 1568868,
+          "births": 45484,
+          "deaths": 44460,
+          "final_alive": 3072,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 2,
+          "seconds": 4.451025792164728,
+          "world_steps": 65536,
+          "acting_cell_steps": 1568826,
+          "births": 44305,
+          "deaths": 43282,
+          "final_alive": 3071,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        }
+      ]
+    },
+    {
+      "case": {
+        "types": 1,
+        "founders": 128,
+        "envs": 128,
+        "refractory_hours": 16
+      },
+      "job": null,
+      "samples": [
+        {
+          "seed": 101,
+          "update": 1,
+          "seconds": 39.829735666979104,
+          "world_steps": 65536,
+          "acting_cell_steps": 12525572,
+          "births": 94663,
+          "deaths": 86478,
+          "final_alive": 24569,
+          "actor_minibatches": {
+            "A": 6144
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 101,
+          "update": 2,
+          "seconds": 39.86240249988623,
+          "world_steps": 65536,
+          "acting_cell_steps": 12525381,
+          "births": 94147,
+          "deaths": 85961,
+          "final_alive": 24570,
+          "actor_minibatches": {
+            "A": 6144
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 1,
+          "seconds": 39.928431291133165,
+          "world_steps": 65536,
+          "acting_cell_steps": 12524950,
+          "births": 94720,
+          "deaths": 86539,
+          "final_alive": 24565,
+          "actor_minibatches": {
+            "A": 6144
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 2,
+          "seconds": 39.82809629198164,
+          "world_steps": 65536,
+          "acting_cell_steps": 12525458,
+          "births": 102066,
+          "deaths": 93883,
+          "final_alive": 24567,
+          "actor_minibatches": {
+            "A": 6144
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 1,
+          "seconds": 39.91307174996473,
+          "world_steps": 65536,
+          "acting_cell_steps": 12525665,
+          "births": 94710,
+          "deaths": 86525,
+          "final_alive": 24569,
+          "actor_minibatches": {
+            "A": 6144
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 2,
+          "seconds": 39.76361016603187,
+          "world_steps": 65536,
+          "acting_cell_steps": 12525536,
+          "births": 92473,
+          "deaths": 84290,
+          "final_alive": 24567,
+          "actor_minibatches": {
+            "A": 6144
+          },
+          "critic_minibatches": 32
+        }
+      ]
+    },
+    {
+      "case": {
+        "types": 1,
+        "founders": 8,
+        "envs": 128,
+        "refractory_hours": 16
+      },
+      "job": null,
+      "samples": [
+        {
+          "seed": 101,
+          "update": 1,
+          "seconds": 2.381406458094716,
+          "world_steps": 65536,
+          "acting_cell_steps": 782418,
+          "births": 5837,
+          "deaths": 5326,
+          "final_alive": 1535,
+          "actor_minibatches": {
+            "A": 384
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 101,
+          "update": 2,
+          "seconds": 2.363776332931593,
+          "world_steps": 65536,
+          "acting_cell_steps": 782507,
+          "births": 5908,
+          "deaths": 5397,
+          "final_alive": 1535,
+          "actor_minibatches": {
+            "A": 384
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 1,
+          "seconds": 2.353984624845907,
+          "world_steps": 65536,
+          "acting_cell_steps": 782524,
+          "births": 5864,
+          "deaths": 5353,
+          "final_alive": 1535,
+          "actor_minibatches": {
+            "A": 384
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 2,
+          "seconds": 2.3482925000134856,
+          "world_steps": 65536,
+          "acting_cell_steps": 782705,
+          "births": 5730,
+          "deaths": 5219,
+          "final_alive": 1535,
+          "actor_minibatches": {
+            "A": 384
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 1,
+          "seconds": 2.3465212502051145,
+          "world_steps": 65536,
+          "acting_cell_steps": 782533,
+          "births": 5925,
+          "deaths": 5414,
+          "final_alive": 1535,
+          "actor_minibatches": {
+            "A": 384
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 2,
+          "seconds": 2.3474389580078423,
+          "world_steps": 65536,
+          "acting_cell_steps": 782375,
+          "births": 5663,
+          "deaths": 5152,
+          "final_alive": 1535,
+          "actor_minibatches": {
+            "A": 384
+          },
+          "critic_minibatches": 32
+        }
+      ]
+    },
+    {
+      "case": {
+        "types": 1,
+        "founders": 16,
+        "envs": 128,
+        "refractory_hours": 16
+      },
+      "job": null,
+      "samples": [
+        {
+          "seed": 101,
+          "update": 1,
+          "seconds": 4.4572847918607295,
+          "world_steps": 65536,
+          "acting_cell_steps": 1565376,
+          "births": 11692,
+          "deaths": 10671,
+          "final_alive": 3069,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 101,
+          "update": 2,
+          "seconds": 4.438601874979213,
+          "world_steps": 65536,
+          "acting_cell_steps": 1565495,
+          "births": 11199,
+          "deaths": 10176,
+          "final_alive": 3071,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 1,
+          "seconds": 4.4404154578223825,
+          "world_steps": 65536,
+          "acting_cell_steps": 1565410,
+          "births": 11806,
+          "deaths": 10784,
+          "final_alive": 3070,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 2,
+          "seconds": 4.45011854195036,
+          "world_steps": 65536,
+          "acting_cell_steps": 1565678,
+          "births": 11616,
+          "deaths": 10594,
+          "final_alive": 3070,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 1,
+          "seconds": 4.433782916981727,
+          "world_steps": 65536,
+          "acting_cell_steps": 1565491,
+          "births": 11762,
+          "deaths": 10738,
+          "final_alive": 3072,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 2,
+          "seconds": 4.449990167049691,
+          "world_steps": 65536,
+          "acting_cell_steps": 1565401,
+          "births": 11312,
+          "deaths": 10289,
+          "final_alive": 3071,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        }
+      ]
+    },
+    {
+      "case": {
+        "types": 1,
+        "founders": 16,
+        "envs": 16,
+        "refractory_hours": 16
+      },
+      "job": null,
+      "samples": [
+        {
+          "seed": 101,
+          "update": 1,
+          "seconds": 0.5589273748919368,
+          "world_steps": 8192,
+          "acting_cell_steps": 195674,
+          "births": 1467,
+          "deaths": 1339,
+          "final_alive": 384,
+          "actor_minibatches": {
+            "A": 96
+          },
+          "critic_minibatches": 4
+        },
+        {
+          "seed": 101,
+          "update": 2,
+          "seconds": 0.5613820001017302,
+          "world_steps": 8192,
+          "acting_cell_steps": 195652,
+          "births": 1512,
+          "deaths": 1384,
+          "final_alive": 384,
+          "actor_minibatches": {
+            "A": 96
+          },
+          "critic_minibatches": 4
+        },
+        {
+          "seed": 211,
+          "update": 1,
+          "seconds": 0.5593754590954632,
+          "world_steps": 8192,
+          "acting_cell_steps": 195668,
+          "births": 1468,
+          "deaths": 1340,
+          "final_alive": 384,
+          "actor_minibatches": {
+            "A": 96
+          },
+          "critic_minibatches": 4
+        },
+        {
+          "seed": 211,
+          "update": 2,
+          "seconds": 0.5586341670714319,
+          "world_steps": 8192,
+          "acting_cell_steps": 195729,
+          "births": 1593,
+          "deaths": 1466,
+          "final_alive": 383,
+          "actor_minibatches": {
+            "A": 96
+          },
+          "critic_minibatches": 4
+        },
+        {
+          "seed": 307,
+          "update": 1,
+          "seconds": 0.5678675000090152,
+          "world_steps": 8192,
+          "acting_cell_steps": 195680,
+          "births": 1484,
+          "deaths": 1356,
+          "final_alive": 384,
+          "actor_minibatches": {
+            "A": 96
+          },
+          "critic_minibatches": 4
+        },
+        {
+          "seed": 307,
+          "update": 2,
+          "seconds": 0.5591802920680493,
+          "world_steps": 8192,
+          "acting_cell_steps": 195667,
+          "births": 1276,
+          "deaths": 1149,
+          "final_alive": 383,
+          "actor_minibatches": {
+            "A": 96
+          },
+          "critic_minibatches": 4
+        }
+      ]
+    },
+    {
+      "case": {
+        "types": 1,
+        "founders": 16,
+        "envs": 64,
+        "refractory_hours": 16
+      },
+      "job": null,
+      "samples": [
+        {
+          "seed": 101,
+          "update": 1,
+          "seconds": 2.149871040834114,
+          "world_steps": 32768,
+          "acting_cell_steps": 782688,
+          "births": 5882,
+          "deaths": 5372,
+          "final_alive": 1534,
+          "actor_minibatches": {
+            "A": 384
+          },
+          "critic_minibatches": 16
+        },
+        {
+          "seed": 101,
+          "update": 2,
+          "seconds": 2.1542889999691397,
+          "world_steps": 32768,
+          "acting_cell_steps": 782631,
+          "births": 5581,
+          "deaths": 5069,
+          "final_alive": 1536,
+          "actor_minibatches": {
+            "A": 384
+          },
+          "critic_minibatches": 16
+        },
+        {
+          "seed": 211,
+          "update": 1,
+          "seconds": 2.1467665832024068,
+          "world_steps": 32768,
+          "acting_cell_steps": 782689,
+          "births": 5899,
+          "deaths": 5389,
+          "final_alive": 1534,
+          "actor_minibatches": {
+            "A": 384
+          },
+          "critic_minibatches": 16
+        },
+        {
+          "seed": 211,
+          "update": 2,
+          "seconds": 2.1507921661250293,
+          "world_steps": 32768,
+          "acting_cell_steps": 782830,
+          "births": 6037,
+          "deaths": 5526,
+          "final_alive": 1535,
+          "actor_minibatches": {
+            "A": 384
+          },
+          "critic_minibatches": 16
+        },
+        {
+          "seed": 307,
+          "update": 1,
+          "seconds": 2.158253917004913,
+          "world_steps": 32768,
+          "acting_cell_steps": 782736,
+          "births": 5886,
+          "deaths": 5374,
+          "final_alive": 1536,
+          "actor_minibatches": {
+            "A": 384
+          },
+          "critic_minibatches": 16
+        },
+        {
+          "seed": 307,
+          "update": 2,
+          "seconds": 2.1545802920591086,
+          "world_steps": 32768,
+          "acting_cell_steps": 782693,
+          "births": 5540,
+          "deaths": 5029,
+          "final_alive": 1535,
+          "actor_minibatches": {
+            "A": 384
+          },
+          "critic_minibatches": 16
+        }
+      ]
+    },
+    {
+      "case": {
+        "types": 1,
+        "founders": 16,
+        "envs": 128,
+        "refractory_hours": 8
+      },
+      "job": null,
+      "samples": [
+        {
+          "seed": 101,
+          "update": 1,
+          "seconds": 4.45055800001137,
+          "world_steps": 65536,
+          "acting_cell_steps": 1567746,
+          "births": 22399,
+          "deaths": 21378,
+          "final_alive": 3069,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 101,
+          "update": 2,
+          "seconds": 4.451548708835617,
+          "world_steps": 65536,
+          "acting_cell_steps": 1567721,
+          "births": 22144,
+          "deaths": 21121,
+          "final_alive": 3071,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 1,
+          "seconds": 4.463118500076234,
+          "world_steps": 65536,
+          "acting_cell_steps": 1567672,
+          "births": 22632,
+          "deaths": 21609,
+          "final_alive": 3071,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 211,
+          "update": 2,
+          "seconds": 4.449842042056844,
+          "world_steps": 65536,
+          "acting_cell_steps": 1567772,
+          "births": 22059,
+          "deaths": 21037,
+          "final_alive": 3070,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 1,
+          "seconds": 4.450927458936349,
+          "world_steps": 65536,
+          "acting_cell_steps": 1567688,
+          "births": 22615,
+          "deaths": 21591,
+          "final_alive": 3072,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        },
+        {
+          "seed": 307,
+          "update": 2,
+          "seconds": 4.457176124909893,
+          "world_steps": 65536,
+          "acting_cell_steps": 1567664,
+          "births": 21383,
+          "deaths": 20360,
+          "final_alive": 3071,
+          "actor_minibatches": {
+            "A": 768
+          },
+          "critic_minibatches": 32
+        }
+      ]
+    }
+  ]
+}

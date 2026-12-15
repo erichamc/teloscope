@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mechanism Assessor"
+  short_description: "Assess compact mechanisms and mathematical support"
+  default_prompt: "Use $mechanism-grader to assess the compact explanation, mathematical links across scales, behavioral and causal evidence, and independent reconstruction."

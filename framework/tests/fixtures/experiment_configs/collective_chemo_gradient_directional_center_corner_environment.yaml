@@ -1,0 +1,252 @@
+time:
+  step_duration: 1.0
+  step_unit: hour
+biophysics:
+  adhesion_pad: 0.1
+  k_repulsion: 0.3
+  k_adhesion: 0.1
+  constraints:
+  - scope: global
+    category: production
+    value: 10000000.0
+    unit: molecule/hour
+  - scope: type
+    type: NC
+    category: cell_radius
+    value: 5.0
+    unit: micron
+  - scope: type
+    type: target
+    category: cell_radius
+    value: 5.0
+    unit: micron
+world:
+  dim: 2
+  size:
+  - 32.0
+  - 32.0
+  grid:
+  - 32
+  - 32
+  boundary: wrap
+  symmetry: all
+  fields:
+    target_cue:
+      diffusion: 8.0
+      decay: 0.64
+      init: zero
+      environment_noise:
+        scale: 2.0
+    nc_signal_a:
+      diffusion: 0.16
+      decay: 0.08
+      init: zero
+    nc_signal_b:
+      diffusion: 0.08
+      decay: 0.16
+      init: zero
+  field_solver:
+    method: spectral_wrap
+types:
+  target:
+    name: target
+    trainable: false
+    max_agents: 1
+    min_initial: 1
+    max_initial: 1
+    initial_placement:
+      mode: point
+      point:
+      - 16.0
+      - 16.0
+    physics:
+      stationary: true
+      vmax: 0.0
+      drag: 0.05
+    biochem:
+      surface: []
+      secreted:
+      - target_cue
+      receptors: []
+      tf_dim: 15
+    contact:
+      radius: 1.0
+      neighbor_limit: 25
+      reducers:
+      - mean
+      - count
+    observables:
+      features: []
+    actions:
+      velocity: false
+      surface_prod_channels: []
+      surface_decay_channels: []
+      secreted_prod_channels:
+      - target_cue
+      secreted_decay_channels:
+      - target_cue
+      secreted_release_channels:
+      - target_cue
+      field_endocytosis_channels: []
+      receptor_prod_channels: []
+      receptor_decay_channels: []
+      proliferation:
+        enabled: false
+        min_division_time: 0.0
+        min_division_time_unit: hour
+      death:
+        enabled: false
+        min_death_time: 0.0
+        min_death_time_unit: hour
+    perturbations:
+      death_prob: 0.0
+      proliferation_prob: 0.0
+    static_actions:
+      secreted_prod:
+        target_cue: 10.0
+      secreted_decay:
+        target_cue: 0.02
+      secreted_release:
+        target_cue: 1.0
+  NC:
+    name: NC
+    trainable: true
+    max_agents: 24
+    min_initial: 24
+    max_initial: 24
+    initial_placement:
+      mode: box
+      min:
+      - 2.0
+      - 2.0
+      max:
+      - 8.0
+      - 8.0
+    physics:
+      stationary: false
+      vmax: 0.65
+      drag: 0.05
+    biochem:
+      surface:
+      - lig_contact_a
+      - lig_contact_b
+      secreted:
+      - nc_signal_a
+      - nc_signal_b
+      receptors:
+      - rec01
+      - rec02
+      - rec03
+      - rec04
+      - rec05
+      - rec06
+      - rec07
+      - rec08
+      - rec09
+      - rec10
+      - rec11
+      - rec12
+      - rec13
+      - rec14
+      - rec15
+      tf_dim: 15
+    contact:
+      radius: 1.0
+      neighbor_limit: 24
+      reducers:
+      - mean
+      - count
+    observables:
+      features:
+      - field:target_cue:mean
+      - grad:target_cue:y
+      - grad:target_cue:x
+      - field:nc_signal_a:mean
+      - grad:nc_signal_a:y
+      - grad:nc_signal_a:x
+      - field:nc_signal_b:mean
+      - grad:nc_signal_b:y
+      - grad:nc_signal_b:x
+      - contact:lig_contact_a:mean
+      - contactdir:lig_contact_a:y
+      - contactdir:lig_contact_a:x
+      - contact:lig_contact_b:mean
+      - contactdir:lig_contact_b:y
+      - contactdir:lig_contact_b:x
+    actions:
+      velocity: true
+      surface_prod_channels:
+      - lig_contact_a
+      - lig_contact_b
+      surface_decay_channels:
+      - lig_contact_a
+      - lig_contact_b
+      secreted_prod_channels:
+      - nc_signal_a
+      - nc_signal_b
+      secreted_decay_channels:
+      - nc_signal_a
+      - nc_signal_b
+      secreted_release_channels:
+      - nc_signal_a
+      - nc_signal_b
+      field_endocytosis_channels: []
+      receptor_prod_channels:
+      - rec01
+      - rec02
+      - rec03
+      - rec04
+      - rec05
+      - rec06
+      - rec07
+      - rec08
+      - rec09
+      - rec10
+      - rec11
+      - rec12
+      - rec13
+      - rec14
+      - rec15
+      receptor_decay_channels:
+      - rec01
+      - rec02
+      - rec03
+      - rec04
+      - rec05
+      - rec06
+      - rec07
+      - rec08
+      - rec09
+      - rec10
+      - rec11
+      - rec12
+      - rec13
+      - rec14
+      - rec15
+      proliferation:
+        enabled: false
+        min_division_time: 0.0
+        min_division_time_unit: hour
+      death:
+        enabled: false
+        min_death_time: 0.0
+        min_death_time_unit: hour
+    perturbations:
+      death_prob: 0.0
+      proliferation_prob: 0.0
+rewards:
+  burn_in_steps: 0
+  terms:
+    global_proximity:
+      scope: global
+      weight: 1.0
+      types:
+      - NC
+      target_type: target
+      radius: 10.0
+      periodic: true
+    energy:
+      scope: individual
+      weight: 0.005
+      types:
+      - NC

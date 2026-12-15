@@ -1,0 +1,169 @@
+{
+  "algorithm": "mappo",
+  "gamma": 0.9,
+  "global_return_gamma": 0.9,
+  "lam": 0.95,
+  "clip_eps": 0.2,
+  "value_clip_eps": 0.2,
+  "entropy_coef": 0.002,
+  "entropy_coef_schedule": {
+    "enabled": true,
+    "kind": "linear",
+    "start": 0.002,
+    "end": 0.0,
+    "steps": 1024
+  },
+  "value_coef": 0.5,
+  "learning_rate": 0.0005,
+  "learning_rate_schedule": {
+    "enabled": true,
+    "kind": "linear",
+    "start": 0.0005,
+    "end": 5e-06,
+    "steps": 1024
+  },
+  "max_grad_norm": 0.5,
+  "horizon": 256,
+  "minibatch_size": 8192,
+  "epochs": 4,
+  "target_kl": null,
+  "terminate_dead": false,
+  "mask_alive": true,
+  "normalize_advantages": true,
+  "policy_compute_dtype": "fp32",
+  "policy_dot_precision": "highest",
+  "use_bfloat16": null,
+  "deterministic_birth_death": false,
+  "reset_zero": true,
+  "seed": 0,
+  "use_value_normalization": true,
+  "value_norm_beta": 0.99999,
+  "value_norm_epsilon": 1e-05,
+  "value_norm_min_variance": 0.01,
+  "value_norm_per_element_update": false,
+  "value_norm_algorithm": "centered",
+  "use_two_stream_rewards": true,
+  "wG": 1.0,
+  "wG_schedule": {
+    "enabled": false
+  },
+  "c_I": null,
+  "c_G": null,
+  "value_clip_eps_individual": null,
+  "value_clip_eps_global": null,
+  "normalize_advantages_individual": null,
+  "normalize_advantages_global": null,
+  "actor_advantage_mode": "split_loss",
+  "global_critic_hidden": [
+    128,
+    128
+  ],
+  "global_credit_mode": "agent_life_gae",
+  "agent_global_critic_hidden": [
+    128,
+    128
+  ],
+  "agent_global_critic_input_profile": "compact_state",
+  "individual_critic_input_profile": "existing",
+  "num_envs": 64,
+  "policy_ctor": null,
+  "init_params_base_dir": "<cluster-home>/workspaces/dev/95ac1198406a357fbcac/scale_dependent_gradient/configs",
+  "persistent_cache_dir": null,
+  "donate_env_state": true,
+  "donate_trainstate": true,
+  "episode_reward_fn": null,
+  "log_dir": null,
+  "log_to_tensorboard": false,
+  "log_to_wandb": true,
+  "wandb_project": null,
+  "wandb_entity": null,
+  "wandb_run_name": "scale-dependent-gradient-growing-gradient-base-s1024-h200-seed0",
+  "wandb_notes": null,
+  "wandb_tags": null,
+  "wandb_config": {
+    "experiment_file": "configs/scale_dependent_gradient_basic_environment.yaml",
+    "run": {
+      "steps": 1024,
+      "seed": 0,
+      "name": "scale-dependent-gradient-growing-gradient-base-s1024-h200-seed0",
+      "artifact_root": "<cluster-home>/workspaces/dev/scale_dependent_gradient/base-s1024-seed0-20260905-193131-2965be14-b92b42/artifacts"
+    },
+    "policy": {
+      "kind": "generic",
+      "params": {
+        "rate_cap": 1.0,
+        "policy_hidden": [
+          32,
+          32
+        ],
+        "value_hidden": [
+          128,
+          128
+        ]
+      }
+    },
+    "training": {
+      "algorithm": "mappo",
+      "use_two_stream_rewards": true,
+      "global_credit_mode": "agent_life_gae",
+      "agent_global_critic_input_profile": "compact_state",
+      "gamma": 0.9,
+      "global_return_gamma": 0.9,
+      "lam": 0.95,
+      "wG": 1.0,
+      "wG_schedule": {
+        "enabled": false
+      },
+      "horizon": 256,
+      "minibatch_size": 8192,
+      "entropy_coef": 0.002,
+      "entropy_coef_schedule": {
+        "enabled": true,
+        "kind": "linear",
+        "start": 0.002,
+        "end": 0.0,
+        "steps": 1024
+      },
+      "learning_rate": 0.0005,
+      "learning_rate_schedule": {
+        "enabled": true,
+        "kind": "linear",
+        "start": 0.0005,
+        "end": 5e-06,
+        "steps": 1024
+      },
+      "policy_compute_dtype": "fp32",
+      "global_critic_hidden": [
+        128,
+        128
+      ],
+      "agent_global_critic_hidden": [
+        128,
+        128
+      ],
+      "epochs": 4,
+      "normalize_advantages": true,
+      "use_value_normalization": true,
+      "value_norm_algorithm": "centered",
+      "policy_dot_precision": "highest",
+      "clip_eps": 0.2,
+      "value_clip_eps": 0.2,
+      "value_coef": 0.5,
+      "max_grad_norm": 0.5
+    },
+    "compute": {
+      "device": "gpu",
+      "num_envs": 64,
+      "profile": "gpu"
+    },
+    "logging": {
+      "wandb": {
+        "mode": "online"
+      }
+    },
+    "experiment_choice": "teloscope/scale_dependent_gradient"
+  },
+  "wandb_mode": "online",
+  "wandb_sync_tensorboard": false,
+  "log_flush_interval": 10
+}

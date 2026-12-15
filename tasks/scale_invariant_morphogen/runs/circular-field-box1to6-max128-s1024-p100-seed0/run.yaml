@@ -1,0 +1,31 @@
+task: scale_invariant_morphogen
+paper_name: Scale-invariant morphogen
+run: circular-field-box1to6-max128-s1024-p100-seed0
+source_run: scale-invariant-morphogen-circular-field-box1to6-max128-s1024-p100-seed0-20260831-042923262-c7779323d2ec
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 0
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: a5f65bfe840f068c9a61591e5ec34529e40fdc78a168dabfae7441b9f865f85e
+saved_json_sha256_before_export:
+  configs/experiment.json: b560e8eb8ea5a1f8cdc3c31e0483fd038a797e3d843acc8390f0c0d693dc66a0
+  configs/training.json: d2baaba15ed0c69bf31e9fde2a869d6952488c5fa0b33d005eb3aa3919b8a80c
+  metadata.json: e37f0eacf80ce2d7f948a6d6285712b627c8d778c9f552a6d3a8cc4e3ea57c61
+mechanism: {}
+commit_fields_removed_from_metadata:
+- framework.commit
+- provenance.framework.repository
+- provenance.framework.base_commit
+- provenance.framework.head_commit
+- provenance.framework.diff_digest
+- provenance.framework_lock.record.repository
+- provenance.framework_lock.record.base_commit
+- provenance.framework_lock.record.head_commit
+- provenance.framework_lock.record.diff_digest
+training_identity:
+  framework_source_digest: sha256:dee7d512a8ac25f9fff78cf3a1316f6082274151c27e550cd1e58b69f7ddb045
+  package_digest: sha256:470d0c5b79ff7d71974b7ec2f8dfad2afb3fc330aef6055ff351f542fcd1232e
+  task_source_digest: sha256:de6d51afdd9297125638703d42b17434ea95daa3447ee9c6f2909619cb525cba
+original_provider_digests:
+- sha256:df8347570aed3d50a7d9062021b8588315acf89eb651dcb5145f8c57f228a2f8

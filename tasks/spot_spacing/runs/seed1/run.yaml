@@ -1,0 +1,40 @@
+task: spot_spacing
+paper_name: Spot spacing
+run: seed1
+source_run: spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2
+used_in: Fig. 4 and Fig. S_survey_mechanisms (checkpoint the mechanism was extracted from and scored against)
+training_seed: 1
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 448f3f1e128ab7d6c1acfc6cdf6878bbba92e3cd906ab4b6b364c3d0e4b0bc99
+  B_params.npz: cc230848666b28acc98b7f3ea7efafd4c42dbe7838a2ff6750f3175ea239dee9
+saved_json_sha256_before_export:
+  configs/experiment.json: ee96fa46e9816db6de665fe619bc325a96cc6fc1603a475098fffa75cfadad27
+  configs/training.json: 7af09c7941a82ff215bd8efadd4d0f373520186589bbc22305aafd268154c3ab
+  metadata.json: bf34e04fe519699c0eccb38a6974966cf595730eeed8c0536c9a99894d75cf5a
+mechanism:
+  symbolic_policy.py:
+    sha256: b08c74cc6ed6191b54092107446677aaf8562f4a7e8f4d95f98ccc7f4c579102
+    copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_spot_spacing.py
+    original_sha256: c436cfaab2bda913c308bdf098943d615be6b315831a06b778c3e76a9eb2c16d
+  record.md:
+    sha256: 08bc9d5fb1da23043d6c9d81d7bc01ea63256ad488c0ed51bd6fb0cf46bbc0fa
+    original_sha256: 6053781eeb00543219abb7fbfd2107080edc89cff0938a597298606f93cea3b8
+    adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_spot_spacing.md
+  mathematics.md:
+    sha256: 2a3bb22b2ce6c97b83374bfa321b05bce60a8915d86bb693eb6b0c82163d832a
+    copy_of: paper/supplement_analyses/survey_mechanisms/math/spot_spacing.md
+    original_sha256: 1bfc5616645d726a6e665c56e94bc8c52e2fe88fb35f823a8a019e66bb993170
+commit_fields_removed_from_metadata:
+- provenance.framework_lock.record.repository
+- provenance.framework_lock.record.base_commit
+- provenance.framework_lock.record.head_commit
+- provenance.framework_lock.record.diff_digest
+note: The Fig. 4A rollout grid shows a different run of this task.
+training_identity:
+  framework_source_digest: sha256:6e739301d08e7acdfc2947db9a8e2e838f2a87b2097ad16f0e770fd61d24691c
+  package_digest: sha256:fadb27853e5e40bf09e621f3b46c0666faa508c439bd1ce03b045892c7ec3506
+  task_source_digest: sha256:dd22f5763d7cc9928f4997cbe21ce3f41c669f4d74eec0a4ab908b50c56ecce2
+original_provider_digests:
+- sha256:eaa999d532b4f7ea41a7324610c61242a6fbc9b67c48525f86e628e92b0237eb

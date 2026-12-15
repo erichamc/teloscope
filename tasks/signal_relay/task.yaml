@@ -1,0 +1,36 @@
+schema_version: 1
+task:
+  id: teloscope.signal_relay
+  version: 0.1.0
+  maturity: executable
+package:
+  distribution: teloscope-signal-relay
+  import_package: teloscope_signal_relay
+  providers:
+  - teloscope.signal-relay
+  hydra_choices:
+  - teloscope/signal_relay
+framework:
+  distribution: biomarl
+  requires: '>=0.5,<0.6'
+  capabilities:
+  - artifact-v2
+  - experiment-schema-v2
+  - installed-runner-v1
+  - isolated-task-workspace-v1
+  - reward-provider-api-v1
+  - variant-workflow-v1
+  - exogenous-function-provider-v1
+data_manifest: data/manifest.yaml
+paths:
+  configs: configs
+  analysis: analysis
+  launches: launches
+  assessments: assessments
+  runs: runs
+execution:
+  inputs:
+  - README.md
+  - task_spec.md
+  - configs/signal_relay_basic_environment.yaml
+  - configs/signal_relay_runner.yaml

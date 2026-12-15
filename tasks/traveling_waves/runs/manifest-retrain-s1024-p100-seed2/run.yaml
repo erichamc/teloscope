@@ -1,0 +1,21 @@
+task: traveling_waves
+paper_name: Traveling waves
+run: manifest-retrain-s1024-p100-seed2
+source_run: traveling-waves-manifest-retrain-s1024-p100-seed2-20260911-070055131-99e0ad521dbd
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 2
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 879c5c0c0cf8577a604eb57712a9126a272f4e0a5985e7739c47161a687f251d
+saved_json_sha256_before_export:
+  configs/experiment.json: 762d66816e58e075366176aab89cc93c1eb8f398972996a530d746c2648a623c
+  configs/training.json: 69b32a5394ef8ee376a4a16a82b2fa29eabad09cefa9645a3fbf6e6c57f72c0e
+  metadata.json: 5f2306e3aa535ab1a6ca5659ca450122e8ce238b98cc293e2615d4bcf0911fcb
+mechanism: {}
+training_identity:
+  framework_source_digest: sha256:b8769af0a1db8159091c5f9dfd16c102e5dddb06d773862b411a2857384e5cf6
+  package_digest: sha256:aa3dea25900e4833bdf9f67d38c2f384f9418256ea83d846f84201b0c92d10c5
+  task_source_digest: sha256:a6501f2b0521a290e7b9ebeb3f8ab51edd9225191fccf5db92b3d25c55d234da
+original_provider_digests:
+- sha256:25588eddf56cf88df8b3ceef8f7129a5a2d20c4cabaa956b3d0bc4b496072129

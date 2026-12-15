@@ -1,0 +1,30 @@
+task: core_shell_assembly
+paper_name: Core–shell assembly
+run: default-seed0
+source_run: default-20260818-014521686-93b49a7c373f
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 0
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 60d4d3a506973bd8fefd7a1eda4bbcb239c5dbf718b2017a1fa6ddfc648a6045
+  B_params.npz: 54d64b2273a6b8cab3e8620028a89256362c91ad1c43d1d1b470f06874467932
+saved_json_sha256_before_export:
+  configs/experiment.json: 3918bb08de60656042c9163c1b3138c251f6186edd0d1b8613ea39f8ca356259
+  configs/training.json: f6015918958b46f354262b1b919569414f30f7ea2ff249018c69349d5d148f79
+  metadata.json: 03422b4f1f3185269d4c479fccd2da1b9892f8be284575cb8f11759eff53b586
+mechanism: {}
+commit_fields_removed_from_metadata:
+- framework.commit
+- provenance.framework.repository
+- provenance.framework.base_commit
+- provenance.framework.head_commit
+- provenance.framework_lock.record.repository
+- provenance.framework_lock.record.base_commit
+- provenance.framework_lock.record.head_commit
+training_identity:
+  framework_source_digest: sha256:11d61fa52deab8536e6325cec24f311f41ecd1871f9649b2f3bcba17cfc79a1d
+  package_digest: sha256:c967ab3868d565de4a134e77804cf2a9563647814e304b8cc9f2642ba3a703cc
+  task_source_digest: sha256:de9404c584e97b555b3e4271dfda66a1f63a5f1e0a63bca4ac300e2f676f39eb
+original_provider_digests:
+- sha256:d5aca60618acd2e9a330d1a58c5526ac214548cdf4c5483a47295e3f07284b5e

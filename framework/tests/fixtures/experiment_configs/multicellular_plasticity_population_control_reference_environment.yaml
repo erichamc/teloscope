@@ -1,0 +1,231 @@
+time:
+  step_duration: 1.0
+  step_unit: hour
+
+biophysics:
+  adhesion_pad: 0.05
+  k_repulsion: 0.30
+  k_adhesion: 0.0
+  constraints:
+    - scope: global
+      category: production
+      value: 1.0e7
+      unit: molecule/hour
+  machinery:
+    production:
+      enabled: false
+      per_type_capacity: {}
+      sharpness: 4.0
+      interference_strength: 0.0
+    secretion:
+      enabled: false
+      per_type_capacity: {}
+      sharpness: 4.0
+    endocytosis:
+      enabled: false
+      per_type_capacity: {}
+      sharpness: 4.0
+    stress: {}
+  surface_mechanics:
+    enabled: false
+    molecules: []
+    adhesion_affinity: {}
+    repulsion_affinity: {}
+    adhesion_scale: 1.0
+    repulsion_scale: 1.0
+
+world:
+  dim: 2
+  size: [2.5, 2.5]
+  grid: [10, 10]
+  boundary: wrap
+  fields:
+    secA:
+      diffusion: 0.0125
+      decay: 0.03
+      init: proportional
+    secB:
+      diffusion: 0.00375
+      decay: 0.18
+      init: zero
+    sec_red:
+      diffusion: 0.01125
+      decay: 0.12
+      init: zero
+    sec_green:
+      diffusion: 0.01125
+      decay: 0.12
+      init: zero
+    sec_blue:
+      diffusion: 0.01125
+      decay: 0.12
+      init: zero
+    stress:
+      diffusion: 0.0
+      decay: 0.0
+      init: zero
+  field_solver:
+    method: spectral_wrap
+
+types:
+  A:
+    name: A
+    trainable: true
+    max_agents: 96
+    min_initial: 10
+    max_initial: 50
+    initial_placement:
+      mode: box
+      min: [0.0, 0.0]
+      max: [2.5, 2.5]
+      spacing: random
+    physics:
+      stationary: false
+      vmax: 0.0
+      cell_radius: 0.25
+      drag: 0.05
+    biochem:
+      surface: [surfA, surfB]
+      secreted: [secA, secB, sec_red, sec_green, sec_blue]
+      receptors: []
+      tf_dim: 2
+      tf_init_mode: orthogonal_by_type
+      tf_update_alpha: 0.0
+    contact:
+      radius: 1.0
+      neighbor_limit: 96
+      reducers: [mean, count]
+    observables:
+      features:
+        - field:stress:mean
+        - field:secA:mean
+        - field:secB:mean
+        - contact:surfA:mean
+        - contact:surfB:mean
+    actions:
+      velocity: false
+      locomotion_mode: velocity
+      surface_prod_channels: [surfA, surfB]
+      surface_decay_channels: [surfA, surfB]
+      secreted_prod_channels: [secA, secB, sec_red, sec_green, sec_blue]
+      secreted_decay_channels: [secA, secB, sec_red, sec_green, sec_blue]
+      secreted_release_channels: [secA, secB, sec_red, sec_green, sec_blue]
+      field_endocytosis_channels: []
+      receptor_prod_channels: []
+      receptor_decay_channels: []
+      proliferation:
+        enabled: true
+        min_division_time: 16.0
+        min_division_time_unit: hour
+      death:
+        enabled: true
+        min_death_time: 0.0
+        min_death_time_unit: hour
+      differentiate: false
+      differentiate_targets: []
+      stem: false
+    susceptibility:
+      surface: {}
+      field: {}
+    perturbations:
+      death_prob: 0.0
+      proliferation_prob: 0.0
+      mutations:
+        secreted:
+          channels: [sec_red, sec_green, sec_blue]
+          per_agent_prob: 1.0
+          per_step_prob: 1.0
+          mode: one_hot
+          active_value: 1.0
+          timing: initialized
+          proliferation_only: false
+          allow_remutation: false
+      spontaneous_births:
+        probability: 0.0
+        count: 1
+      transient_population_pulse:
+        enabled: true
+        delta:
+          min: -30
+          max: 30
+        interval_steps:
+          min: 48
+          max: 48
+        clamp_after:
+          min_alive: 1
+          max_alive: 96
+    static_actions:
+      surface_prod: {}
+      surface_decay: {}
+      secreted_prod:
+        sec_red: 0.0
+        sec_green: 0.0
+        sec_blue: 0.0
+      secreted_decay:
+        sec_red: 1.0
+        sec_green: 1.0
+        sec_blue: 1.0
+      secreted_release:
+        sec_red: 1.0
+        sec_green: 1.0
+        sec_blue: 1.0
+      field_endocytosis: {}
+      receptor_prod: {}
+      receptor_decay: {}
+      differentiate: {}
+      random_move_scale: 0.0
+    policy: {}
+
+rewards:
+  burn_in_steps: 0
+  terms:
+    proliferation:
+      scope: global
+      weight: 2.0
+      types: [A]
+      source_types: [A]
+      target:
+        A: 29
+      permissivity:
+        A: 4.0
+    field_exponential:
+      scope: global
+      weight: 0.0
+      types: [A]
+      field: stress
+      target: 0.0
+      permissivity: 0.35
+
+exogenous:
+  functions:
+    - name: spatial_composition_deviation
+      input_fields: [sec_red, sec_green, sec_blue]
+      output_field: stress
+      mode: set
+      surface_ligands: []
+      params:
+        metric: total_variation
+        epsilon: 1.0e-8
+        zero_mass_value: 1.0
+        palette:
+          R: [1.0, 0.0, 0.0]
+          G: [0.0, 1.0, 0.0]
+          B: [0.0, 0.0, 1.0]
+          N: [0.3333333333, 0.3333333333, 0.3333333334]
+        target_rows:
+          - RRRGGGGBBB
+          - RRRGGGGBBB
+          - RRRGGGGBBB
+          - RRRGNNGBBB
+          - RRRNNNNBBB
+          - RRRNNNNBBB
+          - RRRGNNGBBB
+          - RRRGGGGBBB
+          - RRRGGGGBBB
+          - RRRGGGGBBB
+  surface_density:
+    enabled: false
+    include_self: true
+    gaussian_sigma_scale: 0.5
+    normalize_kernel: true
+    normalize_by_occupancy: false

@@ -1,0 +1,28 @@
+schema_version: 1
+task: teloscope.population_ratio
+assets:
+  configs:
+    mode: tracked
+    role: input
+    path: configs
+    digest: sha256:0f5aad5746ca2190d0eecf8b097c3bc43a929f283359d204848e4209bb4c4486
+  history:
+    mode: tracked
+    role: evidence
+    path: history
+    digest: sha256:e29608cb406a6e41c2f51e5d8938948eecddab56fe8cf570f672aa71accb88be
+  legacy_tests:
+    mode: tracked
+    role: evidence
+    path: legacy_tests
+    digest: sha256:34f1c6c7d49fd293742ef1ed3b9a1e52958ad812e1ce4578086038aa5c094268
+  archive:
+    mode: tracked
+    role: evidence
+    path: archive
+    digest: sha256:15e4dd73d61c7709943bb2487013429640b72266e65b03c91819b2c3bd892be5
+policies:
+  git_tracked: small immutable task inputs and retained research evidence
+  external: large immutable inputs require retrieval metadata and a digest
+  generated: generated inputs require their command and source digests
+  local: new run outputs stay below runs/ and are excluded from promotion

@@ -1,0 +1,34 @@
+schema_version: 1
+task:
+  id: teloscope.noisy_migration
+  version: 0.1.0
+  maturity: executable
+package:
+  distribution: teloscope-noisy-migration
+  import_package: teloscope_noisy_migration
+  providers: []
+  hydra_choices:
+  - teloscope/noisy_migration
+framework:
+  distribution: biomarl
+  requires: '>=0.5,<0.6'
+  capabilities:
+  - artifact-v2
+  - experiment-schema-v2
+  - installed-runner-v1
+  - isolated-task-workspace-v1
+  - variant-workflow-v1
+data_manifest: data/manifest.yaml
+paths:
+  configs: configs
+  analysis: analysis
+  launches: launches
+  assessments: assessments
+  runs: runs
+execution:
+  inputs:
+  - README.md
+  - task_spec.md
+  - configs/noisy_migration_basic_environment.yaml
+  - configs/noisy_migration_runner.yaml
+  - analysis/analyze_noisy_migration_environment.py

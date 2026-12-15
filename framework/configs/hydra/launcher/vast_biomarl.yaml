@@ -1,0 +1,49 @@
+# @package hydra.launcher
+_target_: hydra_plugins.hydra_vast_launcher.vast_launcher.VastLauncher
+
+# Vast core
+image: ${compute.vast.image}
+region: ${compute.vast.region}
+disk_gb: ${compute.vast.disk_gb}
+
+# GPU constraints
+gpu_type: ${compute.vast.gpu_type}
+min_gpu_mem_gb: ${compute.vast.min_gpu_mem_gb}
+min_cpu_cores: ${compute.vast.min_cpu_cores}
+min_ram_gb: ${compute.vast.min_ram_gb}
+
+# Pricing / scaling
+max_price_per_hour: ${compute.vast.max_price_per_hour}
+max_total_cost: ${compute.vast.max_total_cost}
+max_instance_count: ${compute.vast.max_instance_count}
+jobs_per_instance: ${compute.vast.jobs_per_instance}
+
+# Timeouts
+startup_timeout_min: ${compute.vast.startup_timeout_min}
+job_timeout_min: ${compute.vast.job_timeout_min}
+idle_terminate_min: ${compute.vast.idle_terminate_min}
+
+# Output sync
+output_mode: ${compute.vast.output.mode}
+local_wandb_dir: ${compute.vast.output.local_wandb_dir}
+remote_wandb_dir: ${compute.vast.output.remote_wandb_dir}
+output_encryption_enabled: ${compute.vast.output_encryption.enabled}
+output_encryption_key_env: ${compute.vast.output_encryption.key_env}
+output_encryption_delete_plaintext: ${compute.vast.output_encryption.delete_plaintext}
+
+# Security
+sensitive_env_keys: ${compute.vast.sensitive_env_keys}
+ssh_known_hosts_file: ${compute.vast.ssh_known_hosts_file}
+ssh_strict_host_key_checking: ${compute.vast.ssh_strict_host_key_checking}
+ssh_forward_agent: ${compute.vast.ssh_forward_agent}
+lockdown: ${compute.vast.lockdown}
+lockdown_extra_inbound_ports: ${compute.vast.lockdown_extra_inbound_ports}
+
+# Command template: the launcher injects overrides
+command:
+  - "bash"
+  - "-lc"
+  - "cd /workspace/biomarl && uv run python scripts/runner.py ${hydra.job.override_dirname}"
+
+env:
+  WANDB_DIR: ${compute.vast.output.remote_wandb_dir}

@@ -1,0 +1,54 @@
+time:
+  step_duration: 1.0
+  step_unit: hour
+
+world:
+  dim: 0
+  fields:
+    secA: {diffusion: 0.2, decay: 3.0, init: proportional}
+
+types:
+  A:
+    name: A
+    max_agents: 24
+    min_initial: 8
+    max_initial: 16
+    physics: {stationary: true, vmax: 8.0, drag: 0.05}
+    biochem: {surface: [], secreted: [secA], receptors: [rec1], tf_dim: 4}
+    contact: {radius: 25.0, neighbor_limit: 32, reducers: [mean, count]}
+    observables:
+      features: ["field:secA:mean"]
+    actions:
+      velocity: false
+      surface_prod_channels: []
+      surface_decay_channels: []
+      secreted_prod_channels: [secA]
+      secreted_decay_channels: [secA]
+      secreted_release_channels: [secA]
+      receptor_prod_channels: [rec1]
+      receptor_decay_channels: [rec1]
+      field_endocytosis_channels: []
+      proliferation: {enabled: true, min_division_time: 0.0, min_division_time_unit: hour}
+      death: {enabled: true, min_death_time: 0.0, min_death_time_unit: hour}
+    perturbations:
+      death_prob: 0.001
+      proliferation_prob: 0.001
+      spontaneous_births: {probability: 0.0, count: 1}
+      mutations:
+        surface:
+          channels: []           # only ligA can mutate; ligA2 cannot
+          per_agent_prob: 0.0      # low per-agent mutation probability
+          per_step_prob: 0.0         # 20% of steps allow mutation events
+          mode: sampled
+          timing: during
+        receptors:
+          channels: [rec1]           # only ligA can mutate; ligA2 cannot
+          per_agent_prob: 0.1      # low per-agent mutation probability
+          per_step_prob: 0.1
+          mode: knockout
+          timing: during
+rewards:
+  burn_in_steps: 150
+  terms:
+    proliferation: {weight: 1.0, target: {A: 12}, scope: global}
+    #efflux_secA: {weight: 0.001, field: secA, types: [A]}

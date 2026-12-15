@@ -1,0 +1,33 @@
+# Accelerator-agnostic dev parent matched to the Stem proportioning MAPPO envelope.
+experiment_file: configs/developmental_zonation_basic_environment.yaml
+run: {steps: 1024, seed: 0, name: developmental-zonation-fate-zonation-base-s1024-seed0, artifact_root: runs/artifacts}
+policy: {kind: generic, params: {rate_cap: 1.0, policy_hidden: [64, 64], value_hidden: [128, 128]}}
+training:
+  algorithm: mappo
+  use_two_stream_rewards: true
+  global_credit_mode: agent_life_gae
+  agent_global_critic_input_profile: compact_state
+  gamma: 0.9
+  global_return_gamma: 0.9
+  lam: 0.95
+  wG: 1.0
+  wG_schedule: {enabled: false}
+  horizon: 256
+  minibatch_size: 8192
+  entropy_coef: 0.002
+  entropy_coef_schedule: {enabled: true, kind: linear, start: 0.002, end: 0.0, steps: 1024}
+  learning_rate: 0.0005
+  learning_rate_schedule: {enabled: true, kind: linear, start: 0.0005, end: 0.000005, steps: 1024}
+  policy_compute_dtype: fp32
+compute:
+  device: gpu
+  num_envs: 64
+  profile: gpu
+  slurm:
+    partition: gpu
+    time: "04:00:00"
+    nodes: 1
+    tasks_per_node: 1
+    gpus_per_node: null
+    additional_parameters: {mem: 48GB}
+logging: {wandb: {mode: disabled}}

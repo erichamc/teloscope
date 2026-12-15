@@ -1,0 +1,89 @@
+# Matched no-fieldX control for the reduced-population, persistent-v4 secA spot baseline.
+# Diffusion values are physical world-units squared per hour under BioMARL's grid-independent field solver.
+schema_version: 2
+time: {step_duration: 1.0, step_unit: hour}
+biophysics:
+  constraints: []
+  adhesion_pad: 0.270000
+  k_repulsion: 0.30
+  k_adhesion: 0.0
+  machinery:
+    production: {enabled: false}
+    secretion: {enabled: false}
+    endocytosis: {enabled: false}
+  surface_mechanics: {enabled: false, molecules: [], adhesion_affinity: {}, repulsion_affinity: {}}
+world:
+  dim: 2
+  size: [10, 10]
+  grid: [64, 64]
+  boundary: wrap
+  symmetry: all
+  fields:
+    secA: {diffusion: 0.02, decay: 0.20, init: zero}
+    secB: {diffusion: 0.02, decay: 0.02, init: zero}
+    secC: {diffusion: 0.20, decay: 0.20, init: zero}
+    secD: {diffusion: 0.20, decay: 0.02, init: zero}
+  field_solver: {method: spectral_wrap}
+types:
+  A:
+    name: A
+    trainable: true
+    max_agents: 127
+    min_initial: 127
+    max_initial: 127
+    # Complete six-shell hexagonal disk in the same radius-3.078 footprint.
+    # The realized 0.513 pitch remains 95% of the 0.54 diameter.
+    initial_placement: {mode: annulus, center: [5.0, 5.0], radius_min: 0.0, radius_max: 3.078, spacing: hex}
+    physics: {stationary: false, vmax: 0.0, drag: 0.05, cell_radius: 0.270000}
+    biochem: {surface: [surfA, surfB], secreted: [secA, secB, secC, secD], receptors: [], tf_dim: 2, tf_init_mode: orthogonal_by_type, tf_update_alpha: 0.0}
+    observables:
+      features:
+        - contact:surfA:sum
+        - contactdir:surfA:x
+        - contactdir:surfA:y
+        - contact:surfB:sum
+        - contactdir:surfB:x
+        - contactdir:surfB:y
+        - field:secA:mean
+        - grad:secA:x
+        - grad:secA:y
+        - field:secB:mean
+        - grad:secB:x
+        - grad:secB:y
+        - field:secC:mean
+        - grad:secC:x
+        - grad:secC:y
+        - field:secD:mean
+        - grad:secD:x
+        - grad:secD:y
+    actions:
+      velocity: false
+      locomotion_mode: velocity
+      surface_prod_channels: [surfA, surfB]
+      surface_decay_channels: [surfA, surfB]
+      secreted_prod_channels: [secA, secB, secC, secD]
+      secreted_decay_channels: [secA, secB, secC, secD]
+      secreted_release_channels: [secA, secB, secC, secD]
+      field_endocytosis_channels: [secA, secB, secC, secD]
+      receptor_prod_channels: []
+      receptor_decay_channels: []
+      proliferation: {enabled: false, min_division_time: 0.0, min_division_time_unit: hour}
+      death: {enabled: false, min_death_time: 0.0, min_death_time_unit: hour}
+      differentiate: false
+      differentiate_targets: []
+      stem: false
+      clip_rates: 1.0
+    susceptibility: {surface: {}, field: {}}
+    perturbations: {death_prob: 0.0, proliferation_prob: 0.0}
+    policy: {}
+rewards:
+  providers: [teloscope.spot-spacing]
+  burn_in_steps: 0
+  terms:
+    checkerboard:
+      kind: teloscope.spot-spacing.checkerboard_field_seca_v4
+      scope: global
+      weight: 1.0
+      types: [A]
+      params: {type_name: A, field_name: secA, concentration_threshold: 6.7, concentration_width: 0.10, target_on_fraction: 0.333333, fraction_width: 0.10, contact_padding: 0.27, exclusion_strength: 10.0, coverage_strength: 4.0, coverage_scale: 0.35, ambiguity_strength: 2.0, temporal_change_cost: 0.25}
+exogenous: {functions: [], surface_density: {enabled: false}}

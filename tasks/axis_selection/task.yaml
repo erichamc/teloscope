@@ -1,0 +1,17 @@
+schema_version: 1
+task:
+  id: teloscope.axis_selection
+  version: 0.2.0
+  maturity: launch-ready
+package:
+  distribution: teloscope-axis-selection
+  import_package: teloscope_axis_selection
+  providers: [teloscope.axis-selection]
+  hydra_choices: [teloscope/axis_selection]
+framework:
+  distribution: biomarl
+  requires: ">=0.5,<0.6"
+  capabilities: [artifact-v2, experiment-schema-v2, hex-packed-placement-v1, installed-runner-v1, isolated-task-workspace-v1, reward-provider-api-v1, variant-workflow-v1]
+evidence_manifest: data/evidence.yaml
+data_manifest: data/manifest.yaml
+paths: {configs: configs, analysis: analysis, launches: launches, assessments: assessments, runs: runs}

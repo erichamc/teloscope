@@ -1,0 +1,4 @@
+interface:
+  display_name: "Task Evaluator"
+  short_description: "Evaluate task-capsule learnability and provenance"
+  default_prompt: "Use $task-evaluator to evaluate a Teloscope task capsule's provenance, rewards, environment, and learnability."

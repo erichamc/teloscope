@@ -1,0 +1,107 @@
+time:
+  step_duration: 1.0
+  step_unit: hour
+
+biophysics:
+  adhesion_pad: 0.1
+  k_repulsion: 0.30
+  k_adhesion: 0.10
+  constraints:
+    - scope: type
+      type: A
+      category: cell_radius
+      value: 10.0
+      unit: micron
+    - scope: global
+      category: production
+      value: 1.0e7
+      unit: molecule/hour
+
+world:
+  dim: 2
+  size: [10.0, 10.0]
+  grid: [20, 20]
+  boundary: wrap
+  fields:
+    Auxin: {diffusion: 0.05, decay: 0.03, init: zero}
+    drug: {diffusion: 0.0, decay: 0.0, init: zero}
+
+types:
+  A:
+    name: A
+    trainable: true
+    max_agents: 120
+    min_initial: 40
+    max_initial: 80
+    physics: {stationary: false, vmax: 0.0, drag: 0.05}
+    biochem:
+      surface: [lig1, lig2, lig3]
+      secreted: [Auxin]
+      receptors: []
+      tf_dim: 2
+    contact: {radius: 1.0, neighbor_limit: 120, reducers: [mean, count]}
+    observables:
+      features:
+        - "field:drug:mean"
+        - "field:Auxin:mean"
+        - "contact:lig1:mean"
+        - "contact:lig2:mean"
+        - "contact:lig3:mean"
+    actions:
+      velocity: false
+      surface_prod_channels: [lig1, lig2, lig3]
+      surface_decay_channels: [lig1, lig2, lig3]
+      secreted_prod_channels: [Auxin]
+      secreted_decay_channels: [Auxin]
+      secreted_release_channels: [Auxin]
+      field_endocytosis_channels: []
+      receptor_prod_channels: []
+      receptor_decay_channels: []
+      proliferation:
+        enabled: false
+        min_division_time: 21.0
+        min_division_time_unit: hour
+      death:
+        enabled: true
+        min_death_time: 0.0
+        min_death_time_unit: hour
+    perturbations:
+      death_prob: 0.0
+      proliferation_prob: 0.8
+      mutations:
+        policy_mutation:
+          per_agent_prob: 1.0
+          per_step_prob: 1.0
+          timing: initialized
+          scale_min: 0.2
+          scale_max: 0.2
+    static_actions:
+      surface_decay:
+        lig1: 0.03
+        lig2: 0.03
+        lig3: 0.03
+
+rewards:
+  burn_in_steps: 24
+  terms:
+    dynamic_population_size:
+      scope: global
+      weight: 1.0
+      types: [A]
+      source_types: [A]
+      field: drug
+      permissivity: 8.0
+
+exogenous:
+  functions:
+    - name: time_signal
+      input_fields: []
+      output_field: drug
+      mode: set
+      params:
+        mode: random_steps
+        k: 2
+        min_value: 20.0
+        max_value: 100.0
+        min_interval: 96
+        max_interval: 96

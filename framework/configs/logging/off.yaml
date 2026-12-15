@@ -1,0 +1,15 @@
+tensorboard:
+  enabled: false
+  subdir: null
+wandb:
+  enabled: false
+  project: null
+  entity: null
+  run_name: null
+  notes: null
+  tags: []
+  mode: null
+  sync_tensorboard: false
+log_dir: null
+flush_interval: 10
+progress: true

@@ -1,0 +1,96 @@
+# Teloscope
+# Copyright 2025-2026 California Institute of Technology (Caltech)
+# Author: Ethan Richman
+# If you find this work useful, please cite Richman and Elowitz (2026).
+# Licensed under the Apache License, Version 2.0 (see LICENSE).
+# SPDX-License-Identifier: Apache-2.0
+
+name: Build Vast Docker Image
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=raw,value=main,enable={{is_default_branch}}
+            type=sha,format=short
+            type=ref,event=tag
+
+      - name: Build and push
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: docker/Dockerfile.vast
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+
+      - name: Prune old GHCR image versions
+        if: github.ref == 'refs/heads/main'
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const ownerLogin = context.payload.repository.owner.login;
+            const ownerType = context.payload.repository.owner.type;
+            const packageName = context.payload.repository.name;
+            const isOrg = ownerType === 'Organization';
+
+            const listRoute = isOrg
+              ? 'GET /orgs/{org}/packages/container/{package_name}/versions'
+              : 'GET /users/{username}/packages/container/{package_name}/versions';
+            const deleteRoute = isOrg
+              ? 'DELETE /orgs/{org}/packages/container/{package_name}/versions/{package_version_id}'
+              : 'DELETE /users/{username}/packages/container/{package_name}/versions/{package_version_id}';
+            const listParams = isOrg
+              ? { org: ownerLogin, package_name: packageName, state: 'active', per_page: 100 }
+              : { username: ownerLogin, package_name: packageName, state: 'active', per_page: 100 };
+            const deleteParams = isOrg
+              ? (package_version_id) => ({ org: ownerLogin, package_name: packageName, package_version_id })
+              : (package_version_id) => ({ username: ownerLogin, package_name: packageName, package_version_id });
+
+            const versions = await github.paginate(listRoute, listParams);
+
+            if (versions.length <= 1) {
+              core.info(`Found ${versions.length} active version(s); nothing to prune.`);
+              return;
+            }
+
+            const keepVersion = versions
+              .slice()
+              .sort((a, b) => new Date(b.created_at) - new Date(a.created_at) || b.id - a.id)[0];
+
+            core.info(`Keeping version ${keepVersion.id} created at ${keepVersion.created_at}.`);
+
+            for (const version of versions) {
+              if (version.id === keepVersion.id) {
+                continue;
+              }
+
+              core.info(`Deleting old version ${version.id} created at ${version.created_at}.`);
+              await github.request(deleteRoute, deleteParams(version.id));
+            }

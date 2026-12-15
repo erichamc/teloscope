@@ -1,0 +1,61 @@
+algorithm: mappo
+gamma: 0.95
+global_return_gamma: null
+lam: 0.95
+clip_eps: 0.2
+value_clip_eps: 0.2
+entropy_coef: 0.02
+entropy_coef_schedule:
+  enabled: true
+  kind: linear
+  start: null
+  end: 0.0
+  steps: null
+  midpoint: 0.5
+  steepness: 3.0
+value_coef: 0.5
+use_two_stream_rewards: true
+wG: 0.0
+wG_schedule:
+  enabled: true
+  kind: linear
+  start: 0.0
+  end: 1.0
+  steps: ${run.steps}
+c_I: 0.5
+c_G: 0.5
+value_clip_eps_individual: 0.2
+value_clip_eps_global: 0.2
+normalize_advantages_individual: true
+normalize_advantages_global: true
+actor_advantage_mode: split_loss
+global_critic_hidden: [128, 128]
+global_credit_mode: env_shared  # env_shared | agent_conditioned | agent_life_gae
+agent_global_critic_hidden: null
+agent_global_critic_input_profile: existing  # existing | compact_state
+individual_critic_input_profile: existing  # existing | compact_state
+learning_rate: 0.0005
+# Schedule steps count outer PPO updates; KL early stops do not stall this clock.
+learning_rate_schedule:
+  enabled: true
+  kind: linear
+  start: null
+  end: null
+  steps: null
+  midpoint: 0.5
+  steepness: 3.0
+max_grad_norm: 0.5
+horizon: 128
+minibatch_size: 1024
+epochs: 4
+terminate_dead: false
+mask_alive: true
+normalize_advantages: true
+use_value_normalization: true
+value_norm_algorithm: centered
+policy_compute_dtype: fp32
+policy_dot_precision: highest
+deterministic_birth_death: false
+reset_zero: true
+seed: null
+target_kl: null

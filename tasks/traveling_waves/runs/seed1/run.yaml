@@ -1,0 +1,32 @@
+task: traveling_waves
+paper_name: Traveling waves
+run: seed1
+source_run: traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411
+used_in: Fig. 4 and Fig. S_survey_mechanisms (checkpoint the mechanism was extracted from and scored against)
+training_seed: 1
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 280bba01a064f93ada9f72de89c3fda537df613312dd740f9a01f9d08789e4e2
+saved_json_sha256_before_export:
+  configs/experiment.json: 762d66816e58e075366176aab89cc93c1eb8f398972996a530d746c2648a623c
+  configs/training.json: 845c0b5775ad225db03d95b09ca5a1040de09f45ba7211efbe62be30c350f824
+  metadata.json: 65d260ef25741a70fbc19235787b83713741d9085d136c41f0c20bd5510a4358
+mechanism:
+  symbolic_policy.py:
+    sha256: 77ab1f5914b8401e9038be1004f9fb9e0d04df7dfe83cd4546959bd33621ed35
+    copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_traveling_waves.py
+    original_sha256: 76024408031c3a0ddcacd48277e7b568426d82895ff7d1429d319dac34388160
+  record.md:
+    sha256: 2f6e4bb0d9020695ee8a37b6dc14328fad2f346c0fc60f22434fbd3816c18ab2
+    original_sha256: 8fcdfaa0e1a58629656e37ce3675cd57cade5330d058bdc2e4c82fda1bb2aeb5
+    adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_traveling_waves.md
+  mathematics.md:
+    sha256: 5e21b6f5862d0fa150b5237fff7d0915fba47e2a680358f7dbcf09fc4e13ce18
+    copy_of: paper/supplement_analyses/survey_mechanisms/math/traveling_waves.md
+training_identity:
+  framework_source_digest: sha256:b8769af0a1db8159091c5f9dfd16c102e5dddb06d773862b411a2857384e5cf6
+  package_digest: sha256:aa3dea25900e4833bdf9f67d38c2f384f9418256ea83d846f84201b0c92d10c5
+  task_source_digest: sha256:a6501f2b0521a290e7b9ebeb3f8ab51edd9225191fccf5db92b3d25c55d234da
+original_provider_digests:
+- sha256:25588eddf56cf88df8b3ceef8f7129a5a2d20c4cabaa956b3d0bc4b496072129

@@ -1,0 +1,22 @@
+task: scale_dependent_gradient
+paper_name: Scale-dependent gradient
+run: growing-gradient-base-s1024-h200-seed0
+source_run: scale-dependent-gradient-growing-gradient-base-s1024-h200-seed0-20260905-201110779-c51c53fe89ef
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 0
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 0d9ddb14e48c49643a24c798f792fbc09fb4e3a7ff636307dcef7d69d02d1c11
+  S_params.npz: 3e6945528b27f30c57d0fccdbf101f41b0fb74b459b9bff24d4dc24930336965
+saved_json_sha256_before_export:
+  configs/experiment.json: b23333222fb19e930ca16bced538fbc11aba5193b3f6e3f4a4ee89a4ee4d7fd7
+  configs/training.json: fc54d88ec861f887102d4af3272f921c02e76f867ae83f3e23a82e3cf4097793
+  metadata.json: f0f4d68674cf5eb7ef60dc187167ef069c895503f5ae988c9fbc933198393b5a
+mechanism: {}
+training_identity:
+  framework_source_digest: sha256:2a49936dee0905e93ff5633795883cde982dac4a7eb484e39a2ba8eedeb12da5
+  package_digest: sha256:7090be24e65c5a40da726cb681ecbaff85e1e07aa7044f020b71870429a59dfc
+  task_source_digest: sha256:b7257c2ef9006e09795b5bc8013a5a88bc1b93564969ee171e5a720f5f477f41
+original_provider_digests:
+- sha256:4b2a8982a9144fbd78e6b5fb79c9f23fc46ecd05b2d4490edd596cd0132598a2

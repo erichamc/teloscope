@@ -1,0 +1,25 @@
+task: population_size
+paper_name: Population size control
+run: training-checkpoints
+source_run: "5omqa0uf \xB7 popsize_varfield_t4_16_nomut_gateoff_mindiv16_schedlin_prod1e7_l40s_ckpt4"
+used_in: Fig. 1K (training reward over 512 updates) and Fig. 1L (rollouts at updates 0, 4, 8, 20 and 512)
+training_seed: 101
+updates: 512
+artifact_version: '1.0'
+weights_sha256:
+  A_params.npz: 97027e78ff863681b5a6dc99b0a32c3abf412db8d8dc7d1462f038e4b54f4b7e
+saved_json_sha256_before_export:
+  configs/experiment.json: 2e6e198314f3d580cd93ef2abd85992279882e42467b9ff93de90d07dd63e554
+  configs/training.json: 7779ac6c9d1a9f64093e568a672eb5946a0fe20f92f8829e1fbe0b510b76cb00
+  metadata.json: fd355e88edb762d999a6a2805ce78fd4f98eba64733757e461e621396d36ceb3
+mechanism: {}
+also:
+- metrics/metrics_time_env.npz
+- checkpoints/step_00000004
+- checkpoints/step_00000008
+- checkpoints/step_00000020
+- checkpoints/step_00000512
+training_identity:
+  framework_source_digest: null
+  package_digest: null
+  task_source_digest: null

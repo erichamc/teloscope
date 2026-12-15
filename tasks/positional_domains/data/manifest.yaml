@@ -1,0 +1,4 @@
+schema_version: 1
+task: teloscope.positional_domains
+assets: {}
+policies: {input: immutable files required to compose or execute a variant, external: large immutable inputs require retrieval metadata and a digest, generated: generated inputs require their command and source digests, local: new run outputs stay below runs/ and are excluded from promotion}

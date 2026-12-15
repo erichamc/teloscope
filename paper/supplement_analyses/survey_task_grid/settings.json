@@ -1,0 +1,348 @@
+{
+  "include": [
+    "001",
+    "002",
+    "009",
+    "020",
+    "025",
+    "105",
+    "123",
+    "003",
+    "004",
+    "014",
+    "023",
+    "032",
+    "108",
+    "future_threat_2",
+    "109",
+    "017",
+    "102",
+    "104",
+    "101",
+    "110",
+    "future_threat_3"
+  ],
+  "layout": {
+    "rows": null,
+    "columns": 7,
+    "panel_inches": 0.935,
+    "gap_points": 1.122,
+    "margin_points": 0.0,
+    "dpi": 400,
+    "background": "white"
+  },
+  "label": {
+    "enabled": true,
+    "font": "Helvetica",
+    "size": 5,
+    "weight": "bold",
+    "color": "white",
+    "position": [
+      0.055,
+      0.945
+    ],
+    "ha": "left",
+    "va": "top",
+    "stroke_width": 1.0472,
+    "stroke_color": "#17202a",
+    "box_alpha": 0,
+    "box_color": "black",
+    "box_pad": 1.496
+  },
+  "rollout": {
+    "seed": 0,
+    "steps": null
+  },
+  "render": {
+    "center_wrapped": true,
+    "pixels": 640,
+    "fraction": 0.8,
+    "frame": null,
+    "args": [
+      "--backend",
+      "wgpu",
+      "--field-blend",
+      "additive",
+      "--preset",
+      "balanced",
+      "--disable-layers",
+      "trails,labels,highlight,ligands",
+      "--body-alpha",
+      "0.75",
+      "--field-smooth-strength",
+      "0.65"
+    ]
+  },
+  "tasks": {
+    "001": {
+      "label": "Cued aggregation",
+      "render": {
+        "frame": 173
+      }
+    },
+    "002": {
+      "label": "Group sizing"
+    },
+    "003": {
+      "label": "Partner sorting"
+    },
+    "004": {
+      "label": "Core\u2013shell assembly"
+    },
+    "009": {
+      "label": "Axis selection",
+      "render": {
+        "extra_args": [
+          "--field-channels",
+          "secA",
+          "--body-alpha",
+          "0.25",
+          "--field-percentile-high",
+          "99",
+          "--field-alpha",
+          "0.9",
+          "--field-gamma",
+          "0.65"
+        ]
+      }
+    },
+    "014": {
+      "label": "Organizer election"
+    },
+    "017": {
+      "label": "Spot spacing",
+      "render": {
+        "extra_args": [
+          "--body-alpha",
+          "0.75"
+        ]
+      }
+    },
+    "020": {
+      "label": "Positional domains",
+      "rollout": {
+        "seed": 1
+      },
+      "render": {
+        "extra_args": [
+          "--body-alpha",
+          "0.1",
+          "--field-percentile-high",
+          "99",
+          "--field-alpha",
+          "0.9",
+          "--field-gamma",
+          "0.65",
+          "--field-channels",
+          "secA,secB,secC"
+        ],
+        "frame": -1
+      }
+    },
+    "023": {
+      "label": "Scale invariance",
+      "render": {
+        "extra_args": [
+          "--body-alpha",
+          "0.25",
+          "--field-percentile-high",
+          "99",
+          "--field-alpha",
+          "0.9",
+          "--field-gamma",
+          "0.65",
+          "--field-channels",
+          "secA"
+        ]
+      }
+    },
+    "025": {
+      "label": "Stem proportioning"
+    },
+    "032": {
+      "label": "Population control"
+    },
+    "101": {
+      "label": "Developmental zonation"
+    },
+    "102": {
+      "label": "Rod growth"
+    },
+    "104": {
+      "label": "Scale-dependent gradient",
+      "render": {
+        "extra_args": [
+          "--field-channels",
+          "secA",
+          "--body-alpha",
+          "0.25",
+          "--field-percentile-high",
+          "99",
+          "--field-alpha",
+          "0.9",
+          "--field-gamma",
+          "0.65"
+        ]
+      }
+    },
+    "105": {
+      "label": "Synchronized oscillation",
+      "render": {
+        "extra_args": [
+          "--field-channels",
+          "secA",
+          "--body-alpha",
+          "0.25",
+          "--field-percentile-high",
+          "99",
+          "--field-alpha",
+          "0.9",
+          "--field-gamma",
+          "0.65"
+        ]
+      }
+    },
+    "108": {
+      "label": "Traveling waves",
+      "render": {
+        "extra_args": [
+          "--field-channels",
+          "secA",
+          "--body-alpha",
+          "0.25",
+          "--field-percentile-high",
+          "99",
+          "--field-alpha",
+          "0.9",
+          "--field-gamma",
+          "0.65"
+        ]
+      }
+    },
+    "109": {
+      "label": "Noisy migration",
+      "flip_vertical": true
+    },
+    "110": {
+      "label": "Signal relay",
+      "render": {
+        "extra_args": [
+          "--field-channels",
+          "fieldX,secA",
+          "--body-alpha",
+          "0.25",
+          "--field-percentile-high",
+          "99",
+          "--field-alpha",
+          "0.9",
+          "--field-gamma",
+          "0.65"
+        ]
+      }
+    },
+    "123": {
+      "label": "Immune surveillance",
+      "rollout": {
+        "selection": {
+          "metric": "max_alive",
+          "type": "C",
+          "seeds": [0, 1, 2, 3, 4, 5, 6, 7]
+        }
+      }
+    }
+  },
+  "placeholders": {
+    "future_threat_2": {},
+    "future_threat_3": {}
+  },
+  "category_style": {
+    "border_points": 2.4933333333,
+    "border_placement": "outside",
+    "border_scope": "frames",
+    "label_size": 8,
+    "label_weight": "bold",
+    "label_offset_points": 6.4826666667,
+    "margins_points": {
+      "left": 4.488,
+      "right": 4.488,
+      "top": 26.4453333333,
+      "bottom": 4.488
+    }
+  },
+  "categories": [
+    {
+      "name": "Mobile assembly",
+      "members": [
+        "001",
+        "002",
+        "003",
+        "004",
+        "109"
+      ],
+      "color": "#9DC3E7",
+      "text_color": "#517FA9",
+      "label_side": "top"
+    },
+    {
+      "name": "Symmetry breaking",
+      "members": [
+        "009",
+        "014",
+        "017",
+        "102"
+      ],
+      "color": "#B99DE7",
+      "text_color": "#8064AD",
+      "label_side": "top",
+      "display_label": "Symmetry\nbreaking"
+    },
+    {
+      "name": "Positional patterning",
+      "display_label": "Positional\npatterning",
+      "members": [
+        "020",
+        "023",
+        "104"
+      ],
+      "color": "#9FE79D",
+      "text_color": "#538650",
+      "label_side": "top"
+    },
+    {
+      "name": "Fate and homeostasis",
+      "display_label": "Fate and\nhomeostasis",
+      "members": [
+        "025",
+        "032",
+        "101"
+      ],
+      "color": "#E7D679",
+      "text_color": "#968332",
+      "label_side": "top"
+    },
+    {
+      "name": "Signal dynamics",
+      "display_label": "Signal\ndynamics",
+      "members": [
+        "105",
+        "108",
+        "110"
+      ],
+      "color": "#E79D9D",
+      "text_color": "#AC6262",
+      "label_side": "top"
+    },
+    {
+      "name": "Threat elimination",
+      "display_label": "Threat\nelimination",
+      "members": [
+        "123",
+        "future_threat_2",
+        "future_threat_3"
+      ],
+      "color": "#9DE7E2",
+      "text_color": "#4B8E89",
+      "label_side": "top"
+    }
+  ]
+}

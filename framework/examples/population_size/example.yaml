@@ -1,0 +1,29 @@
+order: 1
+title: Population size control
+question: Can dividing cells hold their number at a target, and recover after cells are added or removed?
+world: well mixed
+output: plot of cell numbers over time
+task_file: population_size.yaml
+trained: trained
+watch:
+  steps: 512
+  seed: 7
+train:
+  updates: 512
+  seed: 101
+  time: 40 to 50 minutes on a laptop CPU (14-core Apple M4 Pro)
+  # The paper's settings for this task: 128 simulated groups of 512 hours per update.
+  overrides:
+    - compute.num_envs=128
+    - training.horizon=512
+    - training.gamma=0.9
+    - training.epochs=4
+    - training.minibatch_size=8192
+    - training.entropy_coef=0.002
+    - training.target_kl=0.02
+    - training.wG=1.0
+    - training.wG_schedule.enabled=false
+    - policy.params.rate_cap=10.0
+quick:
+  updates: 40
+  time: about 3 minutes on the same laptop

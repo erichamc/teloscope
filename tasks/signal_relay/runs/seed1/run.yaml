@@ -1,0 +1,21 @@
+task: signal_relay
+paper_name: Signal relay
+run: seed1
+source_run: signal-relay-manifest-retrain-s1024-p100-seed1-20260911-070202368-505a8525a283
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 1
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: ad8c7135ca3d297282d8968575b78e222d79e5704a729864b70e4571c38aac8d
+saved_json_sha256_before_export:
+  configs/experiment.json: 6750aecb23b456de5a14c9ef31c1316205b1f879c101259a4e31670b84a49659
+  configs/training.json: 39d74f2338bb747602da8c704183eb5b05094ba96b73986f7d9c0bec05126d1e
+  metadata.json: e8e145ba339de71a323d898ef345f88863d6e954fd8e49dc05d92299ce915d80
+mechanism: {}
+training_identity:
+  framework_source_digest: sha256:b8769af0a1db8159091c5f9dfd16c102e5dddb06d773862b411a2857384e5cf6
+  package_digest: sha256:aa3dea25900e4833bdf9f67d38c2f384f9418256ea83d846f84201b0c92d10c5
+  task_source_digest: sha256:5688bf2fa6870393a791209dae562cb9cc2ccb3d4a042f985bfdff2b6c96dc77
+original_provider_digests:
+- sha256:fd315922ff94ad63534440de97c0b665fa53e2a01c05dea91fe5f6917835ac0a

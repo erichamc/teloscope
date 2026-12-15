@@ -1,0 +1,37 @@
+task: developmental_zonation
+paper_name: Developmental zonation
+run: seed0
+source_run: developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be
+used_in: Fig. 4 and Fig. S_survey_mechanisms (checkpoint the mechanism was extracted from and scored against)
+training_seed: 0
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 1511d4d5bd0fe9489b0dda27f35c09a4ea96c756fe62bddc20e3e0064c487b00
+  B_params.npz: b7e6eb6c1396b63c70c67e2872b258e22b4135ef78abbd76f39cff0202028e21
+  SC1_params.npz: 8f54d48bc106bc96a7e290abcf06992fed54016c1df6866e38eb12c532818932
+  SC2_params.npz: 0b454a2bba5f78ae3ccbe0996e2d5cabfaa5b26039a2f2b75f492ae9ffeeba5f
+  S_params.npz: 535df0f8e1359176213af655351ac3657eb89bb2bf2dfe9c48cc95806f24e269
+saved_json_sha256_before_export:
+  configs/experiment.json: e5c4dd562e79551e9c2fc0079ad6735eec9be7f23d7febc8468359acc305526b
+  configs/training.json: b884b7ccf940765713dfdbe85fb6f973e60fa62a3bffbcf6f3e3763a10b5fb71
+  metadata.json: 077c37a6f867d0bcc776d7bcd66ad3d2e1bdd22bb2a0ddf12c7a45a553de7f8a
+mechanism:
+  symbolic_policy.py:
+    sha256: 5544bb47c404c815ac9baf8460ddb8c237ae8a770f6f5bb738340facb21b3c7f
+    original_sha256: 9959277e246fb7e574e3fb2fba6a51d693b740dd30ff6ac225430cb4e28dc867
+    adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_developmental_zonation.py
+  record.md:
+    sha256: 421aaabfa8de83c47207ca23e3c4535d48f6778361bdaf5f7d6ca70421558247
+    original_sha256: 475126fd7ae46e3054254ef07f49748d9936fda1e98e7600966404024e4272da
+    adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_developmental_zonation.md
+  mathematics.md:
+    sha256: b2e12cf415ba0a16b52182d02ba5e23997dcee26c4e274dca65c04022abb0707
+    copy_of: paper/supplement_analyses/survey_mechanisms/math/developmental_zonation.md
+    original_sha256: 5b6918790191935301828e7916872fae3b4e78b83e06f5c98ab663656b773430
+training_identity:
+  framework_source_digest: sha256:a5782bba70edd5b8df33916ef3d8c33683bde87c216c400caab4f711706e05de
+  package_digest: sha256:40fa6841e41642b9e5c83e5ce27c7ca6e413f1b0f19e2240e57efdf8edc249d1
+  task_source_digest: sha256:716a328268d3b97cd5d5a11a3c4f8c66bfc76f11e88c9958c9ae42617214d093
+original_provider_digests:
+- sha256:5b50eae488d7252a6af153f43e4f4b5f04b8069740acda04f67b31f5adb1f8fd

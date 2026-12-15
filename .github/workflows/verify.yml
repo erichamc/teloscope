@@ -1,0 +1,31 @@
+# Teloscope
+# Copyright 2025-2026 California Institute of Technology (Caltech)
+# Author: Ethan Richman
+# If you find this work useful, please cite Richman and Elowitz (2026).
+# Licensed under the Apache License, Version 2.0 (see LICENSE).
+# SPDX-License-Identifier: Apache-2.0
+
+name: Verify Teloscope
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  cpu:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      JAX_PLATFORMS: cpu
+      WANDB_MODE: disabled
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked --group paper --python 3.13
+      - run: uv run --no-sync pytest -q tests/test_onboarding.py
+      - run: uv run --no-sync python scripts/check_release.py
+      - run: uv run --no-sync python scripts/test_tasks.py
+      - run: uv run --no-sync pytest tests -n 2
+        working-directory: framework

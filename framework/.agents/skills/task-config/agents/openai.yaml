@@ -1,0 +1,4 @@
+interface:
+  display_name: "Task Config"
+  short_description: "Build an isolated Teloscope task capsule"
+  default_prompt: "Use $task-config to turn a biological specification into a validated Teloscope task capsule backed by an adjacent BioMARL checkout."

@@ -1,0 +1,517 @@
+{
+  "metadata": {
+    "hardware": [
+      "NVIDIA H200, device-c0369aef5191, 580.126.16"
+    ],
+    "host": null,
+    "os": "Linux-5.14.0-427.13.1.el9_4.x86_64-x86_64-with-glibc2.34",
+    "backend": "gpu",
+    "device": "NVIDIA H200",
+    "python": "3.13.7",
+    "jax": "0.7.2",
+    "jaxlib": "0.7.2",
+    "flax": "0.11.2",
+    "optax": "0.2.6",
+    "job": "job-1",
+    "framework_sha256": "d80b240cca0baaf7a043caad04b60f12eb729cc71fe5955662103bcd9bfee0a6",
+    "benchmark_sha256": "2afa64e951c9c60c30ed2379ca1eeae85e424d6af57540fa66f8a47d628cb38d",
+    "input_sha256": "3701a71fc8e7ec446d159a4fcb0e782b30f8696d9e3b0aad0ca49d1adb75ee18",
+    "production_driver_sha256": "d379e7242faddafa195dc266cdee06f51d8e474851c7fd351c8b0b2c9da4fbbf",
+    "recorded_benchmark_sha256": "332c2c08b4bfdce0bcd27d884de9f9b2b7c2b18b93339d2b5a5eac866b25f68c",
+    "recorded_production_driver_sha256": "40155a1812d0b666e01a94a825077186f622a822ef800d85e6a991c751e1ffad"
+  },
+  "runs": [
+    {
+      "arm": "canonical",
+      "training": {
+        "c_G": 0.5,
+        "c_I": 0.5,
+        "clip_eps": 0.2,
+        "deterministic_birth_death": false,
+        "donate_env_state": true,
+        "donate_trainstate": true,
+        "entropy_coef": 0.002,
+        "entropy_coef_schedule": {
+          "enabled": true,
+          "end": 0.0,
+          "kind": "linear",
+          "midpoint": 0.5,
+          "start": null,
+          "steepness": 3.0,
+          "steps": null
+        },
+        "episode_reward_fn": null,
+        "epochs": 4,
+        "gamma": 0.9,
+        "horizon": 512,
+        "lam": 0.95,
+        "learning_rate": 0.0005,
+        "learning_rate_schedule": {
+          "enabled": true,
+          "end": null,
+          "kind": "linear",
+          "midpoint": 0.5,
+          "start": null,
+          "steepness": 3.0,
+          "steps": null
+        },
+        "log_flush_interval": 10,
+        "log_to_tensorboard": false,
+        "log_to_wandb": false,
+        "mask_alive": true,
+        "max_grad_norm": 0.5,
+        "minibatch_size": 8192,
+        "normalize_advantages": true,
+        "normalize_advantages_global": true,
+        "normalize_advantages_individual": true,
+        "num_envs": 128,
+        "persistent_cache_dir": null,
+        "reset_zero": true,
+        "seed": 101,
+        "target_kl": 0.02,
+        "terminate_dead": false,
+        "use_two_stream_rewards": true,
+        "use_value_normalization": true,
+        "value_clip_eps": 0.2,
+        "value_clip_eps_global": 0.2,
+        "value_clip_eps_individual": 0.2,
+        "value_coef": 0.5,
+        "value_norm_beta": 0.99999,
+        "value_norm_epsilon": 1e-05,
+        "value_norm_min_variance": 0.01,
+        "value_norm_per_element_update": false,
+        "wG": 1.0,
+        "wG_schedule": {
+          "enabled": false,
+          "end": 1.0,
+          "kind": "linear",
+          "start": 0.0,
+          "steps": 512
+        },
+        "policy_compute_dtype": "fp16",
+        "policy_dot_precision": "default"
+      },
+      "device": "cuda:0",
+      "samples": [
+        {
+          "update": 1,
+          "seconds": 22.14800164848566,
+          "warmup": true,
+          "actor_steps": {
+            "A": 768
+          },
+          "accepted_actor_minibatches": {
+            "A": 768
+          },
+          "global_steps": 32,
+          "kl_stop": 0.0,
+          "mean_alive": 22.948959350585938,
+          "mean_reward": 0.0060760825872421265
+        },
+        {
+          "update": 2,
+          "seconds": 0.6192180886864662,
+          "warmup": false,
+          "actor_steps": {
+            "A": 1536
+          },
+          "accepted_actor_minibatches": {
+            "A": 768
+          },
+          "global_steps": 64,
+          "kl_stop": 0.0,
+          "mean_alive": 22.688705444335938,
+          "mean_reward": 0.009395373985171318
+        },
+        {
+          "update": 3,
+          "seconds": 0.6167273037135601,
+          "warmup": false,
+          "actor_steps": {
+            "A": 2304
+          },
+          "accepted_actor_minibatches": {
+            "A": 768
+          },
+          "global_steps": 96,
+          "kl_stop": 0.0,
+          "mean_alive": 21.121551513671875,
+          "mean_reward": 0.03374622389674187
+        },
+        {
+          "update": 4,
+          "seconds": 0.614368949085474,
+          "warmup": false,
+          "actor_steps": {
+            "A": 3072
+          },
+          "accepted_actor_minibatches": {
+            "A": 768
+          },
+          "global_steps": 128,
+          "kl_stop": 0.0,
+          "mean_alive": 12.02685546875,
+          "mean_reward": 0.14464044570922852
+        },
+        {
+          "update": 5,
+          "seconds": 0.6157032400369644,
+          "warmup": false,
+          "actor_steps": {
+            "A": 3840
+          },
+          "accepted_actor_minibatches": {
+            "A": 768
+          },
+          "global_steps": 160,
+          "kl_stop": 0.0,
+          "mean_alive": 5.894439697265625,
+          "mean_reward": 0.1402817964553833
+        },
+        {
+          "update": 6,
+          "seconds": 0.6140213124454021,
+          "warmup": false,
+          "actor_steps": {
+            "A": 4608
+          },
+          "accepted_actor_minibatches": {
+            "A": 768
+          },
+          "global_steps": 192,
+          "kl_stop": 0.0,
+          "mean_alive": 7.6251068115234375,
+          "mean_reward": 0.17533552646636963
+        }
+      ]
+    },
+    {
+      "arm": "fixed_fp16",
+      "training": {
+        "c_G": 0.5,
+        "c_I": 0.5,
+        "clip_eps": 0.2,
+        "deterministic_birth_death": false,
+        "donate_env_state": true,
+        "donate_trainstate": true,
+        "entropy_coef": 0.002,
+        "entropy_coef_schedule": {
+          "enabled": true,
+          "end": 0.0,
+          "kind": "linear",
+          "midpoint": 0.5,
+          "start": null,
+          "steepness": 3.0,
+          "steps": null
+        },
+        "episode_reward_fn": null,
+        "epochs": 4,
+        "gamma": 0.9,
+        "horizon": 512,
+        "lam": 0.95,
+        "learning_rate": 0.0005,
+        "learning_rate_schedule": {
+          "enabled": true,
+          "end": null,
+          "kind": "linear",
+          "midpoint": 0.5,
+          "start": null,
+          "steepness": 3.0,
+          "steps": null
+        },
+        "log_flush_interval": 10,
+        "log_to_tensorboard": false,
+        "log_to_wandb": false,
+        "mask_alive": true,
+        "max_grad_norm": 0.5,
+        "minibatch_size": 8192,
+        "normalize_advantages": true,
+        "normalize_advantages_global": true,
+        "normalize_advantages_individual": true,
+        "num_envs": 128,
+        "persistent_cache_dir": null,
+        "reset_zero": true,
+        "seed": 101,
+        "target_kl": null,
+        "terminate_dead": false,
+        "use_two_stream_rewards": true,
+        "use_value_normalization": true,
+        "value_clip_eps": 0.2,
+        "value_clip_eps_global": 0.2,
+        "value_clip_eps_individual": 0.2,
+        "value_coef": 0.5,
+        "value_norm_beta": 0.99999,
+        "value_norm_epsilon": 1e-05,
+        "value_norm_min_variance": 0.01,
+        "value_norm_per_element_update": false,
+        "wG": 1.0,
+        "wG_schedule": {
+          "enabled": false,
+          "end": 1.0,
+          "kind": "linear",
+          "start": 0.0,
+          "steps": 512
+        },
+        "policy_compute_dtype": "fp16",
+        "policy_dot_precision": "default"
+      },
+      "device": "cuda:0",
+      "samples": [
+        {
+          "update": 1,
+          "seconds": 19.19354012981057,
+          "warmup": true,
+          "actor_steps": {
+            "A": 768
+          },
+          "accepted_actor_minibatches": {
+            "A": 768
+          },
+          "global_steps": 32,
+          "kl_stop": 0.0,
+          "mean_alive": 22.948959350585938,
+          "mean_reward": 0.0060760825872421265
+        },
+        {
+          "update": 2,
+          "seconds": 0.618261344730854,
+          "warmup": false,
+          "actor_steps": {
+            "A": 1536
+          },
+          "accepted_actor_minibatches": {
+            "A": 768
+          },
+          "global_steps": 64,
+          "kl_stop": 0.0,
+          "mean_alive": 22.688705444335938,
+          "mean_reward": 0.009395373985171318
+        },
+        {
+          "update": 3,
+          "seconds": 0.6171186193823814,
+          "warmup": false,
+          "actor_steps": {
+            "A": 2304
+          },
+          "accepted_actor_minibatches": {
+            "A": 768
+          },
+          "global_steps": 96,
+          "kl_stop": 0.0,
+          "mean_alive": 21.121551513671875,
+          "mean_reward": 0.03374622389674187
+        },
+        {
+          "update": 4,
+          "seconds": 0.6179209984838963,
+          "warmup": false,
+          "actor_steps": {
+            "A": 3072
+          },
+          "accepted_actor_minibatches": {
+            "A": 768
+          },
+          "global_steps": 128,
+          "kl_stop": 0.0,
+          "mean_alive": 12.02685546875,
+          "mean_reward": 0.14464044570922852
+        },
+        {
+          "update": 5,
+          "seconds": 0.6184929311275482,
+          "warmup": false,
+          "actor_steps": {
+            "A": 3840
+          },
+          "accepted_actor_minibatches": {
+            "A": 768
+          },
+          "global_steps": 160,
+          "kl_stop": 0.0,
+          "mean_alive": 5.894439697265625,
+          "mean_reward": 0.1402817964553833
+        },
+        {
+          "update": 6,
+          "seconds": 0.6171354167163372,
+          "warmup": false,
+          "actor_steps": {
+            "A": 4608
+          },
+          "accepted_actor_minibatches": {
+            "A": 768
+          },
+          "global_steps": 192,
+          "kl_stop": 0.0,
+          "mean_alive": 7.6251068115234375,
+          "mean_reward": 0.17533552646636963
+        }
+      ]
+    },
+    {
+      "arm": "fixed_fp32",
+      "training": {
+        "c_G": 0.5,
+        "c_I": 0.5,
+        "clip_eps": 0.2,
+        "deterministic_birth_death": false,
+        "donate_env_state": true,
+        "donate_trainstate": true,
+        "entropy_coef": 0.002,
+        "entropy_coef_schedule": {
+          "enabled": true,
+          "end": 0.0,
+          "kind": "linear",
+          "midpoint": 0.5,
+          "start": null,
+          "steepness": 3.0,
+          "steps": null
+        },
+        "episode_reward_fn": null,
+        "epochs": 4,
+        "gamma": 0.9,
+        "horizon": 512,
+        "lam": 0.95,
+        "learning_rate": 0.0005,
+        "learning_rate_schedule": {
+          "enabled": true,
+          "end": null,
+          "kind": "linear",
+          "midpoint": 0.5,
+          "start": null,
+          "steepness": 3.0,
+          "steps": null
+        },
+        "log_flush_interval": 10,
+        "log_to_tensorboard": false,
+        "log_to_wandb": false,
+        "mask_alive": true,
+        "max_grad_norm": 0.5,
+        "minibatch_size": 8192,
+        "normalize_advantages": true,
+        "normalize_advantages_global": true,
+        "normalize_advantages_individual": true,
+        "num_envs": 128,
+        "persistent_cache_dir": null,
+        "reset_zero": true,
+        "seed": 101,
+        "target_kl": null,
+        "terminate_dead": false,
+        "use_two_stream_rewards": true,
+        "use_value_normalization": true,
+        "value_clip_eps": 0.2,
+        "value_clip_eps_global": 0.2,
+        "value_clip_eps_individual": 0.2,
+        "value_coef": 0.5,
+        "value_norm_beta": 0.99999,
+        "value_norm_epsilon": 1e-05,
+        "value_norm_min_variance": 0.01,
+        "value_norm_per_element_update": false,
+        "wG": 1.0,
+        "wG_schedule": {
+          "enabled": false,
+          "end": 1.0,
+          "kind": "linear",
+          "start": 0.0,
+          "steps": 512
+        },
+        "policy_compute_dtype": "fp32",
+        "policy_dot_precision": "highest"
+      },
+      "device": "cuda:0",
+      "samples": [
+        {
+          "update": 1,
+          "seconds": 17.675021797418594,
+          "warmup": true,
+          "actor_steps": {
+            "A": 768
+          },
+          "accepted_actor_minibatches": {
+            "A": 768
+          },
+          "global_steps": 32,
+          "kl_stop": 0.0,
+          "mean_alive": 22.94952392578125,
+          "mean_reward": 0.006059599574655294
+        },
+        {
+          "update": 2,
+          "seconds": 0.992698896676302,
+          "warmup": false,
+          "actor_steps": {
+            "A": 1536
+          },
+          "accepted_actor_minibatches": {
+            "A": 768
+          },
+          "global_steps": 64,
+          "kl_stop": 0.0,
+          "mean_alive": 22.494400024414062,
+          "mean_reward": 0.011126217432320118
+        },
+        {
+          "update": 3,
+          "seconds": 0.9875484853982925,
+          "warmup": false,
+          "actor_steps": {
+            "A": 2304
+          },
+          "accepted_actor_minibatches": {
+            "A": 768
+          },
+          "global_steps": 96,
+          "kl_stop": 0.0,
+          "mean_alive": 19.993072509765625,
+          "mean_reward": 0.04313931241631508
+        },
+        {
+          "update": 4,
+          "seconds": 0.9878891222178936,
+          "warmup": false,
+          "actor_steps": {
+            "A": 3072
+          },
+          "accepted_actor_minibatches": {
+            "A": 768
+          },
+          "global_steps": 128,
+          "kl_stop": 0.0,
+          "mean_alive": 9.4310302734375,
+          "mean_reward": 0.16048604249954224
+        },
+        {
+          "update": 5,
+          "seconds": 0.9876614771783352,
+          "warmup": false,
+          "actor_steps": {
+            "A": 3840
+          },
+          "accepted_actor_minibatches": {
+            "A": 768
+          },
+          "global_steps": 160,
+          "kl_stop": 0.0,
+          "mean_alive": 6.3068695068359375,
+          "mean_reward": 0.1495511531829834
+        },
+        {
+          "update": 6,
+          "seconds": 0.9905023165047169,
+          "warmup": false,
+          "actor_steps": {
+            "A": 4608
+          },
+          "accepted_actor_minibatches": {
+            "A": 768
+          },
+          "global_steps": 192,
+          "kl_stop": 0.0,
+          "mean_alive": 9.107681274414062,
+          "mean_reward": 0.19497403502464294
+        }
+      ]
+    }
+  ]
+}

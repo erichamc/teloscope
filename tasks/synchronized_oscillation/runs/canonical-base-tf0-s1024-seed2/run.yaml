@@ -1,0 +1,21 @@
+task: synchronized_oscillation
+paper_name: Synchronized oscillation
+run: canonical-base-tf0-s1024-seed2
+source_run: synchronized-oscillation-canonical-base-tf0-s1024-seed2-20260923-200038381-49d96cf9bd0c
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 2
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 74cd92c726166a50cbd08d0a95e09da6e8e72c77f3c9fdc9f996cd42e8d1a50c
+saved_json_sha256_before_export:
+  configs/experiment.json: c97cb96cc3fa020a6bde5ae8144988ab39b429018e8058f297bb18085149b367
+  configs/training.json: 243bf305b6e3311c5567ba76641908628a72fb73d9af49453e59503fcfd58e6a
+  metadata.json: 2b50b2aa617edb00a69b86c2499e558482b8e4048d1e434496331a6df8cdce4c
+mechanism: {}
+training_identity:
+  framework_source_digest: sha256:59a6d86304e7153b43a80589b1f8a09b6d55562c9c498e913a12277e012af890
+  package_digest: sha256:5149c4de7e25d03228eb3acf06386b2a3d15404f2686a727bbd23b04f0f2664f
+  task_source_digest: sha256:8934de4f88afdc6181ce69a79a20447721063e0d9da77e7d4917e135da9fdb6f
+original_provider_digests:
+- sha256:dc3a717631dc77dbaec14f002f05c74a5f248e987fbea56e2f104259c7700f0f

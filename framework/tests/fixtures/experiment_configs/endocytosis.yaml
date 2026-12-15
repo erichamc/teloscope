@@ -1,0 +1,39 @@
+time:
+  step_duration: 1.0
+  step_unit: hour
+
+world:
+  dim: 0
+  size: [1.0]
+  grid: [1]
+  boundary: wrap
+  fields:
+    chemo: {diffusion: 0.0, decay: 0.0, init: zero}
+
+types:
+  cell:
+    name: cell
+    max_agents: 4
+    min_initial: 1
+    max_initial: 1
+    physics: {stationary: true, vmax: 0.0}
+    biochem: {surface: [], secreted: [], receptors: [], tf_dim: 2}
+    contact: {radius: 0.0, neighbor_limit: 4, reducers: [mean]}
+    observables:
+      features: []
+    actions:
+      velocity: false
+      surface_prod_channels: []
+      surface_decay_channels: []
+      secreted_prod_channels: []
+      secreted_decay_channels: []
+      secreted_release_channels: []
+      field_endocytosis_channels: [chemo]
+      receptor_prod_channels: []
+      receptor_decay_channels: []
+      proliferation: {enabled: false, min_division_time: 0.0, min_division_time_unit: hour}
+      death: {enabled: false, min_death_time: 0.0, min_death_time_unit: hour}
+
+rewards:
+  burn_in_steps: 0
+  terms: {}

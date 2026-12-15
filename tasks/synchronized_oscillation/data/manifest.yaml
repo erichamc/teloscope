@@ -1,0 +1,5 @@
+schema_version: 1
+task: teloscope.synchronized_oscillation
+assets: {}
+policies:
+  {input: immutable files required to compose a variant, external: large immutable inputs require a digest, generated: generated inputs require source digests, local: run outputs stay below runs/}

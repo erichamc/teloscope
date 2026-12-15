@@ -1,0 +1,4 @@
+interface:
+  display_name: "Teloscope job monitor"
+  short_description: "Check a GPU job or follow a Slurm batch"
+  default_prompt: "Use $hpc-poller to check the job we started and show me where its results are."

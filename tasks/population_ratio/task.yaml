@@ -1,0 +1,33 @@
+schema_version: 1
+task:
+  id: teloscope.population_ratio
+  version: 0.1.0
+  maturity: launch-ready
+package:
+  distribution: teloscope-population-ratio
+  import_package: teloscope_population_ratio
+  providers: []
+  hydra_choices: []
+framework:
+  distribution: biomarl
+  requires: '>=0.5,<0.6'
+  capabilities:
+  - artifact-v2
+  - experiment-schema-v2
+  - installed-runner-v1
+  - isolated-task-workspace-v1
+  - reward-provider-api-v1
+  - variant-workflow-v1
+data_manifest: data/manifest.yaml
+execution:
+  inputs:
+  - configs
+  evidence:
+  - archive
+  - history
+paths:
+  configs: configs
+  analysis: analysis
+  launches: launches
+  assessments: assessments
+  runs: runs

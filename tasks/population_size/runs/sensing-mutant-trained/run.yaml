@@ -1,0 +1,21 @@
+task: population_size
+paper_name: Population size control
+run: sensing-mutant-trained
+source_run: "5ylf259i \xB7 popsize_recovery_t12_obsko_gateoff_mindiv16_schedlin_prod1e7_l40s"
+used_in: "Fig. 2F\u2013J (trained with loss of cytokine sensing)"
+training_seed: 101
+updates: 512
+artifact_version: '1.0'
+weights_sha256:
+  A_params.npz: 19ffbd20040c092850406606b48de6d469bf09a1f60ce45bd7093dc8e8407f68
+saved_json_sha256_before_export:
+  configs/experiment.json: f47175b175b96dbcbd8aaf2a71a6c5fa9c3a7c8776b6a321f321b1643bdbd9f1
+  configs/training.json: 166f845126eedeab7feb23569b2aa902a25661140b2fb62ae2a60e3c9c0b3f0d
+  metadata.json: 396a976e03319783edaa93597037f9992072a4f3277570ab8f708c55e00c2e6e
+mechanism: {}
+mechanism_note: "No standalone symbolic policy file was found for the biphasic proliferation fit of Fig. 2I\u2013J; it is\
+  \ produced inside experiments/population_size/archive/biomarl_scripts_experiments/run_summary.py."
+training_identity:
+  framework_source_digest: null
+  package_digest: null
+  task_source_digest: null

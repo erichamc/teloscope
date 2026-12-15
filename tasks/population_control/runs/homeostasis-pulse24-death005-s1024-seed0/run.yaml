@@ -1,0 +1,19 @@
+task: population_control
+paper_name: Population control
+run: homeostasis-pulse24-death005-s1024-seed0
+source_run: population-control-homeostasis-pulse24-death005-s1024-seed0-20260901-202815875-3a8730e72875
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 0
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: a31dc2bdf2763ba6b6e006e60652273db4fb808f74dfcd7ada36eebca70a8b9a
+saved_json_sha256_before_export:
+  configs/experiment.json: 70cc1669f4e02ff12e4efedbfea5509ccde7c98fb646634efddf57feeabb91d6
+  configs/training.json: 8bf6ca6aad0d646d2b20fbe0a910687b974951315e98d2b6aee3a9a0f6231ae7
+  metadata.json: 11c4747431da87d1416b4b9a088f4805fa149a31cfc97a28af8594b7cf951edf
+mechanism: {}
+training_identity:
+  framework_source_digest: sha256:0899ea11b31b0ddde0e7f3c4fe1190fa812f3fe7290725658302792d09e5ac80
+  package_digest: sha256:504cec1f8c079ec21fee2cb720132f349ca15ec7750867d3bb0fd954c5604e88
+  task_source_digest: sha256:f9cbadd3cefa8921c94194227a372e3fc0634d27e05855a8c2432ae79fc50411

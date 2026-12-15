@@ -1,0 +1,31 @@
+task: axis_selection
+paper_name: Axis selection
+run: seca-polarity-base-s1024-seed0
+source_run: axis-selection-seca-polarity-base-s1024-seed0-20260818-042800829-e1e927daa117
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 0
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 97bedbfb97fa49002c5988a12cc30646c64a55bc5aa8e2abb34871fc9812d1ac
+saved_json_sha256_before_export:
+  configs/experiment.json: bc339425b8d99a6b627dea237581821b90d1ab43a55301bad6fd441248f8ad77
+  configs/training.json: ac41284708fca083fda012fe8bf4b2c2c06aff9c56b29e75a9204f559df504fe
+  metadata.json: 5a188ad38549319ff50e455e7626e75fb1388cbb3de597f79a7a3382ff0a5b25
+mechanism: {}
+commit_fields_removed_from_metadata:
+- framework.commit
+- provenance.framework.repository
+- provenance.framework.base_commit
+- provenance.framework.head_commit
+- provenance.framework.diff_digest
+- provenance.framework_lock.record.repository
+- provenance.framework_lock.record.base_commit
+- provenance.framework_lock.record.head_commit
+- provenance.framework_lock.record.diff_digest
+training_identity:
+  framework_source_digest: sha256:a0cf90243950d872e82a1d8b51a9ac85bfe8f5b08e228b32e4918847bee0b6d8
+  package_digest: sha256:6688ea462d6216313e24dd6786e87187d01b0952c65ddc31df5eb618b1056536
+  task_source_digest: sha256:d8b11dcea2efcf9f1424930e7bcf3563c1e8dff964df4345306ae3e774acb353
+original_provider_digests:
+- sha256:3dfef1e2017824614cdfdcc4e537a7eba42ceea75d2171336fe32ff5d52595db

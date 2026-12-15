@@ -1,0 +1,25 @@
+defaults:
+  - run: "default"
+  - logging: "wandb"
+  - training: "default"
+  - compute: "local"
+  - policy: "generic"
+  - experiment: "proliferation"
+  - _self_
+
+# Load an arbitrary experiment YAML without adding it to Hydra's experiment
+# group. Relative paths are resolved from the invocation directory.
+experiment_file: null
+
+# An immutable, fully resolved runner config supplied by isolated-workspace
+# launches. This ordinary task override survives Submitit's worker handoff.
+runner_config_file: null
+
+hydra:
+  job:
+    name: bm_runner
+  run:
+    dir: ${oc.env:HYDRA_RUN_DIR,outputs/${now:%Y%m%d_%H%M%S%3N}}
+  sweep:
+    dir: ${oc.env:HYDRA_SWEEP_DIR,multirun/${oc.env:HYDRA_SWEEP_TS}}
+    subdir: ${hydra.job.num}

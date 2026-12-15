@@ -1,0 +1,119 @@
+# Reduced-population persistent four-domain assay with the original source cue.
+schema_version: 2
+time: {step_duration: 1.0, step_unit: hour}
+biophysics:
+  constraints: []
+  adhesion_pad: 0.196723
+  k_repulsion: 0.30
+  k_adhesion: 0.0
+  machinery:
+    production: {enabled: false}
+    secretion: {enabled: false}
+    endocytosis: {enabled: false}
+  surface_mechanics: {enabled: false, molecules: [], adhesion_affinity: {}, repulsion_affinity: {}}
+world:
+  dim: 2
+  size: [10, 10]
+  grid: [64, 64]
+  boundary: wrap
+  symmetry: null
+  fields:
+    secA: {diffusion: 0.02, decay: 0.20, init: zero}
+    secB: {diffusion: 0.02, decay: 0.02, init: zero}
+    secC: {diffusion: 0.20, decay: 0.20, init: zero}
+    secD: {diffusion: 0.20, decay: 0.02, init: zero}
+  field_solver: {method: spectral_wrap}
+types:
+  Tissue:
+    name: Tissue
+    trainable: true
+    max_agents: 91
+    min_initial: 91
+    max_initial: 91
+    # The complete five-shell hexagonal disk has 91 cells. It is
+    # scaled in the same footprint so 0.373774 remains 95% of diameter.
+    initial_placement: {mode: annulus, center: [5.0, 4.0], radius_min: 0.0, radius_max: 1.868870, spacing: hex}
+    physics: {stationary: false, vmax: 0.0, drag: 0.05, cell_radius: 0.196723}
+    biochem: {surface: [surfA, surfB], secreted: [secA, secB, secC, secD], receptors: [], tf_dim: 2, tf_init_mode: orthogonal_by_type, tf_update_alpha: 0.0}
+    observables:
+      features: &all_observations
+        - contact:surfA:sum
+        - contactdir:surfA:x
+        - contactdir:surfA:y
+        - contact:surfB:sum
+        - contactdir:surfB:x
+        - contactdir:surfB:y
+        - field:secA:mean
+        - grad:secA:x
+        - grad:secA:y
+        - field:secB:mean
+        - grad:secB:x
+        - grad:secB:y
+        - field:secC:mean
+        - grad:secC:x
+        - grad:secC:y
+        - field:secD:mean
+        - grad:secD:x
+        - grad:secD:y
+    actions: &all_actions
+      velocity: false
+      locomotion_mode: velocity
+      surface_prod_channels: [surfA, surfB]
+      surface_decay_channels: [surfA, surfB]
+      secreted_prod_channels: [secA, secB, secC, secD]
+      secreted_decay_channels: [secA, secB, secC, secD]
+      secreted_release_channels: [secA, secB, secC, secD]
+      field_endocytosis_channels: [secA, secB, secC, secD]
+      receptor_prod_channels: []
+      receptor_decay_channels: []
+      proliferation: {enabled: false, min_division_time: 0.0, min_division_time_unit: hour}
+      death: {enabled: false, min_death_time: 0.0, min_death_time_unit: hour}
+      differentiate: false
+      differentiate_targets: []
+      stem: false
+      clip_rates: 1.0
+    susceptibility: {surface: {}, field: {}}
+    perturbations: {death_prob: 0.0, proliferation_prob: 0.0}
+    policy: {}
+  Source:
+    name: Source
+    trainable: false
+    max_agents: 9
+    min_initial: 9
+    max_initial: 9
+    initial_placement: {mode: box, min: [2.2, 1.0], max: [7.8, 1.0], spacing: equal}
+    physics: {stationary: false, vmax: 0.0, drag: 0.0, cell_radius: 0.0}
+    biochem: {surface: [surfA, surfB], secreted: [secA, secB, secC, secD], receptors: [], tf_dim: 2, tf_init_mode: orthogonal_by_type, tf_update_alpha: 0.0}
+    observables: {features: *all_observations}
+    actions: *all_actions
+    susceptibility: {surface: {}, field: {}}
+    perturbations: {death_prob: 0.0, proliferation_prob: 0.0}
+    static_actions:
+      surface_prod: {surfA: 0.0, surfB: 0.0}
+      surface_decay: {surfA: 0.0, surfB: 0.0}
+      secreted_prod: {secA: 0.0, secB: 0.0, secC: 0.0, secD: 0.25}
+      secreted_decay: {secA: 0.0, secB: 0.0, secC: 0.0, secD: 0.02}
+      secreted_release: {secA: 0.0, secB: 0.0, secC: 0.0, secD: 1.0}
+      field_endocytosis: {secA: 0.0, secB: 0.0, secC: 0.0, secD: 0.0}
+      receptor_prod: {}
+      receptor_decay: {}
+      differentiate: {}
+      random_move_scale: 0.0
+    policy: {}
+rewards:
+  providers: [teloscope.positional-domains]
+  burn_in_steps: 0
+  terms:
+    positional_match:
+      kind: teloscope.positional-domains.positional_domains_seca_v3
+      scope: individual
+      weight: 1.0
+      types: [Tissue]
+      params: &position_params {type_name: Tissue, field_name: secA, secretion_scale: 0.50, axis: 1, coordinate_min: 2.0, coordinate_max: 6.0, zones: 4, persistence_acquisition_score: 0.60, persistence_activity_threshold: 0.50}
+    positional_domains:
+      kind: teloscope.positional-domains.positional_domains_seca_v3
+      scope: global
+      weight: 1.0
+      types: [Tissue]
+      params: *position_params
+exogenous: {functions: [], surface_density: {enabled: false}}

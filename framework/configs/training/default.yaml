@@ -1,0 +1,3 @@
+defaults:
+  - mappo
+  - _self_

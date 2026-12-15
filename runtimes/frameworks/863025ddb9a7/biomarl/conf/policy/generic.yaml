@@ -1,0 +1,8 @@
+kind: generic
+params:
+  rate_cap: 500.0
+  rec_activation_hidden: [4, 4]
+  activation_mode: hill
+  receptor_gate: false
+  policy_hidden: [16, 16]
+  value_hidden: [32, 32]

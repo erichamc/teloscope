@@ -1,0 +1,29 @@
+task: protuberance_formation
+paper_name: Protuberance formation
+run: contact-noadha-basesec-founder-ko-seed1
+source_run: protuberance-formation-protrusion-contact-noadha-basesec-founder-ko-seed1-20261122-075251730-7cdbb3b19b58
+used_in: S_bud / Fig. 3 records
+training_seed: 1
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 41b003e59a2e1bf8fcd4ce7dbc8316bcdb3674fe915b1c5a9844371f487691a9
+  Base_params.npz: 03b1a7b0412f8cb81acdce26b41277372f05ee6016dda4a3400b8f5c3dadd7ff
+saved_json_sha256_before_export:
+  configs/experiment.json: 185205d47bd48627c672d56510c799e871e3803575e46f70cc1f6e5e1ea38f71
+  configs/training.json: 66674729e7584e995c097571f57acdfc5e8f9fe0418fdce69548e0f272f26b36
+  metadata.json: f3d6d0dbd57e06b21626813e01976afb6f256b75194ef3a84cac312dbb8375f3
+mechanism: {}
+runtime:
+  framework: runtimes/frameworks/6eba267d6538
+  framework_source_digest: sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10
+  task_code: runtimes/tasks/protuberance_formation/df3584499933
+  task_source_digest: sha256:0819d1a731602d6f7ffe7f6e32dde5005738e5b5a3d5b3d2750f4f9dba958e09
+  package_digest: sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e
+  tree_digest: sha256:4549bd5acbbf08371cd640fabb1358b422cb92d21f18a4a5097e435ebe6776c6
+training_identity:
+  framework_source_digest: sha256:6eba267d653814e72264256587911bf3938bd84edf4d1090eea0a741cdd6ac10
+  package_digest: sha256:0118b5a23192c8a21791a4175b808755deb5274bc4b91de2fb7e8fd8421a811e
+  task_source_digest: sha256:df35844999336c640c6b6aec82a85344023378bc6138a9589d0dedae883f8ebd
+original_provider_digests:
+- sha256:3258afbc2cf3fb01dcd662414be9fa25fd75296df97b3b0f652a20f66b6b48ad

@@ -1,0 +1,28 @@
+task: stem_proportioning
+paper_name: Stem proportioning
+run: manifest-retrain-s1024-p100-seed2
+source_run: stem-proportioning-manifest-retrain-s1024-p100-seed2-20260911-061350871-6f686c0b02d4
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 2
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 5daa9f654cbc339199ebc5072b7401bcece5bf4caf15d46e880dcc1492085c72
+  B_params.npz: 35030f26c7af84f44ffeac18cd74fc5b09c3054b3dca42377e3bb57a9f7f1fe4
+  SC_params.npz: a0a58c5f55cbe860017243c015a40268e23189299d7cf224a51b9dec494669e9
+saved_json_sha256_before_export:
+  configs/experiment.json: 562e0dc37a17fbec47a8610c4ccb1c105899176e809bfbd92d4a29bbd19e1fe1
+  configs/training.json: e814b0977f6a3d4341655f2a0333d96c5d858ef82a6dbfa1d27ebed4be30304e
+  metadata.json: 6cc15d34869ed9d490a7757f7ef855bea6c671543677db8186acab145bf2c1d6
+mechanism: {}
+commit_fields_removed_from_metadata:
+- provenance.framework_lock.record.repository
+- provenance.framework_lock.record.base_commit
+- provenance.framework_lock.record.head_commit
+- provenance.framework_lock.record.diff_digest
+training_identity:
+  framework_source_digest: sha256:b8769af0a1db8159091c5f9dfd16c102e5dddb06d773862b411a2857384e5cf6
+  package_digest: sha256:aa3dea25900e4833bdf9f67d38c2f384f9418256ea83d846f84201b0c92d10c5
+  task_source_digest: sha256:e4f7ee169b9a8c350322793148a3193ea4fa3568f3d86586ccbebe5991a5faca
+original_provider_digests:
+- sha256:aa3de1d8467cb57964531521aafda7f40157b0cf10734d51fdbae08f831149cb

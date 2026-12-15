@@ -1,0 +1,274 @@
+# Developmental zonation: stromal-guided developmental A/B fate zonation.
+schema_version: 2
+time: {step_duration: 1.0, step_unit: hour}
+
+biophysics:
+  constraints: []
+  adhesion_pad: 0.0
+  # Daughters can overlap their parents; passive repulsion relaxes overlap.
+  k_repulsion: 0.30
+  k_adhesion: 0.0
+  machinery:
+    production: {enabled: false}
+    secretion: {enabled: false}
+    endocytosis: {enabled: false}
+  surface_mechanics:
+    {enabled: false, molecules: [], adhesion_affinity: {}, repulsion_affinity: {}}
+
+world:
+  dim: 2
+  size: [10, 10]
+  grid: [64, 64]
+  boundary: clamp
+  # Runtime positions are ordered [y, x]. Reflecting y preserves the fixed
+  # left-hand source; reflecting x would reverse the target phenotype.
+  symmetry: y
+  fields:
+    secA: {diffusion: 0.02, decay: 0.20, init: zero}
+    secB: {diffusion: 0.02, decay: 0.02, init: zero}
+    secC: {diffusion: 0.20, decay: 0.20, init: zero}
+    secD: {diffusion: 0.20, decay: 0.02, init: zero}
+  field_solver: {method: spectral_neumann}
+
+types:
+  S:
+    name: S
+    trainable: true
+    max_agents: 10
+    min_initial: 10
+    max_initial: 10
+    # Equal placement yields centers [0.5, 1.5, ..., 9.5] in y at x=0.5.
+    initial_placement: {mode: box, min: [0.0, 0.5], max: [10.0, 0.5], spacing: equal}
+    physics: {stationary: true, vmax: 0.0, drag: 0.05, cell_radius: 0.5}
+    biochem: &biochem
+      surface: [surfA, surfB]
+      secreted: [secA, secB, secC, secD]
+      receptors: []
+      tf_dim: 5
+      tf_init_mode: orthogonal_by_type
+      tf_update_alpha: 0.0
+    # Documentary in 2-D; physical/contact-observation reach is
+    # radius_i + radius_j + adhesion_pad (=1.0 for equal-radius pairs).
+    contact: &contact {radius: 0.5, neighbor_limit: 80, reducers: [sum]}
+    observables: &observables
+      features:
+        - contact:surfA:sum
+        - contactdir:surfA:x
+        - contactdir:surfA:y
+        - contact:surfB:sum
+        - contactdir:surfB:x
+        - contactdir:surfB:y
+        - field:secA:mean
+        - grad:secA:x
+        - grad:secA:y
+        - field:secB:mean
+        - grad:secB:x
+        - grad:secB:y
+        - field:secC:mean
+        - grad:secC:x
+        - grad:secC:y
+        - field:secD:mean
+        - grad:secD:x
+        - grad:secD:y
+    actions:
+      velocity: false
+      locomotion_mode: velocity
+      surface_prod_channels: [surfA, surfB]
+      surface_decay_channels: [surfA, surfB]
+      secreted_prod_channels: [secA, secB, secC, secD]
+      secreted_decay_channels: [secA, secB, secC, secD]
+      secreted_release_channels: [secA, secB, secC, secD]
+      field_endocytosis_channels: []
+      receptor_prod_channels: []
+      receptor_decay_channels: []
+      proliferation:
+        {enabled: false, min_division_time: 12.0, min_division_time_unit: hour}
+      death: {enabled: false, min_death_time: 0.0, min_death_time_unit: hour}
+      differentiate: false
+      differentiate_targets: []
+      stem: false
+      clip_rates: 1.0
+    susceptibility: {surface: {}, field: {}}
+    perturbations: &no_perturbations
+      death_prob: 0.0
+      proliferation_prob: 0.0
+      spontaneous_births: {probability: 0.0, count: 0}
+    static_actions: &static_actions
+      surface_prod: {}
+      surface_decay: {}
+      secreted_prod: {}
+      secreted_decay: {}
+      secreted_release: {}
+      field_endocytosis: {}
+      receptor_prod: {}
+      receptor_decay: {}
+      differentiate: {}
+      random_move_scale: 0.0
+    policy: &policy {kind: generic, params: {rate_cap: 1.0}}
+
+  SC1:
+    name: SC1
+    trainable: true
+    max_agents: 24
+    min_initial: 5
+    max_initial: 10
+    # x=1.35 keeps every 5--10-cell equal lattice within the 1.0 S-contact
+    # cutoff; passive repulsion relaxes the resulting small overlap.
+    initial_placement: {mode: box, min: [0.0, 1.35], max: [10.0, 1.35], spacing: equal}
+    physics: &passive_physics
+      {stationary: false, vmax: 0.0, drag: 0.05, cell_radius: 0.5}
+    biochem: *biochem
+    contact: *contact
+    observables: *observables
+    actions:
+      velocity: false
+      locomotion_mode: velocity
+      surface_prod_channels: [surfA, surfB]
+      surface_decay_channels: [surfA, surfB]
+      secreted_prod_channels: [secA, secB, secC, secD]
+      secreted_decay_channels: [secA, secB, secC, secD]
+      secreted_release_channels: [secA, secB, secC, secD]
+      field_endocytosis_channels: []
+      receptor_prod_channels: []
+      receptor_decay_channels: []
+      proliferation:
+        {enabled: true, min_division_time: 12.0, min_division_time_unit: hour}
+      death: {enabled: false, min_death_time: 0.0, min_death_time_unit: hour}
+      differentiate: true
+      differentiate_targets: [SC2, A, B]
+      # Native stem mode retains the SC1 parent and learns the daughter type.
+      stem: true
+      clip_rates: 1.0
+    susceptibility: {surface: {}, field: {}}
+    perturbations: *no_perturbations
+    static_actions: *static_actions
+    policy: *policy
+
+  SC2:
+    name: SC2
+    trainable: true
+    max_agents: 80
+    min_initial: 0
+    max_initial: 0
+    initial_placement: {mode: uniform, spacing: random}
+    physics: {stationary: false, vmax: 0.25, drag: 0.05, cell_radius: 0.5}
+    biochem: *biochem
+    contact: *contact
+    observables: *observables
+    actions:
+      velocity: true
+      locomotion_mode: velocity
+      surface_prod_channels: [surfA, surfB]
+      surface_decay_channels: [surfA, surfB]
+      secreted_prod_channels: [secA, secB, secC, secD]
+      secreted_decay_channels: [secA, secB, secC, secD]
+      secreted_release_channels: [secA, secB, secC, secD]
+      field_endocytosis_channels: []
+      receptor_prod_channels: []
+      receptor_decay_channels: []
+      proliferation:
+        {enabled: true, min_division_time: 12.0, min_division_time_unit: hour}
+      death: {enabled: true, min_death_time: 0.0, min_death_time_unit: hour}
+      differentiate: true
+      differentiate_targets: [A, B]
+      # Native stem mode retains the SC2 parent and learns the daughter type.
+      stem: true
+      clip_rates: 1.0
+    susceptibility: {surface: {}, field: {}}
+    perturbations: *no_perturbations
+    static_actions: *static_actions
+    policy: *policy
+
+  A:
+    name: A
+    trainable: true
+    max_agents: 80
+    min_initial: 0
+    max_initial: 0
+    initial_placement: {mode: uniform, spacing: random}
+    physics: *passive_physics
+    biochem: *biochem
+    contact: *contact
+    observables: *observables
+    actions: &terminal_actions
+      velocity: false
+      locomotion_mode: velocity
+      surface_prod_channels: [surfA, surfB]
+      surface_decay_channels: [surfA, surfB]
+      secreted_prod_channels: [secA, secB, secC, secD]
+      secreted_decay_channels: [secA, secB, secC, secD]
+      secreted_release_channels: [secA, secB, secC, secD]
+      field_endocytosis_channels: []
+      receptor_prod_channels: []
+      receptor_decay_channels: []
+      proliferation:
+        {enabled: false, min_division_time: 12.0, min_division_time_unit: hour}
+      death: {enabled: true, min_death_time: 0.0, min_death_time_unit: hour}
+      differentiate: false
+      differentiate_targets: []
+      stem: false
+      clip_rates: 1.0
+    susceptibility: {surface: {}, field: {}}
+    perturbations: *no_perturbations
+    static_actions: *static_actions
+    policy: *policy
+
+  B:
+    name: B
+    trainable: true
+    max_agents: 80
+    min_initial: 0
+    max_initial: 0
+    initial_placement: {mode: uniform, spacing: random}
+    physics: *passive_physics
+    biochem: *biochem
+    contact: *contact
+    observables: *observables
+    actions: *terminal_actions
+    susceptibility: {surface: {}, field: {}}
+    perturbations: *no_perturbations
+    static_actions: *static_actions
+    policy: *policy
+
+rewards:
+  providers: [teloscope.developmental-zonation]
+  burn_in_steps: 0
+  terms:
+    regional_fate_zonation:
+      kind: teloscope.developmental-zonation.regional_fate_zonation_v1
+      scope: global
+      weight: 1.0
+      types: [A, B]
+      params:
+        type_a: A
+        type_b: B
+        # Runtime positions are [y, x], so axis 1 is the requested x axis.
+        axis: 1
+        coordinate_min: 0.0
+        coordinate_max: 10.0
+        target_totals: [30, 30, 30]
+        target_a_fractions: [0.2, 0.5, 0.8]
+        total_width: 10.0
+        composition_width: 4.0
+    residual_stem_penalty:
+      kind: teloscope.developmental-zonation.residual_stem_penalty_v1
+      scope: global
+      weight: 0.5
+      types: [SC1, SC2]
+      params:
+        stem_types: [SC1, SC2]
+        count_width: 4.0
+    overcrowding_penalty:
+      kind: teloscope.developmental-zonation.contact_overcrowding_penalty_v1
+      scope: global
+      weight: 0.5
+      # S is an immutable stromal boundary and is not itself penalized. Its
+      # contacts still count toward crowding of adjacent developmental cells.
+      types: [SC1, SC2, A, B]
+      params:
+        target_types: [SC1, SC2, A, B]
+        # Six equal-radius contacts is the planar kissing-number limit.
+        max_neighbors: 6
+        overflow_width: 2.0
+
+exogenous: {functions: [], surface_density: {enabled: false}}

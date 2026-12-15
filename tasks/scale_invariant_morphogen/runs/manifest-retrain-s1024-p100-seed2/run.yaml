@@ -1,0 +1,26 @@
+task: scale_invariant_morphogen
+paper_name: Scale-invariant morphogen
+run: manifest-retrain-s1024-p100-seed2
+source_run: scale-invariant-morphogen-manifest-retrain-s1024-p100-seed2-20260911-061313178-11703aae3635
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 2
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 7f1b67fb261423ce1b8be47de1e64616fdd7ce9982ae0eddfb559912e8849ac6
+saved_json_sha256_before_export:
+  configs/experiment.json: b560e8eb8ea5a1f8cdc3c31e0483fd038a797e3d843acc8390f0c0d693dc66a0
+  configs/training.json: 41dba35b0f2ca0ae4f3d7cb5a46056837d1ce2eb3adf9119696ee87aa0ac9be8
+  metadata.json: 22a9316b3bfcaaa18b4d0e78ea5382b319b61aae02d1a202f63b7fa36044a1ae
+mechanism: {}
+commit_fields_removed_from_metadata:
+- provenance.framework_lock.record.repository
+- provenance.framework_lock.record.base_commit
+- provenance.framework_lock.record.head_commit
+- provenance.framework_lock.record.diff_digest
+training_identity:
+  framework_source_digest: sha256:b8769af0a1db8159091c5f9dfd16c102e5dddb06d773862b411a2857384e5cf6
+  package_digest: sha256:aa3dea25900e4833bdf9f67d38c2f384f9418256ea83d846f84201b0c92d10c5
+  task_source_digest: sha256:32a21fe7f2f9768d436831853a50a9633cc1689fddb14d0c8fd69df37c823b71
+original_provider_digests:
+- sha256:df8347570aed3d50a7d9062021b8588315acf89eb651dcb5145f8c57f228a2f8

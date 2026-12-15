@@ -1,0 +1,4 @@
+interface:
+  display_name: "Experiment Plausibility"
+  short_description: "Review task-workspace variants before HPC launch"
+  default_prompt: "Use $experiment-plausibility to review a concrete Teloscope task-workspace variant and its provenance before HPC launch."

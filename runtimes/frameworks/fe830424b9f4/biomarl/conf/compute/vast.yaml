@@ -1,0 +1,46 @@
+# @package compute
+
+device: gpu
+num_envs: 8
+slurm: null
+
+vast:
+  # GPU selection
+  gpu_type: "nvidia_l40s"  # spaces are normalized to underscores for Vast queries
+  min_gpu_mem_gb: 24
+  min_cpu_cores: 8
+  min_ram_gb: 32
+
+  # Budget and capacity
+  max_price_per_hour: 2.50
+  max_total_cost: 50.0
+  max_instance_count: 16
+  jobs_per_instance: 1
+
+  # Placement + storage
+  region: "US"  # two-letter country code (e.g., US, CA)
+  disk_gb: 200
+  image: "ghcr.io/erichamc/biomarl:main"
+
+  # Runtime
+  startup_timeout_min: 10
+  job_timeout_min: 60
+  idle_terminate_min: 10
+
+  # Output sync
+  output:
+    mode: "wandb+rsync"
+    local_wandb_dir: "wandb"
+    remote_wandb_dir: "/workspace/biomarl/wandb"
+  output_encryption:
+    enabled: false
+    key_env: "BIOMARL_ENCRYPTION_KEY"
+    delete_plaintext: false
+
+  # Security
+  sensitive_env_keys: ["WANDB_API_KEY"]
+  ssh_known_hosts_file: ".ssh/known_hosts_vast"
+  ssh_strict_host_key_checking: "accept-new"
+  ssh_forward_agent: false
+  lockdown: true
+  lockdown_extra_inbound_ports: []

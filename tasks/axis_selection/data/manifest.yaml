@@ -1,0 +1,8 @@
+schema_version: 1
+task: teloscope.axis_selection
+assets: {}
+policies:
+  input: immutable files required to compose, validate, or execute a variant
+  external: large immutable inputs require retrieval metadata and a digest
+  generated: generated inputs require their command and source digests
+  local: new run outputs stay below runs/ and are excluded from promotion

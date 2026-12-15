@@ -1,0 +1,22 @@
+schema_version: 1
+task:
+  id: teloscope.protuberance_formation
+  version: 0.1.0
+  maturity: executable
+package:
+  distribution: teloscope-protuberance-formation
+  import_package: teloscope_protuberance_formation
+  providers: [teloscope.protuberance-formation]
+  hydra_choices: [teloscope/protuberance_formation]
+framework:
+  distribution: biomarl
+  requires: ">=0.5,<0.6"
+  capabilities:
+    [artifact-v2, experiment-schema-v2, installed-runner-v1, isolated-task-workspace-v1, reward-provider-api-v1, variant-workflow-v1]
+data_manifest: data/manifest.yaml
+paths:
+  {configs: configs, analysis: analysis, launches: launches, assessments: assessments, runs: runs}
+execution:
+  inputs:
+    - configs/protuberance_formation_basic_environment.yaml
+    - configs/protuberance_formation_runner.yaml

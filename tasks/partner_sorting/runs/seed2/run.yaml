@@ -1,0 +1,37 @@
+task: partner_sorting
+paper_name: Partner sorting
+run: seed2
+source_run: partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28
+used_in: Fig. 4 and Fig. S_survey_mechanisms (checkpoint the mechanism was extracted from and scored against)
+training_seed: 2
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 044f480f07f3237c10190ec863e646c626eea3ca2af3bd90bd452d478b7ff1a4
+  B_params.npz: 36f3cd9bf88989f7b8315c7ae1bbb3fd525f3bcab4ce9e5a5d5aafad792c0285
+saved_json_sha256_before_export:
+  configs/experiment.json: 8028beff518964a05b81f7cdeb5c79a27988e0020da87bb7c3817c52f14cb965
+  configs/training.json: afa040903162bdafd4c7d7dc513c35362aecff65ef41c374e16aed625dbd0b5c
+  metadata.json: dca810019c98e78b98fb392f308668b34b1aa855cec265dbbb609733117d09cc
+mechanism:
+  symbolic_policy.py:
+    sha256: 40236be18e4dafb1d1b29ec98c4c11ea7c1980488db4b9c73e6888ebd43fc59b
+    copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_partner_sorting.py
+    original_sha256: cdee55d815c4ab91a8dc2588955ae63a5d61ffc967eaec6f44443eaa38097ff2
+  record.md:
+    sha256: b848c6dd4b0b416343b43e0dd9cccce52000b8327c2df64ff696db9effcb5b9c
+    original_sha256: d918ab62a75c58ffc0cef9b23dbfc05aaa73920297e0840dc243740cbe3579e7
+    adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_partner_sorting.md
+  mathematics.md:
+    sha256: 0d1285fc547504d0b635e21ae70d4faabe06d057fb6d9359847ad6218d53c958
+    copy_of: paper/supplement_analyses/survey_mechanisms/math/partner_sorting.md
+commit_fields_removed_from_metadata:
+- provenance.framework_lock.record.repository
+- provenance.framework_lock.record.base_commit
+- provenance.framework_lock.record.head_commit
+training_identity:
+  framework_source_digest: sha256:b8769af0a1db8159091c5f9dfd16c102e5dddb06d773862b411a2857384e5cf6
+  package_digest: sha256:aa3dea25900e4833bdf9f67d38c2f384f9418256ea83d846f84201b0c92d10c5
+  task_source_digest: sha256:3be66cb86ddfd7324c758e412d226e7c81a0ae4b6a49a52d80e68349f7e38198
+original_provider_digests:
+- sha256:5871a713e45cc61953bd8d1513ca507a314d3bfee205e92f0fff4772ec548730

@@ -1,0 +1,243 @@
+{
+  "biophysics": {
+    "adhesion_pad": 0.0,
+    "constraints": [
+      {
+        "category": "production",
+        "scope": "global",
+        "type": null,
+        "unit": "molecule/hour",
+        "value": 10000000.0
+      }
+    ],
+    "k_adhesion": 0.0,
+    "k_repulsion": 1.0
+  },
+  "exogenous": {
+    "functions": [],
+    "surface_density": {
+      "enabled": true,
+      "gaussian_sigma_scale": 0.5,
+      "include_self": true,
+      "normalize_by_occupancy": false,
+      "normalize_kernel": true
+    }
+  },
+  "rewards": {
+    "burn_in_steps": 50,
+    "terms": {
+      "proliferation": {
+        "beta": null,
+        "birth_cost": null,
+        "boundary_condition": null,
+        "denominator_types": null,
+        "field": null,
+        "include_self": true,
+        "kernel": null,
+        "numerator_types": null,
+        "permissivity": null,
+        "predator_type": null,
+        "prey_type": null,
+        "radius": null,
+        "scope": "global",
+        "sensitivity": null,
+        "source_types": null,
+        "species": null,
+        "species_group": null,
+        "state_a": null,
+        "state_b": null,
+        "surface": null,
+        "target": {
+          "A": 12
+        },
+        "target_type": null,
+        "terms": null,
+        "threshold": null,
+        "types": null,
+        "weight": 1.0,
+        "weight_schedule": null
+      }
+    }
+  },
+  "time": {
+    "step_duration": 1.0,
+    "step_unit": "hour"
+  },
+  "types": {
+    "A": {
+      "actions": {
+        "clip_rates": null,
+        "death": {
+          "enabled": true,
+          "min_death_time": 0.0,
+          "min_death_time_unit": "hour"
+        },
+        "differentiate": false,
+        "differentiate_targets": [],
+        "field_endocytosis_channels": [],
+        "locomotion_mode": "velocity",
+        "proliferation": {
+          "enabled": true,
+          "min_division_time": 16.0,
+          "min_division_time_unit": "hour"
+        },
+        "receptor_decay_channels": [
+          "rec1"
+        ],
+        "receptor_prod_channels": [
+          "rec1"
+        ],
+        "secreted_decay_channels": [
+          "secA"
+        ],
+        "secreted_prod_channels": [
+          "secA"
+        ],
+        "secreted_release_channels": [
+          "secA"
+        ],
+        "stem": false,
+        "surface_decay_channels": [],
+        "surface_prod_channels": [],
+        "velocity": false
+      },
+      "biochem": {
+        "receptors": [
+          "rec1"
+        ],
+        "secreted": [
+          "secA"
+        ],
+        "surface": [],
+        "tf_dim": 4,
+        "tf_init_mode": "orthogonal_by_type",
+        "tf_update_alpha": 0.0
+      },
+      "contact": {
+        "neighbor_limit": 32,
+        "radius": 25.0,
+        "reducers": [
+          "mean",
+          "count"
+        ]
+      },
+      "init_count": null,
+      "init_params_path": null,
+      "init_params_type": null,
+      "max_agents": 24,
+      "max_initial": 18,
+      "min_initial": 6,
+      "name": "A",
+      "observables": {
+        "features": [
+          "field:secA:mean"
+        ]
+      },
+      "perturbations": {
+        "death_prob": 0.0005,
+        "mutations": {
+          "observations": {
+            "allow_remutation": false,
+            "feature_scales": {
+              "field:secA:mean": 0.0
+            },
+            "mode": "scale",
+            "per_agent_prob": 0.1,
+            "per_step_prob": 1.0,
+            "proliferation_only": false,
+            "timing": "initialized"
+          },
+          "policy_mutation": null,
+          "receptors": {
+            "allow_remutation": false,
+            "channels": [
+              "rec1"
+            ],
+            "max_value": null,
+            "min_value": null,
+            "mode": "knockout",
+            "per_agent_prob": 0.0,
+            "per_step_prob": 1.0,
+            "proliferation_only": false,
+            "timing": "initialized"
+          },
+          "secreted": null,
+          "surface": null,
+          "tf": null
+        },
+        "proliferation_prob": 0.0005,
+        "sensing_noise": null,
+        "spontaneous_births": {
+          "count": 1,
+          "probability": 0.0
+        },
+        "transient_population_pulse": {
+          "clamp_after": {
+            "max_alive": 24,
+            "min_alive": 1
+          },
+          "delta": {
+            "max": 10,
+            "min": -10
+          },
+          "enabled": true,
+          "interval_steps": {
+            "max": 200,
+            "min": 200
+          }
+        }
+      },
+      "physics": {
+        "cell_radius": null,
+        "drag": 0.05,
+        "dt": null,
+        "stationary": true,
+        "vmax": 8.0
+      },
+      "policy": {},
+      "static_actions": {
+        "differentiate": {},
+        "random_move_scale": 0.3,
+        "receptor_decay": {
+          "rec1": 1.0
+        },
+        "receptor_prod": {
+          "rec1": 1.0
+        },
+        "secreted_decay": {},
+        "secreted_prod": {},
+        "secreted_release": {},
+        "surface_decay": {},
+        "surface_prod": {}
+      },
+      "susceptibility": {
+        "field": {},
+        "surface": {}
+      },
+      "trainable": true
+    }
+  },
+  "world": {
+    "boundary": "wrap",
+    "dim": 0,
+    "fields": {
+      "secA": {
+        "decay": 3.0,
+        "diffusion": 0.2,
+        "environment_noise": null,
+        "init": "proportional",
+        "init_integer": false,
+        "init_max": null,
+        "init_min": null
+      }
+    },
+    "grid": [
+      128,
+      128
+    ],
+    "size": [
+      128.0,
+      128.0
+    ]
+  }
+}

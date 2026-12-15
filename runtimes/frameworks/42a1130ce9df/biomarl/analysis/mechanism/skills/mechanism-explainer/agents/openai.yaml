@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mechanism Explainer"
+  short_description: "Extract multiscale learned-policy mechanisms"
+  default_prompt: "Use $mechanism-explainer to extract and refine a mechanism of the selected learned policy."

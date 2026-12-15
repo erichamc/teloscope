@@ -1,0 +1,1939 @@
+{
+  "selection": {
+    "registry": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/render_registry.json",
+    "registry_sha256": "750433133096f6aa605b7df70197a2333776867ed5f4ee0a8ca5005744738ebe",
+    "rule": "Maximum available training_global_reward.value among completed current base rows; ties choose smallest seed.",
+    "conditions": {
+      "tf_update_alpha": 0,
+      "sensing_condition": "without_noise",
+      "agent_condition": "original",
+      "signaling_condition": "original"
+    },
+    "selected": [
+      {
+        "survey": "009",
+        "training_seed": 0,
+        "remote_artifact": "recorded/workspaces/dev/axis_selection/axis-scalar-control-20261116-062101-2d7ec7c9-a702ff/multirun/dev-ec00444943c4d2a4-2330260c4a16-20261115_222202836/0/wandb/run-20261115_222455-v9ulc6er/files/artifacts/axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672",
+        "local_artifact": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/fetched/remote/workspaces/dev-ec00444943c4d2a4/multirun/dev-ec00444943c4d2a4-2330260c4a16-20261115_222202836/0/wandb/run-20261115_222455-v9ulc6er/files/artifacts/axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672",
+        "metric": {
+          "status": "available",
+          "value": 0.6267895658966154
+        },
+        "attempt": {
+          "source_registry": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/run_registry.json"
+        }
+      },
+      {
+        "survey": "014",
+        "training_seed": 1,
+        "remote_artifact": "recorded/workspaces/dev/organizer_election/organizer-base-so2-postpos-20261116-062824-9b96af0b-fb6ca6/multirun/dev-39ee1f1e7f883df5-0e5c1f13c898-20261115_222859263/1/wandb/run-20261115_222934-qfyxl3t0/files/artifacts/organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722",
+        "local_artifact": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/organizer-retry/fetched/remote/multirun/dev-39ee1f1e7f883df5-0e5c1f13c898-20261115_222859263/1/wandb/run-20261115_222934-qfyxl3t0/files/artifacts/organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722",
+        "metric": {
+          "status": "available",
+          "value": 0.6149902543984354
+        },
+        "attempt": {
+          "source_registry": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/organizer_election/variants/organizer-base-so2-postpos-20261116-062824-9b96af0b-fb6ca6/deployments/hpc-39ee1f1e7f883df5/run_registry.json"
+        }
+      },
+      {
+        "survey": "017",
+        "training_seed": 1,
+        "remote_artifact": "recorded/workspaces/dev/spot_spacing/spots-base-so2-20261116-062102-08af0837-024aae/multirun/dev-20a1c0c46ca62efb-2330260c4a16-20261115_222206752/1/wandb/run-20261115_222644-zhktzalk/files/artifacts/spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2",
+        "local_artifact": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/fetched/remote/workspaces/dev-20a1c0c46ca62efb/multirun/dev-20a1c0c46ca62efb-2330260c4a16-20261115_222206752/1/wandb/run-20261115_222644-zhktzalk/files/artifacts/spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2",
+        "metric": {
+          "status": "available",
+          "value": 0.25523832510225475
+        },
+        "attempt": {
+          "source_registry": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/run_registry.json"
+        }
+      },
+      {
+        "survey": "102",
+        "training_seed": 0,
+        "remote_artifact": "recorded/workspaces/dev/protuberance_formation/rod-base-so2-20261116-062102-dc19d6ed-c438af/multirun/dev-d687835058502a1a-2330260c4a16-20261115_222208183/0/wandb/run-20261115_222644-o73xkrf2/files/artifacts/protuberance-formation-rod-base-so2-seed0-20261116-062639464-d417fa9cec6a",
+        "local_artifact": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/fetched/remote/workspaces/dev-d687835058502a1a/multirun/dev-d687835058502a1a-2330260c4a16-20261115_222208183/0/wandb/run-20261115_222644-o73xkrf2/files/artifacts/protuberance-formation-rod-base-so2-seed0-20261116-062639464-d417fa9cec6a",
+        "metric": {
+          "status": "available",
+          "value": 0.1541101987240836
+        },
+        "attempt": {
+          "source_registry": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/run_registry.json"
+        }
+      }
+    ]
+  },
+  "settings": {
+    "include": [
+      "001",
+      "002",
+      "009",
+      "020",
+      "025",
+      "105",
+      "123",
+      "003",
+      "004",
+      "014",
+      "023",
+      "032",
+      "108",
+      "future_threat_2",
+      "109",
+      "017",
+      "102",
+      "104",
+      "101",
+      "110",
+      "future_threat_3"
+    ],
+    "layout": {
+      "rows": 1,
+      "columns": 4,
+      "panel_inches": 0.935,
+      "gap_points": 1.122,
+      "margin_points": 0.0,
+      "dpi": 400,
+      "background": "white"
+    },
+    "label": {
+      "enabled": true,
+      "font": "Helvetica",
+      "size": 5,
+      "weight": "bold",
+      "color": "white",
+      "position": [
+        0.055,
+        0.945
+      ],
+      "ha": "left",
+      "va": "top",
+      "stroke_width": 1.0472,
+      "stroke_color": "#17202a",
+      "box_alpha": 0,
+      "box_color": "black",
+      "box_pad": 1.496
+    },
+    "rollout": {
+      "seed": 0,
+      "steps": null
+    },
+    "render": {
+      "center_wrapped": true,
+      "pixels": 640,
+      "fraction": 0.8,
+      "frame": null,
+      "args": [
+        "--backend",
+        "wgpu",
+        "--field-blend",
+        "additive",
+        "--preset",
+        "balanced",
+        "--disable-layers",
+        "trails,labels,highlight,ligands",
+        "--body-alpha",
+        "0.75",
+        "--field-smooth-strength",
+        "0.65"
+      ]
+    },
+    "tasks": {
+      "001": {
+        "label": "Cued aggregation",
+        "render": {
+          "frame": 173
+        }
+      },
+      "002": {
+        "label": "Group sizing"
+      },
+      "003": {
+        "label": "Partner sorting"
+      },
+      "004": {
+        "label": "Core–shell assembly"
+      },
+      "009": {
+        "label": "Axis selection",
+        "render": {
+          "extra_args": [
+            "--field-channels",
+            "secA",
+            "--body-alpha",
+            "0.25",
+            "--field-percentile-high",
+            "99",
+            "--field-alpha",
+            "0.9",
+            "--field-gamma",
+            "0.65"
+          ]
+        }
+      },
+      "014": {
+        "label": "Organizer election"
+      },
+      "017": {
+        "label": "Spot spacing",
+        "render": {
+          "extra_args": [
+            "--body-alpha",
+            "0.75"
+          ]
+        }
+      },
+      "020": {
+        "label": "Positional domains",
+        "rollout": {
+          "seed": 1
+        },
+        "render": {
+          "extra_args": [
+            "--body-alpha",
+            "0.1",
+            "--field-percentile-high",
+            "99",
+            "--field-alpha",
+            "0.9",
+            "--field-gamma",
+            "0.65",
+            "--field-channels",
+            "secA,secB,secC"
+          ],
+          "frame": -1
+        }
+      },
+      "023": {
+        "label": "Scale invariance",
+        "render": {
+          "extra_args": [
+            "--body-alpha",
+            "0.25",
+            "--field-percentile-high",
+            "99",
+            "--field-alpha",
+            "0.9",
+            "--field-gamma",
+            "0.65",
+            "--field-channels",
+            "secA"
+          ]
+        }
+      },
+      "025": {
+        "label": "Stem proportioning"
+      },
+      "032": {
+        "label": "Population control"
+      },
+      "101": {
+        "label": "Developmental zonation"
+      },
+      "102": {
+        "label": "Rod growth"
+      },
+      "104": {
+        "label": "Scale-dependent gradient",
+        "render": {
+          "extra_args": [
+            "--field-channels",
+            "secA",
+            "--body-alpha",
+            "0.25",
+            "--field-percentile-high",
+            "99",
+            "--field-alpha",
+            "0.9",
+            "--field-gamma",
+            "0.65"
+          ]
+        }
+      },
+      "105": {
+        "label": "Synchronized oscillation",
+        "render": {
+          "extra_args": [
+            "--field-channels",
+            "secA",
+            "--body-alpha",
+            "0.25",
+            "--field-percentile-high",
+            "99",
+            "--field-alpha",
+            "0.9",
+            "--field-gamma",
+            "0.65"
+          ]
+        }
+      },
+      "108": {
+        "label": "Traveling waves",
+        "render": {
+          "extra_args": [
+            "--field-channels",
+            "secA",
+            "--body-alpha",
+            "0.25",
+            "--field-percentile-high",
+            "99",
+            "--field-alpha",
+            "0.9",
+            "--field-gamma",
+            "0.65"
+          ]
+        }
+      },
+      "109": {
+        "label": "Noisy migration",
+        "flip_vertical": true
+      },
+      "110": {
+        "label": "Signal relay",
+        "render": {
+          "extra_args": [
+            "--field-channels",
+            "fieldX,secA",
+            "--body-alpha",
+            "0.25",
+            "--field-percentile-high",
+            "99",
+            "--field-alpha",
+            "0.9",
+            "--field-gamma",
+            "0.65"
+          ]
+        }
+      },
+      "123": {
+        "label": "Immune surveillance",
+        "rollout": {
+          "selection": {
+            "metric": "max_alive",
+            "type": "C",
+            "seeds": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        }
+      }
+    },
+    "placeholders": {
+      "future_threat_2": {},
+      "future_threat_3": {}
+    },
+    "category_style": {
+      "border_points": 2.4933333333,
+      "border_placement": "outside",
+      "border_scope": "frames",
+      "label_size": 8,
+      "label_weight": "bold",
+      "label_offset_points": 6.4826666667,
+      "margins_points": {
+        "left": 4.488,
+        "right": 4.488,
+        "top": 26.4453333333,
+        "bottom": 4.488
+      }
+    },
+    "categories": [
+      {
+        "name": "Mobile assembly",
+        "members": [
+          "001",
+          "002",
+          "003",
+          "004",
+          "109"
+        ],
+        "color": "#9DC3E7",
+        "text_color": "#517FA9",
+        "label_side": "top"
+      },
+      {
+        "name": "Symmetry breaking",
+        "members": [
+          "009",
+          "014",
+          "017",
+          "102"
+        ],
+        "color": "#B99DE7",
+        "text_color": "#8064AD",
+        "label_side": "top",
+        "display_label": "Symmetry\nbreaking"
+      },
+      {
+        "name": "Positional patterning",
+        "display_label": "Positional\npatterning",
+        "members": [
+          "020",
+          "023",
+          "104"
+        ],
+        "color": "#9FE79D",
+        "text_color": "#538650",
+        "label_side": "top"
+      },
+      {
+        "name": "Fate and homeostasis",
+        "display_label": "Fate and\nhomeostasis",
+        "members": [
+          "025",
+          "032",
+          "101"
+        ],
+        "color": "#E7D679",
+        "text_color": "#968332",
+        "label_side": "top"
+      },
+      {
+        "name": "Signal dynamics",
+        "display_label": "Signal\ndynamics",
+        "members": [
+          "105",
+          "108",
+          "110"
+        ],
+        "color": "#E79D9D",
+        "text_color": "#AC6262",
+        "label_side": "top"
+      },
+      {
+        "name": "Threat elimination",
+        "display_label": "Threat\nelimination",
+        "members": [
+          "123",
+          "future_threat_2",
+          "future_threat_3"
+        ],
+        "color": "#9DE7E2",
+        "text_color": "#4B8E89",
+        "label_side": "top"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "survey": "009",
+      "label": "Axis selection",
+      "frame_path": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/cache/frames/009_2d14483653f8e7e3ec0e4ec1.png",
+      "frame_provenance": {
+        "cache_key": "2d14483653f8e7e3ec0e4ec1",
+        "identity": {
+          "rollout": "5c4df25c5e587983b918c7f714fafb2a4b31b1bf1914621cf7ed3cf5d5b55576",
+          "frame": 154,
+          "config": {
+            "width": 640,
+            "height": 640,
+            "backend": "wgpu",
+            "preset": "balanced",
+            "background_color": "black",
+            "layers": {
+              "background": true,
+              "fields": true,
+              "field_contours": false,
+              "trails": false,
+              "agent_bodies": true,
+              "contact_rings": false,
+              "ligands": false,
+              "receptors": true,
+              "velocity_vectors": false,
+              "labels": false,
+              "highlight": false,
+              "dashboard": false
+            },
+            "fields": {
+              "alpha": 0.9,
+              "gamma": 0.65,
+              "percentile_clip": [
+                0.0,
+                99.0
+              ],
+              "normalize_mode": "global",
+              "scale_burn_in": 16,
+              "field_name": null,
+              "channels": [
+                "secA"
+              ],
+              "colors": null,
+              "contour_levels": [
+                0.25,
+                0.5,
+                0.75
+              ],
+              "contour_alpha": 0.35,
+              "smooth_pass": true,
+              "smooth_strength": 0.65,
+              "blend_mode": "additive"
+            },
+            "agents": {
+              "body_alpha": 0.8,
+              "body_alpha_override": 0.25,
+              "body_alpha_reference": null,
+              "outline_alpha": 0.95,
+              "min_radius": 4.0,
+              "max_radius": 12.0,
+              "body_radius_scale": 1.0,
+              "body_ring_thickness": 2.0,
+              "annotation_scale": 1.35,
+              "ligand_radius_frac": 0.18,
+              "receptor_radius_frac": 0.12,
+              "signal_normalize_mode": "global",
+              "signal_percentile_clip": [
+                0.0,
+                99.0
+              ],
+              "signal_min_radius_frac": 0.25,
+              "rec_alpha_scale": 0.92,
+              "vector_scale": 2.5,
+              "trail_length": 24,
+              "trail_alpha": 0.32,
+              "highlight_mutants": false,
+              "mutant_tint_color": [
+                255,
+                32,
+                32
+              ],
+              "mutant_tint_strength": 0.65
+            },
+            "style": {
+              "background_color_top": [
+                14,
+                18,
+                28
+              ],
+              "background_color_bottom": [
+                6,
+                8,
+                14
+              ],
+              "dashboard_bg_color": [
+                16,
+                18,
+                24
+              ],
+              "field_colors": [
+                [
+                  237,
+                  98,
+                  82
+                ],
+                [
+                  94,
+                  155,
+                  255
+                ],
+                [
+                  86,
+                  214,
+                  144
+                ],
+                [
+                  255,
+                  191,
+                  81
+                ],
+                [
+                  177,
+                  133,
+                  255
+                ],
+                [
+                  64,
+                  214,
+                  216
+                ]
+              ],
+              "agent_colors": [
+                [
+                  255,
+                  160,
+                  122
+                ],
+                [
+                  118,
+                  188,
+                  255
+                ],
+                [
+                  132,
+                  230,
+                  171
+                ],
+                [
+                  255,
+                  206,
+                  125
+                ],
+                [
+                  201,
+                  165,
+                  255
+                ],
+                [
+                  120,
+                  226,
+                  224
+                ],
+                [
+                  243,
+                  247,
+                  110
+                ],
+                [
+                  190,
+                  202,
+                  215
+                ]
+              ],
+              "highlight_color": [
+                255,
+                255,
+                255
+              ]
+            },
+            "dashboard": {
+              "enabled": false,
+              "width": 360,
+              "metrics": [
+                "alive_total",
+                "field_total"
+              ],
+              "max_rows": 5
+            },
+            "highlight_agent": null
+          },
+          "renderer": "1ed25682c0f02dbc3bcadea6fc904a4d48d3244eafb57ddbcfdb2bac77aac4a3",
+          "raster": "22590005e8ba617b0cc5117626035d18f88b7506e3d3defbac4ce9ea80610978",
+          "version": 2,
+          "periodic_view": {
+            "boundary": "wrap",
+            "source_sha256": "c0c4f7def4d7e93ca1d4850ff3d8ae7227d0e4234a380830dd34060cd80d561b"
+          }
+        },
+        "png_sha256": "c5ff82890e78c56b2c30ab0e1a7e06e42ea13816fe5bb82fee3070b350aa7ec3",
+        "frame": 154,
+        "rollout": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/cache/rollouts/009_874d7be46a41a8c014303eb4.npz",
+        "backend": "wgpu",
+        "periodic_view": {
+          "center_world_yx": [
+            4.999999998824198,
+            4.999999863589082
+          ],
+          "resultant_yx": [
+            0.8809227274217685,
+            0.8809216030043447
+          ],
+          "alive_count": 37,
+          "undefined_axes": [],
+          "method": "equal-agent circular mean; 3x3 periodic render; pixel-aligned camera crop",
+          "crop_origin_pixels_yx": [
+            640,
+            640
+          ],
+          "shift_world_yx": [
+            0.0,
+            0.0
+          ],
+          "center_error_pixels_yx": [
+            -7.525136425101664e-08,
+            -8.730298759473953e-06
+          ]
+        }
+      },
+      "rollout_provenance": {
+        "spec": {
+          "world_size": [
+            10,
+            10
+          ],
+          "dim": 2,
+          "field_names": [
+            "secA",
+            "secB",
+            "secC",
+            "secD"
+          ],
+          "agent_types": [
+            "A"
+          ],
+          "receptor_channels": {
+            "A": []
+          },
+          "surface_channels": {
+            "A": [
+              "surfA",
+              "surfB"
+            ]
+          },
+          "surface_production_channels": {
+            "A": [
+              "surfA",
+              "surfB"
+            ]
+          },
+          "body_radii": {
+            "A": 0.25
+          },
+          "interaction_radii": {
+            "A": 0.35
+          },
+          "contact_radii": {
+            "A": 0.35
+          },
+          "highlight_agent": null,
+          "dashboard_width": 360
+        },
+        "frame_count": 193,
+        "reset_frame": 0,
+        "seed": 0,
+        "steps": 192,
+        "compatibility": "verified replay",
+        "framework_module": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/cache/runtime_packages/fadb27853e5e40bf09e621f3b46c0666faa508c439bd1ce03b045892c7ec3506/biomarl/__init__.py",
+        "policy_params": {
+          "activation_mode": "hill",
+          "decay_cap": 1.0,
+          "policy_hidden": [
+            64,
+            64
+          ],
+          "production_cap": 1.0,
+          "rate_cap": 1.0,
+          "rec_activation_hidden": [
+            4,
+            4
+          ],
+          "receptor_gate": false,
+          "secreted_release_cap": 1.0,
+          "value_hidden": [
+            128,
+            128
+          ]
+        },
+        "recorded_biophysics": {
+          "material_unit": null,
+          "distance_unit": null,
+          "base_rate_cap": 1.0,
+          "base_velocity_caps": {
+            "A": 0.0
+          },
+          "base_cell_radii": {
+            "A": 0.25
+          },
+          "types": {
+            "A": {
+              "production_cap": 1.0,
+              "decay_cap": 1.0,
+              "secreted_release_cap": 1.0,
+              "endocytosis_cap": 1.0,
+              "velocity_cap": 0.0,
+              "cell_radius": 0.25
+            }
+          },
+          "constraints": [],
+          "field_grid": {
+            "semantics_version": 2,
+            "grid_spacing_world": 0.15625,
+            "voxel_measure_world": 0.0244140625,
+            "diffusion_config_units": "world_unit^2/hour",
+            "field_value_units": "physical_amount/world_measure",
+            "field_efflux_decay_units": "physical_amount",
+            "scatter_gather": "cell_centered_cloud_in_cell"
+          }
+        },
+        "runtime": {
+          "artifact_dir": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/fetched/remote/workspaces/dev-ec00444943c4d2a4/multirun/dev-ec00444943c4d2a4-2330260c4a16-20261115_222202836/0/wandb/run-20261115_222455-v9ulc6er/files/artifacts/axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672",
+          "task_root": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/axis_selection",
+          "framework_root": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/cache/runtime_sources/009/framework",
+          "environment_root": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/axis_selection/.biomarl-workspace/environments/env-f640b531ea70639cdd3f",
+          "python": "python",
+          "task_id": "teloscope.axis_selection",
+          "workspace_id": "axis_selection-d287b8530102",
+          "environment_id": "env-f640b531ea70639cdd3f",
+          "pythonpath": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/cache/runtime_packages/fadb27853e5e40bf09e621f3b46c0666faa508c439bd1ce03b045892c7ec3506:recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/axis_selection/.biomarl-workspace/environments/env-f640b531ea70639cdd3f/site-packages",
+          "expected_package_digest": "sha256:fadb27853e5e40bf09e621f3b46c0666faa508c439bd1ce03b045892c7ec3506"
+        },
+        "npz_sha256": "5c4df25c5e587983b918c7f714fafb2a4b31b1bf1914621cf7ed3cf5d5b55576",
+        "cache_key": "874d7be46a41a8c014303eb4",
+        "identity": {
+          "artifact": "recorded/workspaces/dev/axis_selection/axis-scalar-control-20261116-062101-2d7ec7c9-a702ff/multirun/dev-ec00444943c4d2a4-2330260c4a16-20261115_222202836/0/wandb/run-20261115_222455-v9ulc6er/files/artifacts/axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672",
+          "files": {
+            "metadata.json": "f46bb76212a18805405858cefcb01b943784cad08f4ed726a208e71a709efa7f",
+            "configs/experiment.json": "38e6207715d0f72cd915baf52d3eee290a93d2601789023840abe4571477428c",
+            "configs/training.json": "5839edbc0df36f1caeb3fcbc28fe9e4a00e6a2c483a24f9c5f1f8808166dc6ce",
+            "params/A_params.npz": "cc0fcf7edce0a9c2915df2dad1c497424df5510288a9d9d05e73a82378898d51"
+          },
+          "steps": 192,
+          "seed": 0,
+          "worker": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352"
+        }
+      },
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "flip_vertical": false,
+      "label_style": {},
+      "selection": {
+        "survey": "009",
+        "training_seed": 0,
+        "remote_artifact": "recorded/workspaces/dev/axis_selection/axis-scalar-control-20261116-062101-2d7ec7c9-a702ff/multirun/dev-ec00444943c4d2a4-2330260c4a16-20261115_222202836/0/wandb/run-20261115_222455-v9ulc6er/files/artifacts/axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672",
+        "local_artifact": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/fetched/remote/workspaces/dev-ec00444943c4d2a4/multirun/dev-ec00444943c4d2a4-2330260c4a16-20261115_222202836/0/wandb/run-20261115_222455-v9ulc6er/files/artifacts/axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672",
+        "metric": {
+          "status": "available",
+          "value": 0.6267895658966154
+        },
+        "attempt": {
+          "source_registry": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/run_registry.json"
+        }
+      }
+    },
+    {
+      "survey": "014",
+      "label": "Organizer election",
+      "frame_path": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/cache/frames/014_e4b4e153c8b5ebc3b4ee6c41.png",
+      "frame_provenance": {
+        "cache_key": "e4b4e153c8b5ebc3b4ee6c41",
+        "identity": {
+          "rollout": "24fb2746bf7699154c73638a5e6ae47d00cad0ab537ce2c48ac51409ead97f9c",
+          "frame": 154,
+          "config": {
+            "width": 640,
+            "height": 640,
+            "backend": "wgpu",
+            "preset": "balanced",
+            "background_color": "black",
+            "layers": {
+              "background": true,
+              "fields": true,
+              "field_contours": false,
+              "trails": false,
+              "agent_bodies": true,
+              "contact_rings": false,
+              "ligands": false,
+              "receptors": true,
+              "velocity_vectors": false,
+              "labels": false,
+              "highlight": false,
+              "dashboard": false
+            },
+            "fields": {
+              "alpha": 0.72,
+              "gamma": 0.8,
+              "percentile_clip": [
+                0.0,
+                100.0
+              ],
+              "normalize_mode": "global",
+              "scale_burn_in": 16,
+              "field_name": null,
+              "channels": null,
+              "colors": null,
+              "contour_levels": [
+                0.25,
+                0.5,
+                0.75
+              ],
+              "contour_alpha": 0.35,
+              "smooth_pass": true,
+              "smooth_strength": 0.65,
+              "blend_mode": "additive"
+            },
+            "agents": {
+              "body_alpha": 0.8,
+              "body_alpha_override": 0.75,
+              "body_alpha_reference": null,
+              "outline_alpha": 0.95,
+              "min_radius": 4.0,
+              "max_radius": 12.0,
+              "body_radius_scale": 1.0,
+              "body_ring_thickness": 2.0,
+              "annotation_scale": 1.35,
+              "ligand_radius_frac": 0.18,
+              "receptor_radius_frac": 0.12,
+              "signal_normalize_mode": "global",
+              "signal_percentile_clip": [
+                0.0,
+                99.0
+              ],
+              "signal_min_radius_frac": 0.25,
+              "rec_alpha_scale": 0.92,
+              "vector_scale": 2.5,
+              "trail_length": 24,
+              "trail_alpha": 0.32,
+              "highlight_mutants": false,
+              "mutant_tint_color": [
+                255,
+                32,
+                32
+              ],
+              "mutant_tint_strength": 0.65
+            },
+            "style": {
+              "background_color_top": [
+                14,
+                18,
+                28
+              ],
+              "background_color_bottom": [
+                6,
+                8,
+                14
+              ],
+              "dashboard_bg_color": [
+                16,
+                18,
+                24
+              ],
+              "field_colors": [
+                [
+                  237,
+                  98,
+                  82
+                ],
+                [
+                  94,
+                  155,
+                  255
+                ],
+                [
+                  86,
+                  214,
+                  144
+                ],
+                [
+                  255,
+                  191,
+                  81
+                ],
+                [
+                  177,
+                  133,
+                  255
+                ],
+                [
+                  64,
+                  214,
+                  216
+                ]
+              ],
+              "agent_colors": [
+                [
+                  255,
+                  160,
+                  122
+                ],
+                [
+                  118,
+                  188,
+                  255
+                ],
+                [
+                  132,
+                  230,
+                  171
+                ],
+                [
+                  255,
+                  206,
+                  125
+                ],
+                [
+                  201,
+                  165,
+                  255
+                ],
+                [
+                  120,
+                  226,
+                  224
+                ],
+                [
+                  243,
+                  247,
+                  110
+                ],
+                [
+                  190,
+                  202,
+                  215
+                ]
+              ],
+              "highlight_color": [
+                255,
+                255,
+                255
+              ]
+            },
+            "dashboard": {
+              "enabled": false,
+              "width": 360,
+              "metrics": [
+                "alive_total",
+                "field_total"
+              ],
+              "max_rows": 5
+            },
+            "highlight_agent": null
+          },
+          "renderer": "1ed25682c0f02dbc3bcadea6fc904a4d48d3244eafb57ddbcfdb2bac77aac4a3",
+          "raster": "22590005e8ba617b0cc5117626035d18f88b7506e3d3defbac4ce9ea80610978",
+          "version": 2,
+          "periodic_view": {
+            "boundary": "wrap",
+            "source_sha256": "c0c4f7def4d7e93ca1d4850ff3d8ae7227d0e4234a380830dd34060cd80d561b"
+          }
+        },
+        "png_sha256": "225c1c4c5c5ac0711d76142545770e8375cb3e2315d9936dd48366b26d440dd4",
+        "frame": 154,
+        "rollout": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/cache/rollouts/014_52bf3c11a30a822830bea694.npz",
+        "backend": "wgpu",
+        "periodic_view": {
+          "center_world_yx": [
+            5.0,
+            4.99999996808643
+          ],
+          "resultant_yx": [
+            8.322378338491974e-09,
+            0.8206928817896108
+          ],
+          "alive_count": 36,
+          "undefined_axes": [
+            0
+          ],
+          "method": "equal-agent circular mean; 3x3 periodic render; pixel-aligned camera crop",
+          "crop_origin_pixels_yx": [
+            640,
+            640
+          ],
+          "shift_world_yx": [
+            0.0,
+            0.0
+          ],
+          "center_error_pixels_yx": [
+            0.0,
+            -2.0424683953024214e-06
+          ]
+        }
+      },
+      "rollout_provenance": {
+        "spec": {
+          "world_size": [
+            10,
+            10
+          ],
+          "dim": 2,
+          "field_names": [
+            "secA",
+            "secB",
+            "secC",
+            "secD"
+          ],
+          "agent_types": [
+            "A",
+            "B"
+          ],
+          "receptor_channels": {
+            "A": [],
+            "B": []
+          },
+          "surface_channels": {
+            "A": [
+              "surfA",
+              "surfB"
+            ],
+            "B": [
+              "surfA",
+              "surfB"
+            ]
+          },
+          "surface_production_channels": {
+            "A": [
+              "surfA",
+              "surfB"
+            ],
+            "B": [
+              "surfA",
+              "surfB"
+            ]
+          },
+          "body_radii": {
+            "A": 0.25,
+            "B": 0.25
+          },
+          "interaction_radii": {
+            "A": 0.25,
+            "B": 0.25
+          },
+          "contact_radii": {
+            "A": 0.25,
+            "B": 0.25
+          },
+          "highlight_agent": null,
+          "dashboard_width": 360
+        },
+        "frame_count": 193,
+        "reset_frame": 0,
+        "seed": 0,
+        "steps": 192,
+        "compatibility": "verified replay",
+        "framework_module": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/cache/runtime_packages/ae81723b034119476d4b693aff392bfb07f6f202975724410f7724eb6e3ad936/biomarl/__init__.py",
+        "policy_params": {
+          "policy_hidden": [
+            64,
+            64
+          ],
+          "rate_cap": 1.0,
+          "value_hidden": [
+            128,
+            128
+          ]
+        },
+        "recorded_biophysics": {
+          "material_unit": null,
+          "distance_unit": null,
+          "base_rate_cap": 1.0,
+          "base_velocity_caps": {
+            "A": 0.0,
+            "B": 0.0
+          },
+          "base_cell_radii": {
+            "A": 0.25,
+            "B": 0.25
+          },
+          "types": {
+            "A": {
+              "production_cap": 1.0,
+              "decay_cap": 1.0,
+              "secreted_release_cap": 1.0,
+              "endocytosis_cap": 1.0,
+              "velocity_cap": 0.0,
+              "cell_radius": 0.25
+            },
+            "B": {
+              "production_cap": 1.0,
+              "decay_cap": 1.0,
+              "secreted_release_cap": 1.0,
+              "endocytosis_cap": 1.0,
+              "velocity_cap": 0.0,
+              "cell_radius": 0.25
+            }
+          },
+          "constraints": [],
+          "field_grid": {
+            "semantics_version": 2,
+            "grid_spacing_world": 0.15625,
+            "voxel_measure_world": 0.0244140625,
+            "diffusion_config_units": "world_unit^2/hour",
+            "field_value_units": "physical_amount/world_measure",
+            "field_efflux_decay_units": "physical_amount",
+            "scatter_gather": "cell_centered_cloud_in_cell"
+          }
+        },
+        "runtime": {
+          "artifact_dir": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/organizer-retry/fetched/remote/multirun/dev-39ee1f1e7f883df5-0e5c1f13c898-20261115_222859263/1/wandb/run-20261115_222934-qfyxl3t0/files/artifacts/organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722",
+          "task_root": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/organizer_election",
+          "framework_root": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/cache/runtime_sources/014/framework",
+          "environment_root": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/organizer_election/.biomarl-workspace/environments/env-f392246f2514fbf64325",
+          "python": "python",
+          "task_id": "teloscope.organizer_election",
+          "workspace_id": "organizer_election-a2dc8e7fa7d7",
+          "environment_id": "env-f392246f2514fbf64325",
+          "pythonpath": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/cache/runtime_packages/ae81723b034119476d4b693aff392bfb07f6f202975724410f7724eb6e3ad936:recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/organizer_election/.biomarl-workspace/environments/env-f392246f2514fbf64325/site-packages",
+          "expected_package_digest": "sha256:ae81723b034119476d4b693aff392bfb07f6f202975724410f7724eb6e3ad936"
+        },
+        "npz_sha256": "24fb2746bf7699154c73638a5e6ae47d00cad0ab537ce2c48ac51409ead97f9c",
+        "cache_key": "52bf3c11a30a822830bea694",
+        "identity": {
+          "artifact": "recorded/workspaces/dev/organizer_election/organizer-base-so2-postpos-20261116-062824-9b96af0b-fb6ca6/multirun/dev-39ee1f1e7f883df5-0e5c1f13c898-20261115_222859263/1/wandb/run-20261115_222934-qfyxl3t0/files/artifacts/organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722",
+          "files": {
+            "metadata.json": "dc6b80e9c719d1959ed83a9e5d0c88f2bb96106cff9352c0c4019799b72fc6cd",
+            "configs/experiment.json": "47958e065492a2ad29794938c3842da6beba414e4035a4b46a1055806bb6d989",
+            "configs/training.json": "1b5c7f2a49d15b5aad2b825e8e85fe331168461fa6020f6941f71eb4a56957bf",
+            "params/A_params.npz": "9542beb4845bf998e406a73c4b75112abf99004e5e14a152e168345b5ada24bc",
+            "params/B_params.npz": "5e6003a37203d5093d2438fb04b3c328175dc38b9167bbe4bf7327f854f875cd"
+          },
+          "steps": 192,
+          "seed": 0,
+          "worker": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352"
+        }
+      },
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "flip_vertical": false,
+      "label_style": {},
+      "selection": {
+        "survey": "014",
+        "training_seed": 1,
+        "remote_artifact": "recorded/workspaces/dev/organizer_election/organizer-base-so2-postpos-20261116-062824-9b96af0b-fb6ca6/multirun/dev-39ee1f1e7f883df5-0e5c1f13c898-20261115_222859263/1/wandb/run-20261115_222934-qfyxl3t0/files/artifacts/organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722",
+        "local_artifact": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/organizer-retry/fetched/remote/multirun/dev-39ee1f1e7f883df5-0e5c1f13c898-20261115_222859263/1/wandb/run-20261115_222934-qfyxl3t0/files/artifacts/organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722",
+        "metric": {
+          "status": "available",
+          "value": 0.6149902543984354
+        },
+        "attempt": {
+          "source_registry": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/organizer_election/variants/organizer-base-so2-postpos-20261116-062824-9b96af0b-fb6ca6/deployments/hpc-39ee1f1e7f883df5/run_registry.json"
+        }
+      }
+    },
+    {
+      "survey": "017",
+      "label": "Spot spacing",
+      "frame_path": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/cache/frames/017_69f3d8b6ea85270f52543e13.png",
+      "frame_provenance": {
+        "cache_key": "69f3d8b6ea85270f52543e13",
+        "identity": {
+          "rollout": "4404067bdee213be93349a8a3b1c6f83844f833b23f1f991917dde9fd4b28a67",
+          "frame": 205,
+          "config": {
+            "width": 640,
+            "height": 640,
+            "backend": "wgpu",
+            "preset": "balanced",
+            "background_color": "black",
+            "layers": {
+              "background": true,
+              "fields": true,
+              "field_contours": false,
+              "trails": false,
+              "agent_bodies": true,
+              "contact_rings": false,
+              "ligands": false,
+              "receptors": true,
+              "velocity_vectors": false,
+              "labels": false,
+              "highlight": false,
+              "dashboard": false
+            },
+            "fields": {
+              "alpha": 0.72,
+              "gamma": 0.8,
+              "percentile_clip": [
+                0.0,
+                100.0
+              ],
+              "normalize_mode": "global",
+              "scale_burn_in": 16,
+              "field_name": null,
+              "channels": null,
+              "colors": null,
+              "contour_levels": [
+                0.25,
+                0.5,
+                0.75
+              ],
+              "contour_alpha": 0.35,
+              "smooth_pass": true,
+              "smooth_strength": 0.65,
+              "blend_mode": "additive"
+            },
+            "agents": {
+              "body_alpha": 0.8,
+              "body_alpha_override": 0.75,
+              "body_alpha_reference": null,
+              "outline_alpha": 0.95,
+              "min_radius": 4.0,
+              "max_radius": 12.0,
+              "body_radius_scale": 1.0,
+              "body_ring_thickness": 2.0,
+              "annotation_scale": 1.35,
+              "ligand_radius_frac": 0.18,
+              "receptor_radius_frac": 0.12,
+              "signal_normalize_mode": "global",
+              "signal_percentile_clip": [
+                0.0,
+                99.0
+              ],
+              "signal_min_radius_frac": 0.25,
+              "rec_alpha_scale": 0.92,
+              "vector_scale": 2.5,
+              "trail_length": 24,
+              "trail_alpha": 0.32,
+              "highlight_mutants": false,
+              "mutant_tint_color": [
+                255,
+                32,
+                32
+              ],
+              "mutant_tint_strength": 0.65
+            },
+            "style": {
+              "background_color_top": [
+                14,
+                18,
+                28
+              ],
+              "background_color_bottom": [
+                6,
+                8,
+                14
+              ],
+              "dashboard_bg_color": [
+                16,
+                18,
+                24
+              ],
+              "field_colors": [
+                [
+                  237,
+                  98,
+                  82
+                ],
+                [
+                  94,
+                  155,
+                  255
+                ],
+                [
+                  86,
+                  214,
+                  144
+                ],
+                [
+                  255,
+                  191,
+                  81
+                ],
+                [
+                  177,
+                  133,
+                  255
+                ],
+                [
+                  64,
+                  214,
+                  216
+                ]
+              ],
+              "agent_colors": [
+                [
+                  255,
+                  160,
+                  122
+                ],
+                [
+                  118,
+                  188,
+                  255
+                ],
+                [
+                  132,
+                  230,
+                  171
+                ],
+                [
+                  255,
+                  206,
+                  125
+                ],
+                [
+                  201,
+                  165,
+                  255
+                ],
+                [
+                  120,
+                  226,
+                  224
+                ],
+                [
+                  243,
+                  247,
+                  110
+                ],
+                [
+                  190,
+                  202,
+                  215
+                ]
+              ],
+              "highlight_color": [
+                255,
+                255,
+                255
+              ]
+            },
+            "dashboard": {
+              "enabled": false,
+              "width": 360,
+              "metrics": [
+                "alive_total",
+                "field_total"
+              ],
+              "max_rows": 5
+            },
+            "highlight_agent": null
+          },
+          "renderer": "1ed25682c0f02dbc3bcadea6fc904a4d48d3244eafb57ddbcfdb2bac77aac4a3",
+          "raster": "22590005e8ba617b0cc5117626035d18f88b7506e3d3defbac4ce9ea80610978",
+          "version": 2,
+          "periodic_view": {
+            "boundary": "wrap",
+            "source_sha256": "c0c4f7def4d7e93ca1d4850ff3d8ae7227d0e4234a380830dd34060cd80d561b"
+          }
+        },
+        "png_sha256": "98c144bac92f455ec654bf8b52c7721d87d55680cdbce3d283ff852830300022",
+        "frame": 205,
+        "rollout": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/cache/rollouts/017_1f0e14638e905e3232dff86e.npz",
+        "backend": "wgpu",
+        "periodic_view": {
+          "center_world_yx": [
+            4.9999999801718396,
+            4.999999974565206
+          ],
+          "resultant_yx": [
+            0.5737569506095993,
+            0.5736981831286986
+          ],
+          "alive_count": 127,
+          "undefined_axes": [],
+          "method": "equal-agent circular mean; 3x3 periodic render; pixel-aligned camera crop",
+          "crop_origin_pixels_yx": [
+            640,
+            640
+          ],
+          "shift_world_yx": [
+            0.0,
+            0.0
+          ],
+          "center_error_pixels_yx": [
+            -1.2690022686001612e-06,
+            -1.6278268049063627e-06
+          ]
+        }
+      },
+      "rollout_provenance": {
+        "spec": {
+          "world_size": [
+            10,
+            10
+          ],
+          "dim": 2,
+          "field_names": [
+            "fieldX",
+            "secA",
+            "secB",
+            "secC",
+            "secD"
+          ],
+          "agent_types": [
+            "A",
+            "B"
+          ],
+          "receptor_channels": {
+            "A": [],
+            "B": []
+          },
+          "surface_channels": {
+            "A": [
+              "surfA",
+              "surfB"
+            ],
+            "B": [
+              "surfA",
+              "surfB"
+            ]
+          },
+          "surface_production_channels": {
+            "A": [
+              "surfA",
+              "surfB"
+            ],
+            "B": [
+              "surfA",
+              "surfB"
+            ]
+          },
+          "body_radii": {
+            "A": 0.27,
+            "B": 0.27
+          },
+          "interaction_radii": {
+            "A": 0.54,
+            "B": 0.54
+          },
+          "contact_radii": {
+            "A": 0.54,
+            "B": 0.54
+          },
+          "highlight_agent": null,
+          "dashboard_width": 360
+        },
+        "frame_count": 257,
+        "reset_frame": 0,
+        "seed": 0,
+        "steps": 256,
+        "compatibility": "verified replay",
+        "framework_module": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/cache/runtime_packages/fadb27853e5e40bf09e621f3b46c0666faa508c439bd1ce03b045892c7ec3506/biomarl/__init__.py",
+        "policy_params": {
+          "activation_mode": "hill",
+          "decay_cap": 1.0,
+          "endocytosis_cap": 1.0,
+          "policy_hidden": [
+            32,
+            32
+          ],
+          "production_cap": 1.0,
+          "rate_cap": 1.0,
+          "rec_activation_hidden": [
+            4,
+            4
+          ],
+          "receptor_gate": false,
+          "secreted_release_cap": 1.0,
+          "value_hidden": [
+            128,
+            128
+          ]
+        },
+        "recorded_biophysics": {
+          "material_unit": null,
+          "distance_unit": null,
+          "base_rate_cap": 1.0,
+          "base_velocity_caps": {
+            "A": 0.0,
+            "B": 0.0
+          },
+          "base_cell_radii": {
+            "A": 0.27,
+            "B": 0.27
+          },
+          "types": {
+            "A": {
+              "production_cap": 1.0,
+              "decay_cap": 1.0,
+              "secreted_release_cap": 1.0,
+              "endocytosis_cap": 1.0,
+              "velocity_cap": 0.0,
+              "cell_radius": 0.27
+            },
+            "B": {
+              "production_cap": 1.0,
+              "decay_cap": 1.0,
+              "secreted_release_cap": 1.0,
+              "endocytosis_cap": 1.0,
+              "velocity_cap": 0.0,
+              "cell_radius": 0.27
+            }
+          },
+          "constraints": [],
+          "field_grid": {
+            "semantics_version": 2,
+            "grid_spacing_world": 0.15625,
+            "voxel_measure_world": 0.0244140625,
+            "diffusion_config_units": "world_unit^2/hour",
+            "field_value_units": "physical_amount/world_measure",
+            "field_efflux_decay_units": "physical_amount",
+            "scatter_gather": "cell_centered_cloud_in_cell"
+          }
+        },
+        "runtime": {
+          "artifact_dir": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/fetched/remote/workspaces/dev-20a1c0c46ca62efb/multirun/dev-20a1c0c46ca62efb-2330260c4a16-20261115_222206752/1/wandb/run-20261115_222644-zhktzalk/files/artifacts/spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2",
+          "task_root": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/spot_spacing",
+          "framework_root": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/cache/runtime_sources/017/framework",
+          "environment_root": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/spot_spacing/.biomarl-workspace/environments/env-721c897110295c517fe6",
+          "python": "python",
+          "task_id": "teloscope.spot_spacing",
+          "workspace_id": "spot_spacing-d80514414c2e",
+          "environment_id": "env-721c897110295c517fe6",
+          "pythonpath": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/cache/runtime_packages/fadb27853e5e40bf09e621f3b46c0666faa508c439bd1ce03b045892c7ec3506:recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/spot_spacing/.biomarl-workspace/environments/env-721c897110295c517fe6/site-packages",
+          "expected_package_digest": "sha256:fadb27853e5e40bf09e621f3b46c0666faa508c439bd1ce03b045892c7ec3506"
+        },
+        "npz_sha256": "4404067bdee213be93349a8a3b1c6f83844f833b23f1f991917dde9fd4b28a67",
+        "cache_key": "1f0e14638e905e3232dff86e",
+        "identity": {
+          "artifact": "recorded/workspaces/dev/spot_spacing/spots-base-so2-20261116-062102-08af0837-024aae/multirun/dev-20a1c0c46ca62efb-2330260c4a16-20261115_222206752/1/wandb/run-20261115_222644-zhktzalk/files/artifacts/spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2",
+          "files": {
+            "metadata.json": "bf34e04fe519699c0eccb38a6974966cf595730eeed8c0536c9a99894d75cf5a",
+            "configs/experiment.json": "ee96fa46e9816db6de665fe619bc325a96cc6fc1603a475098fffa75cfadad27",
+            "configs/training.json": "7af09c7941a82ff215bd8efadd4d0f373520186589bbc22305aafd268154c3ab",
+            "params/A_params.npz": "448f3f1e128ab7d6c1acfc6cdf6878bbba92e3cd906ab4b6b364c3d0e4b0bc99",
+            "params/B_params.npz": "cc230848666b28acc98b7f3ea7efafd4c42dbe7838a2ff6750f3175ea239dee9"
+          },
+          "steps": 256,
+          "seed": 0,
+          "worker": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352"
+        }
+      },
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "flip_vertical": false,
+      "label_style": {},
+      "selection": {
+        "survey": "017",
+        "training_seed": 1,
+        "remote_artifact": "recorded/workspaces/dev/spot_spacing/spots-base-so2-20261116-062102-08af0837-024aae/multirun/dev-20a1c0c46ca62efb-2330260c4a16-20261115_222206752/1/wandb/run-20261115_222644-zhktzalk/files/artifacts/spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2",
+        "local_artifact": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/fetched/remote/workspaces/dev-20a1c0c46ca62efb/multirun/dev-20a1c0c46ca62efb-2330260c4a16-20261115_222206752/1/wandb/run-20261115_222644-zhktzalk/files/artifacts/spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2",
+        "metric": {
+          "status": "available",
+          "value": 0.25523832510225475
+        },
+        "attempt": {
+          "source_registry": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/run_registry.json"
+        }
+      }
+    },
+    {
+      "survey": "102",
+      "label": "Rod growth",
+      "frame_path": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/cache/frames/102_91edaa4217f2b21ded7252ec.png",
+      "frame_provenance": {
+        "cache_key": "91edaa4217f2b21ded7252ec",
+        "identity": {
+          "rollout": "32a2a39795716952569a4cc34746351bdc4e964d354e781bf9a41ecaefac1695",
+          "frame": 205,
+          "config": {
+            "width": 640,
+            "height": 640,
+            "backend": "wgpu",
+            "preset": "balanced",
+            "background_color": "black",
+            "layers": {
+              "background": true,
+              "fields": true,
+              "field_contours": false,
+              "trails": false,
+              "agent_bodies": true,
+              "contact_rings": false,
+              "ligands": false,
+              "receptors": true,
+              "velocity_vectors": false,
+              "labels": false,
+              "highlight": false,
+              "dashboard": false
+            },
+            "fields": {
+              "alpha": 0.72,
+              "gamma": 0.8,
+              "percentile_clip": [
+                0.0,
+                100.0
+              ],
+              "normalize_mode": "global",
+              "scale_burn_in": 16,
+              "field_name": null,
+              "channels": null,
+              "colors": null,
+              "contour_levels": [
+                0.25,
+                0.5,
+                0.75
+              ],
+              "contour_alpha": 0.35,
+              "smooth_pass": true,
+              "smooth_strength": 0.65,
+              "blend_mode": "additive"
+            },
+            "agents": {
+              "body_alpha": 0.8,
+              "body_alpha_override": 0.75,
+              "body_alpha_reference": null,
+              "outline_alpha": 0.95,
+              "min_radius": 4.0,
+              "max_radius": 12.0,
+              "body_radius_scale": 1.0,
+              "body_ring_thickness": 2.0,
+              "annotation_scale": 1.35,
+              "ligand_radius_frac": 0.18,
+              "receptor_radius_frac": 0.12,
+              "signal_normalize_mode": "global",
+              "signal_percentile_clip": [
+                0.0,
+                99.0
+              ],
+              "signal_min_radius_frac": 0.25,
+              "rec_alpha_scale": 0.92,
+              "vector_scale": 2.5,
+              "trail_length": 24,
+              "trail_alpha": 0.32,
+              "highlight_mutants": false,
+              "mutant_tint_color": [
+                255,
+                32,
+                32
+              ],
+              "mutant_tint_strength": 0.65
+            },
+            "style": {
+              "background_color_top": [
+                14,
+                18,
+                28
+              ],
+              "background_color_bottom": [
+                6,
+                8,
+                14
+              ],
+              "dashboard_bg_color": [
+                16,
+                18,
+                24
+              ],
+              "field_colors": [
+                [
+                  237,
+                  98,
+                  82
+                ],
+                [
+                  94,
+                  155,
+                  255
+                ],
+                [
+                  86,
+                  214,
+                  144
+                ],
+                [
+                  255,
+                  191,
+                  81
+                ],
+                [
+                  177,
+                  133,
+                  255
+                ],
+                [
+                  64,
+                  214,
+                  216
+                ]
+              ],
+              "agent_colors": [
+                [
+                  255,
+                  160,
+                  122
+                ],
+                [
+                  118,
+                  188,
+                  255
+                ],
+                [
+                  132,
+                  230,
+                  171
+                ],
+                [
+                  255,
+                  206,
+                  125
+                ],
+                [
+                  201,
+                  165,
+                  255
+                ],
+                [
+                  120,
+                  226,
+                  224
+                ],
+                [
+                  243,
+                  247,
+                  110
+                ],
+                [
+                  190,
+                  202,
+                  215
+                ]
+              ],
+              "highlight_color": [
+                255,
+                255,
+                255
+              ]
+            },
+            "dashboard": {
+              "enabled": false,
+              "width": 360,
+              "metrics": [
+                "alive_total",
+                "field_total"
+              ],
+              "max_rows": 5
+            },
+            "highlight_agent": null
+          },
+          "renderer": "1ed25682c0f02dbc3bcadea6fc904a4d48d3244eafb57ddbcfdb2bac77aac4a3",
+          "raster": "22590005e8ba617b0cc5117626035d18f88b7506e3d3defbac4ce9ea80610978",
+          "version": 2
+        },
+        "png_sha256": "e9f9a3f2085f3680dee57dafa44c0cfd878c57c3a27bef4a5931cffb95885bd9",
+        "frame": 205,
+        "rollout": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/cache/rollouts/102_81d3c3e82ad34e8cce6dbf76.npz",
+        "backend": "wgpu"
+      },
+      "rollout_provenance": {
+        "spec": {
+          "world_size": [
+            10,
+            10
+          ],
+          "dim": 2,
+          "field_names": [
+            "secA",
+            "secB",
+            "secC",
+            "secD"
+          ],
+          "agent_types": [
+            "A"
+          ],
+          "receptor_channels": {
+            "A": []
+          },
+          "surface_channels": {
+            "A": [
+              "surfA",
+              "surfB"
+            ]
+          },
+          "surface_production_channels": {
+            "A": [
+              "surfA",
+              "surfB"
+            ]
+          },
+          "body_radii": {
+            "A": 0.25
+          },
+          "interaction_radii": {
+            "A": 0.25
+          },
+          "contact_radii": {
+            "A": 0.25
+          },
+          "highlight_agent": null,
+          "dashboard_width": 360
+        },
+        "frame_count": 257,
+        "reset_frame": 0,
+        "seed": 0,
+        "steps": 256,
+        "compatibility": "verified replay",
+        "framework_module": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/cache/runtime_packages/fadb27853e5e40bf09e621f3b46c0666faa508c439bd1ce03b045892c7ec3506/biomarl/__init__.py",
+        "policy_params": {
+          "policy_hidden": [
+            64,
+            64
+          ],
+          "rate_cap": 1.0,
+          "value_hidden": [
+            128,
+            128
+          ]
+        },
+        "recorded_biophysics": {
+          "material_unit": null,
+          "distance_unit": null,
+          "base_rate_cap": 1.0,
+          "base_velocity_caps": {
+            "A": 0.0
+          },
+          "base_cell_radii": {
+            "A": 0.25
+          },
+          "types": {
+            "A": {
+              "production_cap": 1.0,
+              "decay_cap": 1.0,
+              "secreted_release_cap": 1.0,
+              "endocytosis_cap": 1.0,
+              "velocity_cap": 0.0,
+              "cell_radius": 0.25
+            }
+          },
+          "constraints": [],
+          "field_grid": {
+            "semantics_version": 2,
+            "grid_spacing_world": 0.15625,
+            "voxel_measure_world": 0.0244140625,
+            "diffusion_config_units": "world_unit^2/hour",
+            "field_value_units": "physical_amount/world_measure",
+            "field_efflux_decay_units": "physical_amount",
+            "scatter_gather": "cell_centered_cloud_in_cell"
+          }
+        },
+        "runtime": {
+          "artifact_dir": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/fetched/remote/workspaces/dev-d687835058502a1a/multirun/dev-d687835058502a1a-2330260c4a16-20261115_222208183/0/wandb/run-20261115_222644-o73xkrf2/files/artifacts/protuberance-formation-rod-base-so2-seed0-20261116-062639464-d417fa9cec6a",
+          "task_root": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/protuberance_formation",
+          "framework_root": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/cache/runtime_sources/102/framework",
+          "environment_root": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/protuberance_formation/.biomarl-workspace/environments/env-38793bed320f20431353",
+          "python": "python",
+          "task_id": "teloscope.protuberance_formation",
+          "workspace_id": "protuberance_formation-030892715663",
+          "environment_id": "env-38793bed320f20431353",
+          "pythonpath": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/cache/runtime_packages/fadb27853e5e40bf09e621f3b46c0666faa508c439bd1ce03b045892c7ec3506:recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/protuberance_formation/.biomarl-workspace/environments/env-38793bed320f20431353/site-packages",
+          "expected_package_digest": "sha256:fadb27853e5e40bf09e621f3b46c0666faa508c439bd1ce03b045892c7ec3506"
+        },
+        "npz_sha256": "32a2a39795716952569a4cc34746351bdc4e964d354e781bf9a41ecaefac1695",
+        "cache_key": "81d3c3e82ad34e8cce6dbf76",
+        "identity": {
+          "artifact": "recorded/workspaces/dev/protuberance_formation/rod-base-so2-20261116-062102-dc19d6ed-c438af/multirun/dev-d687835058502a1a-2330260c4a16-20261115_222208183/0/wandb/run-20261115_222644-o73xkrf2/files/artifacts/protuberance-formation-rod-base-so2-seed0-20261116-062639464-d417fa9cec6a",
+          "files": {
+            "metadata.json": "8bc7a085977f3d3bd8adf36b0211711aafddfad393603e8267684610731d6ec1",
+            "configs/experiment.json": "82bee4bc039feee203e08b3087c68b09cbf844116089de5ebdee9907eec8f2ea",
+            "configs/training.json": "11bae9deb40cab1445d1168e879de4a7b19cd794c5aa91b30752c8251e4b40bb",
+            "params/A_params.npz": "6fa6ed188180a04cf79b6f0a46bd4b6baceab29ef7b8f3491bfc35456131d37f"
+          },
+          "steps": 256,
+          "seed": 0,
+          "worker": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352"
+        }
+      },
+      "crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "flip_vertical": false,
+      "label_style": {},
+      "selection": {
+        "survey": "102",
+        "training_seed": 0,
+        "remote_artifact": "recorded/workspaces/dev/protuberance_formation/rod-base-so2-20261116-062102-dc19d6ed-c438af/multirun/dev-d687835058502a1a-2330260c4a16-20261115_222208183/0/wandb/run-20261115_222644-o73xkrf2/files/artifacts/protuberance-formation-rod-base-so2-seed0-20261116-062639464-d417fa9cec6a",
+        "local_artifact": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/fetched/remote/workspaces/dev-d687835058502a1a/multirun/dev-d687835058502a1a-2330260c4a16-20261115_222208183/0/wandb/run-20261115_222644-o73xkrf2/files/artifacts/protuberance-formation-rod-base-so2-seed0-20261116-062639464-d417fa9cec6a",
+        "metric": {
+          "status": "available",
+          "value": 0.1541101987240836
+        },
+        "attempt": {
+          "source_registry": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/run_registry.json"
+        }
+      }
+    }
+  ],
+  "outputs": [
+    "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/best_seeds.png",
+    "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/best_seeds.pdf"
+  ],
+  "generator_sha256": "31fad67072e16646cf442b76de9ce796c8c0995d2c5249b0f8e3ca8096d23308",
+  "interpretation": "One illustrative snapshot per selected policy; no claim of temporal performance or across-seed typicality."
+}

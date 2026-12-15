@@ -1,0 +1,36 @@
+schema_version: 1
+operations:
+- op: set
+  path: experiment.rewards.terms
+  value:
+    relay_individual:
+      kind: teloscope.signal-relay.correlation_v1
+      scope: individual
+      types:
+      - A
+      weight: 1.0
+      params:
+        horizon: 96
+        pulse_count: 2
+        tail_steps: 0
+        target_rate: 0.5
+        max_lag: 24
+        latency_scale: 24.0
+        discount: 0.99
+    relay_output:
+      kind: teloscope.signal-relay.correlation_v1
+      scope: global
+      types:
+      - A
+      weight: 1.0
+      params:
+        horizon: 96
+        pulse_count: 2
+        tail_steps: 0
+        target_rate: 0.5
+        max_lag: 24
+        latency_scale: 24.0
+        discount: 0.99
+- op: set
+  path: training.wG
+  value: 0.5

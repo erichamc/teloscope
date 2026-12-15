@@ -1,0 +1,57 @@
+{
+  "runtime": {"legacy": true},
+  "alg": {"legacy": true},
+  "world": {
+    "dim": 0,
+    "size": [1.0],
+    "grid": [1],
+    "fields": {}
+  },
+  "types": {
+    "A": {
+      "name": "A",
+      "max_agents": 4,
+      "min_initial": 1,
+      "max_initial": 1,
+      "biochem": {"tf_dim": 2},
+      "actions": {"transdiff": false}
+    },
+    "B": {
+      "name": "B",
+      "max_agents": 4,
+      "min_initial": 1,
+      "max_initial": 1,
+      "biochem": {"tf_dim": 2},
+      "actions": {"transdiff": false}
+    }
+  },
+  "rewards": {
+    "burn_in_steps": 0,
+    "terms": {
+      "survival": {"scope": "individual", "weight": 1.0},
+      "count_ratio_historical_label": {
+        "scope": "global",
+        "weight": 1.0,
+        "numerator_types": ["A"],
+        "denominator_types": ["A", "B"],
+        "target": 0.5,
+        "permissivity": 0.1
+      },
+      "population_correlation": {
+        "scope": "global",
+        "weight": 1.0,
+        "types": ["A", "B"],
+        "target": 0.0,
+        "permissivity": 0.1,
+        "window": 4
+      },
+      "proliferation": {
+        "weight": 1.0,
+        "types": ["A"],
+        "source_types": ["A"],
+        "target": {"A": 2.0},
+        "permissivity": {"A": 1.0}
+      }
+    }
+  }
+}

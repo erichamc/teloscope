@@ -1,0 +1,15 @@
+name: default
+instance_id: null
+description: "Default BioMARL training run"
+steps: 128
+seed: 0
+seeds: null
+seed_execution: auto
+artifact_root: runs/artifacts
+artifact_prefix: mappo
+save_train_state: true
+save_params: true
+checkpoint_interval: null
+keep_all_checkpoints: false
+metadata: {}
+tags: []

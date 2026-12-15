@@ -1,0 +1,562 @@
+{
+  "algorithm": "mappo",
+  "gamma": 0.99,
+  "global_return_gamma": 0.99,
+  "lam": 0.98,
+  "clip_eps": 0.2,
+  "value_clip_eps": 0.2,
+  "entropy_coef": 0.0002,
+  "entropy_coef_schedule": {
+    "enabled": true,
+    "end": 0.0,
+    "kind": "linear",
+    "start": 0.0002,
+    "steps": 1024
+  },
+  "value_coef": 0.5,
+  "learning_rate": 0.0001,
+  "learning_rate_schedule": {
+    "enabled": false,
+    "end": 0.0001,
+    "kind": "linear",
+    "start": 0.0001,
+    "steps": 1024
+  },
+  "max_grad_norm": 0.5,
+  "horizon": 192,
+  "minibatch_size": 8192,
+  "epochs": 4,
+  "target_kl": null,
+  "terminate_dead": false,
+  "mask_alive": true,
+  "normalize_advantages": true,
+  "policy_compute_dtype": "fp32",
+  "policy_dot_precision": "highest",
+  "use_bfloat16": null,
+  "deterministic_birth_death": false,
+  "reset_zero": true,
+  "seed": 2,
+  "use_value_normalization": true,
+  "value_norm_beta": 0.99999,
+  "value_norm_epsilon": 1e-05,
+  "value_norm_min_variance": 0.01,
+  "value_norm_per_element_update": false,
+  "value_norm_algorithm": "centered",
+  "use_two_stream_rewards": true,
+  "wG": 0.5,
+  "wG_schedule": {
+    "enabled": false
+  },
+  "c_I": null,
+  "c_G": null,
+  "value_clip_eps_individual": null,
+  "value_clip_eps_global": null,
+  "normalize_advantages_individual": null,
+  "normalize_advantages_global": null,
+  "actor_advantage_mode": "split_loss",
+  "global_critic_hidden": [
+    128,
+    128
+  ],
+  "global_credit_mode": "agent_life_gae",
+  "agent_global_critic_hidden": [
+    128,
+    128
+  ],
+  "agent_global_critic_input_profile": "compact_state",
+  "individual_critic_input_profile": "existing",
+  "num_envs": 64,
+  "policy_ctor": null,
+  "init_params_base_dir": "<cluster-home>/.cache/biomarl/environments/env-4c1a713700df6ffc0a43/site-packages/teloscope_traveling_waves/conf/experiment",
+  "persistent_cache_dir": null,
+  "donate_env_state": true,
+  "donate_trainstate": true,
+  "episode_reward_fn": null,
+  "log_dir": null,
+  "log_to_tensorboard": false,
+  "log_to_wandb": true,
+  "wandb_project": null,
+  "wandb_entity": null,
+  "wandb_run_name": "traveling-waves-manifest-retrain-s1024-p100-seed2",
+  "wandb_notes": null,
+  "wandb_tags": null,
+  "wandb_config": {
+    "compute": {
+      "device": "gpu",
+      "num_envs": 64,
+      "profile": "gpu",
+      "slurm": {
+        "additional_parameters": {
+          "gres": "gpu:p100:1",
+          "mem": "48GB"
+        },
+        "constraint": null,
+        "cpus_per_task": null,
+        "gpus_per_node": null,
+        "nodes": 1,
+        "partition": "gpu",
+        "qos": null,
+        "tasks_per_node": 1,
+        "time": "06:00:00"
+      }
+    },
+    "experiment": {
+      "biophysics": {
+        "adhesion_pad": 0.0,
+        "constraints": [],
+        "k_adhesion": 0.0,
+        "k_repulsion": 0.3,
+        "machinery": {
+          "endocytosis": {
+            "enabled": false
+          },
+          "production": {
+            "enabled": false
+          },
+          "secretion": {
+            "enabled": false
+          }
+        },
+        "surface_mechanics": {
+          "adhesion_affinity": {},
+          "enabled": false,
+          "molecules": [],
+          "repulsion_affinity": {}
+        }
+      },
+      "exogenous": {
+        "functions": [],
+        "surface_density": {
+          "enabled": false
+        }
+      },
+      "rewards": {
+        "burn_in_steps": 0,
+        "providers": [
+          "teloscope.traveling-waves"
+        ],
+        "terms": {
+          "global_persistence": {
+            "kind": "teloscope.traveling-waves.directed_wave_v1",
+            "params": {
+              "amplitude_scale": 0.1,
+              "component": "persistence",
+              "directions": 64,
+              "field_name": "secA",
+              "type_name": "A",
+              "wavelengths": [
+                4.0,
+                5.0,
+                6.0,
+                8.0
+              ]
+            },
+            "scope": "global",
+            "types": [
+              "A"
+            ],
+            "weight": 0.3
+          },
+          "global_quality": {
+            "kind": "teloscope.traveling-waves.directed_wave_v1",
+            "params": {
+              "amplitude_scale": 0.1,
+              "component": "quality",
+              "directions": 64,
+              "field_name": "secA",
+              "type_name": "A",
+              "wavelengths": [
+                4.0,
+                5.0,
+                6.0,
+                8.0
+              ]
+            },
+            "scope": "global",
+            "types": [
+              "A"
+            ],
+            "weight": 0.2
+          },
+          "global_traveling_wave": {
+            "kind": "teloscope.traveling-waves.directed_wave_v1",
+            "params": {
+              "amplitude_scale": 0.1,
+              "component": "traveling_wave",
+              "directions": 64,
+              "field_name": "secA",
+              "type_name": "A",
+              "wavelengths": [
+                4.0,
+                5.0,
+                6.0,
+                8.0
+              ]
+            },
+            "scope": "global",
+            "types": [
+              "A"
+            ],
+            "weight": 0.5
+          },
+          "individual_persistence": {
+            "kind": "teloscope.traveling-waves.directed_wave_v1",
+            "params": {
+              "amplitude_scale": 0.1,
+              "component": "persistence",
+              "directions": 64,
+              "field_name": "secA",
+              "type_name": "A",
+              "wavelengths": [
+                4.0,
+                5.0,
+                6.0,
+                8.0
+              ]
+            },
+            "scope": "individual",
+            "types": [
+              "A"
+            ],
+            "weight": 0.3
+          },
+          "individual_quality": {
+            "kind": "teloscope.traveling-waves.directed_wave_v1",
+            "params": {
+              "amplitude_scale": 0.1,
+              "component": "quality",
+              "directions": 64,
+              "field_name": "secA",
+              "type_name": "A",
+              "wavelengths": [
+                4.0,
+                5.0,
+                6.0,
+                8.0
+              ]
+            },
+            "scope": "individual",
+            "types": [
+              "A"
+            ],
+            "weight": 0.2
+          },
+          "individual_traveling_wave": {
+            "kind": "teloscope.traveling-waves.directed_wave_v1",
+            "params": {
+              "amplitude_scale": 0.1,
+              "component": "traveling_wave",
+              "directions": 64,
+              "field_name": "secA",
+              "type_name": "A",
+              "wavelengths": [
+                4.0,
+                5.0,
+                6.0,
+                8.0
+              ]
+            },
+            "scope": "individual",
+            "types": [
+              "A"
+            ],
+            "weight": 0.5
+          }
+        }
+      },
+      "schema_version": 2,
+      "time": {
+        "step_duration": 1.0,
+        "step_unit": "hour"
+      },
+      "types": {
+        "A": {
+          "actions": {
+            "clip_rates": 1.0,
+            "death": {
+              "enabled": false,
+              "min_death_time": 0.0,
+              "min_death_time_unit": "hour"
+            },
+            "differentiate": false,
+            "differentiate_targets": [],
+            "field_endocytosis_channels": [
+              "secA",
+              "secB",
+              "secC",
+              "secD"
+            ],
+            "locomotion_mode": "velocity",
+            "proliferation": {
+              "enabled": false,
+              "min_division_time": 12.0,
+              "min_division_time_unit": "hour"
+            },
+            "receptor_decay_channels": [],
+            "receptor_prod_channels": [],
+            "secreted_decay_channels": [
+              "secA",
+              "secB",
+              "secC",
+              "secD"
+            ],
+            "secreted_prod_channels": [
+              "secA",
+              "secB",
+              "secC",
+              "secD"
+            ],
+            "secreted_release_channels": [
+              "secA",
+              "secB",
+              "secC",
+              "secD"
+            ],
+            "stem": false,
+            "surface_decay_channels": [
+              "surfA",
+              "surfB"
+            ],
+            "surface_prod_channels": [
+              "surfA",
+              "surfB"
+            ],
+            "velocity": false
+          },
+          "biochem": {
+            "receptors": [],
+            "secreted": [
+              "secA",
+              "secB",
+              "secC",
+              "secD"
+            ],
+            "surface": [
+              "surfA",
+              "surfB"
+            ],
+            "tf_dim": 2,
+            "tf_init_mode": "orthogonal_by_type",
+            "tf_update_alpha": 0.0
+          },
+          "contact": {
+            "neighbor_limit": 80,
+            "radius": 0.5,
+            "reducers": [
+              "sum"
+            ]
+          },
+          "initial_placement": {
+            "placements": [
+              {
+                "fraction": 0.9615384615384616,
+                "max": [
+                  10.0,
+                  10.0
+                ],
+                "min": [
+                  0.0,
+                  0.0
+                ],
+                "mode": "box",
+                "spacing": "equal"
+              },
+              {
+                "fraction": 0.038461538461538464,
+                "max": [
+                  9.0,
+                  9.0
+                ],
+                "min": [
+                  1.0,
+                  1.0
+                ],
+                "mode": "box",
+                "spacing": "equal"
+              }
+            ]
+          },
+          "max_agents": 104,
+          "max_initial": 104,
+          "min_initial": 104,
+          "name": "A",
+          "observables": {
+            "features": [
+              "contact:surfA:sum",
+              "contactdir:surfA:x",
+              "contactdir:surfA:y",
+              "contact:surfB:sum",
+              "contactdir:surfB:x",
+              "contactdir:surfB:y",
+              "field:secA:mean",
+              "grad:secA:x",
+              "grad:secA:y",
+              "field:secB:mean",
+              "grad:secB:x",
+              "grad:secB:y",
+              "field:secC:mean",
+              "grad:secC:x",
+              "grad:secC:y",
+              "field:secD:mean",
+              "grad:secD:x",
+              "grad:secD:y"
+            ]
+          },
+          "perturbations": {
+            "death_prob": 0.0,
+            "proliferation_prob": 0.0,
+            "spontaneous_births": {
+              "count": 0,
+              "probability": 0.0
+            }
+          },
+          "physics": {
+            "cell_radius": 0.5,
+            "drag": 0.05,
+            "stationary": false,
+            "vmax": 0.0
+          },
+          "policy": {
+            "kind": "generic",
+            "params": {
+              "rate_cap": 1.0
+            }
+          },
+          "static_actions": {
+            "differentiate": {},
+            "field_endocytosis": {},
+            "random_move_scale": 0.0,
+            "receptor_decay": {},
+            "receptor_prod": {},
+            "secreted_decay": {},
+            "secreted_prod": {},
+            "secreted_release": {},
+            "surface_decay": {},
+            "surface_prod": {}
+          },
+          "susceptibility": {
+            "field": {},
+            "surface": {}
+          },
+          "trainable": true
+        }
+      },
+      "world": {
+        "boundary": "clamp",
+        "dim": 2,
+        "field_solver": {
+          "method": "spectral_neumann"
+        },
+        "fields": {
+          "secA": {
+            "decay": 0.2,
+            "diffusion": 0.02,
+            "init": "zero"
+          },
+          "secB": {
+            "decay": 0.02,
+            "diffusion": 0.02,
+            "init": "zero"
+          },
+          "secC": {
+            "decay": 0.2,
+            "diffusion": 0.2,
+            "init": "zero"
+          },
+          "secD": {
+            "decay": 0.02,
+            "diffusion": 0.2,
+            "init": "zero"
+          }
+        },
+        "grid": [
+          64,
+          64
+        ],
+        "size": [
+          10,
+          10
+        ],
+        "symmetry": "all"
+      }
+    },
+    "experiment_choice": "teloscope/synchronized_oscillation",
+    "logging": {
+      "wandb": {
+        "mode": "online"
+      }
+    },
+    "policy": {
+      "kind": "generic",
+      "params": {
+        "policy_hidden": [
+          32,
+          32
+        ],
+        "rate_cap": 1.0,
+        "value_hidden": [
+          128,
+          128
+        ]
+      }
+    },
+    "run": {
+      "artifact_root": "<cluster-home>/workspaces/dev/traveling_waves/traveling-waves-manifest-retrain-p100-defaultcpu-20260911-054801-bbfca7e5-77969a/artifacts",
+      "name": "traveling-waves-manifest-retrain-s1024-p100-seed${run.seed}",
+      "seed": 2,
+      "steps": 1024
+    },
+    "training": {
+      "agent_global_critic_hidden": [
+        128,
+        128
+      ],
+      "agent_global_critic_input_profile": "compact_state",
+      "algorithm": "mappo",
+      "clip_eps": 0.2,
+      "entropy_coef": 0.0002,
+      "entropy_coef_schedule": {
+        "enabled": true,
+        "end": 0.0,
+        "kind": "linear",
+        "start": 0.0002,
+        "steps": 1024
+      },
+      "epochs": 4,
+      "gamma": 0.99,
+      "global_credit_mode": "agent_life_gae",
+      "global_critic_hidden": [
+        128,
+        128
+      ],
+      "global_return_gamma": 0.99,
+      "horizon": 192,
+      "lam": 0.98,
+      "learning_rate": 0.0001,
+      "learning_rate_schedule": {
+        "enabled": false,
+        "end": 0.0001,
+        "kind": "linear",
+        "start": 0.0001,
+        "steps": 1024
+      },
+      "max_grad_norm": 0.5,
+      "minibatch_size": 8192,
+      "normalize_advantages": true,
+      "policy_compute_dtype": "fp32",
+      "policy_dot_precision": "highest",
+      "use_two_stream_rewards": true,
+      "use_value_normalization": true,
+      "value_clip_eps": 0.2,
+      "value_coef": 0.5,
+      "value_norm_algorithm": "centered",
+      "wG": 0.5,
+      "wG_schedule": {
+        "enabled": false
+      }
+    }
+  },
+  "wandb_mode": "online",
+  "wandb_sync_tensorboard": false,
+  "log_flush_interval": 10
+}

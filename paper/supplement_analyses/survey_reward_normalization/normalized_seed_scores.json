@@ -1,0 +1,1237 @@
+{
+  "registry": "recorded/workspaces/survey-results-two-tf-conditions-20260911/results_registry.json",
+  "registry_sha256": "6a9b1fffd99a6a805bf7dfe61067de8cd08327a9cd919355ceddf6be6ec01e52",
+  "registry_generated_at": "2026-09-30T01:33:09.658696+00:00",
+  "input_sha256": "02f47851e82dd47ee5fb9285fd4c2b95e5ad492731295ade6f0711a75a5cee06",
+  "script_sha256": "87c300440fc2cee6cff4d38a832e8b848dbb3c681cd753ecfc6ff41d9ca62fca",
+  "normalization": "raw_score / analytical_upper_bound; no clipping or baseline subtraction",
+  "bounds": {
+    "001": {
+      "ceiling": 1.0,
+      "instantaneous_ceiling": 1.0,
+      "derivation": "Cue-weighted mean of 1-exp(-degree/1.5) and exp(-degree/0.25), each at most 1; velocity cost is nonpositive.",
+      "classification": "analytical_upper_bound"
+    },
+    "002": {
+      "ceiling": 1.0,
+      "instantaneous_ceiling": 1.0,
+      "derivation": "Mean exp(-nonnegative two-radius count error/1.5) is at most 1.",
+      "classification": "analytical_upper_bound"
+    },
+    "003": {
+      "ceiling": 1.0,
+      "instantaneous_ceiling": 1.0,
+      "derivation": "Mean cohesion times homotypic purity; both factors are at most 1. Finite-distance and epsilon effects can make the attainable optimum smaller.",
+      "classification": "analytical_upper_bound"
+    },
+    "004": {
+      "ceiling": 0.7665708843744689,
+      "instantaneous_ceiling": 0.7665708843744689,
+      "derivation": "Every factor is at most 1; interface <= 1-exp(-1/interface_scale). Jointly optimize the two compactness factors: exp(-min_gyration^2/(max_gyration^2+min_gyration_width^2)). Multiply these bounds.",
+      "classification": "analytical_upper_bound"
+    },
+    "009": {
+      "ceiling": 0.9037990196078431,
+      "instantaneous_ceiling": 0.9803921568627451,
+      "derivation": "The first angular mode has magnitude <= 1 by the triangle inequality, so purity <= 1/(1+purity_floor). Other factors <= 1. Post-step burn-in excludes indices 1 through 15, leaving 177/192 scored transitions.",
+      "classification": "analytical_upper_bound"
+    },
+    "014": {
+      "ceiling": 1.0,
+      "instantaneous_ceiling": 1.0,
+      "derivation": "Indicator that both annuli each contain exactly one B; identity persistence only removes reward.",
+      "classification": "analytical_upper_bound"
+    },
+    "017": {
+      "ceiling": 0.8267716535433071,
+      "instantaneous_ceiling": 0.8267716535433071,
+      "derivation": "Isolated-B fraction minus a nonnegative switching cost. Equal contact radii imply at most 5 mutually nonadjacent B neighbors per A. Thus 6*isolated_B <= 5*N, and with conserved N=127 the ceiling is floor(5*N/6)/N=105/127. This is a geometric upper bound; graph/dynamic attainability is unproved.",
+      "classification": "analytical_upper_bound"
+    },
+    "020": {
+      "ceiling": 1.0,
+      "instantaneous_ceiling": 1.0,
+      "derivation": "Mean exp(-one-hot zone MSE/match_width); temporal consistency multiplies by values <= 1. The canonical task samples extracellular concentrations at each living cell; match width is 0.25.",
+      "classification": "analytical_upper_bound"
+    },
+    "023": {
+      "ceiling": 1.0,
+      "instantaneous_ceiling": 1.0,
+      "derivation": "exp(-error_strength * balanced field MSE) <= 1, with equality for the exact target concentration mask.",
+      "classification": "analytical_upper_bound"
+    },
+    "025": {
+      "ceiling": 1.0,
+      "instantaneous_ceiling": 1.0,
+      "derivation": "Product of two inverse-quadratic errors <= 1; equality at 48 A and 48 B.",
+      "classification": "analytical_upper_bound"
+    },
+    "032": {
+      "ceiling": 1.0,
+      "instantaneous_ceiling": 1.0,
+      "derivation": "exp(-abs(N_A-64)/8) <= 1; equality at N_A=64. Only one target type is summed.",
+      "classification": "analytical_upper_bound"
+    },
+    "101": {
+      "ceiling": 1.0,
+      "instantaneous_ceiling": 1.0,
+      "derivation": "Mean regional count/composition score <= 1, minus nonnegative residual-stem and crowding penalties. Equality requires A counts (6,15,24), B counts (24,15,6), no stems and no excess neighbors.",
+      "classification": "analytical_upper_bound"
+    },
+    "102": {
+      "ceiling": 1.0,
+      "instantaneous_ceiling": 1.0,
+      "derivation": "Clipped growth, aspect and span fractions times squared connected fraction; each factor <= 1.",
+      "classification": "analytical_upper_bound"
+    },
+    "104": {
+      "ceiling": 1.0,
+      "instantaneous_ceiling": 1.0,
+      "derivation": "1/(1+MSE/error_width^2) <= 1; equality for the exact scaled linear profile.",
+      "classification": "analytical_upper_bound"
+    },
+    "105": {
+      "ceiling": 0.9239583333333333,
+      "instantaneous_ceiling": 1.0,
+      "derivation": "Quality and synchrony <= 1 and start at sample 12; persistence <= 1 and starts at sample 24. Mean ceiling = (0.7*(192-11)+0.3*(192-23))/192. Finite secretion amplitude can lower the attainable score.",
+      "classification": "analytical_upper_bound"
+    },
+    "108": {
+      "ceiling": 0.9239583333333333,
+      "instantaneous_ceiling": 1.0,
+      "derivation": "Quality <= 1; directed wave power P(k)-P(-k) <= 1; persistence <= 1. First 11 samples have zero quality/wave reward and first 23 have zero persistence. Mean ceiling = (0.7*181+0.3*169)/192.",
+      "classification": "analytical_upper_bound"
+    },
+    "109": {
+      "ceiling": 1.0,
+      "instantaneous_ceiling": 1.0,
+      "derivation": "Mean exp(-distance_to_nearest_live_emitter/radius) <= 1.",
+      "classification": "analytical_upper_bound"
+    },
+    "110": {
+      "ceiling": 1.0,
+      "instantaneous_ceiling": 1.0,
+      "derivation": "Terminal score: max over nonnegative lags of positive(on_mean-off_mean)*coverage*exp(-lag/latency_scale). Clipped output, coverage and latency factors <= 1. No division by horizon or shaped-increment normalization.",
+      "classification": "analytical_upper_bound"
+    },
+    "123": {
+      "ceiling": 3.0,
+      "instantaneous_ceiling": 3.0,
+      "derivation": "Global elimination fraction is in [0,1] with weight 2; the single A population-target exp(-abs(count-target)/permissivity) is at most 1 with weight 1. Total upper bound is 3; individual energy and credit terms are outside this metric.",
+      "classification": "analytical_upper_bound"
+    }
+  },
+  "records": [
+    {
+      "survey": "001",
+      "label": "Cue aggregation",
+      "seed": 0,
+      "status": "completed",
+      "raw_score": 0.6268700361251831,
+      "ceiling": 1.0,
+      "normalized_score": 0.6268700361251831,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/cued_aggregation/runs/multirun/cued_aggregation-8c25f38516ec-b361a462786a-20260817_184023969/0/wandb/run-20260817_184132-8ildwybx/files/artifacts/default-20260818-014126554-fbd7f97758a8"
+    },
+    {
+      "survey": "001",
+      "label": "Cue aggregation",
+      "seed": 1,
+      "status": "completed",
+      "raw_score": 0.6021058498881757,
+      "ceiling": 1.0,
+      "normalized_score": 0.6021058498881757,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/cued_aggregation/cued-aggregation-manifest-retrain-p100-20260911-052912-aa508075-21d3b4/multirun/dev-ac852554ca28fd57-923f6b8d3925-20260910_223153308/0/wandb/run-20260910_223214-vdkdxpfx/files/artifacts/cued-aggregation-manifest-retrain-s1024-p100-seed1-20260911-053207821-2fde71d3efbf"
+    },
+    {
+      "survey": "001",
+      "label": "Cue aggregation",
+      "seed": 2,
+      "status": "completed",
+      "raw_score": 0.6312376200221479,
+      "ceiling": 1.0,
+      "normalized_score": 0.6312376200221479,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/cued_aggregation/cued-aggregation-manifest-retrain-p100-20260911-052912-aa508075-21d3b4/multirun/dev-ac852554ca28fd57-923f6b8d3925-20260910_223153308/1/wandb/run-20260910_223218-40klptpf/files/artifacts/cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a"
+    },
+    {
+      "survey": "002",
+      "label": "Size control",
+      "seed": 0,
+      "status": "completed",
+      "raw_score": 0.23794539691880345,
+      "ceiling": 1.0,
+      "normalized_score": 0.23794539691880345,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/group_sizing/runs/multirun/group_sizing-07edba9ae774-bc31a63be39c-20260817_184309728/0/wandb/run-20260817_184333-vouwi443/files/artifacts/default-20260818-014327876-b929316bcccb"
+    },
+    {
+      "survey": "002",
+      "label": "Size control",
+      "seed": 1,
+      "status": "completed",
+      "raw_score": 0.24018012266606092,
+      "ceiling": 1.0,
+      "normalized_score": 0.24018012266606092,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/group_sizing/group-sizing-manifest-retrain-p100-defaultcpu-20260911-054758-edea53d7-85fd92/multirun/dev-b9f82b8700416b24-3dd38df2c41a-20260910_224909728/0/wandb/run-20260910_224924-0ip3szsr/files/artifacts/group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616"
+    },
+    {
+      "survey": "002",
+      "label": "Size control",
+      "seed": 2,
+      "status": "completed",
+      "raw_score": 0.18344208924099803,
+      "ceiling": 1.0,
+      "normalized_score": 0.18344208924099803,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/group_sizing/group-sizing-manifest-retrain-p100-defaultcpu-20260911-054758-edea53d7-85fd92/multirun/dev-b9f82b8700416b24-3dd38df2c41a-20260910_224909728/1/wandb/run-20260910_224924-b2qolipo/files/artifacts/group-sizing-manifest-retrain-s1024-p100-seed2-20260911-054919679-c5c0f21eb5f4"
+    },
+    {
+      "survey": "003",
+      "label": "Partner sorting",
+      "seed": 0,
+      "status": "completed",
+      "raw_score": 0.5803434713743627,
+      "ceiling": 1.0,
+      "normalized_score": 0.5803434713743627,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/partner_sorting/runs/multirun/partner_sorting-8ec097d730a4-6f538176eda6-20260817_184351197/0/wandb/run-20260817_184408-xqzg0fbj/files/artifacts/default-20260818-014403970-75e1e728c40a"
+    },
+    {
+      "survey": "003",
+      "label": "Partner sorting",
+      "seed": 1,
+      "status": "completed",
+      "raw_score": 0.5500427763909101,
+      "ceiling": 1.0,
+      "normalized_score": 0.5500427763909101,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/partner_sorting/partner-sorting-manifest-retrain-p100-defaultcpu-20260911-054759-d5d3ff4d-77baf0/multirun/dev-22e318364f61ed62-3dd38df2c41a-20260910_224911160/0/wandb/run-20260910_224925-s6deidey/files/artifacts/partner-sorting-manifest-retrain-s1024-p100-seed1-20260911-054919795-e2d21aba4e9d"
+    },
+    {
+      "survey": "003",
+      "label": "Partner sorting",
+      "seed": 2,
+      "status": "completed",
+      "raw_score": 0.6419978518970311,
+      "ceiling": 1.0,
+      "normalized_score": 0.6419978518970311,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/partner_sorting/partner-sorting-manifest-retrain-p100-defaultcpu-20260911-054759-d5d3ff4d-77baf0/multirun/dev-22e318364f61ed62-3dd38df2c41a-20260910_224911160/1/wandb/run-20260910_224924-jfr41sg9/files/artifacts/partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28"
+    },
+    {
+      "survey": "004",
+      "label": "Core–shell assembly",
+      "seed": 0,
+      "status": "completed",
+      "raw_score": 0.3635793374851346,
+      "ceiling": 0.7665708843744689,
+      "normalized_score": 0.4742931735293074,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/core_shell_assembly/runs/multirun/core_shell_assembly-d5714acb62b3-8f4a0eea5bea-20260817_184435614/0/wandb/run-20260817_184526-f3tau9xb/files/artifacts/default-20260818-014521686-93b49a7c373f"
+    },
+    {
+      "survey": "004",
+      "label": "Core–shell assembly",
+      "seed": 1,
+      "status": "completed",
+      "raw_score": 0.40300037572160363,
+      "ceiling": 0.7665708843744689,
+      "normalized_score": 0.5257183437777666,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/core_shell_assembly/core-shell-assembly-manifest-retrain-p100-defaultcpu-20260911-054759-7b98ed8d-b0d3e4/multirun/dev-de1390d7c5a241d8-3dd38df2c41a-20260910_224912595/0/wandb/run-20260910_224925-bgvwoq0k/files/artifacts/core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8"
+    },
+    {
+      "survey": "004",
+      "label": "Core–shell assembly",
+      "seed": 2,
+      "status": "completed",
+      "raw_score": 0.32944482238963246,
+      "ceiling": 0.7665708843744689,
+      "normalized_score": 0.4297643298290196,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/core_shell_assembly/core-shell-assembly-manifest-retrain-p100-defaultcpu-20260911-054759-7b98ed8d-b0d3e4/multirun/dev-de1390d7c5a241d8-3dd38df2c41a-20260910_224912595/1/wandb/run-20260910_224925-ez1h1ypm/files/artifacts/core-shell-assembly-manifest-retrain-s1024-p100-seed2-20260911-054919910-63efc9d85507"
+    },
+    {
+      "survey": "009",
+      "label": "Axis selection",
+      "seed": 0,
+      "status": "completed",
+      "raw_score": 0.6386145293945447,
+      "ceiling": 0.9037990196078431,
+      "normalized_score": 0.706589092862303,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/axis_selection/runs/multirun/axis_selection-05184e9ed1c7-f40040faf9d0-20260817_212725018/0/wandb/run-20260817_212805-rsw7wyfu/files/artifacts/axis-selection-seca-polarity-base-s1024-seed0-20260818-042800829-e1e927daa117"
+    },
+    {
+      "survey": "009",
+      "label": "Axis selection",
+      "seed": 1,
+      "status": "completed",
+      "raw_score": 0.6539606333244592,
+      "ceiling": 0.9037990196078431,
+      "normalized_score": 0.7235686464986558,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/axis_selection/axis-selection-manifest-retrain-p100-defaultcpu-20260911-054759-cf5681a1-828735/multirun/dev-37af82511d5a2c1a-3dd38df2c41a-20260910_224913830/0/wandb/run-20260910_230044-1ooyun7s/files/artifacts/axis-selection-manifest-retrain-s1024-p100-seed1-20260911-060039239-123f6157616c"
+    },
+    {
+      "survey": "009",
+      "label": "Axis selection",
+      "seed": 2,
+      "status": "completed",
+      "raw_score": 0.41025444958359003,
+      "ceiling": 0.9037990196078431,
+      "normalized_score": 0.45392221133587723,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/axis_selection/axis-selection-manifest-retrain-p100-defaultcpu-20260911-054759-cf5681a1-828735/multirun/dev-37af82511d5a2c1a-3dd38df2c41a-20260910_224913830/1/wandb/run-20260910_230243-ecgmciht/files/artifacts/axis-selection-manifest-retrain-s1024-p100-seed2-20260911-060237093-aa013c7e984a"
+    },
+    {
+      "survey": "014",
+      "label": "Organizer election",
+      "seed": 0,
+      "status": "completed",
+      "raw_score": 0.1274414101135335,
+      "ceiling": 1.0,
+      "normalized_score": 0.1274414101135335,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/organizer-election-v100-cuda12/tasks/organizer_election/runs/artifacts/organizer-election-one-b-annuli-s1024-seed0-20260818-184903668-06057f98a6c9"
+    },
+    {
+      "survey": "014",
+      "label": "Organizer election",
+      "seed": 2,
+      "status": "completed",
+      "raw_score": 0.09993489913176745,
+      "ceiling": 1.0,
+      "normalized_score": 0.09993489913176745,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/organizer_election/organizer-election-manifest-retrain-p100-defaultcpu-20260911-054759-34deb72f-6a3ff9/multirun/dev-19549bafa3c30b0c-3dd38df2c41a-20260910_224915058/0/wandb/run-20260910_230546-ugt5tdnm/files/artifacts/organizer-election-manifest-retrain-s1024-p100-seed2-20260911-060541374-27f1dee13070"
+    },
+    {
+      "survey": "014",
+      "label": "Organizer election",
+      "seed": 3,
+      "status": "completed",
+      "raw_score": 0.10416666974197142,
+      "ceiling": 1.0,
+      "normalized_score": 0.10416666974197142,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/organizer_election/organizer-election-manifest-retrain-p100-defaultcpu-20260911-054759-34deb72f-6a3ff9/multirun/dev-19549bafa3c30b0c-3dd38df2c41a-20260910_224915058/1/wandb/run-20260910_230547-un0c4fcw/files/artifacts/organizer-election-manifest-retrain-s1024-p100-seed3-20260911-060542254-2b001517fabb"
+    },
+    {
+      "survey": "017",
+      "label": "Isolated B spots",
+      "seed": 0,
+      "status": "completed",
+      "raw_score": 0.2526050703600049,
+      "ceiling": 0.8267716535433071,
+      "normalized_score": 0.3055318470068631,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/spot_spacing/spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/0/wandb/run-20260928_110616-nov043oc/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed0-20260928-180610240-db6cccf9010c"
+    },
+    {
+      "survey": "017",
+      "label": "Isolated B spots",
+      "seed": 1,
+      "status": "completed",
+      "raw_score": 0.2557521746493876,
+      "ceiling": 0.8267716535433071,
+      "normalized_score": 0.30933834457592596,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/spot_spacing/spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/1/wandb/run-20260928_110618-19tpj1r6/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed1-20260928-180610169-db52bb2132a8"
+    },
+    {
+      "survey": "017",
+      "label": "Isolated B spots",
+      "seed": 2,
+      "status": "completed",
+      "raw_score": 0.06336174864554778,
+      "ceiling": 0.8267716535433071,
+      "normalized_score": 0.07663754359985303,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/spot_spacing/spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/2/wandb/run-20260928_110618-yhqtlkuv/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed2-20260928-180610169-f8bef62fbb33"
+    },
+    {
+      "survey": "020",
+      "label": "Positional domains",
+      "seed": 1,
+      "status": "completed",
+      "raw_score": 0.8713783752173185,
+      "ceiling": 1.0,
+      "normalized_score": 0.8713783752173185,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/positional_domains/positional-domains-field-target1-broad-20261129-004851-21bb5d4d-b95b84/multirun/dev-551cc6a76e656bef-7167278381bb-20261128_164941800/0/wandb/run-20261128_165006-jjjvoq34/files/artifacts/positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd"
+    },
+    {
+      "survey": "020",
+      "label": "Positional domains",
+      "seed": 2,
+      "status": "completed",
+      "raw_score": 0.8549915868788958,
+      "ceiling": 1.0,
+      "normalized_score": 0.8549915868788958,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/positional_domains/positional-domains-field-target1-broad-20261129-004851-21bb5d4d-b95b84/multirun/dev-551cc6a76e656bef-7167278381bb-20261128_164941800/1/wandb/run-20261128_165006-jcwuhfh9/files/artifacts/positional-domains-field-target1-broad-s1024-seed2-20261129-005000123-749bda29b861"
+    },
+    {
+      "survey": "020",
+      "label": "Positional domains",
+      "seed": 3,
+      "status": "completed",
+      "raw_score": 0.8610948389396071,
+      "ceiling": 1.0,
+      "normalized_score": 0.8610948389396071,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/positional_domains/positional-domains-field-target1-broad-20261129-004851-21bb5d4d-b95b84/multirun/dev-551cc6a76e656bef-7167278381bb-20261128_164941800/2/wandb/run-20261128_165015-ggsbp3n5/files/artifacts/positional-domains-field-target1-broad-s1024-seed3-20261129-005002532-32ddd34b21dc"
+    },
+    {
+      "survey": "023",
+      "label": "Scale invariance",
+      "seed": 0,
+      "status": "completed",
+      "raw_score": 0.8702192148193717,
+      "ceiling": 1.0,
+      "normalized_score": 0.8702192148193717,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/scale_invariant_morphogen/scale-invariant-morphogen-circular-field-box1to6-max128-s1024-p100-seed0-20260831-042842-df228299-48f4ce/multirun/dev-dcd574fdefb20b6b-0401971e8abb-20260830_212913256/0/wandb/run-20260830_212928-bl3ikgcz/files/artifacts/scale-invariant-morphogen-circular-field-box1to6-max128-s1024-p100-seed0-20260831-042923262-c7779323d2ec"
+    },
+    {
+      "survey": "023",
+      "label": "Scale invariance",
+      "seed": 1,
+      "status": "completed",
+      "raw_score": 0.8813864374533296,
+      "ceiling": 1.0,
+      "normalized_score": 0.8813864374533296,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/scale_invariant_morphogen/scale-invariant-morphogen-manifest-retrain-p100-defaultcpu-20260911-054800-9a3a78d0-ae0213/multirun/dev-f1b75dd7e35b4e92-3dd38df2c41a-20260910_224918763/0/wandb/run-20260910_231247-au8rae1n/files/artifacts/scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e"
+    },
+    {
+      "survey": "023",
+      "label": "Scale invariance",
+      "seed": 2,
+      "status": "completed",
+      "raw_score": 0.8712577847763896,
+      "ceiling": 1.0,
+      "normalized_score": 0.8712577847763896,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/scale_invariant_morphogen/scale-invariant-morphogen-manifest-retrain-p100-defaultcpu-20260911-054800-9a3a78d0-ae0213/multirun/dev-f1b75dd7e35b4e92-3dd38df2c41a-20260910_224918763/1/wandb/run-20260910_231317-wshuaaw1/files/artifacts/scale-invariant-morphogen-manifest-retrain-s1024-p100-seed2-20260911-061313178-11703aae3635"
+    },
+    {
+      "survey": "025",
+      "label": "Fate balance",
+      "seed": 0,
+      "status": "completed",
+      "raw_score": 0.5584130864590406,
+      "ceiling": 1.0,
+      "normalized_score": 0.5584130864590406,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/stem_proportioning/trainable-ab-death005-g99-h512-p32x32-s1024-seed0-20260901-035346-277ec3f9-c3da4b/multirun/dev-ca74d33622556441-9a4b5ae1264c-20260831_205431609/0/wandb/run-20260831_205630-myhn59iy/files/artifacts/stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef"
+    },
+    {
+      "survey": "025",
+      "label": "Fate balance",
+      "seed": 1,
+      "status": "completed",
+      "raw_score": 0.45369137986563146,
+      "ceiling": 1.0,
+      "normalized_score": 0.45369137986563146,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/stem_proportioning/stem-proportioning-manifest-retrain-p100-defaultcpu-20260911-054800-714a69ca-322332/multirun/dev-5b627573d204136e-3dd38df2c41a-20260910_224919999/0/wandb/run-20260910_231318-uf5mpgz6/files/artifacts/stem-proportioning-manifest-retrain-s1024-p100-seed1-20260911-061313733-6e3c7b731c3e"
+    },
+    {
+      "survey": "025",
+      "label": "Fate balance",
+      "seed": 2,
+      "status": "completed",
+      "raw_score": 0.5299547035247087,
+      "ceiling": 1.0,
+      "normalized_score": 0.5299547035247087,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/stem_proportioning/stem-proportioning-manifest-retrain-p100-defaultcpu-20260911-054800-714a69ca-322332/multirun/dev-5b627573d204136e-3dd38df2c41a-20260910_224919999/1/wandb/run-20260910_231356-ik8gdi7x/files/artifacts/stem-proportioning-manifest-retrain-s1024-p100-seed2-20260911-061350871-6f686c0b02d4"
+    },
+    {
+      "survey": "032",
+      "label": "Population control",
+      "seed": 0,
+      "status": "completed",
+      "raw_score": 0.6193575538673031,
+      "ceiling": 1.0,
+      "normalized_score": 0.6193575538673031,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/population_control/homeostasis-pulse24-death005-p100-seed0-20260901-202722-cb98c0c7-f531a4/multirun/dev-36d7dcf9d8153a8f-7d8b86c5c315-20260901_132806115/0/wandb/run-20260901_132821-jp4oij0w/files/artifacts/population-control-homeostasis-pulse24-death005-s1024-seed0-20260901-202815875-3a8730e72875"
+    },
+    {
+      "survey": "032",
+      "label": "Population control",
+      "seed": 1,
+      "status": "completed",
+      "raw_score": 0.6221874442417175,
+      "ceiling": 1.0,
+      "normalized_score": 0.6221874442417175,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/population_control/population-control-manifest-retrain-p100-defaultcpu-20260911-054800-49a62a5e-8efbd9/multirun/dev-e8f75bf69f863e07-3dd38df2c41a-20260910_224922433/0/wandb/run-20260910_231548-9o9cggl9/files/artifacts/population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9"
+    },
+    {
+      "survey": "032",
+      "label": "Population control",
+      "seed": 2,
+      "status": "completed",
+      "raw_score": 0.6078976859243994,
+      "ceiling": 1.0,
+      "normalized_score": 0.6078976859243994,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/population_control/population-control-manifest-retrain-p100-defaultcpu-20260911-054800-49a62a5e-8efbd9/multirun/dev-e8f75bf69f863e07-3dd38df2c41a-20260910_224922433/1/wandb/run-20260910_232021-y23cbtsq/files/artifacts/population-control-manifest-retrain-s1024-p100-seed2-20260911-062014738-f77c5b63d1c0"
+    },
+    {
+      "survey": "101",
+      "label": "Stromal zonation",
+      "seed": 0,
+      "status": "completed",
+      "raw_score": 0.20666843178332783,
+      "ceiling": 1.0,
+      "normalized_score": 0.20666843178332783,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/developmental_zonation/developmental-zonation-lambda99-base-tf0-20260924-195246-fd9a70ec-ff8aea/multirun/dev-4adb25072e4b9d60-77b0fc9ed27a-20260924_125349332/0/wandb/run-20260924_152959-x29ns93z/files/artifacts/developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be"
+    },
+    {
+      "survey": "101",
+      "label": "Stromal zonation",
+      "seed": 1,
+      "status": "completed",
+      "raw_score": 0.16555790946586058,
+      "ceiling": 1.0,
+      "normalized_score": 0.16555790946586058,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/developmental_zonation/developmental-zonation-lambda99-base-tf0-20260924-195246-fd9a70ec-ff8aea/multirun/dev-4adb25072e4b9d60-77b0fc9ed27a-20260924_125349332/1/wandb/run-20260924_162208-gj5akp8z/files/artifacts/developmental-zonation-lambda99-base-tf0-s1024-seed1-20260924-232203728-2390846f5d0c"
+    },
+    {
+      "survey": "101",
+      "label": "Stromal zonation",
+      "seed": 2,
+      "status": "completed",
+      "raw_score": 0.17566955524671357,
+      "ceiling": 1.0,
+      "normalized_score": 0.17566955524671357,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/developmental_zonation/developmental-zonation-lambda99-base-tf0-20260924-195246-fd9a70ec-ff8aea/multirun/dev-68ef3375ab951b9f-418b12f5af6b-20260924_165448358/0/wandb/run-20260924_165510-8hlk5cp1/files/artifacts/developmental-zonation-lambda99-base-tf0-s1024-seed2-20260924-235505006-da02f819c08d"
+    },
+    {
+      "survey": "102",
+      "label": "Rod growth",
+      "seed": 0,
+      "status": "completed",
+      "raw_score": 0.509141996037215,
+      "ceiling": 1.0,
+      "normalized_score": 0.509141996037215,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/protuberance_formation/directional-s1024-seed0-20260904-202105-357d6026-4e3bd0/multirun/dev-3176d1ced25608a6-a506adee9d00-20260904_132305826/0/wandb/run-20260904_132320-e1ke39xa/files/artifacts/protuberance-formation-rod-directional-s1024-h200-seed0-20260904-202315469-1e6bd570408a"
+    },
+    {
+      "survey": "102",
+      "label": "Rod growth",
+      "seed": 1,
+      "status": "completed",
+      "raw_score": 0.34801037795841694,
+      "ceiling": 1.0,
+      "normalized_score": 0.34801037795841694,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/protuberance_formation/protuberance-formation-manifest-retrain-p100-defaultcpu-20260911-054800-d31a13ac-2dfe57/multirun/dev-913d903a19b9e336-3dd38df2c41a-20260910_224926107/0/wandb/run-20260910_232753-fsegah60/files/artifacts/protuberance-formation-manifest-retrain-s1024-p100-seed1-20260911-062746939-cfae8c111155"
+    },
+    {
+      "survey": "102",
+      "label": "Rod growth",
+      "seed": 2,
+      "status": "completed",
+      "raw_score": 0.4333223029971123,
+      "ceiling": 1.0,
+      "normalized_score": 0.4333223029971123,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/protuberance_formation/protuberance-formation-manifest-retrain-p100-defaultcpu-20260911-054800-d31a13ac-2dfe57/multirun/dev-913d903a19b9e336-3dd38df2c41a-20260910_224926107/1/wandb/run-20260910_233553-uxtetew2/files/artifacts/protuberance-formation-manifest-retrain-s1024-p100-seed2-20260911-063548273-4d7d8706acb9"
+    },
+    {
+      "survey": "104",
+      "label": "Tissue gradient",
+      "seed": 0,
+      "status": "completed",
+      "raw_score": 0.7447371920570731,
+      "ceiling": 1.0,
+      "normalized_score": 0.7447371920570731,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/scale_dependent_gradient/base-s1024-seed0-20260905-193131-2965be14-b92b42/multirun/dev-7203ae1806a77f07-04273353e943-20260905_123252897/0/wandb/run-20260905_131115-1tc55mps/files/artifacts/scale-dependent-gradient-growing-gradient-base-s1024-h200-seed0-20260905-201110779-c51c53fe89ef"
+    },
+    {
+      "survey": "104",
+      "label": "Tissue gradient",
+      "seed": 1,
+      "status": "completed",
+      "raw_score": 0.7289422396570444,
+      "ceiling": 1.0,
+      "normalized_score": 0.7289422396570444,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/scale_dependent_gradient/scale-dependent-gradient-manifest-retrain-p100-defaultcpu-20260911-054800-6564a9ca-0331f9/multirun/dev-7bd02bc230d7efb0-3dd38df2c41a-20260910_224927343/0/wandb/run-20260910_233747-la7wzobn/files/artifacts/scale-dependent-gradient-manifest-retrain-s1024-p100-seed1-20260911-063742123-748daf41bb06"
+    },
+    {
+      "survey": "104",
+      "label": "Tissue gradient",
+      "seed": 2,
+      "status": "completed",
+      "raw_score": 0.7516797985881567,
+      "ceiling": 1.0,
+      "normalized_score": 0.7516797985881567,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/scale_dependent_gradient/scale-dependent-gradient-manifest-retrain-p100-defaultcpu-20260911-054800-6564a9ca-0331f9/multirun/dev-7bd02bc230d7efb0-3dd38df2c41a-20260910_224927343/1/wandb/run-20260910_234209-9y2rfn0n/files/artifacts/scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797"
+    },
+    {
+      "survey": "105",
+      "label": "Synchronized secretion",
+      "seed": 0,
+      "status": "completed",
+      "raw_score": 0.7275027157738805,
+      "ceiling": 0.9239583333333333,
+      "normalized_score": 0.7873761072637263,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/synchronized_oscillation/individual-global-endocytosis-s1024-seed0-20260907-214621-f0c4884f-f4e778/multirun/dev-7ab3c0c16b5f4798-4018d7add799-20260907_145216749/0/wandb/run-20260907_145254-i7oyz1ru/files/artifacts/synchronized-oscillation-individual-global-endocytosis-s1024-seed0-20260907-215253458-076b15a905b7"
+    },
+    {
+      "survey": "105",
+      "label": "Synchronized secretion",
+      "seed": 1,
+      "status": "completed",
+      "raw_score": 0.7586883828043938,
+      "ceiling": 0.9239583333333333,
+      "normalized_score": 0.8211283511749922,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/synchronized_oscillation/synchronized-oscillation-canonical-base-tf0-20260923-194942-f0c4884f-f274f2/multirun/dev-749b56fb741bc39b-a4e061bf18a8-20260923_125130835/0/wandb/run-20260923_125146-ypon73b0/files/artifacts/synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a"
+    },
+    {
+      "survey": "105",
+      "label": "Synchronized secretion",
+      "seed": 2,
+      "status": "completed",
+      "raw_score": 0.6587268188595772,
+      "ceiling": 0.9239583333333333,
+      "normalized_score": 0.712939961787141,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/synchronized_oscillation/synchronized-oscillation-canonical-base-tf0-20260923-194942-f0c4884f-f274f2/multirun/dev-749b56fb741bc39b-1d1b7df50843-20260923_130004386/0/wandb/run-20260923_130040-waniptwy/files/artifacts/synchronized-oscillation-canonical-base-tf0-s1024-seed2-20260923-200038381-49d96cf9bd0c"
+    },
+    {
+      "survey": "108",
+      "label": "Traveling secretion",
+      "seed": 0,
+      "status": "completed",
+      "raw_score": 0.5062508005648851,
+      "ceiling": 0.9239583333333333,
+      "normalized_score": 0.5479151843768768,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/traveling_waves/traveling-waves-s1024-seed0-20260907-224628-6d647401-ecb9e9/multirun/dev-f6c6f63ab53b76d1-a37d41ab78bc-20260907_154725907/0/wandb/run-20260907_154747-srrv458a/files/artifacts/traveling-waves-traveling-waves-s1024-seed0-20260907-224746550-00ca7e20af39"
+    },
+    {
+      "survey": "108",
+      "label": "Traveling secretion",
+      "seed": 1,
+      "status": "completed",
+      "raw_score": 0.5481181880459189,
+      "ceiling": 0.9239583333333333,
+      "normalized_score": 0.5932282531274884,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/traveling_waves/traveling-waves-manifest-retrain-p100-defaultcpu-20260911-054801-bbfca7e5-77969a/multirun/dev-c78463c890f1c418-3dd38df2c41a-20260910_224929823/0/wandb/run-20260910_235109-d3ugbdih/files/artifacts/traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411"
+    },
+    {
+      "survey": "108",
+      "label": "Traveling secretion",
+      "seed": 2,
+      "status": "completed",
+      "raw_score": 0.2947196869645268,
+      "ceiling": 0.9239583333333333,
+      "normalized_score": 0.3189750839751361,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/traveling_waves/traveling-waves-manifest-retrain-p100-defaultcpu-20260911-054801-bbfca7e5-77969a/multirun/dev-c78463c890f1c418-3dd38df2c41a-20260910_224929823/1/wandb/run-20260911_000057-5bz55dav/files/artifacts/traveling-waves-manifest-retrain-s1024-p100-seed2-20260911-070055131-99e0ad521dbd"
+    },
+    {
+      "survey": "109",
+      "label": "Collective migration",
+      "seed": 0,
+      "status": "completed",
+      "raw_score": 0.4298814246430993,
+      "ceiling": 1.0,
+      "normalized_score": 0.4298814246430993,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/noisy_migration/noisy-migration-manifest-retrain-p100-defaultcpu-20260911-054801-f0e034cf-624f06/retry-l40s-20260911/multirun/dev-9459751de7536a5d-2ad740eea11a-20260911_115712989/0/wandb/run-20260911_115732-bvk0wn18/files/artifacts/noisy-migration-tf-alpha0-s1024-l40s-seed0-20260911-185727140-ee50d530de16"
+    },
+    {
+      "survey": "109",
+      "label": "Collective migration",
+      "seed": 1,
+      "status": "completed",
+      "raw_score": 0.4628444155678153,
+      "ceiling": 1.0,
+      "normalized_score": 0.4628444155678153,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/noisy_migration/noisy-migration-manifest-retrain-p100-defaultcpu-20260911-054801-f0e034cf-624f06/retry-l40s-20260911/multirun/dev-9459751de7536a5d-2ad740eea11a-20260911_115712989/1/wandb/run-20260911_115730-7pi0ucxx/files/artifacts/noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee"
+    },
+    {
+      "survey": "109",
+      "label": "Collective migration",
+      "seed": 2,
+      "status": "completed",
+      "raw_score": 0.42552959895692766,
+      "ceiling": 1.0,
+      "normalized_score": 0.42552959895692766,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/noisy_migration/noisy-migration-manifest-retrain-p100-defaultcpu-20260911-054801-f0e034cf-624f06/retry-l40s-20260911/multirun/dev-9459751de7536a5d-2ad740eea11a-20260911_115712989/2/wandb/run-20260911_115730-vuedsg4y/files/artifacts/noisy-migration-tf-alpha0-s1024-l40s-seed2-20260911-185725248-0926c3d127e7"
+    },
+    {
+      "survey": "110",
+      "label": "Signal relay",
+      "seed": 0,
+      "status": "completed",
+      "raw_score": 0.11332597986620385,
+      "ceiling": 1.0,
+      "normalized_score": 0.11332597986620385,
+      "metric_key": "full_horizon_global_relay_score",
+      "artifact": "recorded/workspaces/dev/signal_relay/correlation-h96-e512-s1024-seed0-20260909-230517-9dd6e7a9-e84943/multirun/dev-a69ba3afdbdc14dd-4a1aca0d9835-20260909_160553621/0/wandb/run-20260909_160629-wp61rfgh/files/artifacts/signal-relay-fast-relay-correlation-h96-e512-s1024-seed0-20260909-230628004-f09060786b8c"
+    },
+    {
+      "survey": "110",
+      "label": "Signal relay",
+      "seed": 1,
+      "status": "completed",
+      "raw_score": 0.11160440939420369,
+      "ceiling": 1.0,
+      "normalized_score": 0.11160440939420369,
+      "metric_key": "full_horizon_global_relay_score",
+      "artifact": "recorded/workspaces/dev/signal_relay/signal-relay-manifest-retrain-p100-defaultcpu-20260911-054801-00f72e08-b9c12b/multirun/dev-a9db37514d5dab7a-3dd38df2c41a-20260910_224932504/0/wandb/run-20260911_000203-6of0lgws/files/artifacts/signal-relay-manifest-retrain-s1024-p100-seed1-20260911-070202368-505a8525a283"
+    },
+    {
+      "survey": "110",
+      "label": "Signal relay",
+      "seed": 2,
+      "status": "completed",
+      "raw_score": 0.11514133765012957,
+      "ceiling": 1.0,
+      "normalized_score": 0.11514133765012957,
+      "metric_key": "full_horizon_global_relay_score",
+      "artifact": "recorded/workspaces/dev/signal_relay/signal-relay-manifest-retrain-p100-defaultcpu-20260911-054801-00f72e08-b9c12b/multirun/dev-a9db37514d5dab7a-3dd38df2c41a-20260910_224932504/1/wandb/run-20260911_000241-erx7jyza/files/artifacts/signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34"
+    },
+    {
+      "survey": "123",
+      "label": "Immune surveillance",
+      "seed": 0,
+      "status": "completed",
+      "raw_score": 2.9827833138406277,
+      "ceiling": 3.0,
+      "normalized_score": 0.9942611046135426,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/immune_surveillance/survey-base-tfoff-20260930-001325-49371aad-aa8027/multirun/dev-2296bc266b21b468-8aed27924575-20260929_171605311/0/wandb/run-20260929_171637-jhotunnb/files/artifacts/immune-surveillance-survey-base-tfoff-s1024-seed0-20260930-001630669-36bbf354ad82"
+    },
+    {
+      "survey": "123",
+      "label": "Immune surveillance",
+      "seed": 1,
+      "status": "completed",
+      "raw_score": 2.982103545218706,
+      "ceiling": 3.0,
+      "normalized_score": 0.9940345150729021,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/immune_surveillance/survey-base-tfoff-20260930-001325-49371aad-aa8027/multirun/dev-2296bc266b21b468-8aed27924575-20260929_171605311/1/wandb/run-20260929_171651-5f04013e/files/artifacts/immune-surveillance-survey-base-tfoff-s1024-seed1-20260930-001630584-24b053af8139"
+    },
+    {
+      "survey": "123",
+      "label": "Immune surveillance",
+      "seed": 2,
+      "status": "completed",
+      "raw_score": 2.9838165789842606,
+      "ceiling": 3.0,
+      "normalized_score": 0.9946055263280869,
+      "metric_key": "global_reward",
+      "artifact": "recorded/workspaces/dev/immune_surveillance/survey-base-tfoff-20260930-001325-49371aad-aa8027/multirun/dev-2296bc266b21b468-8aed27924575-20260929_171605311/2/wandb/run-20260929_171637-65z8f3bh/files/artifacts/immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c"
+    }
+  ],
+  "source_sha256": {
+    "recorded/workspaces/survey-retrain-cpu-20260910/cued_aggregation/src/teloscope_cued_aggregation/__init__.py": "97d4087845527712c9c626b347edd31ef92f5827edb49d7e1f5fa38f29316bd5",
+    "recorded/workspaces/survey-retrain-cpu-20260910/cued_aggregation/src/teloscope_cued_aggregation/rewards.py": "88d4858dfac695c06816fcf68b334b788799fc46d63844fe5a041c8c9fc9035a",
+    "recorded/experiments/cued_aggregation/launches/cued-aggregation-production-l40s-20260818-012801-2f409ec8-422510_fetched/remote/runs/multirun/cued_aggregation-8c25f38516ec-b361a462786a-20260817_184023969/0/wandb/run-20260817_184132-8ildwybx/files/artifacts/default-20260818-014126554-fbd7f97758a8/configs/experiment.json": "b50a33686455a3580839ae419fc41c59b9870f778b5ff9fac58b24f9f117d8c6",
+    "recorded/experiments/cued_aggregation/launches/cued-aggregation-production-l40s-20260818-012801-2f409ec8-422510_fetched/remote/runs/multirun/cued_aggregation-8c25f38516ec-b361a462786a-20260817_184023969/0/wandb/run-20260817_184132-8ildwybx/files/artifacts/default-20260818-014126554-fbd7f97758a8/configs/training.json": "1d495631dba39a49a4f211a1e657f317402b07e25d464a32ddef26a72a7b116c",
+    "recorded/workspaces/survey-retrain-cpu-20260910/group_sizing/src/teloscope_group_sizing/__init__.py": "ddc91e695b10ed941167f8102759f852a2f3c52bbaed677ec839901a7358bf16",
+    "recorded/workspaces/survey-retrain-cpu-20260910/group_sizing/src/teloscope_group_sizing/rewards.py": "35e8c06eb14b21422684767295aa63108af7525099c6f5763271f4f37b2a79f0",
+    "recorded/experiments/group_sizing/launches/group-sizing-production-l40s-20260818-012801-145a1ce5-7632be_fetched/remote/runs/multirun/group_sizing-07edba9ae774-bc31a63be39c-20260817_184309728/0/wandb/run-20260817_184333-vouwi443/files/artifacts/default-20260818-014327876-b929316bcccb/configs/experiment.json": "112d1a8909bdf8c7a1308b1692dc76c35a2dd69c0bf3e1500ce5a16b5976d425",
+    "recorded/experiments/group_sizing/launches/group-sizing-production-l40s-20260818-012801-145a1ce5-7632be_fetched/remote/runs/multirun/group_sizing-07edba9ae774-bc31a63be39c-20260817_184309728/0/wandb/run-20260817_184333-vouwi443/files/artifacts/default-20260818-014327876-b929316bcccb/configs/training.json": "508ca7bb0805c27a1c661013a7c5f7ae9fad0d429496021d204d0fccd2df3788",
+    "recorded/workspaces/survey-retrain-cpu-20260910/partner_sorting/src/teloscope_partner_sorting/__init__.py": "3ae4d28fb864973149fa26544c6e7147dfed01777d797ca8497ff5dfe859cbe3",
+    "recorded/workspaces/survey-retrain-cpu-20260910/partner_sorting/src/teloscope_partner_sorting/rewards.py": "9c245c0fb373bbe49bec13af2d1f2cda6e5a9a63c2313abda142f7e72323ded4",
+    "recorded/experiments/partner_sorting/launches/partner-sorting-production-l40s-20260818-012801-d184cacf-f18e3c_fetched/remote/runs/multirun/partner_sorting-8ec097d730a4-6f538176eda6-20260817_184351197/0/wandb/run-20260817_184408-xqzg0fbj/files/artifacts/default-20260818-014403970-75e1e728c40a/configs/experiment.json": "9ab96024bfb87d76951133a33b829cebd627c510924bd36a66af059c4c48316d",
+    "recorded/experiments/partner_sorting/launches/partner-sorting-production-l40s-20260818-012801-d184cacf-f18e3c_fetched/remote/runs/multirun/partner_sorting-8ec097d730a4-6f538176eda6-20260817_184351197/0/wandb/run-20260817_184408-xqzg0fbj/files/artifacts/default-20260818-014403970-75e1e728c40a/configs/training.json": "7cd7405cb46e5a5041fb3c92427f5ac65bb462a8c23edf5cf895c8e86954356b",
+    "recorded/workspaces/survey-retrain-cpu-20260910/core_shell_assembly/src/teloscope_core_shell_assembly/__init__.py": "72408a56ce2c245f5c8e6f70aff6d6a31280a5e3ce576ac7fe9310b841c79aa7",
+    "recorded/workspaces/survey-retrain-cpu-20260910/core_shell_assembly/src/teloscope_core_shell_assembly/rewards.py": "fbf7f1b7b93a54f89ac418bd9e57e35d4614ff7c8eb57b68416a4ccf255da0df",
+    "recorded/experiments/core_shell_assembly/launches/core-shell-assembly-production-l40s-20260818-012801-d25149e2-d20301_fetched/remote/runs/multirun/core_shell_assembly-d5714acb62b3-8f4a0eea5bea-20260817_184435614/0/wandb/run-20260817_184526-f3tau9xb/files/artifacts/default-20260818-014521686-93b49a7c373f/configs/experiment.json": "3918bb08de60656042c9163c1b3138c251f6186edd0d1b8613ea39f8ca356259",
+    "recorded/experiments/core_shell_assembly/launches/core-shell-assembly-production-l40s-20260818-012801-d25149e2-d20301_fetched/remote/runs/multirun/core_shell_assembly-d5714acb62b3-8f4a0eea5bea-20260817_184435614/0/wandb/run-20260817_184526-f3tau9xb/files/artifacts/default-20260818-014521686-93b49a7c373f/configs/training.json": "f6015918958b46f354262b1b919569414f30f7ea2ff249018c69349d5d148f79",
+    "recorded/workspaces/survey-retrain-cpu-20260910/axis_selection/src/teloscope_axis_selection/__init__.py": "e680de02671845fff60394a15ab9707116f96b0ba0fd42897eb49393ea2f316f",
+    "recorded/workspaces/survey-retrain-cpu-20260910/axis_selection/src/teloscope_axis_selection/rewards.py": "83ec5fbd581af8de573e41debe5195adc21c6a824251ecec3c2929c04b8294df",
+    "recorded/workspaces/survey-retrain-cpu-20260910/framework/biomarl/rewards/compose.py": "5061893a96fcd76c82838428ecd70da4d19d59f8edebfb8398da22aa714d1671",
+    "recorded/workspaces/survey-retrain-cpu-20260910/framework/biomarl/envs/adapter/marl_env.py": "6073551e293e989dd65a03a8bda317bc38dc2be84a8fc57d81de2acdcbc4feb1",
+    "recorded/workspaces/survey-retrain-cpu-20260910/framework/biomarl/train/mappo.py": "bfb12c95c6552fae2ad58c8ecbf2c9da53ee0a32fbd3cbe1cf68cf8f7838cf80",
+    "recorded/experiments/axis_selection/launches/axis-selection-production-l40s-hpc-20260818-042629-673bbe0f-5a7137_fetched/remote/runs/multirun/axis_selection-05184e9ed1c7-f40040faf9d0-20260817_212725018/0/wandb/run-20260817_212805-rsw7wyfu/files/artifacts/axis-selection-seca-polarity-base-s1024-seed0-20260818-042800829-e1e927daa117/configs/experiment.json": "bc339425b8d99a6b627dea237581821b90d1ab43a55301bad6fd441248f8ad77",
+    "recorded/experiments/axis_selection/launches/axis-selection-production-l40s-hpc-20260818-042629-673bbe0f-5a7137_fetched/remote/runs/multirun/axis_selection-05184e9ed1c7-f40040faf9d0-20260817_212725018/0/wandb/run-20260817_212805-rsw7wyfu/files/artifacts/axis-selection-seca-polarity-base-s1024-seed0-20260818-042800829-e1e927daa117/configs/training.json": "ac41284708fca083fda012fe8bf4b2c2c06aff9c56b29e75a9204f559df504fe",
+    "recorded/workspaces/survey-retrain-cpu-20260910/organizer_election/src/teloscope_organizer_election/__init__.py": "b21e11605bd1557c578fa6eb000fdd4ea2dc0d389b037bdcb503ec91299057de",
+    "recorded/workspaces/survey-retrain-cpu-20260910/organizer_election/src/teloscope_organizer_election/rewards.py": "6011010fbcc35e2ad7183013bcaea45d20c8db981864542694df75c96a50a76b",
+    "recorded/experiments/organizer_election/launches/hpc-bind-e4defa4a-20260818-184641-e4defa4a-c72335_fetched/remote/runs/artifacts/organizer-election-one-b-annuli-s1024-seed0-20260818-184903668-06057f98a6c9/configs/experiment.json": "5c002f90face4478609820cfa8d9433a7e0bda2c42507bfb6f861be37c4034e8",
+    "recorded/experiments/organizer_election/launches/hpc-bind-e4defa4a-20260818-184641-e4defa4a-c72335_fetched/remote/runs/artifacts/organizer-election-one-b-annuli-s1024-seed0-20260818-184903668-06057f98a6c9/configs/training.json": "e584a5eb1a6efa4ad5877c36c479e973ec4ba60ff7eb1a8ed60281f7816d5f1d",
+    "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/spot_spacing/src/teloscope_spot_spacing/persistence.py": "b1c5a6acf82d1429d20a5539cf5e858cc03afffcc5049eeada0e3fa674f7c77b",
+    "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/spot_spacing/src/teloscope_spot_spacing/exogenous.py": "5097f18c66e43564177eb4d22ca1560bc560ee867ff107e200df2ce3364c506e",
+    "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/spot_spacing/src/teloscope_spot_spacing/__init__.py": "bdb4787f1495c49714487a81ddc51c0abc20fd43ce98fa71f17fd90a3ea48dd5",
+    "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/spot_spacing/src/teloscope_spot_spacing/rewards.py": "c1b50e329974d492174c6fe32f034d69107e344790a63c4c0406528a91bac7b7",
+    "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/spot_spacing/variants/spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a/resolved_runner.yaml": "b443644c820fd793f85829511073a73217d3150e42aacab715b933280f6eea79",
+    "recorded/workspaces/survey-retrain-cpu-20260910/positional_domains/src/teloscope_positional_domains/persistence.py": "d728f503e6ef7b9f416d5a59af509cab1de1426848b7e7675178bacc081f35c2",
+    "recorded/workspaces/survey-retrain-cpu-20260910/positional_domains/src/teloscope_positional_domains/exogenous.py": "177bdbc8385f99db39750f01dab02290fc56707afb283c80d5c437236f55d6b2",
+    "recorded/workspaces/survey-retrain-cpu-20260910/positional_domains/src/teloscope_positional_domains/__init__.py": "c8b10ac00d5b779743833e02890ef1a346bfa29d82b7a14cff7e06a547e3018e",
+    "recorded/workspaces/survey-retrain-cpu-20260910/positional_domains/src/teloscope_positional_domains/rewards.py": "6d80ff9ff9afdad43d1d69808aa82e9871a691357e421164f309bac376a8f815",
+    "recorded/experiments/positional_domains/launches/hpc-bind-1e44ba1a-20260820-031018-1e44ba1a-a43243_fetched/remote/runs/multirun/positional_domains-e58b2b40314f-77a13e3e34fa-20260819_201226048/0/wandb/run-20260819_203542-u0zugjrz/files/artifacts/positional-domains-three-zone-flag-v4-h200-debug-s1024-seed0-20260820-033537798-31ad416d13cd/configs/experiment.json": "200253cbc73f1860e9bdac1b02d7af279aa600800e39f8a86c928c1927825be7",
+    "recorded/experiments/positional_domains/launches/hpc-bind-1e44ba1a-20260820-031018-1e44ba1a-a43243_fetched/remote/runs/multirun/positional_domains-e58b2b40314f-77a13e3e34fa-20260819_201226048/0/wandb/run-20260819_203542-u0zugjrz/files/artifacts/positional-domains-three-zone-flag-v4-h200-debug-s1024-seed0-20260820-033537798-31ad416d13cd/configs/training.json": "a51bc7385d1eb38187a19719420c28633ae0c61b4a5e0947bec3a0846e19cff3",
+    "recorded/workspaces/survey-retrain-cpu-20260910/scale_invariant_morphogen/src/teloscope_scale_invariant_morphogen/__init__.py": "c9ee9bb13383e9bfbe922ed90331150264d2a5b6cbf0d74b12ccd181944bf2cb",
+    "recorded/workspaces/survey-retrain-cpu-20260910/scale_invariant_morphogen/src/teloscope_scale_invariant_morphogen/rewards.py": "5e0aa38fea8727645125213b00c2e2931d732a744796b4f10613ffd7f4d1ea33",
+    "recorded/experiments/scale_invariant_morphogen/launches/scale-invariant-morphogen-circular-field-box1to6-max128-s1024-p100-seed0-20260831-042842-df228299-48f4ce_fetched/remote/multirun/dev-dcd574fdefb20b6b-0401971e8abb-20260830_212913256/0/wandb/run-20260830_212928-bl3ikgcz/files/artifacts/scale-invariant-morphogen-circular-field-box1to6-max128-s1024-p100-seed0-20260831-042923262-c7779323d2ec/configs/experiment.json": "b560e8eb8ea5a1f8cdc3c31e0483fd038a797e3d843acc8390f0c0d693dc66a0",
+    "recorded/experiments/scale_invariant_morphogen/launches/scale-invariant-morphogen-circular-field-box1to6-max128-s1024-p100-seed0-20260831-042842-df228299-48f4ce_fetched/remote/multirun/dev-dcd574fdefb20b6b-0401971e8abb-20260830_212913256/0/wandb/run-20260830_212928-bl3ikgcz/files/artifacts/scale-invariant-morphogen-circular-field-box1to6-max128-s1024-p100-seed0-20260831-042923262-c7779323d2ec/configs/training.json": "d2baaba15ed0c69bf31e9fde2a869d6952488c5fa0b33d005eb3aa3919b8a80c",
+    "recorded/workspaces/survey-retrain-cpu-20260910/stem_proportioning/src/teloscope_stem_proportioning/__init__.py": "4ba6cb22aab14fdb2f10787892f5ad1d026c2612e6eaa7296a8514fdb86349d2",
+    "recorded/workspaces/survey-retrain-cpu-20260910/stem_proportioning/src/teloscope_stem_proportioning/rewards.py": "273bb65ab36f5be2921e3cd2662daa46af6a78a38d9166ace200cb1351deb687",
+    "recorded/experiments/stem_proportioning/launches/trainable-ab-death005-g99-h512-p32x32-s1024-seed0-20260901-035346-277ec3f9-c3da4b_fetched/remote/multirun/dev-ca74d33622556441-9a4b5ae1264c-20260831_205431609/0/wandb/run-20260831_205630-myhn59iy/files/artifacts/stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef/configs/experiment.json": "562e0dc37a17fbec47a8610c4ccb1c105899176e809bfbd92d4a29bbd19e1fe1",
+    "recorded/experiments/stem_proportioning/launches/trainable-ab-death005-g99-h512-p32x32-s1024-seed0-20260901-035346-277ec3f9-c3da4b_fetched/remote/multirun/dev-ca74d33622556441-9a4b5ae1264c-20260831_205431609/0/wandb/run-20260831_205630-myhn59iy/files/artifacts/stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef/configs/training.json": "2bd207de844e3f2c0e3e78d6b82cda1d645c0ccda246f23b8ebdb7b07dbbe2d4",
+    "recorded/workspaces/survey-retrain-cpu-20260910/population_control/src/teloscope_population_control/__init__.py": "a08bd438f2f9d22048afee0e37cd047d6a36bb5a0e3dc50735aca13dfeafbf33",
+    "recorded/workspaces/survey-retrain-cpu-20260910/framework/biomarl/rewards/terms/global_reward/population.py": "b95975e9d07f0f1cae01cf7a3c01e8b3aa6e0525eaf268df513d3edb65dc2821",
+    "recorded/experiments/population_control/launches/homeostasis-pulse24-death005-p100-seed0-20260901-202722-cb98c0c7-f531a4_fetched/remote/multirun/dev-36d7dcf9d8153a8f-7d8b86c5c315-20260901_132806115/0/wandb/run-20260901_132821-jp4oij0w/files/artifacts/population-control-homeostasis-pulse24-death005-s1024-seed0-20260901-202815875-3a8730e72875/configs/experiment.json": "70cc1669f4e02ff12e4efedbfea5509ccde7c98fb646634efddf57feeabb91d6",
+    "recorded/experiments/population_control/launches/homeostasis-pulse24-death005-p100-seed0-20260901-202722-cb98c0c7-f531a4_fetched/remote/multirun/dev-36d7dcf9d8153a8f-7d8b86c5c315-20260901_132806115/0/wandb/run-20260901_132821-jp4oij0w/files/artifacts/population-control-homeostasis-pulse24-death005-s1024-seed0-20260901-202815875-3a8730e72875/configs/training.json": "8bf6ca6aad0d646d2b20fbe0a910687b974951315e98d2b6aee3a9a0f6231ae7",
+    "recorded/workspaces/developmental-zonation-lambda99-registry-20260924/developmental_zonation/src/teloscope_developmental_zonation/__init__.py": "793cc1e46c33e392a9b2bbcbbc3cc7f312c5a9719aed13c9450b28e4bda0a508",
+    "recorded/workspaces/developmental-zonation-lambda99-registry-20260924/developmental_zonation/src/teloscope_developmental_zonation/rewards.py": "15eb4ab5901de18dbe0a21e0f409bef65aa9ac393f4b9a1ab38a173fd19325be",
+    "recorded/workspaces/developmental-zonation-lambda99-registry-20260924/result-publication-20260924/fetched/remote/workspaces/dev-4adb25072e4b9d60/multirun/dev-4adb25072e4b9d60-77b0fc9ed27a-20260924_125349332/0/wandb/run-20260924_152959-x29ns93z/files/artifacts/developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be/configs/experiment.json": "e5c4dd562e79551e9c2fc0079ad6735eec9be7f23d7febc8468359acc305526b",
+    "recorded/workspaces/developmental-zonation-lambda99-registry-20260924/result-publication-20260924/fetched/remote/workspaces/dev-4adb25072e4b9d60/multirun/dev-4adb25072e4b9d60-77b0fc9ed27a-20260924_125349332/0/wandb/run-20260924_152959-x29ns93z/files/artifacts/developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be/configs/training.json": "b884b7ccf940765713dfdbe85fb6f973e60fa62a3bffbcf6f3e3763a10b5fb71",
+    "recorded/workspaces/survey-retrain-cpu-20260910/protuberance_formation/src/teloscope_protuberance_formation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "recorded/workspaces/survey-retrain-cpu-20260910/protuberance_formation/src/teloscope_protuberance_formation/rewards.py": "a39e65907d5b22e76eedb615be9d72e929eb40ee3041d35220c45c4afece85e6",
+    "recorded/experiments/protuberance_formation/launches/paired_h200_fetched/remote/workspaces/dev-3176d1ced25608a6/multirun/dev-3176d1ced25608a6-a506adee9d00-20260904_132305826/0/wandb/run-20260904_132320-e1ke39xa/files/artifacts/protuberance-formation-rod-directional-s1024-h200-seed0-20260904-202315469-1e6bd570408a/configs/experiment.json": "e40a80666914c461e29fd81770a8168602bb6d898175de8e404e04391d4117f9",
+    "recorded/experiments/protuberance_formation/launches/paired_h200_fetched/remote/workspaces/dev-3176d1ced25608a6/multirun/dev-3176d1ced25608a6-a506adee9d00-20260904_132305826/0/wandb/run-20260904_132320-e1ke39xa/files/artifacts/protuberance-formation-rod-directional-s1024-h200-seed0-20260904-202315469-1e6bd570408a/configs/training.json": "0cd1dc553b13e55c3222316f5fd4b7e7db5d5aea41ab93588b4bbaaf8ff48258",
+    "recorded/workspaces/survey-retrain-cpu-20260910/scale_dependent_gradient/src/teloscope_scale_dependent_gradient/__init__.py": "3e757d3c0d947c9c2a593c6d0b17298752c3a61e535186dbbb238c58e569837c",
+    "recorded/workspaces/survey-retrain-cpu-20260910/scale_dependent_gradient/src/teloscope_scale_dependent_gradient/rewards.py": "d2655a36a5ab9ae34277a01efdf33dd4718b220d8dcfb0ba8423762d3e025681",
+    "recorded/experiments/scale_dependent_gradient/launches/base-s1024-seed0-20260905-193131-2965be14-b92b42_fetched/remote/multirun/dev-7203ae1806a77f07-04273353e943-20260905_123252897/0/wandb/run-20260905_131115-1tc55mps/files/artifacts/scale-dependent-gradient-growing-gradient-base-s1024-h200-seed0-20260905-201110779-c51c53fe89ef/configs/experiment.json": "b23333222fb19e930ca16bced538fbc11aba5193b3f6e3f4a4ee89a4ee4d7fd7",
+    "recorded/experiments/scale_dependent_gradient/launches/base-s1024-seed0-20260905-193131-2965be14-b92b42_fetched/remote/multirun/dev-7203ae1806a77f07-04273353e943-20260905_123252897/0/wandb/run-20260905_131115-1tc55mps/files/artifacts/scale-dependent-gradient-growing-gradient-base-s1024-h200-seed0-20260905-201110779-c51c53fe89ef/configs/training.json": "fc54d88ec861f887102d4af3272f921c02e76f867ae83f3e23a82e3cf4097793",
+    "recorded/workspaces/synchronized-oscillation-canonical-relaunch-20260923/synchronized_oscillation/src/teloscope_synchronized_oscillation/progress_rewards.py": "8f88e12141435d87278fb3126c4660b00abd69158b4a67467e37139a0b7e4ce2",
+    "recorded/workspaces/synchronized-oscillation-canonical-relaunch-20260923/synchronized_oscillation/src/teloscope_synchronized_oscillation/__init__.py": "99f12825f0e8eae2514342a1430f5c8f808c35b4cfc49b02a911753e73ac4328",
+    "recorded/workspaces/synchronized-oscillation-canonical-relaunch-20260923/synchronized_oscillation/src/teloscope_synchronized_oscillation/individual_rewards.py": "d25e8edc172922a9aecc0e17696c7b1b771b6077297689d2b0eacdb518c724dd",
+    "recorded/workspaces/synchronized-oscillation-canonical-relaunch-20260923/synchronized_oscillation/src/teloscope_synchronized_oscillation/rewards.py": "f5ce61271b6114f33564dd38b0566c461c202ca1b3d367ba2c85093e11c155b2",
+    "recorded/workspaces/synchronized-oscillation-107-individual-rewards-20260907/synchronized_oscillation/launches/individual-global-endocytosis-s1024-seed0_fetched/remote/workspaces/dev-7ab3c0c16b5f4798/multirun/dev-7ab3c0c16b5f4798-4018d7add799-20260907_145216749/0/wandb/run-20260907_145254-i7oyz1ru/files/artifacts/synchronized-oscillation-individual-global-endocytosis-s1024-seed0-20260907-215253458-076b15a905b7/configs/experiment.json": "866584df2028a5b09dde05b1beb1c83262a9b99bb040f4f8a99efc7a1f72b8b3",
+    "recorded/workspaces/synchronized-oscillation-107-individual-rewards-20260907/synchronized_oscillation/launches/individual-global-endocytosis-s1024-seed0_fetched/remote/workspaces/dev-7ab3c0c16b5f4798/multirun/dev-7ab3c0c16b5f4798-4018d7add799-20260907_145216749/0/wandb/run-20260907_145254-i7oyz1ru/files/artifacts/synchronized-oscillation-individual-global-endocytosis-s1024-seed0-20260907-215253458-076b15a905b7/configs/training.json": "62c91b167084714aebad7f8557a18fa23bfbce0a8eb1a9385a44d275941907ae",
+    "recorded/workspaces/survey-retrain-cpu-20260910/traveling_waves/src/teloscope_traveling_waves/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "recorded/workspaces/survey-retrain-cpu-20260910/traveling_waves/src/teloscope_traveling_waves/rewards.py": "47e8f002839819ff4688d3703e80abe56bf0fd088563f3472c769b2682ae5d99",
+    "recorded/workspaces/survey-retrain-cpu-20260910/traveling_waves/src/teloscope_traveling_waves/helpers.py": "6b75c27d6673e0dd5d2a2e00a49ce8f7b596f2bf464249e0f76d47412015918c",
+    "recorded/experiments/traveling_waves/launches/traveling-waves-s1024-seed0_fetched/remote/multirun/dev-f6c6f63ab53b76d1-a37d41ab78bc-20260907_154725907/0/wandb/run-20260907_154747-srrv458a/files/artifacts/traveling-waves-traveling-waves-s1024-seed0-20260907-224746550-00ca7e20af39/configs/experiment.json": "488c78fc427f1bb1b58172282d6412195e398ef55a5f786b577fde302f364bfe",
+    "recorded/experiments/traveling_waves/launches/traveling-waves-s1024-seed0_fetched/remote/multirun/dev-f6c6f63ab53b76d1-a37d41ab78bc-20260907_154725907/0/wandb/run-20260907_154747-srrv458a/files/artifacts/traveling-waves-traveling-waves-s1024-seed0-20260907-224746550-00ca7e20af39/configs/training.json": "da59ca95d8232f6e7afc90f2ccb4a33bddf2cee5a0ad3b3d6c89b9581316ff9a",
+    "recorded/workspaces/survey-retrain-cpu-20260910/noisy_migration/src/teloscope_noisy_migration/diagnostics.py": "b0a11f981c5f9122e849296e0b5a95a394d96d28f5c91d21aa9ed50176ada15f",
+    "recorded/workspaces/survey-retrain-cpu-20260910/noisy_migration/src/teloscope_noisy_migration/__init__.py": "250daf6e6622793c817f8a48aff061f8df1f53b08bd1298f8c607c814a7af2ed",
+    "recorded/workspaces/survey-retrain-cpu-20260910/framework/biomarl/rewards/terms/agent_reward/interaction.py": "1a477e387e9de89c8a3036c4867c0b7f33ee07af299278a90217ff4d449b6bed",
+    "recorded/paper/supplement_analyses/survey_task_grid/cache/artifacts/noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee/configs/experiment.json": "86ca0000b696f795a27fab9a10b6b5fe4dfa1348dd47621db812b15be9412922",
+    "recorded/paper/supplement_analyses/survey_task_grid/cache/artifacts/noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee/configs/training.json": "0f3ff60818b7f2dd8a0f6c35d4a35b4bfae3aedb26fdb8f738136b3cdb468f8e",
+    "recorded/workspaces/survey-retrain-cpu-20260910/signal_relay/src/teloscope_signal_relay/signals.py": "a6a63f5f5e345dcbe767dfa141f4130e29c8e76b57e66d9759089c4cfe2bbddc",
+    "recorded/workspaces/survey-retrain-cpu-20260910/signal_relay/src/teloscope_signal_relay/secretion.py": "a2b72e2d7c40b86eefa45f7650b17a48d52da33d47ed144ec934c12fb206afcb",
+    "recorded/workspaces/survey-retrain-cpu-20260910/signal_relay/src/teloscope_signal_relay/__init__.py": "ab9b81db0c8ac414b8f6147cdc48d656e95dcd34f93c821201f26b8266774a21",
+    "recorded/workspaces/survey-retrain-cpu-20260910/signal_relay/src/teloscope_signal_relay/rewards.py": "199bcc663ecbb704144556898f555b93dc06d125c1bdef8f4346f5071d79fa9e",
+    "recorded/workspaces/survey-retrain-cpu-20260910/signal_relay/src/teloscope_signal_relay/correlation.py": "2e3c24bde5e93897ef4035ee5f58a032168eb3bb1d0acf5389e4bf33be2783c1",
+    "recorded/workspaces/signal-relay-correlation-l40s-20260909/signal_relay/launches/correlation-e512_fetched/remote/multirun/dev-a69ba3afdbdc14dd-4a1aca0d9835-20260909_160553621/0/wandb/run-20260909_160629-wp61rfgh/files/artifacts/signal-relay-fast-relay-correlation-h96-e512-s1024-seed0-20260909-230628004-f09060786b8c/configs/experiment.json": "6750aecb23b456de5a14c9ef31c1316205b1f879c101259a4e31670b84a49659",
+    "recorded/workspaces/signal-relay-correlation-l40s-20260909/signal_relay/launches/correlation-e512_fetched/remote/multirun/dev-a69ba3afdbdc14dd-4a1aca0d9835-20260909_160553621/0/wandb/run-20260909_160629-wp61rfgh/files/artifacts/signal-relay-fast-relay-correlation-h96-e512-s1024-seed0-20260909-230628004-f09060786b8c/configs/training.json": "3abeeec375d2db2ed23dbc6268b0c4b5da84bff32d91675d15160e093c7e6dbf",
+    "recorded/workspaces/survey-results-two-tf-conditions-20260911/reward_metrics_evidence.json": "bc264f254fc226d2ca73e20ec9a529730e94253f66976c1561acffbbd51fbca7",
+    "recorded/workspaces/developmental-zonation-lambda99-registry-20260924/replacement_rows.json": "1e3160dcc57ec60811cf2d6c00250811b87559cfd395e0171192bf6722be2445",
+    "recorded/workspaces/developmental-zonation-lambda99-registry-20260924/result-publication-20260924/fetched/remote/workspaces/dev-4adb25072e4b9d60/multirun/dev-4adb25072e4b9d60-77b0fc9ed27a-20260924_125349332/1/wandb/run-20260924_162208-gj5akp8z/files/artifacts/developmental-zonation-lambda99-base-tf0-s1024-seed1-20260924-232203728-2390846f5d0c/configs/experiment.json": "e5c4dd562e79551e9c2fc0079ad6735eec9be7f23d7febc8468359acc305526b",
+    "recorded/workspaces/developmental-zonation-lambda99-registry-20260924/result-publication-20260925T220825Z/p100/fetched/remote/workspaces/dev-68ef3375ab951b9f/multirun/dev-68ef3375ab951b9f-418b12f5af6b-20260924_165448358/0/wandb/run-20260924_165510-8hlk5cp1/files/artifacts/developmental-zonation-lambda99-base-tf0-s1024-seed2-20260924-235505006-da02f819c08d/configs/experiment.json": "e5c4dd562e79551e9c2fc0079ad6735eec9be7f23d7febc8468359acc305526b",
+    "recorded/workspaces/synchronized-oscillation-canonical-relaunch-20260923/replacement_rows.json": "940efa295e8c8045962e37bcabdf893af04b777576924f3866ba6e31c06a98e1",
+    "recorded/workspaces/synchronized-oscillation-canonical-relaunch-20260923/submission/refresh-results-20260925/remote/workspaces/dev-749b56fb741bc39b/multirun/dev-749b56fb741bc39b-a4e061bf18a8-20260923_125130835/0/wandb/run-20260923_125146-ypon73b0/files/artifacts/synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a/configs/experiment.json": "c97cb96cc3fa020a6bde5ae8144988ab39b429018e8058f297bb18085149b367",
+    "recorded/workspaces/synchronized-oscillation-canonical-relaunch-20260923/retry-cuda-startup/refresh-results-20260925/remote/multirun/dev-749b56fb741bc39b-1d1b7df50843-20260923_130004386/0/wandb/run-20260923_130040-waniptwy/files/artifacts/synchronized-oscillation-canonical-base-tf0-s1024-seed2-20260923-200038381-49d96cf9bd0c/configs/experiment.json": "c97cb96cc3fa020a6bde5ae8144988ab39b429018e8058f297bb18085149b367",
+    "recorded/workspaces/survey-results-two-tf-conditions-20260911/relay_score_evidence.json": "263ec76294fd5d94400f5f4edfb4dfdf2fd7ba5ae8647cf5e50102b8a4a158af",
+    "recorded/workspaces/survey-retrain-cpu-20260910/cued_aggregation/variants/cued-aggregation-manifest-retrain-p100-20260911-052912-aa508075-21d3b4/resolved_runner.yaml": "e02977828c5a4c01485680aec6b0b3b98b32cc2dcae11087e56db9f0913782a4",
+    "recorded/workspaces/survey-retrain-cpu-20260910/group_sizing/variants/group-sizing-manifest-retrain-p100-defaultcpu-20260911-054758-edea53d7-85fd92/resolved_runner.yaml": "9683e5a912c114018f8b16533d4e0e6deb9b9fa3050fcce28f7a59e779416161",
+    "recorded/workspaces/survey-retrain-cpu-20260910/partner_sorting/variants/partner-sorting-manifest-retrain-p100-defaultcpu-20260911-054759-d5d3ff4d-77baf0/resolved_runner.yaml": "4f60e06d631c63160de5f9c5c5b5920067e3f64a11a347d6d793ded887f3b2ea",
+    "recorded/workspaces/survey-retrain-cpu-20260910/core_shell_assembly/variants/core-shell-assembly-manifest-retrain-p100-defaultcpu-20260911-054759-7b98ed8d-b0d3e4/resolved_runner.yaml": "67462143166adbf6adfca19244d60da5a04d52e3728bfaca8e9da8d69c5b7d05",
+    "recorded/workspaces/survey-retrain-cpu-20260910/axis_selection/variants/axis-selection-manifest-retrain-p100-defaultcpu-20260911-054759-cf5681a1-828735/resolved_runner.yaml": "626f34369dee8da62baf6af1a0981cf34cb8877b4b8b6796748156cfc8178fb5",
+    "recorded/workspaces/survey-retrain-cpu-20260910/organizer_election/variants/organizer-election-manifest-retrain-p100-defaultcpu-20260911-054759-34deb72f-6a3ff9/resolved_runner.yaml": "7760c2f90b6fb9d0f774a6aac6268a9546c0d711a3b5f7d5495849f1699e54c8",
+    "recorded/workspaces/survey-retrain-cpu-20260910/positional_domains/variants/positional-domains-manifest-retrain-p100-defaultcpu-20260911-054759-c20173de-d1f419/resolved_runner.yaml": "91cf24185786800ef045c3564651abd15550121eca7a89fcfe28059e7563ae86",
+    "recorded/workspaces/survey-retrain-cpu-20260910/scale_invariant_morphogen/variants/scale-invariant-morphogen-manifest-retrain-p100-defaultcpu-20260911-054800-9a3a78d0-ae0213/resolved_runner.yaml": "aa8ef4a5ba79118279408548954c0513bd313840e77ac7088c2b6b987c25f423",
+    "recorded/workspaces/survey-retrain-cpu-20260910/stem_proportioning/variants/stem-proportioning-manifest-retrain-p100-defaultcpu-20260911-054800-714a69ca-322332/resolved_runner.yaml": "2323e445d32afd46fc0485db7d14ca0daf6d75c0860908d02c566b9758e04b80",
+    "recorded/workspaces/survey-retrain-cpu-20260910/population_control/variants/population-control-manifest-retrain-p100-defaultcpu-20260911-054800-49a62a5e-8efbd9/resolved_runner.yaml": "3f483eeb80760d275dfa67d605c2f18da461ac0b7645429fa3c5843995c5343c",
+    "recorded/workspaces/developmental-zonation-lambda99-registry-20260924/developmental_zonation/variants/developmental-zonation-lambda99-base-tf0-20260924-195246-fd9a70ec-ff8aea/resolved_runner.yaml": "966d9aff4f7a45a7ca36068b3b44dfb8862aae788add164af8035dee4dd4604c",
+    "recorded/workspaces/survey-retrain-cpu-20260910/protuberance_formation/variants/protuberance-formation-manifest-retrain-p100-defaultcpu-20260911-054800-d31a13ac-2dfe57/resolved_runner.yaml": "52c224b741220954b50b147a0492318a118d62aee713b30853da85d463c347ef",
+    "recorded/workspaces/survey-retrain-cpu-20260910/scale_dependent_gradient/variants/scale-dependent-gradient-manifest-retrain-p100-defaultcpu-20260911-054800-6564a9ca-0331f9/resolved_runner.yaml": "387d69a285582285f6f1fdef0f05ca5962722e750f7094c39885f11b8073ee17",
+    "recorded/workspaces/synchronized-oscillation-107-individual-rewards-20260907/synchronized_oscillation/variants/individual-global-endocytosis-s1024-seed0-20260907-214621-f0c4884f-f4e778/resolved_runner.yaml": "9372545da0e784ee4c9473c8d2776e07ce16cf95561dbc09fd43113e45f58e48",
+    "recorded/workspaces/synchronized-oscillation-canonical-relaunch-20260923/synchronized_oscillation/variants/synchronized-oscillation-canonical-base-tf0-20260923-194942-f0c4884f-f274f2/resolved_runner.yaml": "9372545da0e784ee4c9473c8d2776e07ce16cf95561dbc09fd43113e45f58e48",
+    "recorded/workspaces/survey-retrain-cpu-20260910/traveling_waves/variants/traveling-waves-manifest-retrain-p100-defaultcpu-20260911-054801-bbfca7e5-77969a/resolved_runner.yaml": "4524b47367f2f19ec751f1ea453af4c72b72e201f4f4492f0e929128f05481f0",
+    "recorded/workspaces/survey-retrain-cpu-20260910/noisy_migration/variants/noisy-migration-manifest-retrain-p100-defaultcpu-20260911-054801-f0e034cf-624f06/resolved_runner.yaml": "1c73b011ae39586bdf6d1cf29ccf4410e84b2aa8354c23df7121f9ed2ce15846",
+    "recorded/workspaces/survey-retrain-cpu-20260910/signal_relay/variants/signal-relay-manifest-retrain-p100-defaultcpu-20260911-054801-00f72e08-b9c12b/resolved_runner.yaml": "27916b278c803bc42997415299eb9bec3285ead568353e2d50753669ee617734",
+    "recorded/workspaces/survey-retrain-cpu-20260910/framework/biomarl/rewards/terms/global_reward/movement.py": "71b260285d726caa08fec560001fc95eaeb883149087eb572fadb3a0aa67e56d",
+    "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/submission/terminal-fetched/remote/workspaces/dev-6f795883096ef691/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/0/wandb/run-20260928_110616-nov043oc/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed0-20260928-180610240-db6cccf9010c/configs/experiment.json": "70288fd2f4eac6858485523ffa7127e3fa507c4ee6c8305273ae019b23b526be",
+    "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/submission/terminal-fetched/remote/workspaces/dev-6f795883096ef691/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/0/wandb/run-20260928_110616-nov043oc/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed0-20260928-180610240-db6cccf9010c/configs/training.json": "688a062747565eb13bc94f4ddb0fdfb3eb3ffde1a0fa665a19f28e4e89504eee",
+    "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/replacement_rows.json": "81bd0ff529dc89326e92831cf86d141c4efa16da7dde5e3733178a81175da21f",
+    "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/submission/terminal-fetched/remote/workspaces/dev-6f795883096ef691/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/1/wandb/run-20260928_110618-19tpj1r6/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed1-20260928-180610169-db52bb2132a8/configs/experiment.json": "70288fd2f4eac6858485523ffa7127e3fa507c4ee6c8305273ae019b23b526be",
+    "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/submission/terminal-fetched/remote/workspaces/dev-6f795883096ef691/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/1/wandb/run-20260928_110618-19tpj1r6/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed1-20260928-180610169-db52bb2132a8/configs/training.json": "77a00143e55c41a735af14e8b5e504b4b3e9f4e26f7ab26daf7b12c745f7bdae",
+    "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/submission/terminal-fetched/remote/workspaces/dev-6f795883096ef691/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/2/wandb/run-20260928_110618-yhqtlkuv/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed2-20260928-180610169-f8bef62fbb33/configs/experiment.json": "70288fd2f4eac6858485523ffa7127e3fa507c4ee6c8305273ae019b23b526be",
+    "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/submission/terminal-fetched/remote/workspaces/dev-6f795883096ef691/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/2/wandb/run-20260928_110618-yhqtlkuv/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed2-20260928-180610169-f8bef62fbb33/configs/training.json": "4ebb8cc70f88060347140e50c068deb8bc6794ef2e267c6007ef886e65b85fe7",
+    "recorded/workspaces/developmental-zonation-lambda99-registry-20260924/result-publication-20260924/fetched/remote/workspaces/dev-4adb25072e4b9d60/multirun/dev-4adb25072e4b9d60-77b0fc9ed27a-20260924_125349332/1/wandb/run-20260924_162208-gj5akp8z/files/artifacts/developmental-zonation-lambda99-base-tf0-s1024-seed1-20260924-232203728-2390846f5d0c/configs/training.json": "8d4ee58b7a900f55f096d76390447fdbf54a32b5cff905437f490e8b7cf33a94",
+    "recorded/workspaces/developmental-zonation-lambda99-registry-20260924/result-publication-20260925T220825Z/p100/fetched/remote/workspaces/dev-68ef3375ab951b9f/multirun/dev-68ef3375ab951b9f-418b12f5af6b-20260924_165448358/0/wandb/run-20260924_165510-8hlk5cp1/files/artifacts/developmental-zonation-lambda99-base-tf0-s1024-seed2-20260924-235505006-da02f819c08d/configs/training.json": "3fbb73ae8fae00a8f4132140b6a96cdc79b9bba7acd7fa70be9e6be95ebc56ba",
+    "recorded/workspaces/synchronized-oscillation-canonical-relaunch-20260923/submission/refresh-results-20260925/remote/workspaces/dev-749b56fb741bc39b/multirun/dev-749b56fb741bc39b-a4e061bf18a8-20260923_125130835/0/wandb/run-20260923_125146-ypon73b0/files/artifacts/synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a/configs/training.json": "2278af4c5d240d5f9721a832de1e53687cc5312797cf22a36aacbb626607bcdb",
+    "recorded/workspaces/synchronized-oscillation-canonical-relaunch-20260923/retry-cuda-startup/refresh-results-20260925/remote/multirun/dev-749b56fb741bc39b-1d1b7df50843-20260923_130004386/0/wandb/run-20260923_130040-waniptwy/files/artifacts/synchronized-oscillation-canonical-base-tf0-s1024-seed2-20260923-200038381-49d96cf9bd0c/configs/training.json": "243bf305b6e3311c5567ba76641908628a72fb73d9af49453e59503fcfd58e6a",
+    "recorded/experiments/immune_surveillance/launches/trainable-a-pair/framework/biomarl/rewards/terms/global_reward/population.py": "b95975e9d07f0f1cae01cf7a3c01e8b3aa6e0525eaf268df513d3edb65dc2821",
+    "recorded/experiments/immune_surveillance/launches/survey-p100-20260929_fetched/remote/workspaces/dev-2296bc266b21b468/multirun/dev-2296bc266b21b468-8aed27924575-20260929_171605311/0/wandb/run-20260929_171637-jhotunnb/files/artifacts/immune-surveillance-survey-base-tfoff-s1024-seed0-20260930-001630669-36bbf354ad82/configs/experiment.json": "2585ecdf7b400b1b9fcfd09d92866ad43198aaee987f4c2c25023fbe859df9f1",
+    "recorded/experiments/immune_surveillance/launches/survey-p100-20260929_fetched/remote/workspaces/dev-2296bc266b21b468/multirun/dev-2296bc266b21b468-8aed27924575-20260929_171605311/0/wandb/run-20260929_171637-jhotunnb/files/artifacts/immune-surveillance-survey-base-tfoff-s1024-seed0-20260930-001630669-36bbf354ad82/configs/training.json": "2c79f958c838d0cb2649b6db98c413df3655c674f5bdb7754108784de4256657",
+    "recorded/experiments/immune_surveillance/launches/survey-p100-20260929_fetched/remote/workspaces/dev-2296bc266b21b468/multirun/dev-2296bc266b21b468-8aed27924575-20260929_171605311/1/wandb/run-20260929_171651-5f04013e/files/artifacts/immune-surveillance-survey-base-tfoff-s1024-seed1-20260930-001630584-24b053af8139/configs/experiment.json": "2585ecdf7b400b1b9fcfd09d92866ad43198aaee987f4c2c25023fbe859df9f1",
+    "recorded/experiments/immune_surveillance/launches/survey-p100-20260929_fetched/remote/workspaces/dev-2296bc266b21b468/multirun/dev-2296bc266b21b468-8aed27924575-20260929_171605311/1/wandb/run-20260929_171651-5f04013e/files/artifacts/immune-surveillance-survey-base-tfoff-s1024-seed1-20260930-001630584-24b053af8139/configs/training.json": "8bc3550c8d821b4b7b972b33a9baa96049016c14f84841b60466f520a8b3ebc3",
+    "recorded/experiments/immune_surveillance/launches/survey-p100-20260929_fetched/remote/workspaces/dev-2296bc266b21b468/multirun/dev-2296bc266b21b468-8aed27924575-20260929_171605311/2/wandb/run-20260929_171637-65z8f3bh/files/artifacts/immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c/configs/experiment.json": "2585ecdf7b400b1b9fcfd09d92866ad43198aaee987f4c2c25023fbe859df9f1",
+    "recorded/experiments/immune_surveillance/launches/survey-p100-20260929_fetched/remote/workspaces/dev-2296bc266b21b468/multirun/dev-2296bc266b21b468-8aed27924575-20260929_171605311/2/wandb/run-20260929_171637-65z8f3bh/files/artifacts/immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c/configs/training.json": "6b44638219661a6efe4dde54642d18d06a4c7351aeca5b630e5a6e2fcabbc94c",
+    "recorded/workspaces/positional-domains-extracellular-20260928/positional_domains/src/teloscope_positional_domains/persistence.py": "d728f503e6ef7b9f416d5a59af509cab1de1426848b7e7675178bacc081f35c2",
+    "recorded/workspaces/positional-domains-extracellular-20260928/positional_domains/src/teloscope_positional_domains/exogenous.py": "177bdbc8385f99db39750f01dab02290fc56707afb283c80d5c437236f55d6b2",
+    "recorded/workspaces/positional-domains-extracellular-20260928/positional_domains/src/teloscope_positional_domains/__init__.py": "c8b10ac00d5b779743833e02890ef1a346bfa29d82b7a14cff7e06a547e3018e",
+    "recorded/workspaces/positional-domains-extracellular-20260928/positional_domains/src/teloscope_positional_domains/rewards.py": "76448db198ceed177e3beffa0fb811f5fd111d05f580b1f73754f30774d4e51f",
+    "recorded/workspaces/positional-domains-extracellular-20260928/launches/positional-domains-h200-concentration-20261128/fetched/remote/workspaces/dev-551cc6a76e656bef/multirun/dev-551cc6a76e656bef-7167278381bb-20261128_164941800/0/wandb/run-20261128_165006-jjjvoq34/files/artifacts/positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd/configs/experiment.json": "f218d3b360c50faf3fa92562c2c4831a5f8c5e9118e5aac5c1d74324e5a21f8a",
+    "recorded/workspaces/positional-domains-extracellular-20260928/launches/positional-domains-h200-concentration-20261128/fetched/remote/workspaces/dev-551cc6a76e656bef/multirun/dev-551cc6a76e656bef-7167278381bb-20261128_164941800/0/wandb/run-20261128_165006-jjjvoq34/files/artifacts/positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd/configs/training.json": "5bf8f2de0ebd28b45bc23144a5de9a1d1f5973af7445dcae7b6079f51a4b87cc",
+    "recorded/workspaces/positional-domains-extracellular-20260928/launches/positional-domains-h200-concentration-20261128/fetched/remote/workspaces/dev-551cc6a76e656bef/multirun/dev-551cc6a76e656bef-7167278381bb-20261128_164941800/0/wandb/run-20261128_165006-jjjvoq34/files/artifacts/positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd/metrics/metrics_time_env.npz": "7169e75b938e0b809470145785b62d6615790902ca920e96e4393c34d33fdb57",
+    "recorded/workspaces/positional-domains-extracellular-20260928/launches/positional-domains-h200-concentration-20261128/fetched/remote/workspaces/dev-551cc6a76e656bef/multirun/dev-551cc6a76e656bef-7167278381bb-20261128_164941800/1/wandb/run-20261128_165006-jcwuhfh9/files/artifacts/positional-domains-field-target1-broad-s1024-seed2-20261129-005000123-749bda29b861/configs/experiment.json": "f218d3b360c50faf3fa92562c2c4831a5f8c5e9118e5aac5c1d74324e5a21f8a",
+    "recorded/workspaces/positional-domains-extracellular-20260928/launches/positional-domains-h200-concentration-20261128/fetched/remote/workspaces/dev-551cc6a76e656bef/multirun/dev-551cc6a76e656bef-7167278381bb-20261128_164941800/1/wandb/run-20261128_165006-jcwuhfh9/files/artifacts/positional-domains-field-target1-broad-s1024-seed2-20261129-005000123-749bda29b861/configs/training.json": "d1c519572db777b830798118b2797dccc9df3eef407c0ca95af306fea232c0f1",
+    "recorded/workspaces/positional-domains-extracellular-20260928/launches/positional-domains-h200-concentration-20261128/fetched/remote/workspaces/dev-551cc6a76e656bef/multirun/dev-551cc6a76e656bef-7167278381bb-20261128_164941800/1/wandb/run-20261128_165006-jcwuhfh9/files/artifacts/positional-domains-field-target1-broad-s1024-seed2-20261129-005000123-749bda29b861/metrics/metrics_time_env.npz": "3b9de28968c61cca005089464fd78919f3c9a19c5d6bbedfdc33b8d18588ec6e",
+    "recorded/workspaces/positional-domains-extracellular-20260928/launches/positional-domains-h200-concentration-20261128/fetched/remote/workspaces/dev-551cc6a76e656bef/multirun/dev-551cc6a76e656bef-7167278381bb-20261128_164941800/2/wandb/run-20261128_165015-ggsbp3n5/files/artifacts/positional-domains-field-target1-broad-s1024-seed3-20261129-005002532-32ddd34b21dc/configs/experiment.json": "f218d3b360c50faf3fa92562c2c4831a5f8c5e9118e5aac5c1d74324e5a21f8a",
+    "recorded/workspaces/positional-domains-extracellular-20260928/launches/positional-domains-h200-concentration-20261128/fetched/remote/workspaces/dev-551cc6a76e656bef/multirun/dev-551cc6a76e656bef-7167278381bb-20261128_164941800/2/wandb/run-20261128_165015-ggsbp3n5/files/artifacts/positional-domains-field-target1-broad-s1024-seed3-20261129-005002532-32ddd34b21dc/configs/training.json": "de1f87c702079e6dcea13440cf4f50168cdf1c48d0bb353afcfd9b07e1bd154c",
+    "recorded/workspaces/positional-domains-extracellular-20260928/launches/positional-domains-h200-concentration-20261128/fetched/remote/workspaces/dev-551cc6a76e656bef/multirun/dev-551cc6a76e656bef-7167278381bb-20261128_164941800/2/wandb/run-20261128_165015-ggsbp3n5/files/artifacts/positional-domains-field-target1-broad-s1024-seed3-20261129-005002532-32ddd34b21dc/metrics/metrics_time_env.npz": "d87637e862ea043c46ab0178ea39d9de15f574efa86a36511789cf0c5670fe67"
+  },
+  "plot": {
+    "task_order": [
+      "001",
+      "002",
+      "003",
+      "004",
+      "109",
+      "009",
+      "014",
+      "017",
+      "102",
+      "020",
+      "023",
+      "104",
+      "025",
+      "032",
+      "101",
+      "105",
+      "108",
+      "110",
+      "123"
+    ],
+    "task_positions": {
+      "001": 0.0,
+      "002": 1.0,
+      "003": 2.0,
+      "004": 3.0,
+      "109": 4.0,
+      "009": 5.7,
+      "014": 6.7,
+      "017": 7.7,
+      "102": 8.7,
+      "020": 10.4,
+      "023": 11.4,
+      "104": 12.4,
+      "025": 14.1,
+      "032": 15.1,
+      "101": 16.1,
+      "105": 17.8,
+      "108": 18.8,
+      "110": 19.8,
+      "123": 21.5
+    },
+    "task_groups": [
+      {
+        "name": "Mobile assembly",
+        "members": [
+          "001",
+          "002",
+          "003",
+          "004",
+          "109"
+        ],
+        "color": "#9DC3E7",
+        "text_color": "#517FA9",
+        "start": -0.44,
+        "end": 4.44
+      },
+      {
+        "name": "Symmetry breaking",
+        "members": [
+          "009",
+          "014",
+          "017",
+          "102"
+        ],
+        "color": "#B99DE7",
+        "text_color": "#8064AD",
+        "start": 5.26,
+        "end": 9.139999999999999
+      },
+      {
+        "name": "Positional patterning",
+        "members": [
+          "020",
+          "023",
+          "104"
+        ],
+        "color": "#9FE79D",
+        "text_color": "#538650",
+        "start": 9.96,
+        "end": 12.84
+      },
+      {
+        "name": "Fate and homeostasis",
+        "members": [
+          "025",
+          "032",
+          "101"
+        ],
+        "color": "#E7D679",
+        "text_color": "#968332",
+        "start": 13.66,
+        "end": 16.540000000000003
+      },
+      {
+        "name": "Signal dynamics",
+        "members": [
+          "105",
+          "108",
+          "110"
+        ],
+        "color": "#E79D9D",
+        "text_color": "#AC6262",
+        "start": 17.36,
+        "end": 20.240000000000002
+      },
+      {
+        "name": "Threat elimination",
+        "members": [
+          "123"
+        ],
+        "color": "#9DE7E2",
+        "text_color": "#4B8E89",
+        "start": 21.06,
+        "end": 21.94
+      }
+    ],
+    "grouping_source": "recorded/paper/supplement_analyses/survey_task_grid/settings.json",
+    "grouping_source_sha256": "fbdbec2a57d276a21e62cceb422670e6f58deb58b61c5e8382e3f0a77de3078f",
+    "group_gap": 0.7,
+    "group_label_size": 8,
+    "kind": "mean_bars_with_individual_seed_points",
+    "bar_aggregation": "Arithmetic mean of three normalized seed scores; omit bar if any seed is unavailable",
+    "point_offsets": "Evenly spaced by ascending seed ID",
+    "bar_count": 19,
+    "point_count": 57,
+    "groups": [
+      {
+        "survey": "001",
+        "x": 0.0,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "mean_percent": 62.00711686785022,
+        "available_seed_count": 3
+      },
+      {
+        "survey": "002",
+        "x": 1.0,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "mean_percent": 22.052253627528746,
+        "available_seed_count": 3
+      },
+      {
+        "survey": "003",
+        "x": 2.0,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "mean_percent": 59.07946998874346,
+        "available_seed_count": 3
+      },
+      {
+        "survey": "004",
+        "x": 3.0,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "mean_percent": 47.659194904536456,
+        "available_seed_count": 3
+      },
+      {
+        "survey": "109",
+        "x": 4.0,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "mean_percent": 43.94184797226141,
+        "available_seed_count": 3
+      },
+      {
+        "survey": "009",
+        "x": 5.7,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "mean_percent": 62.80266502322787,
+        "available_seed_count": 3
+      },
+      {
+        "survey": "014",
+        "x": 6.7,
+        "seeds": [
+          0,
+          2,
+          3
+        ],
+        "mean_percent": 11.051432632909078,
+        "available_seed_count": 3
+      },
+      {
+        "survey": "017",
+        "x": 7.7,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "mean_percent": 23.050257839421402,
+        "available_seed_count": 3
+      },
+      {
+        "survey": "102",
+        "x": 8.7,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "mean_percent": 43.01582256642481,
+        "available_seed_count": 3
+      },
+      {
+        "survey": "020",
+        "x": 10.4,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "mean_percent": 86.24882670119405,
+        "available_seed_count": 3
+      },
+      {
+        "survey": "023",
+        "x": 11.4,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "mean_percent": 87.42878123496969,
+        "available_seed_count": 3
+      },
+      {
+        "survey": "104",
+        "x": 12.4,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "mean_percent": 74.17864101007581,
+        "available_seed_count": 3
+      },
+      {
+        "survey": "025",
+        "x": 14.1,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "mean_percent": 51.401972328312695,
+        "available_seed_count": 3
+      },
+      {
+        "survey": "032",
+        "x": 15.1,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "mean_percent": 61.648089467780665,
+        "available_seed_count": 3
+      },
+      {
+        "survey": "101",
+        "x": 16.1,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "mean_percent": 18.263196549863398,
+        "available_seed_count": 3
+      },
+      {
+        "survey": "105",
+        "x": 17.8,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "mean_percent": 77.38148067419532,
+        "available_seed_count": 3
+      },
+      {
+        "survey": "108",
+        "x": 18.8,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "mean_percent": 48.67061738265004,
+        "available_seed_count": 3
+      },
+      {
+        "survey": "110",
+        "x": 19.8,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "mean_percent": 11.335724230351238,
+        "available_seed_count": 3
+      },
+      {
+        "survey": "123",
+        "x": 21.5,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "mean_percent": 99.43003820048439,
+        "available_seed_count": 3
+      }
+    ]
+  }
+}

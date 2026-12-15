@@ -1,0 +1,28 @@
+task: population_ratio
+paper_name: Cell-type ratio control
+run: distinct2-a-ko-e1-t1-seed13
+source_run: population-ratio-distinct2-a-ko-e1-t1-p100-seed13-20261105-201709623-007576c2c684
+used_in: 'S_ratio: constraint lattice (84 conditions, seeds 13 to 15)'
+training_seed: 13
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: d5463c6c89256125261263bb76c8523972d3519610eccb695d3a5deb3f9651b7
+  B_params.npz: f8604958dba343d671a6b7cd99736c335e447682966071e5a3c5461d9b2fa4f8
+  SC_params.npz: feb62aa721f8ec355779b0aa25ae1557edfde2edc526cc728d400f271e90fb16
+saved_json_sha256_before_export:
+  configs/experiment.json: 1967f3aefad6237dc621dc010b582fcc97157da13046b15e97d750cd59f434cb
+  configs/training.json: 2c5d6451e2ef8fd8b4df1b2ec8448c5e7ee3e20485a3c0f3ddd00c331dca2039
+  metadata.json: 8a6e91b12ae5f85c93f026cb14684b8cdb5ee62e56ef0aaee46333431b2efff3
+mechanism: {}
+dropped_training_fields:
+  episode_mixture: null
+  record_episode_state: false
+commit_fields_removed_from_metadata:
+- provenance.framework_lock.record.repository
+- provenance.framework_lock.record.base_commit
+- provenance.framework_lock.record.head_commit
+training_identity:
+  framework_source_digest: sha256:57036c12ea9f82d511a114d113edd49bbdcc267412c33f00bed9a705ae26df07
+  package_digest: sha256:def14d00e56d9032d8a25daeba14bb4dbc4ea452d84d6e04cec705fe2368b555
+  task_source_digest: sha256:d9b5aa1317055172cbb9387ab368dd2ccbb194f33b63fc929c75976cf260e47b

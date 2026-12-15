@@ -1,0 +1,207 @@
+{
+  "artifact": "tasks/protuberance_formation/runs/two-signal",
+  "video": "recorded/paper/supplement_analyses/protuberance_formation/movies/two-signal/best-rollouts/secad-move-train2-replay3.mp4",
+  "steps": 256,
+  "seed": 3,
+  "fps": 24,
+  "frames": 257,
+  "compatibility": {
+    "inspect": true,
+    "reconstruct": true,
+    "replay": true,
+    "resume": true,
+    "reasons": {}
+  },
+  "render_config": {
+    "width": 1920,
+    "height": 1920,
+    "backend": "wgpu",
+    "preset": "balanced",
+    "background_color": "black",
+    "layers": {
+      "background": true,
+      "fields": true,
+      "field_contours": false,
+      "trails": false,
+      "agent_bodies": true,
+      "contact_rings": false,
+      "ligands": false,
+      "receptors": true,
+      "velocity_vectors": false,
+      "labels": false,
+      "highlight": false,
+      "dashboard": false
+    },
+    "fields": {
+      "alpha": 0.72,
+      "gamma": 0.8,
+      "percentile_clip": [
+        0.0,
+        100.0
+      ],
+      "normalize_mode": "global",
+      "scale_burn_in": 16,
+      "field_name": null,
+      "channels": null,
+      "colors": null,
+      "contour_levels": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "contour_alpha": 0.35,
+      "smooth_pass": true,
+      "smooth_strength": 0.65,
+      "blend_mode": "additive"
+    },
+    "agents": {
+      "body_alpha": 0.75,
+      "body_alpha_override": 0.75,
+      "body_alpha_reference": 0.8,
+      "outline_alpha": 0.95,
+      "min_radius": 4.0,
+      "max_radius": 12.0,
+      "body_radius_scale": 1.0,
+      "body_ring_thickness": 2.0,
+      "annotation_scale": 1.35,
+      "ligand_radius_frac": 0.18,
+      "receptor_radius_frac": 0.12,
+      "signal_normalize_mode": "global",
+      "signal_percentile_clip": [
+        0.0,
+        99.0
+      ],
+      "signal_min_radius_frac": 0.25,
+      "rec_alpha_scale": 0.92,
+      "vector_scale": 2.5,
+      "trail_length": 24,
+      "trail_alpha": 0.32,
+      "highlight_mutants": false,
+      "mutant_tint_color": [
+        255,
+        32,
+        32
+      ],
+      "mutant_tint_strength": 0.65
+    },
+    "style": {
+      "background_color_top": [
+        14.0,
+        18.0,
+        28.0
+      ],
+      "background_color_bottom": [
+        6.0,
+        8.0,
+        14.0
+      ],
+      "dashboard_bg_color": [
+        16,
+        18,
+        24
+      ],
+      "field_colors": [
+        [
+          237,
+          98,
+          82
+        ],
+        [
+          94,
+          155,
+          255
+        ],
+        [
+          86,
+          214,
+          144
+        ],
+        [
+          255,
+          191,
+          81
+        ],
+        [
+          177,
+          133,
+          255
+        ],
+        [
+          64,
+          214,
+          216
+        ]
+      ],
+      "agent_colors": [
+        [
+          255,
+          160,
+          122
+        ],
+        [
+          118,
+          188,
+          255
+        ],
+        [
+          132,
+          230,
+          171
+        ],
+        [
+          255,
+          206,
+          125
+        ],
+        [
+          201,
+          165,
+          255
+        ],
+        [
+          120,
+          226,
+          224
+        ],
+        [
+          243,
+          247,
+          110
+        ],
+        [
+          190,
+          202,
+          215
+        ]
+      ],
+      "highlight_color": [
+        255,
+        255,
+        255
+      ]
+    },
+    "dashboard": {
+      "enabled": false,
+      "width": 360,
+      "metrics": [
+        "alive_total",
+        "field_total"
+      ],
+      "max_rows": 5
+    },
+    "highlight_agent": null
+  },
+  "settings_source": "recorded/paper/supplement_analyses/survey_task_grid/settings.json",
+  "settings_sha256": "fbdbec2a57d276a21e62cceb422670e6f58deb58b61c5e8382e3f0a77de3078f",
+  "camera": {
+    "mode": "fixed horizontal periodic camera",
+    "center_x": 6.276549401639647,
+    "center_y": 5.0,
+    "selection": "circular centroid of the final base-attached silhouette above the initial A layer",
+    "reference_frame": 256,
+    "silhouette_baseline": 0.75,
+    "horizontal_resultant": 0.7347273475809865,
+    "attached_cells": 106,
+    "zoom": 1
+  }
+}

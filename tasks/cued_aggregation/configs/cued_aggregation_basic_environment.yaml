@@ -1,0 +1,197 @@
+# Uses BioMARL's physical-unit field semantics:
+# configured nonzero diffusion is physical and grid-resolution independent.
+# Binding 2026-08-14 spatial-scale correction: literal body contact is audited separately from the interaction shell.
+# Any lower numeric geometry comment describes the superseded profile; the executable scalars and binding task-spec amendment control.
+# Native random placement remains visualization-only where it cannot enforce the task-owned close-packed reset gate.
+time:
+  step_duration: 1.0
+  step_unit: hour
+
+biophysics:
+  adhesion_pad: 0
+  k_repulsion: 0.30
+  k_adhesion: 0.0
+  machinery:
+    production:
+      enabled: false
+    secretion:
+      enabled: false
+    endocytosis:
+      enabled: false
+  surface_mechanics:
+    enabled: false
+    molecules: []
+    adhesion_affinity: {}
+    repulsion_affinity: {}
+
+world:
+  dim: 2
+  size: [10, 10]
+  grid: [64, 64]
+  boundary: wrap
+  symmetry: all
+  fields:
+    cue:
+      diffusion: 0.0
+      decay: 0.0
+      init: zero
+    secA:
+      # local diffusion, fast decay
+      diffusion: 0.02
+      decay: 0.20
+      init: zero
+    secB:
+      # local diffusion, slow decay
+      diffusion: 0.02
+      decay: 0.02
+      init: zero
+    secC:
+      # broad diffusion, fast decay
+      diffusion: 0.20
+      decay: 0.20
+      init: zero
+    secD:
+      # broad diffusion, slow decay
+      diffusion: 0.20
+      decay: 0.02
+      init: zero
+  field_solver:
+    method: spectral_wrap
+
+types:
+  A:
+    name: A
+    trainable: true
+    max_agents: 24
+    min_initial: 24
+    max_initial: 24
+    initial_placement:
+      mode: uniform
+      spacing: random
+    physics:
+      stationary: false
+      vmax: 0.1458333333
+      cell_radius: 0.25
+      drag: 0.05
+    biochem:
+      surface: [surfA, surfB]
+      secreted: [secA, secB, secC, secD]
+      receptors: []
+      tf_dim: 2
+      tf_init_mode: orthogonal_by_type
+      tf_update_alpha: 0.0
+    contact:
+      radius: 0.5
+      neighbor_limit: 16
+      reducers: [sum]
+    observables:
+      features:
+        - field:cue:mean
+        - field:secA:mean
+        - grad:secA:x
+        - grad:secA:y
+        - field:secB:mean
+        - grad:secB:x
+        - grad:secB:y
+        - field:secC:mean
+        - grad:secC:x
+        - grad:secC:y
+        - field:secD:mean
+        - grad:secD:x
+        - grad:secD:y
+        - contact:surfA:sum
+        - contactdir:surfA:x
+        - contactdir:surfA:y
+        - contact:surfB:sum
+        - contactdir:surfB:x
+        - contactdir:surfB:y
+    actions:
+      velocity: true
+      locomotion_mode: velocity
+      surface_prod_channels: [surfA, surfB]
+      surface_decay_channels: [surfA, surfB]
+      secreted_prod_channels: [secA, secB, secC, secD]
+      secreted_decay_channels: [secA, secB, secC, secD]
+      secreted_release_channels: [secA, secB, secC, secD]
+      field_endocytosis_channels: []
+      receptor_prod_channels: []
+      receptor_decay_channels: []
+      proliferation:
+        enabled: false
+        min_division_time: 0.0
+        min_division_time_unit: minute
+      death:
+        enabled: false
+        min_death_time: 0.0
+        min_death_time_unit: minute
+      differentiate: false
+      differentiate_targets: []
+      stem: false
+      clip_rates: 1.0
+    susceptibility:
+      surface: {}
+      field: {}
+    perturbations:
+      death_prob: 0.0
+      proliferation_prob: 0.0
+      spontaneous_births:
+        probability: 0.0
+        count: 0
+    policy: {}
+
+rewards:
+  providers:
+    - teloscope.cued-aggregation
+  burn_in_steps: 0
+  terms:
+    cue_gated_connectivity_individual:
+      kind: teloscope.cued-aggregation.cue_gated_connectivity
+      scope: individual
+      weight: 1.0
+      types: [A]
+      params:
+        types: [A]
+        cue_field: cue
+        edge_center: 0.85
+        edge_width: 0.05
+        on_scale: 1.50
+        off_scale: 0.25
+    cue_gated_connectivity_global:
+      kind: teloscope.cued-aggregation.cue_gated_connectivity
+      scope: global
+      weight: 1.0
+      types: [A]
+      params:
+        types: [A]
+        cue_field: cue
+        edge_center: 0.85
+        edge_width: 0.05
+        on_scale: 1.50
+        off_scale: 0.25
+    active_velocity_cost_individual:
+      kind: energy
+      scope: individual
+      weight: 0.005
+      types: [A]
+    active_velocity_cost_global:
+      kind: energy
+      scope: global
+      weight: 0.005
+      types: [A]
+
+exogenous:
+  functions:
+    - name: time_signal
+      input_fields: []
+      output_field: cue
+      mode: set
+      surface_ligands: []
+      params:
+        mode: random_steps
+        k: 8
+        min_value: 0.0
+        max_value: 1.0
+        min_interval: 48
+        max_interval: 80
+  surface_density:
+    enabled: false

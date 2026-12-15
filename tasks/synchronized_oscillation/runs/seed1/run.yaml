@@ -1,0 +1,32 @@
+task: synchronized_oscillation
+paper_name: Synchronized oscillation
+run: seed1
+source_run: synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a
+used_in: Fig. 4 and Fig. S_survey_mechanisms (checkpoint the mechanism was extracted from and scored against)
+training_seed: 1
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 19844eb40117809f16d90296c17e27c86ec11693dbe90956f839e6d4e335a015
+saved_json_sha256_before_export:
+  configs/experiment.json: c97cb96cc3fa020a6bde5ae8144988ab39b429018e8058f297bb18085149b367
+  configs/training.json: 2278af4c5d240d5f9721a832de1e53687cc5312797cf22a36aacbb626607bcdb
+  metadata.json: a6fab35f432d467aa222f5917605d549a01cd59dead88b6ee2920d145b123d4a
+mechanism:
+  symbolic_policy.py:
+    sha256: f4fabbf6fe1f7f03ae83e18c58178519d3f134060baa92c7cb37548f67742980
+    copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_synchronized_oscillation.py
+    original_sha256: 05a663c9d009542c919eddfc112103c7091fcef6ba990fb16eff611b017ce545
+  record.md:
+    sha256: ca1a8e51094b70e24addb5ef43f941cce83786a9700e1e44361076599fc787fd
+    original_sha256: ba7a66175e57dfd26ea37442b6a87abf6a0c8d3b86e7be7d0889f065792463dc
+    adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_synchronized_oscillation.md
+  mathematics.md:
+    sha256: 82430e6eac998a16d4bdc616182a95ae8d0b2384dafdf37c3e27612bcb17a398
+    copy_of: paper/supplement_analyses/survey_mechanisms/math/synchronized_oscillation.md
+training_identity:
+  framework_source_digest: sha256:59a6d86304e7153b43a80589b1f8a09b6d55562c9c498e913a12277e012af890
+  package_digest: sha256:5149c4de7e25d03228eb3acf06386b2a3d15404f2686a727bbd23b04f0f2664f
+  task_source_digest: sha256:8934de4f88afdc6181ce69a79a20447721063e0d9da77e7d4917e135da9fdb6f
+original_provider_digests:
+- sha256:dc3a717631dc77dbaec14f002f05c74a5f248e987fbea56e2f104259c7700f0f

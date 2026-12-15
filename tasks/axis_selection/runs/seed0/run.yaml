@@ -1,0 +1,38 @@
+task: axis_selection
+paper_name: Axis selection
+run: seed0
+source_run: axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672
+used_in: Fig. 4 and Fig. S_survey_mechanisms (checkpoint the mechanism was extracted from and scored against)
+training_seed: 0
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: cc0fcf7edce0a9c2915df2dad1c497424df5510288a9d9d05e73a82378898d51
+saved_json_sha256_before_export:
+  configs/experiment.json: 38e6207715d0f72cd915baf52d3eee290a93d2601789023840abe4571477428c
+  configs/training.json: 5839edbc0df36f1caeb3fcbc28fe9e4a00e6a2c483a24f9c5f1f8808166dc6ce
+  metadata.json: f46bb76212a18805405858cefcb01b943784cad08f4ed726a208e71a709efa7f
+mechanism:
+  symbolic_policy.py:
+    sha256: 72ec75f04a22cd7310a301c2126764c32e4b9a8316d376d989d4c3c6d6edac32
+    copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_axis_selection.py
+    original_sha256: 6562500e2634e33d55d53543f12b76ad9bfa01bdc6b6ca09f35d44fb1a72a785
+  record.md:
+    sha256: 78da2b388399c82fb718f57f716ebc3244477499da1220bf6cd7fb3914f88eee
+    original_sha256: 6d43acad4393f95a2371983d399898817ac9dd179bf46b99699387eae72e8e68
+    adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_axis_selection.md
+  mathematics.md:
+    sha256: 6694357faff0df149b9db6af93bcdcd48589edfc0cea197128d45470e61d843f
+    copy_of: paper/supplement_analyses/survey_mechanisms/math/axis_selection.md
+commit_fields_removed_from_metadata:
+- provenance.framework_lock.record.repository
+- provenance.framework_lock.record.base_commit
+- provenance.framework_lock.record.head_commit
+- provenance.framework_lock.record.diff_digest
+note: The Fig. 4A rollout grid shows a different run of this task.
+training_identity:
+  framework_source_digest: sha256:6e739301d08e7acdfc2947db9a8e2e838f2a87b2097ad16f0e770fd61d24691c
+  package_digest: sha256:fadb27853e5e40bf09e621f3b46c0666faa508c439bd1ce03b045892c7ec3506
+  task_source_digest: sha256:05e41b214e1578233927f6ff32526cefa8ab5f44f833aa47ed896f5f08337ccb
+original_provider_digests:
+- sha256:3dfef1e2017824614cdfdcc4e537a7eba42ceea75d2171336fe32ff5d52595db

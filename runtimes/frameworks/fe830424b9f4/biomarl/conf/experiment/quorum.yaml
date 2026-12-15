@@ -1,0 +1,64 @@
+time:
+  step_duration: 1.0
+  step_unit: hour
+
+world:
+  dim: 2
+  size: [256.0, 256.0]
+  grid: [256, 256]
+  boundary: wrap
+  fields:
+    secA: {diffusion: 0.2, decay: 0.04, init: zero}
+    secB: {diffusion: 0.2, decay: 0.04, init: zero}
+
+types:
+  prey:
+    name: prey
+    max_agents: 64
+    min_initial: 64
+    max_initial: 64
+    physics: {stationary: false, vmax: 8.0, drag: 0.05}
+    biochem: {surface: [ligA], secreted: [secA], receptors: [rec1, rec2, rec3, rec4], tf_dim: 4}
+    contact: {radius: 16.0, neighbor_limit: 32, reducers: [mean,count]}
+    observables:
+      features: ["field:secA:mean", "grad:secA:x", "grad:secA:y", "contact:ligA:mean", "contactdir:ligA:x", "contactdir:ligA:y"]
+    actions:
+      velocity: true
+      surface_prod_channels: [ligA]
+      surface_decay_channels: [ligA]
+      secreted_prod_channels: [secA]
+      secreted_decay_channels: [secA]
+      secreted_release_channels: [secA]
+      receptor_prod_channels: [rec1, rec2, rec3, rec4]
+      receptor_decay_channels: [rec1, rec2, rec3, rec4]
+      field_endocytosis_channels: []
+      proliferation: {enabled: false, min_division_time: 0.0, min_division_time_unit: hour}
+      death: {enabled: false, min_death_time: 0.0, min_death_time_unit: hour}
+  predator:
+    name: predator
+    max_agents: 64
+    min_initial: 64
+    max_initial: 64
+    physics: {stationary: false, vmax: 8.0, drag: 0.05}
+    biochem: {surface: [ligB], secreted: [secB], receptors: [r1, r2, r3, r4], tf_dim: 4}
+    contact: {radius: 16.0, neighbor_limit: 32, reducers: [mean,count]}
+    observables:
+      features: ["field:secB:mean", "grad:secB:x", "grad:secB:y", "contact:ligB:mean", "contactdir:ligB:x", "contactdir:ligB:y"]
+    actions:
+      velocity: true
+      surface_prod_channels: [ligB]
+      surface_decay_channels: [ligB]
+      secreted_prod_channels: [secB]
+      secreted_decay_channels: [secB]
+      secreted_release_channels: [secB]
+      receptor_prod_channels: [r1, r2, r3, r4]
+      receptor_decay_channels: [r1, r2, r3, r4]
+      field_endocytosis_channels: []
+      proliferation: {enabled: false, min_division_time: 0.0, min_division_time_unit: hour}
+      death: {enabled: false, min_death_time: 0.0, min_death_time_unit: hour}
+
+rewards:
+  burn_in_steps: 0
+  terms:
+    quorum: {weight: 1.0, scope: individual}
+    energy: {weight: 0.1, scope: individual}

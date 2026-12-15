@@ -1,0 +1,1793 @@
+condition	training_seed	rollout_seed	score	viability	height_credit	rod_credit	extinction	peak_height	peak_hour	reward_decomposed	source
+base-adha-ppo-mb32768	0	0	0.279269758	0.196256514	0.0514514748	0.0315617699	0	3.92458153	256	True	checkpoint replay
+base-adha-ppo-mb32768	0	1	0.232864885	0.188476566	0.0316579753	0.0127303436	0	3.15262651	256	True	checkpoint replay
+base-adha-ppo-mb32768	0	2	0.312308408	0.199772138	0.0645591888	0.0479770808	0	4.98768711	256	True	checkpoint replay
+base-adha-ppo-mb32768	0	3	0.304382783	0.199446618	0.0606708365	0.0442653284	0	4.80044127	256	True	checkpoint replay
+base-adha-ppo-mb32768	0	4	0.313840931	0.199576826	0.0632011787	0.051062926	0	5.12731457	256	True	checkpoint replay
+base-adha-ppo-mb32768	0	5	0.275648252	0.19964193	0.0507689285	0.0252373937	0	3.82182693	228	True	checkpoint replay
+base-adha-ppo-mb32768	0	6	0.211771922	0.178548183	0.0228160217	0.0104077175	0	2.82739258	256	True	checkpoint replay
+base-adha-ppo-mb32768	0	7	0.307875072	0.199772138	0.0614543238	0.0466486097	0	4.58655834	240	True	checkpoint replay
+base-adha-ppo-mb32768	0	8	0.304955825	0.199707034	0.0608608517	0.0443879389	0	4.89751768	256	True	checkpoint replay
+base-adha-ppo-mb32768	0	9	0.293700874	0.199381513	0.0533823263	0.0409370346	0	5.08227396	256	True	checkpoint replay
+base-adha-ppo-mb32768	0	10	0.297513424	0.199674482	0.0621708409	0.0356681007	0	4.44581175	256	True	checkpoint replay
+base-adha-ppo-mb32768	0	11	0.311868299	0.199414066	0.0627810633	0.0496731702	0	4.94019365	256	True	checkpoint replay
+base-adha-ppo-mb32768	0	12	0.323870284	0.199576826	0.0683987257	0.0558947322	0	5.39304447	256	True	checkpoint replay
+base-adha-ppo-mb32768	0	13	0.30212138	0.19964193	0.059324254	0.0431551963	0	5.04873705	256	True	checkpoint replay
+base-adha-ppo-mb32768	0	14	0.302393248	0.199544274	0.0650945355	0.0377544388	0	4.80826759	247	True	checkpoint replay
+base-adha-ppo-mb32768	0	15	0.302186935	0.199218753	0.0600968804	0.0428713018	0	4.70421934	256	True	checkpoint replay
+base-adha-ppo-mb32768-ko	0	0	0.294262284	0.199772138	0.0637284803	0.0307616655	0	5.25129223	243	True	checkpoint replay
+base-adha-ppo-mb32768-ko	0	1	0.28680879	0.199772138	0.0582605452	0.0287761064	0	4.36559963	255	True	checkpoint replay
+base-adha-ppo-mb32768-ko	0	2	0.291224298	0.199772138	0.0616726385	0.0297795213	0	4.90137959	228	True	checkpoint replay
+base-adha-ppo-mb32768-ko	0	3	0.246352399	0.19947917	0.0327969638	0.0140762652	0	3.72695112	216	True	checkpoint replay
+base-adha-ppo-mb32768-ko	0	4	0.271888806	0.199576826	0.0504948619	0.0218171185	0	4.69004917	256	True	checkpoint replay
+base-adha-ppo-mb32768-ko	0	5	0.298958285	0.19964193	0.0647286051	0.0345877495	0	5.44601107	256	True	checkpoint replay
+base-adha-ppo-mb32768-ko	0	6	0.283143802	0.199414066	0.0556583118	0.0280714248	0	5.23941755	243	True	checkpoint replay
+base-adha-ppo-mb32768-ko	0	7	0.288743928	0.199772138	0.0612943802	0.0276774098	0	4.52495623	256	True	checkpoint replay
+base-adha-ppo-mb32768-ko	0	8	0.267497465	0.199739586	0.0464617902	0.0212960885	0	4.70130301	234	True	checkpoint replay
+base-adha-ppo-mb32768-ko	0	9	0.253646858	0.199381513	0.0406230963	0.0136422482	0	4.20861769	231	True	checkpoint replay
+base-adha-ppo-mb32768-ko	0	10	0.296977565	0.199674482	0.063256235	0.0340468475	0	5.3429203	246	True	checkpoint replay
+base-adha-ppo-mb32768-ko	0	11	0.257409985	0.199674482	0.0383877201	0.0193477822	0	4.50116539	241	True	checkpoint replay
+base-adha-ppo-mb32768-ko	0	12	0.303024657	0.199674482	0.0652540253	0.0380961497	0	5.68244362	256	True	checkpoint replay
+base-adha-ppo-mb32768-ko	0	13	0.287830674	0.19964193	0.0575768354	0.0306119083	0	5.08630228	231	True	checkpoint replay
+base-adha-ppo-mb32768-ko	0	14	0.292494874	0.199674482	0.061953382	0.0308670101	0	5.11797714	248	True	checkpoint replay
+base-adha-ppo-mb32768-ko	0	15	0.262250369	0.199837243	0.0424106149	0.0200025111	0	4.54437733	229	True	checkpoint replay
+base-adha-ppo-mb32768-ko	1	0	0.219518473	0.199707034	0.0145502487	0.00526119018	0	2.8723011	244	True	checkpoint replay
+base-adha-ppo-mb32768-ko	1	1	0.257135957	0.199772138	0.0400557194	0.0173080997	0	4.47815323	251	True	checkpoint replay
+base-adha-ppo-mb32768-ko	1	2	0.282993444	0.199772138	0.0543093693	0.0289119365	0	5.05987787	241	True	checkpoint replay
+base-adha-ppo-mb32768-ko	1	3	0.238938772	0.19947917	0.0254747614	0.013984841	0	3.80066681	256	True	checkpoint replay
+base-adha-ppo-mb32768-ko	1	4	0.258233131	0.199511722	0.0386312627	0.0200901462	0	4.28977585	256	True	checkpoint replay
+base-adha-ppo-mb32768-ko	1	5	0.271247913	0.19964193	0.0474754723	0.0241305111	0	4.10496187	190	True	checkpoint replay
+base-adha-ppo-mb32768-ko	1	6	0.260020055	0.199414066	0.0423111608	0.0182948291	0	4.03956366	240	True	checkpoint replay
+base-adha-ppo-mb32768-ko	1	7	0.234936042	0.199772138	0.0262081539	0.0089557501	0	3.40530825	256	True	checkpoint replay
+base-adha-ppo-mb32768-ko	1	8	0.28095455	0.199739586	0.0520972271	0.0291177363	0	4.705863	202	True	checkpoint replay
+base-adha-ppo-mb32768-ko	1	9	0.286647151	0.199381513	0.0545503116	0.0327153259	0	5.09189034	256	True	checkpoint replay
+base-adha-ppo-mb32768-ko	1	10	0.229386108	0.199674482	0.022003011	0.00770861455	0	2.83050108	256	True	checkpoint replay
+base-adha-ppo-mb32768-ko	1	11	0.272321243	0.199674482	0.0462958559	0.0263509052	0	4.12575245	226	True	checkpoint replay
+base-adha-ppo-mb32768-ko	1	12	0.268032722	0.198079431	0.045188547	0.0247647441	0	4.23144627	256	True	checkpoint replay
+base-adha-ppo-mb32768-ko	1	13	0.248972128	0.19964193	0.0320021116	0.0173280863	0	3.47320938	205	True	checkpoint replay
+base-adha-ppo-mb32768-ko	1	14	0.176019274	0.172591152	0.00335410522	7.40167398e-05	0	0.818742752	91	True	checkpoint replay
+base-adha-ppo-mb32768-ko	1	15	0.273134994	0.198990889	0.0509987921	0.0231453127	0	4.92550516	255	True	checkpoint replay
+base-adha-ppo-mb32768-ko	2	0	0.186271557	0.184863286	0.00139311128	1.51603648e-05	0	0.475924015	24	True	checkpoint replay
+base-adha-ppo-mb32768-ko	2	1	0.233561556	0.199772138	0.0270810216	0.00670839566	0	2.95878363	242	True	checkpoint replay
+base-adha-ppo-mb32768-ko	2	2	0.208985213	0.199674482	0.00772852667	0.00158220428	0	1.99162769	256	True	checkpoint replay
+base-adha-ppo-mb32768-ko	2	3	0.23778248	0.19886068	0.0280101741	0.010911626	0	3.05087996	236	True	checkpoint replay
+base-adha-ppo-mb32768-ko	2	4	0.198861191	0.197526045	0.0013206876	1.44581449e-05	0	0.534223557	26	True	checkpoint replay
+base-adha-ppo-mb32768-ko	2	5	0.19932785	0.197102869	0.0021550844	6.9897184e-05	0	0.980584145	86	True	checkpoint replay
+base-adha-ppo-mb32768-ko	2	6	0.248870662	0.199414066	0.0376902473	0.0117663492	0	3.8676157	223	True	checkpoint replay
+base-adha-ppo-mb32768-ko	2	7	0.255998059	0.199772138	0.0409698865	0.0152560345	0	4.04001522	247	True	checkpoint replay
+base-adha-ppo-mb32768-ko	2	8	0.248445164	0.199739586	0.0363986435	0.0123069341	0	3.41124249	191	True	checkpoint replay
+base-adha-ppo-mb32768-ko	2	9	0.20248164	0.198893232	0.00345968708	0.000128720233	0	1.03432274	100	True	checkpoint replay
+base-adha-ppo-mb32768-ko	2	10	0.214341831	0.199674482	0.0114156005	0.0032517479	0	2.37874079	203	True	checkpoint replay
+base-adha-ppo-mb32768-ko	2	11	0.231563547	0.199674482	0.0253152193	0.00657384557	0	3.53183985	253	True	checkpoint replay
+base-adha-ppo-mb32768-ko	2	12	0.204065417	0.19964193	0.00423679645	0.000186690568	0	0.901656151	256	True	checkpoint replay
+base-adha-ppo-mb32768-ko	2	13	0.247364769	0.19964193	0.0360697275	0.0116531112	0	3.69639206	211	True	checkpoint replay
+base-adha-ppo-mb32768-ko	2	14	0.20060748	0.199055993	0.00151830142	3.31852972e-05	0	0.782979012	35	True	checkpoint replay
+base-adha-ppo-mb32768-ko	2	15	0.215945159	0.199837243	0.0141497936	0.00195812296	0	1.57265067	195	True	checkpoint replay
+base-adha-ppo-mb32768-noise	0	0	0.23897517	0.199739586	0.0275180074	0.0117175758	0	2.84369564	157	True	checkpoint replay
+base-adha-ppo-mb32768-noise	0	1	0.255695551	0.199772138	0.0344486635	0.0214747493	0	4.8319869	236	True	checkpoint replay
+base-adha-ppo-mb32768-noise	0	2	0.268598475	0.199707034	0.0453733405	0.0235181002	0	4.90778255	254	True	checkpoint replay
+base-adha-ppo-mb32768-noise	0	3	0.276614677	0.199381513	0.0510357187	0.0261974445	0	5.33110332	256	True	checkpoint replay
+base-adha-ppo-mb32768-noise	0	4	0.205444531	0.199576826	0.00502182777	0.000845877789	0	1.93416452	177	True	checkpoint replay
+base-adha-ppo-mb32768-noise	0	5	0.245025059	0.199609378	0.0341613996	0.0112542815	0	3.97646093	255	True	checkpoint replay
+base-adha-ppo-mb32768-noise	0	6	0.250261492	0.199414066	0.0349697951	0.0158776309	0	3.48642159	256	True	checkpoint replay
+base-adha-ppo-mb32768-noise	0	7	0.281400431	0.199739586	0.0511174566	0.0305433878	0	5.57845545	256	True	checkpoint replay
+base-adha-ppo-mb32768-noise	0	8	0.262566245	0.199707034	0.0428410894	0.0200181218	0	5.40843678	229	True	checkpoint replay
+base-adha-ppo-mb32768-noise	0	9	0.287858804	0.199348961	0.0511110365	0.0373988062	0	5.22285461	250	True	checkpoint replay
+base-adha-ppo-mb32768-noise	0	10	0.273411486	0.199674482	0.0494004008	0.024336603	0	5.61419487	252	True	checkpoint replay
+base-adha-ppo-mb32768-noise	0	11	0.245211025	0.199674482	0.0296319637	0.0159045786	0	3.74335098	256	True	checkpoint replay
+base-adha-ppo-mb32768-noise	0	12	0.242663065	0.19964193	0.0302166233	0.0128045116	0	4.3207655	237	True	checkpoint replay
+base-adha-ppo-mb32768-noise	0	13	0.256898975	0.199609378	0.0382355724	0.0190540242	0	5.08349514	256	True	checkpoint replay
+base-adha-ppo-mb32768-noise	0	14	0.240638004	0.199576826	0.0304915758	0.0105696021	0	3.39030886	171	True	checkpoint replay
+base-adha-ppo-mb32768-noise	0	15	0.250757527	0.199837243	0.0377976683	0.0131226163	0	3.42859077	256	True	checkpoint replay
+base-adha-ppo-mb32768-noise	1	0	0.200088078	0.198307295	0.00175078634	2.99969717e-05	0	0.632268906	30	True	checkpoint replay
+base-adha-ppo-mb32768-noise	1	1	0.181514187	0.178027349	0.00329253305	0.000194304596	0	1.08216286	227	True	checkpoint replay
+base-adha-ppo-mb32768-noise	1	2	0.192297816	0.189453129	0.00275840067	8.62866623e-05	0	0.822106361	78	True	checkpoint replay
+base-adha-ppo-mb32768-noise	1	3	0.283023314	0.19947917	0.0526519048	0.0308922397	0	4.84037876	256	True	checkpoint replay
+base-adha-ppo-mb32768-noise	1	4	0.212039648	0.199576826	0.0108573591	0.00160546278	0	1.58510923	256	True	checkpoint replay
+base-adha-ppo-mb32768-noise	1	5	0.291742623	0.19964193	0.0616345732	0.0304661198	0	5.25179386	249	True	checkpoint replay
+base-adha-ppo-mb32768-noise	1	6	0.200561725	0.198763024	0.00176326912	3.54320112e-05	0	0.700170517	217	True	checkpoint replay
+base-adha-ppo-mb32768-noise	1	7	0.238217373	0.199772138	0.0283540967	0.0100911383	0	3.3122139	256	True	checkpoint replay
+base-adha-ppo-mb32768-noise	1	8	0.305232042	0.199739586	0.0656218015	0.0398706539	0	5.52447224	256	True	checkpoint replay
+base-adha-ppo-mb32768-noise	1	9	0.25918041	0.199381513	0.0406918683	0.0191070281	0	3.32821369	236	True	checkpoint replay
+base-adha-ppo-mb32768-noise	1	10	0.20574248	0.196582035	0.00838518691	0.000775258137	0	1.5992856	197	True	checkpoint replay
+base-adha-ppo-mb32768-noise	1	11	0.200289068	0.199023441	0.00122473125	4.08957199e-05	0	1.11819649	125	True	checkpoint replay
+base-adha-ppo-mb32768-noise	1	12	0.2902533	0.199674482	0.0581650428	0.0324137753	0	5.17877007	256	True	checkpoint replay
+base-adha-ppo-mb32768-noise	1	13	0.250500397	0.19964193	0.0357468276	0.0151116389	0	3.2046957	256	True	checkpoint replay
+base-adha-ppo-mb32768-noise	1	14	0.203282079	0.198014326	0.00478273651	0.000485016251	0	1.45888281	256	True	checkpoint replay
+base-adha-ppo-mb32768-noise	1	15	0.305496589	0.199837243	0.0660967845	0.0395625619	0	5.03600407	252	True	checkpoint replay
+base-adha-ppo-mb32768-noise	2	0	0.205721654	0.198665368	0.0062114007	0.000844885619	0	1.95032978	141	True	checkpoint replay
+base-adha-ppo-mb32768-noise	2	1	0.216516629	0.199674482	0.0140145543	0.00282759233	0	2.29049683	196	True	checkpoint replay
+base-adha-ppo-mb32768-noise	2	2	0.204049521	0.199707034	0.00380936055	0.000533126339	0	1.68350768	221	True	checkpoint replay
+base-adha-ppo-mb32768-noise	2	3	0.214678821	0.199055993	0.0136364582	0.00198636972	0	1.79354239	164	True	checkpoint replay
+base-adha-ppo-mb32768-noise	2	4	0.22036668	0.198763024	0.0164854761	0.0051181802	0	3.12450266	209	True	checkpoint replay
+base-adha-ppo-mb32768-noise	2	5	0.229514925	0.19947917	0.023643765	0.00639199066	0	2.71253586	184	True	checkpoint replay
+base-adha-ppo-mb32768-noise	2	6	0.203361147	0.199023441	0.00385646402	0.000481242071	0	1.78112698	107	True	checkpoint replay
+base-adha-ppo-mb32768-noise	2	7	0.201831038	0.199772138	0.00191294178	0.000145958257	0	1.33696604	172	True	checkpoint replay
+base-adha-ppo-mb32768-noise	2	8	0.211160828	0.199674482	0.010082923	0.00140342253	0	2.04034185	173	True	checkpoint replay
+base-adha-ppo-mb32768-noise	2	9	0.225065124	0.199348961	0.020596975	0.00511918774	0	2.86738968	158	True	checkpoint replay
+base-adha-ppo-mb32768-noise	2	10	0.203102461	0.199674482	0.00292305771	0.000504920652	0	2.30276346	198	True	checkpoint replay
+base-adha-ppo-mb32768-noise	2	11	0.200646785	0.197037764	0.00318144496	0.000427576305	0	2.29843092	256	True	checkpoint replay
+base-adha-ppo-mb32768-noise	2	12	0.202634207	0.19964193	0.00262843663	0.000363840727	0	2.00058365	254	True	checkpoint replay
+base-adha-ppo-mb32768-noise	2	13	0.210286149	0.19947917	0.00912609819	0.00168088109	0	2.19904757	164	True	checkpoint replay
+base-adha-ppo-mb32768-noise	2	14	0.21239001	0.19947917	0.010468156	0.00244268438	0	2.81266642	141	True	checkpoint replay
+base-adha-ppo-mb32768-noise	2	15	0.215519166	0.199837243	0.012436142	0.00324578108	0	2.95712996	154	True	checkpoint replay
+basefixd-seca-move	0	0	0.208422648	0.199772138	0.00709472046	0.00155578939	0	2.69770288	251	True	checkpoint replay
+basefixd-seca-move	0	1	0.22281564	0.199772138	0.0185890663	0.0044544357	0	3.06401348	246	True	checkpoint replay
+basefixd-seca-move	0	2	0.203674749	0.199772138	0.00327832181	0.000624288813	0	2.31878519	249	True	checkpoint replay
+basefixd-seca-move	0	3	0.21273972	0.199121097	0.0108658126	0.0027528103	0	2.94736958	216	True	checkpoint replay
+basefixd-seca-move	0	4	0.213559628	0.199576826	0.0109552651	0.00302753739	0	2.88738394	251	True	checkpoint replay
+basefixd-seca-move	0	5	0.200525243	0.187467452	0.00992009037	0.00313770027	0	2.82760334	174	True	checkpoint replay
+basefixd-seca-move	0	6	0.193800731	0.189485681	0.00373696095	0.000578089412	0	2.34793901	195	True	checkpoint replay
+basefixd-seca-move	0	7	0.206520388	0.199772138	0.00549249964	0.0012557496	0	2.29598141	233	True	checkpoint replay
+basefixd-seca-move	0	8	0.209749737	0.199739586	0.0082765173	0.00173363339	0	2.86132956	232	True	checkpoint replay
+basefixd-seca-move	0	9	0.219461543	0.199348961	0.015464621	0.00464796017	0	2.58759069	230	True	checkpoint replay
+basefixd-seca-move	0	10	0.217146668	0.199674482	0.0139652023	0.00350698378	0	2.84302044	251	True	checkpoint replay
+basefixd-seca-move	0	11	0.204866423	0.199674482	0.00428866767	0.00090327273	0	2.52162981	208	True	checkpoint replay
+basefixd-seca-move	0	12	0.198617536	0.189550784	0.00718620777	0.00188054398	0	2.58199549	240	True	checkpoint replay
+basefixd-seca-move	0	13	0.213905013	0.199576826	0.0112598457	0.00306834158	0	2.6968956	222	True	checkpoint replay
+basefixd-seca-move	0	14	0.201186475	0.198665368	0.00222158096	0.000299525828	0	1.96084213	64	True	checkpoint replay
+basefixd-seca-move	0	15	0.210259146	0.199837243	0.00866629776	0.00175560516	0	2.27792788	227	True	checkpoint replay
+basefixd-seca-move	1	0	0.20241618	0.199772138	0.00252643838	0.000117602967	0	2.12833858	230	True	checkpoint replay
+basefixd-seca-move	1	1	0.201638874	0.199772138	0.00180878351	5.79517454e-05	0	2.26112151	217	True	checkpoint replay
+basefixd-seca-move	1	2	0.201890747	0.199772138	0.00203205326	8.65554471e-05	0	2.26518869	235	True	checkpoint replay
+basefixd-seca-move	1	3	0.201531286	0.199511722	0.00193117149	8.83928126e-05	0	2.18019533	223	True	checkpoint replay
+basefixd-seca-move	1	4	0.204411241	0.199576826	0.00452662225	0.000307792732	0	2.12678242	181	True	checkpoint replay
+basefixd-seca-move	1	5	0.203735281	0.19964193	0.00384644333	0.000246908032	0	1.59053826	183	True	checkpoint replay
+basefixd-seca-move	1	6	0.202114013	0.199414066	0.0025647838	0.000135163318	0	1.79464865	232	True	checkpoint replay
+basefixd-seca-move	1	7	0.202604088	0.199772138	0.0026988807	0.000133069002	0	1.80330348	223	True	checkpoint replay
+basefixd-seca-move	1	8	0.201388136	0.199739586	0.00159636562	5.21839535e-05	0	2.69346189	238	True	checkpoint replay
+basefixd-seca-move	1	9	0.203912079	0.199381513	0.0042081608	0.000322404425	0	2.29495049	152	True	checkpoint replay
+basefixd-seca-move	1	10	0.203286912	0.199674482	0.00341263241	0.0001997975	0	2.42233944	246	True	checkpoint replay
+basefixd-seca-move	1	11	0.20357256	0.199674482	0.00369119803	0.000206880019	0	2.11604166	200	True	checkpoint replay
+basefixd-seca-move	1	12	0.202279697	0.199674482	0.00250323564	0.000101979275	0	1.88096046	200	True	checkpoint replay
+basefixd-seca-move	1	13	0.206504374	0.19964193	0.00647718096	0.000385263223	0	1.69053125	219	True	checkpoint replay
+basefixd-seca-move	1	14	0.204123007	0.199674482	0.00426243162	0.00018609358	0	1.67424273	185	True	checkpoint replay
+basefixd-seca-move	1	15	0.202697343	0.199837243	0.00274928583	0.000110814556	0	1.80264664	196	True	checkpoint replay
+basefixd-seca-move	2	0	0.201447133					1.38338375	223	False	archived native evaluation
+basefixd-seca-move	2	1	0.202168723					1.68440962	240	False	archived native evaluation
+basefixd-seca-move	2	2	0.200813352					1.96245813	238	False	archived native evaluation
+basefixd-seca-move	2	3	0.205568567					2.18379164	224	False	archived native evaluation
+basefixd-seca-move	2	4	0.240587263					3.64830065	255	False	archived native evaluation
+basefixd-seca-move	2	5	0.201105495					1.85622072	244	False	archived native evaluation
+basefixd-seca-move	2	6	0.201709781					1.21862411	249	False	archived native evaluation
+basefixd-seca-move	2	7	0.201942108					1.64060163	240	False	archived native evaluation
+basefixd-seca-move	2	8	0.218759032					2.79875827	251	False	archived native evaluation
+basefixd-seca-move	2	9	0.200432355					1.40959072	235	False	archived native evaluation
+basefixd-seca-move	2	10	0.237200828					3.48969984	250	False	archived native evaluation
+basefixd-seca-move	2	11	0.237244671					3.29128933	256	False	archived native evaluation
+basefixd-seca-move	2	12	0.199795882					1.52548885	238	False	archived native evaluation
+basefixd-seca-move	2	13	0.201059758					1.25964451	231	False	archived native evaluation
+basefixd-seca-move	2	14	0.231073409					4.23651266	254	False	archived native evaluation
+basefixd-seca-move	2	15	0.235767426					3.93547106	256	False	archived native evaluation
+basefixd-seca-surfa-move	0	0	0.201176439					5.44393778	192	False	archived native evaluation
+basefixd-seca-surfa-move	0	1	0.203253397					5.02410698	187	False	archived native evaluation
+basefixd-seca-surfa-move	0	2	0.201890107					5.64278269	183	False	archived native evaluation
+basefixd-seca-surfa-move	0	3	0.203528431					5.59955025	188	False	archived native evaluation
+basefixd-seca-surfa-move	0	4	0.201044623					5.07884598	161	False	archived native evaluation
+basefixd-seca-surfa-move	0	5	0.201550173					5.46166945	240	False	archived native evaluation
+basefixd-seca-surfa-move	0	6	0.200713223					4.11890888	96	False	archived native evaluation
+basefixd-seca-surfa-move	0	7	0.201433148					4.82298326	162	False	archived native evaluation
+basefixd-seca-surfa-move	0	8	0.202448623					5.3061676	179	False	archived native evaluation
+basefixd-seca-surfa-move	0	9	0.200912473					5.20205259	138	False	archived native evaluation
+basefixd-seca-surfa-move	0	10	0.202898173					5.73732471	220	False	archived native evaluation
+basefixd-seca-surfa-move	0	11	0.201240285					5.21224546	230	False	archived native evaluation
+basefixd-seca-surfa-move	0	12	0.204107938					5.5939517	221	False	archived native evaluation
+basefixd-seca-surfa-move	0	13	0.201364193					4.55365086	205	False	archived native evaluation
+basefixd-seca-surfa-move	0	14	0.20099572					2.32969761	183	False	archived native evaluation
+basefixd-seca-surfa-move	0	15	0.200495314					4.62745333	110	False	archived native evaluation
+basefixd-seca-surfa-move	1	0	0.202320802					0.832749367	72	False	archived native evaluation
+basefixd-seca-surfa-move	1	1	0.235145954					3.80932951	234	False	archived native evaluation
+basefixd-seca-surfa-move	1	2	0.203153374					1.52907181	207	False	archived native evaluation
+basefixd-seca-surfa-move	1	3	0.260017642					4.05162954	189	False	archived native evaluation
+basefixd-seca-surfa-move	1	4	0.269538427					3.97553778	212	False	archived native evaluation
+basefixd-seca-surfa-move	1	5	0.208028916					1.38616943	124	False	archived native evaluation
+basefixd-seca-surfa-move	1	6	0.201945244					0.938868523	148	False	archived native evaluation
+basefixd-seca-surfa-move	1	7	0.268440622					3.85191917	250	False	archived native evaluation
+basefixd-seca-surfa-move	1	8	0.200708615					1.08780289	146	False	archived native evaluation
+basefixd-seca-surfa-move	1	9	0.250506971					3.61824942	248	False	archived native evaluation
+basefixd-seca-surfa-move	1	10	0.267340176					4.06057739	214	False	archived native evaluation
+basefixd-seca-surfa-move	1	11	0.201852141					1.09169388	76	False	archived native evaluation
+basefixd-seca-surfa-move	1	12	0.205647368					1.06264257	188	False	archived native evaluation
+basefixd-seca-surfa-move	1	13	0.208864681					1.2875104	130	False	archived native evaluation
+basefixd-seca-surfa-move	1	14	0.229401416					3.46175623	247	False	archived native evaluation
+basefixd-seca-surfa-move	1	15	0.203214644					1.18709278	230	False	archived native evaluation
+basefixd-seca-surfa-move	2	0	0.199983985					1.25689316	96	False	archived native evaluation
+basefixd-seca-surfa-move	2	1	0.201386151					1.30916262	52	False	archived native evaluation
+basefixd-seca-surfa-move	2	2	0.261352654					5.37661886	255	False	archived native evaluation
+basefixd-seca-surfa-move	2	3	0.201937512					1.81901979	71	False	archived native evaluation
+basefixd-seca-surfa-move	2	4	0.202178441					1.60009623	72	False	archived native evaluation
+basefixd-seca-surfa-move	2	5	0.265916999					4.48157787	242	False	archived native evaluation
+basefixd-seca-surfa-move	2	6	0.203131295					1.92909956	87	False	archived native evaluation
+basefixd-seca-surfa-move	2	7	0.263410401					5.61713409	241	False	archived native evaluation
+basefixd-seca-surfa-move	2	8	0.204862081					1.69936752	84	False	archived native evaluation
+basefixd-seca-surfa-move	2	9	0.266725895					4.69712019	246	False	archived native evaluation
+basefixd-seca-surfa-move	2	10	0.266597243					5.43625689	255	False	archived native evaluation
+basefixd-seca-surfa-move	2	11	0.201559426					1.66173649	54	False	archived native evaluation
+basefixd-seca-surfa-move	2	12	0.264945277					5.24591064	250	False	archived native evaluation
+basefixd-seca-surfa-move	2	13	0.242281338					4.54389429	253	False	archived native evaluation
+basefixd-seca-surfa-move	2	14	0.212270635					3.02533007	184	False	archived native evaluation
+basefixd-seca-surfa-move	2	15	0.265016462					5.61371517	249	False	archived native evaluation
+basefixd-surfa-surfb-move	0	0	0.201752933					2.46682262	246	False	archived native evaluation
+basefixd-surfa-surfb-move	0	1	0.201504708					3.18038177	235	False	archived native evaluation
+basefixd-surfa-surfb-move	0	2	0.20220107					2.99300861	242	False	archived native evaluation
+basefixd-surfa-surfb-move	0	3	0.202041027					2.47153568	244	False	archived native evaluation
+basefixd-surfa-surfb-move	0	4	0.200600516					2.87010145	240	False	archived native evaluation
+basefixd-surfa-surfb-move	0	5	0.204911414					2.13184261	250	False	archived native evaluation
+basefixd-surfa-surfb-move	0	6	0.200331484					1.87887287	248	False	archived native evaluation
+basefixd-surfa-surfb-move	0	7	0.20064595					2.05493927	241	False	archived native evaluation
+basefixd-surfa-surfb-move	0	8	0.203113018					2.43535805	244	False	archived native evaluation
+basefixd-surfa-surfb-move	0	9	0.204876498					2.96568298	244	False	archived native evaluation
+basefixd-surfa-surfb-move	0	10	0.204478701					3.00825119	251	False	archived native evaluation
+basefixd-surfa-surfb-move	0	11	0.200847143					2.44989204	250	False	archived native evaluation
+basefixd-surfa-surfb-move	0	12	0.201255349					3.4637208	239	False	archived native evaluation
+basefixd-surfa-surfb-move	0	13	0.203832274					2.55017853	249	False	archived native evaluation
+basefixd-surfa-surfb-move	0	14	0.202876175					3.19188786	248	False	archived native evaluation
+basefixd-surfa-surfb-move	0	15	0.201126513					2.22240639	245	False	archived native evaluation
+basefixd-surfa-surfb-move	1	0	0.201748729					0.655071259	79	False	archived native evaluation
+basefixd-surfa-surfb-move	1	1	0.207498051					1.14061141	165	False	archived native evaluation
+basefixd-surfa-surfb-move	1	2	0.203034402					0.949109077	129	False	archived native evaluation
+basefixd-surfa-surfb-move	1	3	0.208999504					1.27718759	189	False	archived native evaluation
+basefixd-surfa-surfb-move	1	4	0.207851423					1.18549657	249	False	archived native evaluation
+basefixd-surfa-surfb-move	1	5	0.205538029					1.00400925	134	False	archived native evaluation
+basefixd-surfa-surfb-move	1	6	0.206116327					1.29807734	216	False	archived native evaluation
+basefixd-surfa-surfb-move	1	7	0.202441707					0.840618372	256	False	archived native evaluation
+basefixd-surfa-surfb-move	1	8	0.204088861					0.96425581	118	False	archived native evaluation
+basefixd-surfa-surfb-move	1	9	0.203452099					1.07229853	243	False	archived native evaluation
+basefixd-surfa-surfb-move	1	10	0.206698729					1.38873625	132	False	archived native evaluation
+basefixd-surfa-surfb-move	1	11	0.200177731					0.552999496	15	False	archived native evaluation
+basefixd-surfa-surfb-move	1	12	0.203144779					0.96009779	165	False	archived native evaluation
+basefixd-surfa-surfb-move	1	13	0.201993377					0.752716541	235	False	archived native evaluation
+basefixd-surfa-surfb-move	1	14	0.200649799					0.721022129	68	False	archived native evaluation
+basefixd-surfa-surfb-move	1	15	0.203113834					0.800261974	76	False	archived native evaluation
+basefixd-surfa-surfb-move	2	0	0.201012164					3.68021679	192	False	archived native evaluation
+basefixd-surfa-surfb-move	2	1	0.201253822					4.01083612	193	False	archived native evaluation
+basefixd-surfa-surfb-move	2	2	0.200898259					3.09142256	193	False	archived native evaluation
+basefixd-surfa-surfb-move	2	3	0.201343774					4.24695301	203	False	archived native evaluation
+basefixd-surfa-surfb-move	2	4	0.201393986					4.20730257	212	False	archived native evaluation
+basefixd-surfa-surfb-move	2	5	0.200963448					4.14587402	223	False	archived native evaluation
+basefixd-surfa-surfb-move	2	6	0.200970248					4.21465921	230	False	archived native evaluation
+basefixd-surfa-surfb-move	2	7	0.201354445					4.11742067	176	False	archived native evaluation
+basefixd-surfa-surfb-move	2	8	0.201672057					4.41597033	241	False	archived native evaluation
+basefixd-surfa-surfb-move	2	9	0.200895359					3.91233206	208	False	archived native evaluation
+basefixd-surfa-surfb-move	2	10	0.201227251					4.16734886	228	False	archived native evaluation
+basefixd-surfa-surfb-move	2	11	0.200988978					3.99879599	206	False	archived native evaluation
+basefixd-surfa-surfb-move	2	12	0.201609049					4.14398098	228	False	archived native evaluation
+basefixd-surfa-surfb-move	2	13	0.201228578					4.24820042	227	False	archived native evaluation
+basefixd-surfa-surfb-move	2	14	0.200972391					3.89714909	212	False	archived native evaluation
+basefixd-surfa-surfb-move	2	15	0.201261339					3.96356344	175	False	archived native evaluation
+contact-noadha-basesec	0	0	0.136270606					2.10902405	66	False	archived native evaluation
+contact-noadha-basesec	0	1	0.397771655					6.92890167	232	False	archived native evaluation
+contact-noadha-basesec	0	2	0.390798089					7.41130209	255	False	archived native evaluation
+contact-noadha-basesec	0	3	0.175179546					2.63025093	100	False	archived native evaluation
+contact-noadha-basesec	0	4	0.429292679					7.369555	220	False	archived native evaluation
+contact-noadha-basesec	0	5	0.17947118					3.40793324	120	False	archived native evaluation
+contact-noadha-basesec	0	6	0.450334496					7.12256432	256	False	archived native evaluation
+contact-noadha-basesec	0	7	0.17395521					2.13844252	71	False	archived native evaluation
+contact-noadha-basesec	0	8	0.154203214					2.32941389	95	False	archived native evaluation
+contact-noadha-basesec	0	9	0.437333248					7.92300701	255	False	archived native evaluation
+contact-noadha-basesec	0	10	0.467557138					8.75734615	254	False	archived native evaluation
+contact-noadha-basesec	0	11	0.345306311					6.29621983	157	False	archived native evaluation
+contact-noadha-basesec	0	12	0.172387159					3.10909224	90	False	archived native evaluation
+contact-noadha-basesec	0	13	0.493787258					8.33123875	256	False	archived native evaluation
+contact-noadha-basesec	0	14	0.385846443					7.89167023	256	False	archived native evaluation
+contact-noadha-basesec	0	15	0.463459242					8.67010784	230	False	archived native evaluation
+contact-noadha-basesec	1	0	0.255377252	0.199544274	0.0373052613	0.0185277163	0	4.64725018	253	True	checkpoint replay
+contact-noadha-basesec	1	1	0.28510055	0.199772138	0.0520068846	0.0333215266	0	4.5522542	201	True	checkpoint replay
+contact-noadha-basesec	1	2	0.302649917	0.199772138	0.0634162433	0.0394615351	0	4.96373749	211	True	checkpoint replay
+contact-noadha-basesec	1	3	0.26354508	0.19947917	0.0420654312	0.022000479	0	4.75242805	255	True	checkpoint replay
+contact-noadha-basesec	1	4	0.253014925	0.199576826	0.0329110435	0.0205270553	0	4.31161356	251	True	checkpoint replay
+contact-noadha-basesec	1	5	0.263541505	0.199381514	0.0416690018	0.0224909893	0	4.51653433	254	True	checkpoint replay
+contact-noadha-basesec	1	6	0.295269722	0.199414066	0.0559692927	0.0398863642	0	5.03585052	238	True	checkpoint replay
+contact-noadha-basesec	1	7	0.306500936	0.199772138	0.0655801529	0.0411486451	0	4.91623735	219	True	checkpoint replay
+contact-noadha-basesec	1	8	0.314845107	0.199739586	0.0693582037	0.0457473167	0	5.28930187	240	True	checkpoint replay
+contact-noadha-basesec	1	9	0.310159639	0.199381513	0.0662585307	0.0445195946	0	5.1476202	253	True	checkpoint replay
+contact-noadha-basesec	1	10	0.186878249	0.185449223	0.0014055056	2.35200855e-05	0	0.757974625	217	True	checkpoint replay
+contact-noadha-basesec	1	11	0.298725059	0.199674482	0.059374108	0.0396764686	0	5.01143837	248	True	checkpoint replay
+contact-noadha-basesec	1	12	0.275688785	0.199544274	0.0475746455	0.0285698657	0	4.83340073	252	True	checkpoint replay
+contact-noadha-basesec	1	13	0.303854572	0.19964193	0.0641475678	0.0400650739	0	4.96366549	214	True	checkpoint replay
+contact-noadha-basesec	1	14	0.253908309	0.199381514	0.0364921102	0.0180346851	0	4.14925623	244	True	checkpoint replay
+contact-noadha-basesec	1	15	0.221683538	0.199837243	0.0150580078	0.00678828776	0	3.22028351	246	True	checkpoint replay
+contact-noadha-basesec	2	0	0.200207231	0.199739586	0.000415736057	5.19089383e-05	0	3.03693819	131	True	checkpoint replay
+contact-noadha-basesec	2	1	0.200557392	0.199739586	0.000712832505	0.000104972911	0	3.49208736	155	True	checkpoint replay
+contact-noadha-basesec	2	2	0.200003643	0.199674482	0.000297123709	3.20370402e-05	0	3.30321503	205	True	checkpoint replay
+contact-noadha-basesec	2	3	0.199899952	0.199348961	0.000483762433	6.72283235e-05	0	3.01769447	148	True	checkpoint replay
+contact-noadha-basesec	2	4	0.200198621	0.199544274	0.000585072626	6.92750144e-05	0	3.28896189	199	True	checkpoint replay
+contact-noadha-basesec	2	5	0.200508574	0.199609378	0.000759972069	0.000139223968	0	3.51110268	174	True	checkpoint replay
+contact-noadha-basesec	2	6	0.200127543	0.199414066	0.000620254804	9.322228e-05	0	3.08257341	222	True	checkpoint replay
+contact-noadha-basesec	2	7	0.200370502	0.199739586	0.00056734607	6.35695017e-05	0	3.39476013	239	True	checkpoint replay
+contact-noadha-basesec	2	8	0.200334156	0.199707034	0.000569607946	5.75136946e-05	0	2.86852789	254	True	checkpoint replay
+contact-noadha-basesec	2	9	0.199778786	0.199283857	0.000450372979	4.45559339e-05	0	2.88138819	117	True	checkpoint replay
+contact-noadha-basesec	2	10	0.200179604	0.199609378	0.000520366842	4.98586714e-05	0	3.07797098	142	True	checkpoint replay
+contact-noadha-basesec	2	11	0.200112452	0.199609378	0.000455377456	4.76970137e-05	0	2.59113646	110	True	checkpoint replay
+contact-noadha-basesec	2	12	0.200039499	0.19964193	0.000350289646	4.72792697e-05	0	2.7645545	139	True	checkpoint replay
+contact-noadha-basesec	2	13	0.200271843	0.199609378	0.000589633582	7.28313341e-05	0	3.54629946	190	True	checkpoint replay
+contact-noadha-basesec	2	14	0.199994741	0.199576826	0.000383701942	3.42134726e-05	0	2.44171715	239	True	checkpoint replay
+contact-noadha-basesec	2	15	0.20039356	0.199772138	0.000575704356	4.57174008e-05	0	2.73198986	237	True	checkpoint replay
+contact-noadha-basesec-ko	0	0	0.203203453	0.199772138	0.00326221438	0.000169100268	0	1.05041981	255	True	checkpoint replay
+contact-noadha-basesec-ko	0	1	0.216409029	0.199772138	0.0129661552	0.00367073568	0	2.85737324	243	True	checkpoint replay
+contact-noadha-basesec-ko	0	2	0.203572814	0.199772138	0.00325706334	0.000543612549	0	2.21407771	252	True	checkpoint replay
+contact-noadha-basesec-ko	0	3	0.237319275	0.19947917	0.0283997285	0.00944037631	0	4.41875601	220	True	checkpoint replay
+contact-noadha-basesec-ko	0	4	0.209375902	0.199511722	0.00809081704	0.00177336288	0	3.03241396	255	True	checkpoint replay
+contact-noadha-basesec-ko	0	5	0.222920176	0.19964193	0.0173753912	0.005902855	0	3.28395057	213	True	checkpoint replay
+contact-noadha-basesec-ko	0	6	0.202790299	0.199381513	0.0031020071	0.000306778799	0	1.75374746	244	True	checkpoint replay
+contact-noadha-basesec-ko	0	7	0.210279286	0.199772138	0.00875682318	0.00175032427	0	2.1819675	250	True	checkpoint replay
+contact-noadha-basesec-ko	0	8	0.208330034	0.199739586	0.00679323218	0.00179721556	0	2.36356163	230	True	checkpoint replay
+contact-noadha-basesec-ko	0	9	0.206918869	0.199381513	0.00665548231	0.000881872916	0	1.86361289	200	True	checkpoint replay
+contact-noadha-basesec-ko	0	10	0.21121993	0.199609378	0.00979399662	0.00181655539	0	2.53694344	149	True	checkpoint replay
+contact-noadha-basesec-ko	0	11	0.22201178	0.199674482	0.0160724491	0.0062648484	0	3.6060648	223	True	checkpoint replay
+contact-noadha-basesec-ko	0	12	0.217210325	0.199674482	0.0136037441	0.00393209868	0	2.8239491	241	True	checkpoint replay
+contact-noadha-basesec-ko	0	13	0.238702761	0.19947917	0.0288361023	0.0103874893	0	3.81950426	226	True	checkpoint replay
+contact-noadha-basesec-ko	0	14	0.210159982	0.199674482	0.00818212034	0.00230337941	0	2.61342454	253	True	checkpoint replay
+contact-noadha-basesec-ko	0	15	0.202155806	0.199837243	0.00209959608	0.000218967439	0	1.76549435	242	True	checkpoint replay
+contact-noadha-basesec-ko	1	0	0.269424505	0.199772138	0.0437830848	0.0258692819	0	4.33125734	255	True	checkpoint replay
+contact-noadha-basesec-ko	1	1	0.263867348	0.199739586	0.0444733826	0.0196543791	0	3.660779	253	True	checkpoint replay
+contact-noadha-basesec-ko	1	2	0.201583947	0.199707034	0.00178723428	8.96785789e-05	0	1.03346348	85	True	checkpoint replay
+contact-noadha-basesec-ko	1	3	0.200405155	0.199381513	0.000994497482	2.91439726e-05	0	0.805774689	109	True	checkpoint replay
+contact-noadha-basesec-ko	1	4	0.200448248	0.199414066	0.000986607052	4.75755035e-05	0	1.02056694	133	True	checkpoint replay
+contact-noadha-basesec-ko	1	5	0.200543063	0.19964193	0.000876716339	2.44169258e-05	0	0.833415508	165	True	checkpoint replay
+contact-noadha-basesec-ko	1	6	0.269502355	0.199414066	0.0459804611	0.0241078287	0	4.60954475	251	True	checkpoint replay
+contact-noadha-basesec-ko	1	7	0.201398574	0.199772138	0.00155454221	7.18933164e-05	0	0.924370766	201	True	checkpoint replay
+contact-noadha-basesec-ko	1	8	0.280936163	0.199707034	0.0508860237	0.0303431051	0	4.81866646	239	True	checkpoint replay
+contact-noadha-basesec-ko	1	9	0.201996348	0.199381513	0.00246875481	0.000146079881	0	1.12892389	60	True	checkpoint replay
+contact-noadha-basesec-ko	1	10	0.201518911	0.199674482	0.00178020444	6.42240535e-05	0	0.932691097	92	True	checkpoint replay
+contact-noadha-basesec-ko	1	11	0.249899584	0.199674482	0.0317136611	0.0185114409	0	4.5804224	256	True	checkpoint replay
+contact-noadha-basesec-ko	1	12	0.200614158	0.19964193	0.000946952311	2.52750967e-05	0	0.919327259	23	True	checkpoint replay
+contact-noadha-basesec-ko	1	13	0.229189511	0.199609378	0.0166449006	0.0129352323	0	4.01620007	254	True	checkpoint replay
+contact-noadha-basesec-ko	1	14	0.200467655	0.199609378	0.000835446852	2.28298868e-05	0	0.819169044	21	True	checkpoint replay
+contact-noadha-basesec-ko	1	15	0.203551736	0.199837243	0.00345709315	0.000257400588	0	1.19858074	174	True	checkpoint replay
+contact-noadha-basesec-ko	2	0	0.202821112	0.199707034	0.00241247894	0.000701599174	0	4.15344381	234	True	checkpoint replay
+contact-noadha-basesec-ko	2	1	0.200867183	0.199739586	0.000998048651	0.000129547642	0	2.84029627	198	True	checkpoint replay
+contact-noadha-basesec-ko	2	2	0.201927295	0.199674482	0.00185444883	0.000398363565	0	3.73511553	177	True	checkpoint replay
+contact-noadha-basesec-ko	2	3	0.201462694	0.198600264	0.00252411142	0.000338318971	0	2.90114498	249	True	checkpoint replay
+contact-noadha-basesec-ko	2	4	0.199935999	0.198600263	0.00116704613	0.000168689121	0	5.67435169	219	True	checkpoint replay
+contact-noadha-basesec-ko	2	5	0.201064578	0.199609378	0.00121003632	0.000245164011	0	3.71023226	206	True	checkpoint replay
+contact-noadha-basesec-ko	2	6	0.201334006	0.199316409	0.00152122856	0.000496367925	0	4.38311625	188	True	checkpoint replay
+contact-noadha-basesec-ko	2	7	0.200744756	0.199739586	0.000841193369	0.000163976326	0	4.80870962	199	True	checkpoint replay
+contact-noadha-basesec-ko	2	8	0.2014243	0.199576826	0.00149414541	0.000353328427	0	4.03186035	247	True	checkpoint replay
+contact-noadha-basesec-ko	2	9	0.200783534	0.198990888	0.00149756123	0.000295083943	0	4.81410599	238	True	checkpoint replay
+contact-noadha-basesec-ko	2	10	0.202740987	0.199609378	0.00254178106	0.000589827649	0	3.90638018	233	True	checkpoint replay
+contact-noadha-basesec-ko	2	11	0.201206963	0.199609378	0.0013610812	0.000236503372	0	3.79278088	158	True	checkpoint replay
+contact-noadha-basesec-ko	2	12	0.200244183	0.199544274	0.000617132819	8.27767698e-05	0	3.88650036	126	True	checkpoint replay
+contact-noadha-basesec-ko	2	13	0.200554728	0.19947917	0.000944005019	0.000131553142	0	2.97791529	165	True	checkpoint replay
+contact-noadha-basesec-ko	2	14	0.20272221	0.199576826	0.0028376284	0.000307756086	0	3.68543482	179	True	checkpoint replay
+contact-noadha-basesec-ko	2	15	0.201141227	0.199707034	0.00125636001	0.000177832447	0	4.40603685	215	True	checkpoint replay
+contact-noadha-basesec-noise	0	0	0.203090614	0.199772138	0.00266151085	0.000656964879	0	2.58981609	224	True	checkpoint replay
+contact-noadha-basesec-noise	0	1	0.202596009	0.199772138	0.00208385211	0.000740018869	0	3.13774776	254	True	checkpoint replay
+contact-noadha-basesec-noise	0	2	0.201431025	0.199772138	0.00140344526	0.000255441358	0	2.3661294	250	True	checkpoint replay
+contact-noadha-basesec-noise	0	3	0.202534875	0.199511722	0.0022598263	0.000763326741	0	3.33255959	245	True	checkpoint replay
+contact-noadha-basesec-noise	0	4	0.202407117	0.199576826	0.00229473347	0.000535558056	0	2.76413059	231	True	checkpoint replay
+contact-noadha-basesec-noise	0	5	0.202151585	0.19964193	0.00210911747	0.000400537143	0	2.66953111	253	True	checkpoint replay
+contact-noadha-basesec-noise	0	6	0.201740182	0.199414066	0.00185613389	0.00046998226	0	2.4750483	244	True	checkpoint replay
+contact-noadha-basesec-noise	0	7	0.203338943	0.199772138	0.00276829349	0.000798511394	0	3.45295453	256	True	checkpoint replay
+contact-noadha-basesec-noise	0	8	0.203183431	0.199739586	0.00262008736	0.00082375754	0	2.81531692	227	True	checkpoint replay
+contact-noadha-basesec-noise	0	9	0.202485444	0.199381513	0.00254860254	0.00055532785	0	2.83326197	256	True	checkpoint replay
+contact-noadha-basesec-noise	0	10	0.202015303	0.199674482	0.00194322028	0.000397600959	0	2.5560441	252	True	checkpoint replay
+contact-noadha-basesec-noise	0	11	0.2015396	0.199674482	0.00150651408	0.000358603597	0	3.01388073	252	True	checkpoint replay
+contact-noadha-basesec-noise	0	12	0.201547047	0.199674482	0.00156393489	0.00030862949	0	2.90863395	256	True	checkpoint replay
+contact-noadha-basesec-noise	0	13	0.203408567	0.19964193	0.00301584614	0.000750790492	0	2.98102665	229	True	checkpoint replay
+contact-noadha-basesec-noise	0	14	0.2019592	0.199674482	0.00179796805	0.00048675024	0	2.61275339	256	True	checkpoint replay
+contact-noadha-basesec-noise	0	15	0.202524147	0.199837243	0.00228940093	0.000397503927	0	2.71799922	218	True	checkpoint replay
+contact-noadha-basesec-noise	1	0	0.227373889	0.199772138	0.0215627257	0.00603902486	0	3.07135534	217	True	checkpoint replay
+contact-noadha-basesec-noise	1	1	0.250988392	0.199772138	0.036965066	0.0142511879	0	3.71209383	131	True	checkpoint replay
+contact-noadha-basesec-noise	1	2	0.236651173	0.199772138	0.0276119145	0.00926712039	0	2.96245146	150	True	checkpoint replay
+contact-noadha-basesec-noise	1	3	0.235369305	0.19947917	0.0265290569	0.00936107892	0	3.7163043	178	True	checkpoint replay
+contact-noadha-basesec-noise	1	4	0.230621598	0.199576826	0.0245465877	0.00649818429	0	2.85359097	156	True	checkpoint replay
+contact-noadha-basesec-noise	1	5	0.219427422	0.19964193	0.0163535674	0.00343192454	0	4.08831215	256	True	checkpoint replay
+contact-noadha-basesec-noise	1	6	0.268603258	0.199186201	0.0453253171	0.0240917402	0	4.65542126	224	True	checkpoint replay
+contact-noadha-basesec-noise	1	7	0.213237688	0.199772138	0.0112085579	0.00225699177	0	2.47488022	113	True	checkpoint replay
+contact-noadha-basesec-noise	1	8	0.233463101	0.199739586	0.0259977326	0.00772578201	0	3.06812382	152	True	checkpoint replay
+contact-noadha-basesec-noise	1	9	0.255756587	0.199381513	0.0395966322	0.0167784418	0	4.38122892	198	True	checkpoint replay
+contact-noadha-basesec-noise	1	10	0.203111125	0.19947917	0.00333649778	0.000295457711	0	1.74587488	66	True	checkpoint replay
+contact-noadha-basesec-noise	1	11	0.220703175	0.19964193	0.0165697289	0.00449151581	0	2.86140442	204	True	checkpoint replay
+contact-noadha-basesec-noise	1	12	0.222915709	0.199674482	0.0166588146	0.00658241253	0	3.32072878	255	True	checkpoint replay
+contact-noadha-basesec-noise	1	13	0.211608907	0.19964193	0.0106274836	0.00133949356	0	1.70288086	75	True	checkpoint replay
+contact-noadha-basesec-noise	1	14	0.205667285	0.198339847	0.00621543303	0.00111200517	0	2.25660992	71	True	checkpoint replay
+contact-noadha-basesec-noise	1	15	0.208541459	0.19853516	0.00827281109	0.00173348795	0	2.3690691	102	True	checkpoint replay
+contact-noadha-basesec-noise	2	0	0.20019518	0.199739586	0.000429014523	2.65789065e-05	0	2.58898735	218	True	checkpoint replay
+contact-noadha-basesec-noise	2	1	0.200692858	0.199739586	0.00084580945	0.000107462367	0	2.69506216	181	True	checkpoint replay
+contact-noadha-basesec-noise	2	2	0.200238009	0.199674482	0.000508497369	5.50291893e-05	0	2.59193945	213	True	checkpoint replay
+contact-noadha-basesec-noise	2	3	0.200143963	0.199316409	0.000768643214	5.89109638e-05	0	2.47472024	200	True	checkpoint replay
+contact-noadha-basesec-noise	2	4	0.200614458	0.199544274	0.000942075404	0.000128109177	0	3.3333478	192	True	checkpoint replay
+contact-noadha-basesec-noise	2	5	0.200347022	0.19947917	0.000776647734	9.1204095e-05	0	2.93908453	246	True	checkpoint replay
+contact-noadha-basesec-noise	2	6	0.200073883	0.199414066	0.000616924476	4.28931467e-05	0	2.20225859	160	True	checkpoint replay
+contact-noadha-basesec-noise	2	7	0.200782513	0.199739586	0.000961774222	8.11526143e-05	0	2.96809435	254	True	checkpoint replay
+contact-noadha-basesec-noise	2	8	0.200585423	0.199707034	0.000795340762	8.30483078e-05	0	2.35249853	209	True	checkpoint replay
+contact-noadha-basesec-noise	2	9	0.201325213	0.199121097	0.00178192365	0.000422192214	0	3.24677992	165	True	checkpoint replay
+contact-noadha-basesec-noise	2	10	0.20059082	0.199609378	0.000854207282	0.000127235171	0	3.20933247	154	True	checkpoint replay
+contact-noadha-basesec-noise	2	11	0.200687635	0.199609378	0.000996966048	8.12909098e-05	0	2.40710139	149	True	checkpoint replay
+contact-noadha-basesec-noise	2	12	0.200269857	0.199609378	0.000621881251	3.85981127e-05	0	1.92470813	140	True	checkpoint replay
+contact-noadha-basesec-noise	2	13	0.200514185	0.199609378	0.000778351187	0.000126455897	0	3.11002684	162	True	checkpoint replay
+contact-noadha-basesec-noise	2	14	0.20041989	0.199576826	0.000784140275	5.89240995e-05	0	2.8080368	247	True	checkpoint replay
+contact-noadha-basesec-noise	2	15	0.201451036	0.199772138	0.00147871406	0.000200183271	0	2.88185692	154	True	checkpoint replay
+contact-nobasesec	0	0	0.301804434	0.199772138	0.0598205437	0.0422117519	0	6.97205544	227	True	checkpoint replay
+contact-nobasesec	0	1	0.32357548	0.199772138	0.0739211689	0.0498821729	0	6.28530931	219	True	checkpoint replay
+contact-nobasesec	0	2	0.231329462	0.199772138	0.0239634148	0.0075939084	0	3.81377745	121	True	checkpoint replay
+contact-nobasesec	0	3	0.240632722	0.199414066	0.0272849392	0.0139337174	0	4.82154369	153	True	checkpoint replay
+contact-nobasesec	0	4	0.330181991	0.199576826	0.0700267701	0.0605783954	0	6.55469179	206	True	checkpoint replay
+contact-nobasesec	0	5	0.212673805	0.19964193	0.00709000275	0.00594187191	0	4.75138855	123	True	checkpoint replay
+contact-nobasesec	0	6	0.212056081	0.199414066	0.0110132074	0.00162880834	0	2.01393557	124	True	checkpoint replay
+contact-nobasesec	0	7	0.314132279	0.199772138	0.0625262316	0.0518339093	0	7.25572586	220	True	checkpoint replay
+contact-nobasesec	0	8	0.247206967	0.199739586	0.0362569673	0.011210413	0	3.92857504	110	True	checkpoint replay
+contact-nobasesec	0	9	0.204512561	0.199348961	0.00457158243	0.000592016806	0	2.17941475	79	True	checkpoint replay
+contact-nobasesec	0	10	0.271888816	0.199576826	0.0462079418	0.0261040484	0	5.6594553	256	True	checkpoint replay
+contact-nobasesec	0	11	0.235034048	0.199674482	0.0243418924	0.0110176734	0	4.55373383	162	True	checkpoint replay
+contact-nobasesec	0	12	0.347306407	0.199674482	0.0824153353	0.0652165892	0	6.65240002	199	True	checkpoint replay
+contact-nobasesec	0	13	0.333679498	0.199609378	0.0735898692	0.0604802508	0	6.20598269	219	True	checkpoint replay
+contact-nobasesec	0	14	0.210661896	0.199674482	0.00662058354	0.00436682994	0	4.57477713	107	True	checkpoint replay
+contact-nobasesec	0	15	0.268065474	0.199837243	0.0347577118	0.0334705192	0	6.58682728	159	True	checkpoint replay
+contact-nobasesec-ko	0	0	0.268555775	0.199772138	0.045015124	0.0237685123	0	4.88702869	225	True	checkpoint replay
+contact-nobasesec-ko	0	1	0.286290047	0.199544274	0.0511496308	0.0355961424	0	8.254673	203	True	checkpoint replay
+contact-nobasesec-ko	0	2	0.263465226	0.199674482	0.0414359061	0.0223548381	0	4.59794998	255	True	checkpoint replay
+contact-nobasesec-ko	0	3	0.276025029	0.19947917	0.0472759467	0.029269913	0	5.20428181	250	True	checkpoint replay
+contact-nobasesec-ko	0	4	0.26528403	0.199576826	0.0408153807	0.0248918232	0	5.47857332	184	True	checkpoint replay
+contact-nobasesec-ko	0	5	0.237564745	0.19964193	0.0284153706	0.00950744459	0	4.30477762	122	True	checkpoint replay
+contact-nobasesec-ko	0	6	0.227600709	0.199414066	0.0196446002	0.00854204329	0	4.43704033	256	True	checkpoint replay
+contact-nobasesec-ko	0	7	0.223434113	0.192675785	0.023046723	0.0077116056	0	3.60791159	252	True	checkpoint replay
+contact-nobasesec-ko	0	8	0.274937183	0.199609378	0.0452403187	0.0300874868	0	5.96821404	209	True	checkpoint replay
+contact-nobasesec-ko	0	9	0.215090704	0.199316409	0.0105819984	0.00519229676	0	5.38732052	251	True	checkpoint replay
+contact-nobasesec-ko	0	10	0.260716716	0.199414066	0.0386553464	0.0226473042	0	5.99877453	242	True	checkpoint replay
+contact-nobasesec-ko	0	11	0.265227003	0.199674482	0.0439536989	0.0215988221	0	4.66904593	183	True	checkpoint replay
+contact-nobasesec-ko	0	12	0.290341231	0.199609378	0.0585449697	0.032186883	0	6.16585779	164	True	checkpoint replay
+contact-nobasesec-ko	0	13	0.270864214	0.199251305	0.044584027	0.027028882	0	5.27235413	256	True	checkpoint replay
+contact-nobasesec-ko	0	14	0.132997857	0.131380211	0.00137643115	0.00024121434	0	2.54924154	109	True	checkpoint replay
+contact-nobasesec-ko	0	15	0.196221418	0.188020837	0.00681179748	0.00138878291	0	2.03289986	244	True	checkpoint replay
+contact-nobasesec-ko	1	0	0.245642149	0.199739586	0.0349411862	0.0109613763	0	2.97802544	252	True	checkpoint replay
+contact-nobasesec-ko	1	1	0.20708382	0.182975264	0.0187125204	0.00539603523	0	2.71782732	233	True	checkpoint replay
+contact-nobasesec-ko	1	2	0.23942586	0.198502607	0.0310881486	0.00983510379	0	2.98172903	251	True	checkpoint replay
+contact-nobasesec-ko	1	3	0.157356539	0.152701826	0.0043254798	0.00032923333	0	1.24447536	110	True	checkpoint replay
+contact-nobasesec-ko	1	4	0.228461626	0.198990888	0.0223747639	0.00709597328	0	2.79324055	212	True	checkpoint replay
+contact-nobasesec-ko	1	5	0.221097603	0.19964193	0.0166947026	0.00476097026	0	2.26302385	244	True	checkpoint replay
+contact-nobasesec-ko	1	6	0.241979739	0.199381513	0.0318347503	0.010763475	0	3.1940012	245	True	checkpoint replay
+contact-nobasesec-ko	1	7	0.22801346	0.199772138	0.0221032354	0.006138086	0	2.82050562	214	True	checkpoint replay
+contact-nobasesec-ko	1	8	0.222355352	0.199739586	0.0172971381	0.00531862766	0	2.82074261	254	True	checkpoint replay
+contact-nobasesec-ko	1	9	0.234958468	0.199381513	0.0278132098	0.00776374456	0	2.72020149	251	True	checkpoint replay
+contact-nobasesec-ko	1	10	0.253356878	0.199674482	0.0383297544	0.0153526412	0	3.65760326	251	True	checkpoint replay
+contact-nobasesec-ko	1	11	0.229903143	0.199609378	0.0224600199	0.00783374539	0	3.03824711	189	True	checkpoint replay
+contact-nobasesec-ko	1	12	0.239724446	0.199446618	0.0295617151	0.0107161138	0	3.06806374	247	True	checkpoint replay
+contact-nobasesec-ko	1	13	0.215382824	0.190625004	0.0202961992	0.00446162021	0	2.61874342	253	True	checkpoint replay
+contact-nobasesec-ko	1	14	0.220207763	0.199674482	0.0157935072	0.00473977362	0	2.85825682	251	True	checkpoint replay
+contact-nobasesec-ko	1	15	0.24125412	0.199837243	0.0309456959	0.0104711811	0	3.19548702	255	True	checkpoint replay
+contact-nobasesec-ko	2	0	0.200598198	0.199739586	0.000814875559	4.37357692e-05	0	1.56224155	213	True	checkpoint replay
+contact-nobasesec-ko	2	1	0.200997477	0.199739586	0.00117958356	7.83072546e-05	0	1.2063334	159	True	checkpoint replay
+contact-nobasesec-ko	2	2	0.200211733	0.199674482	0.000510258439	2.69922689e-05	0	1.18061352	80	True	checkpoint replay
+contact-nobasesec-ko	2	3	0.199838796	0.199348961	0.000471128258	1.87066433e-05	0	1.06968951	212	True	checkpoint replay
+contact-nobasesec-ko	2	4	0.200194619	0.199576826	0.000592613455	2.51793096e-05	0	1.12513947	209	True	checkpoint replay
+contact-nobasesec-ko	2	5	0.20060848	0.199609378	0.000958325311	4.07765214e-05	0	0.979972839	208	True	checkpoint replay
+contact-nobasesec-ko	2	6	0.199974912	0.199414066	0.000540327296	2.05188299e-05	0	0.888909101	67	True	checkpoint replay
+contact-nobasesec-ko	2	7	0.200031013	0.199739586	0.000283006517	8.41978415e-06	0	0.797933578	50	True	checkpoint replay
+contact-nobasesec-ko	2	8	0.20053326	0.199707034	0.000792741304	3.34842806e-05	0	0.953919172	154	True	checkpoint replay
+contact-nobasesec-ko	2	9	0.201029424	0.199283857	0.00159424855	0.000151318094	0	1.85533261	174	True	checkpoint replay
+contact-nobasesec-ko	2	10	0.200158798	0.199609378	0.000520004134	2.94156831e-05	0	1.21861601	225	True	checkpoint replay
+contact-nobasesec-ko	2	11	0.199920861	0.199609378	0.000303066388	8.41695032e-06	0	0.73817277	159	True	checkpoint replay
+contact-nobasesec-ko	2	12	0.199859932	0.199609378	0.000245437969	5.11635169e-06	0	0.685304165	250	True	checkpoint replay
+contact-nobasesec-ko	2	13	0.200336465	0.199609378	0.00070473112	2.23559438e-05	0	0.934392214	194	True	checkpoint replay
+contact-nobasesec-ko	2	14	0.199943645	0.199576826	0.000353420006	1.33991889e-05	0	1.01781011	189	True	checkpoint replay
+contact-nobasesec-ko	2	15	0.201182268	0.199772138	0.0013085856	0.000101544389	0	1.98521352	211	True	checkpoint replay
+contact-nobasesec-noise	0	0	0.208567487	0.199772138	0.00699573263	0.0017996163	0	3.35211825	213	True	checkpoint replay
+contact-nobasesec-noise	0	1	0.204091902	0.199772138	0.00337151572	0.000948248031	0	5.1577754	227	True	checkpoint replay
+contact-nobasesec-noise	0	2	0.206713982	0.199772138	0.00568698893	0.00125485435	0	3.16005278	234	True	checkpoint replay
+contact-nobasesec-noise	0	3	0.209043309	0.199414066	0.00769502489	0.00193421876	0	4.0457263	229	True	checkpoint replay
+contact-nobasesec-noise	0	4	0.201888948	0.199576826	0.00204384986	0.000268272455	0	2.46408319	192	True	checkpoint replay
+contact-nobasesec-noise	0	5	0.208383986	0.19964193	0.00634714575	0.00239491012	0	3.26079679	248	True	checkpoint replay
+contact-nobasesec-noise	0	6	0.219418493	0.199414066	0.014537775	0.00546665267	0	4.58095407	208	True	checkpoint replay
+contact-nobasesec-noise	0	7	0.209070195	0.199772138	0.00739219556	0.00190586098	0	4.69663191	249	True	checkpoint replay
+contact-nobasesec-noise	0	8	0.207667091	0.199739586	0.0068691288	0.00105837579	0	3.90475202	228	True	checkpoint replay
+contact-nobasesec-noise	0	9	0.209624349	0.199381513	0.00778428014	0.00245855567	0	4.42682743	242	True	checkpoint replay
+contact-nobasesec-noise	0	10	0.207963756	0.199674482	0.00632483498	0.00196443839	0	3.37071085	202	True	checkpoint replay
+contact-nobasesec-noise	0	11	0.206086815	0.199674482	0.00533567616	0.00107665697	0	3.82117701	248	True	checkpoint replay
+contact-nobasesec-noise	0	12	0.206574716	0.199674482	0.00535154627	0.00154868746	0	4.60525227	242	True	checkpoint replay
+contact-nobasesec-noise	0	13	0.203084519	0.19964193	0.00272943115	0.00071315812	0	4.11456585	229	True	checkpoint replay
+contact-nobasesec-noise	0	14	0.216252736	0.199674482	0.0110631823	0.00551507153	0	5.30736828	225	True	checkpoint replay
+contact-nobasesec-noise	0	15	0.20252571	0.199837243	0.00229170008	0.000396767712	0	3.60170007	256	True	checkpoint replay
+contact-nobasesec-noise	1	0	0.202764244	0.199381514	0.0032302133	0.00015251723	0	1.5787158	71	True	checkpoint replay
+contact-nobasesec-noise	1	1	0.225867962	0.199772138	0.0201283551	0.00596746889	0	3.15721703	201	True	checkpoint replay
+contact-nobasesec-noise	1	2	0.246135063	0.199772138	0.0342043925	0.0121585318	0	3.72708702	211	True	checkpoint replay
+contact-nobasesec-noise	1	3	0.230525838	0.19947917	0.0239685922	0.00707807622	0	3.30438471	153	True	checkpoint replay
+contact-nobasesec-noise	1	4	0.208756542	0.199576826	0.00772074637	0.0014589698	0	2.05774736	241	True	checkpoint replay
+contact-nobasesec-noise	1	5	0.229711262	0.19964193	0.0221704555	0.00789887596	0	3.94576883	220	True	checkpoint replay
+contact-nobasesec-noise	1	6	0.207275668	0.199414066	0.00664602581	0.00121557692	0	2.25454664	187	True	checkpoint replay
+contact-nobasesec-noise	1	7	0.215833857	0.199609378	0.0129147213	0.00330975732	0	3.0833559	186	True	checkpoint replay
+contact-nobasesec-noise	1	8	0.223966623	0.199739586	0.0190236269	0.00520341002	0	3.36126328	209	True	checkpoint replay
+contact-nobasesec-noise	1	9	0.215473676	0.198665367	0.0109594848	0.00584882386	0	4.31466055	239	True	checkpoint replay
+contact-nobasesec-noise	1	10	0.214454174	0.199446618	0.0128583892	0.002149167	0	2.20299673	249	True	checkpoint replay
+contact-nobasesec-noise	1	11	0.20646159	0.199251305	0.00638088983	0.000829395301	0	1.87949848	254	True	checkpoint replay
+contact-nobasesec-noise	1	12	0.23230728	0.199674482	0.0185444386	0.0140883592	0	5.26174259	238	True	checkpoint replay
+contact-nobasesec-noise	1	13	0.222295295	0.19964193	0.0182567573	0.00439660738	0	2.78436184	157	True	checkpoint replay
+contact-nobasesec-noise	1	14	0.198387651	0.195182295	0.00303937687	0.000165979722	0	1.25490856	73	True	checkpoint replay
+contact-nobasesec-noise	1	15	0.201600357	0.19964193	0.00188501946	7.34076645e-05	0	1.16053152	48	True	checkpoint replay
+contact-nobasesec-noise	2	0	0.200769515	0.199772138	0.000922965779	7.44110888e-05	0	3.08496904	254	True	checkpoint replay
+contact-nobasesec-noise	2	1	0.200600964	0.199772138	0.00078002898	4.87969382e-05	0	2.84727669	232	True	checkpoint replay
+contact-nobasesec-noise	2	2	0.200644801	0.199707034	0.000866224802	7.15420972e-05	0	3.5983882	249	True	checkpoint replay
+contact-nobasesec-noise	2	3	0.20055691	0.199446618	0.00105906932	5.12229573e-05	0	1.90965557	250	True	checkpoint replay
+contact-nobasesec-noise	2	4	0.200472834	0.199576826	0.000847740752	4.82668643e-05	0	1.94096756	238	True	checkpoint replay
+contact-nobasesec-noise	2	5	0.200691326	0.19964193	0.000991406832	5.79891007e-05	0	1.70799303	253	True	checkpoint replay
+contact-nobasesec-noise	2	6	0.200321139	0.199414066	0.000853275762	5.37981249e-05	0	2.4123683	196	True	checkpoint replay
+contact-nobasesec-noise	2	7	0.200676969	0.199772138	0.000863172899	4.16573534e-05	0	2.68151569	235	True	checkpoint replay
+contact-nobasesec-noise	2	8	0.201489368	0.199707034	0.00150751462	0.000274819454	0	3.3744297	232	True	checkpoint replay
+contact-nobasesec-noise	2	9	0.200303025	0.199381513	0.000864140044	5.73710708e-05	0	2.30073071	256	True	checkpoint replay
+contact-nobasesec-noise	2	10	0.200789335	0.199674482	0.0010511881	6.3664356e-05	0	2.82884884	238	True	checkpoint replay
+contact-nobasesec-noise	2	11	0.200342456	0.199674482	0.00063246268	3.55108565e-05	0	1.80934167	244	True	checkpoint replay
+contact-nobasesec-noise	2	12	0.200856393	0.19964193	0.00112677962	8.76835815e-05	0	2.24369764	244	True	checkpoint replay
+contact-nobasesec-noise	2	13	0.200746491	0.19964193	0.00104179614	6.27644688e-05	0	3.63541222	246	True	checkpoint replay
+contact-nobasesec-noise	2	14	0.200599036	0.199609378	0.000888711732	0.000100946324	0	2.97472954	218	True	checkpoint replay
+contact-nobasesec-noise	2	15	0.200731424	0.199837243	0.000847437205	4.67440459e-05	0	1.73694682	210	True	checkpoint replay
+contact-v01	0	0	0.19653965	0.193912764	0.00234366742	0.000283219002	0	2.79829979	63	True	checkpoint replay
+contact-v01	0	1	0.386528885	0.199772138	0.0787342417	0.108022505	0	6.37381649	183	True	checkpoint replay
+contact-v01	0	2	0.373545207	0.199772138	0.0838013533	0.089971715	0	6.07246494	209	True	checkpoint replay
+contact-v01	0	3	0.38176011	0.199446618	0.0858569377	0.0964565549	0	6.39378452	224	True	checkpoint replay
+contact-v01	0	4	0.389464392	0.199576826	0.083621007	0.10626656	0	5.99095011	190	True	checkpoint replay
+contact-v01	0	5	0.198064674	0.195507816	0.00239672242	0.000160135335	0	2.54680729	64	True	checkpoint replay
+contact-v01	0	6	0.362963979	0.199414066	0.0785886108	0.0849613024	0	5.75934124	177	True	checkpoint replay
+contact-v01	0	7	0.347650719	0.199772138	0.0750026201	0.0728759605	0	5.98845387	250	True	checkpoint replay
+contact-v01	0	8	0.198968951	0.196158858	0.0025415233	0.000268570038	0	2.19542217	65	True	checkpoint replay
+contact-v01	0	9	0.345504027	0.199381513	0.0760599082	0.070062605	0	5.85108471	236	True	checkpoint replay
+contact-v01	0	10	0.402037679	0.199674482	0.0816590887	0.120704109	0	6.57720184	201	True	checkpoint replay
+contact-v01	0	11	0.348917803	0.199674482	0.0713965725	0.0778467487	0	6.10901451	193	True	checkpoint replay
+contact-v01	0	12	0.410794899	0.19964193	0.0888347481	0.122318221	0	6.72568464	216	True	checkpoint replay
+contact-v01	0	13	0.198878695	0.195507816	0.00294737762	0.00042350122	0	2.69543552	73	True	checkpoint replay
+contact-v01	0	14	0.353566677	0.199674482	0.0667926112	0.0870995833	0	5.78987694	169	True	checkpoint replay
+contact-v01	0	15	0.357136626	0.199837243	0.0742437361	0.0830556474	0	5.71279287	217	True	checkpoint replay
+contact-v01-ko	0	0	0.164877591					1.42675638	64	False	archived native evaluation
+contact-v01-ko	0	1	0.284833262					4.90262175	218	False	archived native evaluation
+contact-v01-ko	0	2	0.330859967					6.1192646	207	False	archived native evaluation
+contact-v01-ko	0	3	0.199600754					1.60799408	86	False	archived native evaluation
+contact-v01-ko	0	4	0.273188513					4.43616247	256	False	archived native evaluation
+contact-v01-ko	0	5	0.319474135					5.43158245	180	False	archived native evaluation
+contact-v01-ko	0	6	0.303679204					4.56375837	243	False	archived native evaluation
+contact-v01-ko	0	7	0.317483369					6.19059324	226	False	archived native evaluation
+contact-v01-ko	0	8	0.294646171					6.05063152	249	False	archived native evaluation
+contact-v01-ko	0	9	0.306565431					5.80291748	215	False	archived native evaluation
+contact-v01-ko	0	10	0.315970278					6.10721588	225	False	archived native evaluation
+contact-v01-ko	0	11	0.312272881					7.02282047	237	False	archived native evaluation
+contact-v01-ko	0	12	0.304331167					5.557271	212	False	archived native evaluation
+contact-v01-ko	0	13	0.293218304					5.24586964	235	False	archived native evaluation
+contact-v01-ko	0	14	0.276644368					4.98924875	208	False	archived native evaluation
+contact-v01-ko	0	15	0.245380296					4.71027184	136	False	archived native evaluation
+contact-v01-ko	1	0	0.261430307	0.199772138	0.0408194879	0.0208386811	0	3.73474693	228	True	checkpoint replay
+contact-v01-ko	1	1	0.215253903	0.199739586	0.0133174284	0.00219688859	0	2.42968798	233	True	checkpoint replay
+contact-v01-ko	1	2	0.207971575	0.199674482	0.0073856515	0.000911441231	0	2.08914137	185	True	checkpoint replay
+contact-v01-ko	1	3	0.212275638	0.198958336	0.0112849	0.00203240166	0	2.06738949	203	True	checkpoint replay
+contact-v01-ko	1	4	0.201539923	0.19947917	0.00196791167	9.28420889e-05	0	1.22714663	58	True	checkpoint replay
+contact-v01-ko	1	5	0.223633123	0.199609378	0.0197426857	0.0042810591	0	2.41768646	175	True	checkpoint replay
+contact-v01-ko	1	6	0.281067417	0.199414066	0.0561994321	0.0254539192	0	3.88198996	250	True	checkpoint replay
+contact-v01-ko	1	7	0.254331133	0.199772138	0.0411787213	0.0133802736	0	3.52639818	195	True	checkpoint replay
+contact-v01-ko	1	8	0.288011682	0.199739586	0.0571617545	0.0311103415	0	4.57816887	242	True	checkpoint replay
+contact-v01-ko	1	9	0.23080217	0.199348961	0.0250212792	0.00643192972	0	2.74763918	139	True	checkpoint replay
+contact-v01-ko	1	10	0.222402384	0.199674482	0.0192291891	0.00349871225	0	1.89217424	152	True	checkpoint replay
+contact-v01-ko	1	11	0.28095684	0.199674482	0.0555709807	0.025711377	0	4.12698698	242	True	checkpoint replay
+contact-v01-ko	1	12	0.255578751	0.19964193	0.0395117741	0.0164250469	0	3.82844305	248	True	checkpoint replay
+contact-v01-ko	1	13	0.257829902	0.199609378	0.0387770219	0.0194435023	0	4.01688051	226	True	checkpoint replay
+contact-v01-ko	1	14	0.204461352	0.199511722	0.00458393636	0.000365693432	0	1.26077557	224	True	checkpoint replay
+contact-v01-ko	1	15	0.254362525	0.199837243	0.0340849778	0.0204403049	0	4.17277718	199	True	checkpoint replay
+contact-v01-ko	2	0	0.208174154	0.19964193	0.00639477288	0.00213745067	0	3.51216269	252	True	checkpoint replay
+contact-v01-ko	2	1	0.214449503	0.198795576	0.0118727301	0.00378119685	0	3.97153425	242	True	checkpoint replay
+contact-v01-ko	2	2	0.21021081	0.199576826	0.00783892177	0.00279506229	0	3.11984253	241	True	checkpoint replay
+contact-v01-ko	2	3	0.198376279	0.194694014	0.00316178499	0.000520480367	0	2.62540102	204	True	checkpoint replay
+contact-v01-ko	2	4	0.21030411	0.198437503	0.00990465982	0.00196194736	0	3.00243092	233	True	checkpoint replay
+contact-v01-ko	2	5	0.210604785	0.199446618	0.00914095783	0.00201720992	0	4.44150209	214	True	checkpoint replay
+contact-v01-ko	2	6	0.208441931	0.199381513	0.0070863722	0.00197404523	0	3.2699914	231	True	checkpoint replay
+contact-v01-ko	2	7	0.204496733	0.198958336	0.0049439181	0.000594479006	0	2.24215841	213	True	checkpoint replay
+contact-v01-ko	2	8	0.200063776	0.198470055	0.0014787952	0.000114925651	0	3.57544613	235	True	checkpoint replay
+contact-v01-ko	2	9	0.212339405	0.198893232	0.0104616422	0.00298453017	0	4.66823483	235	True	checkpoint replay
+contact-v01-ko	2	10	0.201268914	0.199348961	0.00180934961	0.000110603294	0	1.50346422	152	True	checkpoint replay
+contact-v01-ko	2	11	0.201200233	0.198470055	0.00226796073	0.000462217411	0	3.84331131	256	True	checkpoint replay
+contact-v01-ko	2	12	0.206662201	0.199023441	0.00635457057	0.00128418993	0	3.08662319	255	True	checkpoint replay
+contact-v01-ko	2	13	0.201776055	0.199446618	0.00214643873	0.000182998438	0	2.29184961	210	True	checkpoint replay
+contact-v01-ko	2	14	0.201150997	0.198958337	0.00201215574	0.000180504855	0	1.89419413	131	True	checkpoint replay
+contact-v01-ko	2	15	0.21536575	0.199674482	0.0116523667	0.00403890127	0	5.85799599	249	True	checkpoint replay
+contact-v01-noise	0	0	0.199044795	0.196777347	0.0020859706	0.000181477423	0	1.64668846	48	True	checkpoint replay
+contact-v01-noise	0	1	0.302055002	0.199772138	0.06204594	0.0402369239	0	6.97393703	251	True	checkpoint replay
+contact-v01-noise	0	2	0.308790256	0.199772138	0.0706913459	0.0383267718	0	5.83636951	203	True	checkpoint replay
+contact-v01-noise	0	3	0.246500213	0.19947917	0.0326707374	0.0143503058	0	4.17240477	210	True	checkpoint replay
+contact-v01-noise	0	4	0.289059196	0.199576826	0.0608391432	0.0286432274	0	5.37795639	256	True	checkpoint replay
+contact-v01-noise	0	5	0.254216317	0.19964193	0.0414924762	0.0130819103	0	3.27234149	254	True	checkpoint replay
+contact-v01-noise	0	6	0.194716891	0.186263025	0.00693146136	0.00152240439	0	2.13403511	76	True	checkpoint replay
+contact-v01-noise	0	7	0.185961594	0.185058598	0.000886542742	1.64534337e-05	0	1.30030441	43	True	checkpoint replay
+contact-v01-noise	0	8	0.314519489	0.199739586	0.0726123151	0.0421675873	0	6.28802586	231	True	checkpoint replay
+contact-v01-noise	0	9	0.290001309	0.199381513	0.0614880255	0.02913177	0	5.36390638	256	True	checkpoint replay
+contact-v01-noise	0	10	0.321872862	0.199674482	0.0779733112	0.0442250685	0	5.96752548	246	True	checkpoint replay
+contact-v01-noise	0	11	0.165086458	0.164062507	0.000996918629	2.70329905e-05	0	1.22025776	39	True	checkpoint replay
+contact-v01-noise	0	12	0.280804083	0.199674482	0.0484815693	0.0326480312	0	5.71949959	192	True	checkpoint replay
+contact-v01-noise	0	13	0.200854671	0.199251305	0.00148395996	0.000119405797	0	1.66518831	53	True	checkpoint replay
+contact-v01-noise	0	14	0.167183629	0.165657559	0.00139492992	0.000131140735	0	1.50173616	58	True	checkpoint replay
+contact-v01-noise	0	15	0.208801596	0.196875003	0.00979616743	0.00213042533	0	2.40196323	85	True	checkpoint replay
+contact-v01-noise	1	0	0.202492332	0.199772138	0.00262016728	0.000100026053	0	1.01169395	21	True	checkpoint replay
+contact-v01-noise	1	1	0.220932195	0.199772138	0.0174957072	0.00366434932	0	1.97094941	152	True	checkpoint replay
+contact-v01-noise	1	2	0.201399435	0.199772138	0.00158011542	4.71811886e-05	0	1.16002893	30	True	checkpoint replay
+contact-v01-noise	1	3	0.205010076	0.19947917	0.00514542832	0.000385478244	0	1.24250603	24	True	checkpoint replay
+contact-v01-noise	1	4	0.206505537	0.199576826	0.00637066864	0.000558042077	0	2.36923313	253	True	checkpoint replay
+contact-v01-noise	1	5	0.214603644	0.19964193	0.0127679111	0.00219380238	0	1.69232202	135	True	checkpoint replay
+contact-v01-noise	1	6	0.200752103	0.199414066	0.00128625056	5.17865649e-05	0	0.998904228	24	True	checkpoint replay
+contact-v01-noise	1	7	0.204494459	0.199772138	0.00448471614	0.000237604667	0	1.0137105	251	True	checkpoint replay
+contact-v01-noise	1	8	0.205459027	0.199739586	0.00515554128	0.000563899717	0	3.45753336	250	True	checkpoint replay
+contact-v01-noise	1	9	0.200194363	0.199381513	0.000784764121	2.80852669e-05	0	1.13396454	24	True	checkpoint replay
+contact-v01-noise	1	10	0.203156145	0.199674482	0.00328104594	0.000200616901	0	1.26395035	33	True	checkpoint replay
+contact-v01-noise	1	11	0.202610251	0.199674482	0.0028123009	0.000123468176	0	1.23834515	19	True	checkpoint replay
+contact-v01-noise	1	12	0.212898618	0.199674482	0.0114460261	0.0017781095	0	1.48226953	208	True	checkpoint replay
+contact-v01-noise	1	13	0.201512222	0.19964193	0.00180063647	6.96551234e-05	0	1.04111767	28	True	checkpoint replay
+contact-v01-noise	1	14	0.202892647	0.199674482	0.0030441019	0.000174062759	0	1.20063972	222	True	checkpoint replay
+contact-v01-noise	1	15	0.204488384	0.199837243	0.00436020488	0.000290936639	0	0.992830753	238	True	checkpoint replay
+contact-v01-noise	2	0	0.207599672	0.199772138	0.00577671493	0.00205081824	0	4.91862726	246	True	checkpoint replay
+contact-v01-noise	2	1	0.211670398	0.199772138	0.00893261194	0.00296564805	0	5.55981731	222	True	checkpoint replay
+contact-v01-noise	2	2	0.207067351	0.199772138	0.00517198708	0.00212322534	0	4.96236849	242	True	checkpoint replay
+contact-v01-noise	2	3	0.215248359	0.19947917	0.0108152411	0.00495394807	0	6.05698061	214	True	checkpoint replay
+contact-v01-noise	2	4	0.215911856	0.199576826	0.0117090655	0.00462596492	0	5.56862783	255	True	checkpoint replay
+contact-v01-noise	2	5	0.217111659	0.19964193	0.0111595196	0.00631020957	0	5.37338734	181	True	checkpoint replay
+contact-v01-noise	2	6	0.209071021	0.199414066	0.00651802437	0.00313893067	0	6.28431749	223	True	checkpoint replay
+contact-v01-noise	2	7	0.218199486	0.199772138	0.0119276003	0.00649974762	0	6.41191626	231	True	checkpoint replay
+contact-v01-noise	2	8	0.215041216	0.199739586	0.0104152692	0.00488636072	0	5.60699797	254	True	checkpoint replay
+contact-v01-noise	2	9	0.210378319	0.199381513	0.00767122264	0.00332558322	0	5.5184226	234	True	checkpoint replay
+contact-v01-noise	2	10	0.204650116	0.199674482	0.00400193266	0.000973700936	0	3.91447043	199	True	checkpoint replay
+contact-v01-noise	2	11	0.211505435	0.199674482	0.00843546824	0.00339548479	0	5.68942499	198	True	checkpoint replay
+contact-v01-noise	2	12	0.209710573	0.199674482	0.00708304371	0.00295304738	0	4.35201406	180	True	checkpoint replay
+contact-v01-noise	2	13	0.213862764	0.19964193	0.0100112949	0.00420953885	0	5.8034606	210	True	checkpoint replay
+contact-v01-noise	2	14	0.205632809	0.199674482	0.00473715474	0.00122117181	0	4.43673277	240	True	checkpoint replay
+contact-v01-noise	2	15	0.203846751	0.199837243	0.0029861761	0.00102333261	0	4.30663633	200	True	checkpoint replay
+corrected-reward	0	0	0.277819421					5.32103157	256	False	archived native evaluation
+corrected-reward	0	1	0.19374774					0.52141571	25	False	archived native evaluation
+corrected-reward	0	2	0.292425402					4.85708618	256	False	archived native evaluation
+corrected-reward	0	3	0.244152323					3.9405694	256	False	archived native evaluation
+corrected-reward	0	4	0.28410045					4.6080122	256	False	archived native evaluation
+corrected-reward	0	5	0.262137953					4.60853148	256	False	archived native evaluation
+corrected-reward	0	6	0.261973319					4.29097843	256	False	archived native evaluation
+corrected-reward	0	7	0.255783588					3.97378206	256	False	archived native evaluation
+corrected-reward	0	8	0.20107596					0.703620911	54	False	archived native evaluation
+corrected-reward	0	9	0.277268496					5.04460764	256	False	archived native evaluation
+corrected-reward	0	10	0.245563808					4.08467865	256	False	archived native evaluation
+corrected-reward	0	11	0.233805895					3.41605854	256	False	archived native evaluation
+corrected-reward	0	12	0.293364318					5.59901524	252	False	archived native evaluation
+corrected-reward	0	13	0.184697068					0.527873993	84	False	archived native evaluation
+corrected-reward	0	14	0.301769321					5.26247692	256	False	archived native evaluation
+corrected-reward	0	15	0.279397511					4.53557587	256	False	archived native evaluation
+corrected-reward-ko	0	0	0.233847802	0.199772138	0.0256608654	0.00841479846	0	2.55765915	253	True	checkpoint replay
+corrected-reward-ko	0	1	0.218431563	0.199772138	0.0133809565	0.00527846856	0	3.02018833	223	True	checkpoint replay
+corrected-reward-ko	0	2	0.213589222	0.199381513	0.0124066152	0.00180109321	0	1.94160271	201	True	checkpoint replay
+corrected-reward-ko	0	3	0.235247297	0.199446618	0.026404231	0.00939644861	0	2.76701593	212	True	checkpoint replay
+corrected-reward-ko	0	4	0.201574178	0.199576826	0.00191963444	7.7717198e-05	0	1.07453346	146	True	checkpoint replay
+corrected-reward-ko	0	5	0.228684946	0.19964193	0.0230473679	0.00599564843	0	2.5544467	238	True	checkpoint replay
+corrected-reward-ko	0	6	0.224873704	0.199414066	0.0206864929	0.00477314543	0	2.77038908	147	True	checkpoint replay
+corrected-reward-ko	0	7	0.229273897	0.199739586	0.0236990689	0.00583524197	0	2.37461996	225	True	checkpoint replay
+corrected-reward-ko	0	8	0.236374726	0.199739586	0.0272754488	0.00935969059	0	2.52908516	220	True	checkpoint replay
+corrected-reward-ko	0	9	0.221314563	0.199381513	0.0174937388	0.004439311	0	2.69303846	155	True	checkpoint replay
+corrected-reward-ko	0	10	0.230059168	0.19964193	0.0237586608	0.00665857666	0	2.21736479	236	True	checkpoint replay
+corrected-reward-ko	0	11	0.2244073	0.199674482	0.0206713579	0.00406146019	0	2.20856285	192	True	checkpoint replay
+corrected-reward-ko	0	12	0.177939297	0.174869796	0.00291700053	0.00015250002	0	1.00833511	129	True	checkpoint replay
+corrected-reward-ko	0	13	0.22387917	0.19964193	0.0189079348	0.00532930478	0	2.73258257	216	True	checkpoint replay
+corrected-reward-ko	0	14	0.204305262	0.199576826	0.00437178071	0.000356655762	0	1.2021594	209	True	checkpoint replay
+corrected-reward-ko	0	15	0.230308615	0.199837243	0.0233721886	0.00709918411	0	2.68698311	196	True	checkpoint replay
+corrected-reward-ko	1	0	0.266061841					3.83462667	209	False	archived native evaluation
+corrected-reward-ko	1	1	0.206276528					1.8003788	185	False	archived native evaluation
+corrected-reward-ko	1	2	0.243116431					3.37644768	206	False	archived native evaluation
+corrected-reward-ko	1	3	0.246007376					3.67648816	256	False	archived native evaluation
+corrected-reward-ko	1	4	0.236024667					2.88417339	138	False	archived native evaluation
+corrected-reward-ko	1	5	0.212595747					2.59651327	256	False	archived native evaluation
+corrected-reward-ko	1	6	0.213694147					2.59198856	256	False	archived native evaluation
+corrected-reward-ko	1	7	0.242930424					3.77508926	241	False	archived native evaluation
+corrected-reward-ko	1	8	0.256527142					3.91532087	233	False	archived native evaluation
+corrected-reward-ko	1	9	0.218238144					2.48889637	132	False	archived native evaluation
+corrected-reward-ko	1	10	0.25649754					4.37349606	256	False	archived native evaluation
+corrected-reward-ko	1	11	0.22411408					3.20668173	256	False	archived native evaluation
+corrected-reward-ko	1	12	0.204028348					1.51344204	256	False	archived native evaluation
+corrected-reward-ko	1	13	0.25676623					3.67670536	225	False	archived native evaluation
+corrected-reward-ko	1	14	0.214770446					1.57203269	256	False	archived native evaluation
+corrected-reward-ko	1	15	0.255131313					3.37486124	223	False	archived native evaluation
+corrected-reward-ko	2	0	0.201358142	0.199772138	0.00146090637	0.000125097118	0	1.26776361	85	True	checkpoint replay
+corrected-reward-ko	2	1	0.206642213	0.199772138	0.00635551093	0.000514564063	0	1.13206363	109	True	checkpoint replay
+corrected-reward-ko	2	2	0.202601878	0.199772138	0.00271744901	0.0001122902	0	0.786785603	46	True	checkpoint replay
+corrected-reward-ko	2	3	0.200546332	0.19947917	0.0010292734	3.78889409e-05	0	0.931993961	50	True	checkpoint replay
+corrected-reward-ko	2	4	0.210640864	0.199576826	0.0100978933	0.000966144619	0	1.19859171	90	True	checkpoint replay
+corrected-reward-ko	2	5	0.208876235	0.19964193	0.00821493884	0.00101936613	0	1.43495965	125	True	checkpoint replay
+corrected-reward-ko	2	6	0.207015304	0.199414066	0.00702688495	0.000574353065	0	1.01326871	239	True	checkpoint replay
+corrected-reward-ko	2	7	0.214089311	0.199772138	0.0121864427	0.00213072984	0	1.88016272	98	True	checkpoint replay
+corrected-reward-ko	2	8	0.200497187	0.199739586	0.000726565637	3.10345671e-05	0	0.888966084	58	True	checkpoint replay
+corrected-reward-ko	2	9	0.205978918	0.199381513	0.0061038435	0.000493561	0	0.96211648	256	True	checkpoint replay
+corrected-reward-ko	2	10	0.208329397	0.199674482	0.00753772346	0.00111719125	0	1.65248394	126	True	checkpoint replay
+corrected-reward-ko	2	11	0.201012602	0.199674482	0.00129709638	4.10234421e-05	0	0.834071159	46	True	checkpoint replay
+corrected-reward-ko	2	12	0.205247168	0.199674482	0.00526699162	0.000305694049	0	0.836463451	183	True	checkpoint replay
+corrected-reward-ko	2	13	0.20859381	0.19964193	0.00816646294	0.000785416554	0	1.12572861	96	True	checkpoint replay
+corrected-reward-ko	2	14	0.213355066	0.199674482	0.0121061059	0.00157447799	0	1.37518406	178	True	checkpoint replay
+corrected-reward-ko	2	15	0.206096846	0.199837243	0.00572636562	0.000533237726	0	1.33914232	64	True	checkpoint replay
+corrected-reward-noise	0	0	0.234614055	0.199772138	0.0269971039	0.00784481294	0	2.71705341	172	True	checkpoint replay
+corrected-reward-noise	0	1	0.207451891	0.199772138	0.00699557015	0.000684182558	0	1.5512681	256	True	checkpoint replay
+corrected-reward-noise	0	2	0.211029749	0.199772138	0.009253589	0.00200402119	0	1.88454032	252	True	checkpoint replay
+corrected-reward-noise	0	3	0.209520192	0.199511722	0.00830241734	0.00170605286	0	2.04224253	177	True	checkpoint replay
+corrected-reward-noise	0	4	0.205116875	0.199576826	0.00514518158	0.000394867209	0	1.20803332	256	True	checkpoint replay
+corrected-reward-noise	0	5	0.214887232	0.19964193	0.0127817715	0.00246353017	0	1.98622608	162	True	checkpoint replay
+corrected-reward-noise	0	6	0.209319693	0.199414066	0.00882714304	0.00107848403	0	1.36919379	247	True	checkpoint replay
+corrected-reward-noise	0	7	0.222760792	0.199772138	0.0188223017	0.00416635201	0	2.27364516	244	True	checkpoint replay
+corrected-reward-noise	0	8	0.208282289	0.199739586	0.00750488412	0.00103781892	0	1.85844994	256	True	checkpoint replay
+corrected-reward-noise	0	9	0.234958255	0.199381513	0.0267807188	0.00879602242	0	4.1940527	251	True	checkpoint replay
+corrected-reward-noise	0	10	0.229549991	0.199674482	0.023924491	0.0059510182	0	2.82899952	213	True	checkpoint replay
+corrected-reward-noise	0	11	0.224579451	0.199674482	0.0199408289	0.00496414032	0	2.21533656	192	True	checkpoint replay
+corrected-reward-noise	0	12	0.233450199	0.199674482	0.0255088847	0.00826683228	0	5.39080143	253	True	checkpoint replay
+corrected-reward-noise	0	13	0.228001629	0.19964193	0.0228714791	0.00548821926	0	2.58419418	222	True	checkpoint replay
+corrected-reward-noise	0	14	0.202421925	0.199674482	0.0025927945	0.000154647967	0	1.08812714	256	True	checkpoint replay
+corrected-reward-noise	0	15	0.215125043	0.199837243	0.0123602812	0.00292751952	0	2.16466999	256	True	checkpoint replay
+corrected-reward-noise	1	0	0.214746292					1.40845776	203	False	archived native evaluation
+corrected-reward-noise	1	1	0.224291944					2.44959259	188	False	archived native evaluation
+corrected-reward-noise	1	2	0.234346359					2.42053699	167	False	archived native evaluation
+corrected-reward-noise	1	3	0.233220408					2.50715613	196	False	archived native evaluation
+corrected-reward-noise	1	4	0.21621958					2.4726038	234	False	archived native evaluation
+corrected-reward-noise	1	5	0.224570051					2.29897738	168	False	archived native evaluation
+corrected-reward-noise	1	6	0.208313421					1.78985071	256	False	archived native evaluation
+corrected-reward-noise	1	7	0.226982612					2.54943037	168	False	archived native evaluation
+corrected-reward-noise	1	8	0.217865812					1.79520893	116	False	archived native evaluation
+corrected-reward-noise	1	9	0.217503377					2.01313257	174	False	archived native evaluation
+corrected-reward-noise	1	10	0.235138728					3.90051508	256	False	archived native evaluation
+corrected-reward-noise	1	11	0.226817169					2.61426735	203	False	archived native evaluation
+corrected-reward-noise	1	12	0.22959202					2.62782764	127	False	archived native evaluation
+corrected-reward-noise	1	13	0.220245117					2.03103781	153	False	archived native evaluation
+corrected-reward-noise	1	14	0.231823348					3.03934097	193	False	archived native evaluation
+corrected-reward-noise	1	15	0.250468536					3.48884487	217	False	archived native evaluation
+corrected-reward-noise	2	0	0.209088081	0.199772138	0.0083634578	0.000952485169	0	1.47481823	92	True	checkpoint replay
+corrected-reward-noise	2	1	0.205494704	0.199772138	0.00544752717	0.000275038668	0	0.929399014	60	True	checkpoint replay
+corrected-reward-noise	2	2	0.212388682	0.199772138	0.0116891466	0.00092739689	0	1.08429384	78	True	checkpoint replay
+corrected-reward-noise	2	3	0.200017165	0.199446618	0.000553076598	1.74707456e-05	0	0.815375328	31	True	checkpoint replay
+corrected-reward-noise	2	4	0.201322129	0.199576826	0.00167172759	7.35755488e-05	0	1.102355	58	True	checkpoint replay
+corrected-reward-noise	2	5	0.207686565	0.19964193	0.00756387081	0.000480764364	0	0.933143616	73	True	checkpoint replay
+corrected-reward-noise	2	6	0.210409561	0.199381513	0.00996341888	0.00106462828	0	1.19697475	256	True	checkpoint replay
+corrected-reward-noise	2	7	0.201734334	0.199772138	0.00188597919	7.62161332e-05	0	1.01135731	51	True	checkpoint replay
+corrected-reward-noise	2	8	0.205518809	0.199739586	0.00549072375	0.000288498734	0	0.921615601	73	True	checkpoint replay
+corrected-reward-noise	2	9	0.205888854	0.199251305	0.00624764312	0.000389905838	0	1.00009823	55	True	checkpoint replay
+corrected-reward-noise	2	10	0.203142669	0.199544274	0.00333002421	0.000268370926	0	1.4261632	99	True	checkpoint replay
+corrected-reward-noise	2	11	0.201115298	0.199674482	0.0013728939	6.79218645e-05	0	0.980046749	49	True	checkpoint replay
+corrected-reward-noise	2	12	0.201121085	0.199674482	0.00139074653	5.58563594e-05	0	0.771157265	50	True	checkpoint replay
+corrected-reward-noise	2	13	0.211745761	0.199088545	0.0115539323	0.00110328322	0	1.318892	94	True	checkpoint replay
+corrected-reward-noise	2	14	0.201738026	0.199674482	0.00194918312	0.000114360883	0	1.06667709	64	True	checkpoint replay
+corrected-reward-noise	2	15	0.20253852	0.199837243	0.00252590143	0.000175376291	0	1.28406572	76	True	checkpoint replay
+no-motility-noadha-basesec	0	0	0.304604585					4.70346069	256	False	archived native evaluation
+no-motility-noadha-basesec	0	1	0.21985685					2.49310589	256	False	archived native evaluation
+no-motility-noadha-basesec	0	2	0.321750282					4.98350096	253	False	archived native evaluation
+no-motility-noadha-basesec	0	3	0.322911617					4.6494565	242	False	archived native evaluation
+no-motility-noadha-basesec	0	4	0.300529792					4.58031559	256	False	archived native evaluation
+no-motility-noadha-basesec	0	5	0.2594764					4.1056695	256	False	archived native evaluation
+no-motility-noadha-basesec	0	6	0.229066325					3.45442581	256	False	archived native evaluation
+no-motility-noadha-basesec	0	7	0.308835367					4.7417984	256	False	archived native evaluation
+no-motility-noadha-basesec	0	8	0.326546352					4.85088825	256	False	archived native evaluation
+no-motility-noadha-basesec	0	9	0.308920815					4.90967894	256	False	archived native evaluation
+no-motility-noadha-basesec	0	10	0.343008049					5.52981138	250	False	archived native evaluation
+no-motility-noadha-basesec	0	11	0.304563052					4.42243338	256	False	archived native evaluation
+no-motility-noadha-basesec	0	12	0.250797272					3.59342384	256	False	archived native evaluation
+no-motility-noadha-basesec	0	13	0.344700551					4.99965143	256	False	archived native evaluation
+no-motility-noadha-basesec	0	14	0.293010012					4.23236895	219	False	archived native evaluation
+no-motility-noadha-basesec	0	15	0.326400185					4.86706686	256	False	archived native evaluation
+no-motility-noadha-basesec	1	0	0.309891827	0.199772138	0.0673052743	0.0428144145	0	5.62635851	248	True	checkpoint replay
+no-motility-noadha-basesec	1	1	0.273335146	0.199772138	0.0459587612	0.0276042465	0	4.46030521	231	True	checkpoint replay
+no-motility-noadha-basesec	1	2	0.266047308	0.199772138	0.0415457015	0.024729468	0	4.23124838	200	True	checkpoint replay
+no-motility-noadha-basesec	1	3	0.193407474	0.191438805	0.00192380584	4.48629008e-05	0	0.703507423	256	True	checkpoint replay
+no-motility-noadha-basesec	1	4	0.194862546	0.193391931	0.00144795717	2.26572955e-05	0	0.482142448	235	True	checkpoint replay
+no-motility-noadha-basesec	1	5	0.263284394	0.19964193	0.038755995	0.0248864689	0	4.10848951	208	True	checkpoint replay
+no-motility-noadha-basesec	1	6	0.289528019	0.199414066	0.05544118	0.0346727738	0	5.19208288	238	True	checkpoint replay
+no-motility-noadha-basesec	1	7	0.272555531	0.199772138	0.0468925271	0.0258908654	0	4.30877924	217	True	checkpoint replay
+no-motility-noadha-basesec	1	8	0.263706635	0.199739586	0.0397268946	0.0242401543	0	4.11591625	239	True	checkpoint replay
+no-motility-noadha-basesec	1	9	0.292492004	0.199381513	0.0587452274	0.0343652632	0	5.28235054	255	True	checkpoint replay
+no-motility-noadha-basesec	1	10	0.320027928	0.199674482	0.0720820661	0.0482713794	0	5.80982447	256	True	checkpoint replay
+no-motility-noadha-basesec	1	11	0.303471481	0.199674482	0.0636660396	0.0401309597	0	5.54952145	242	True	checkpoint replay
+no-motility-noadha-basesec	1	12	0.296286205	0.199674482	0.0611293684	0.0354823547	0	5.06549788	237	True	checkpoint replay
+no-motility-noadha-basesec	1	13	0.312805473	0.19964193	0.069233392	0.0439301513	0	5.87215328	256	True	checkpoint replay
+no-motility-noadha-basesec	1	14	0.294340529	0.199674482	0.0598185863	0.0348474601	0	5.33954	248	True	checkpoint replay
+no-motility-noadha-basesec	1	15	0.270783745	0.199837243	0.0437742469	0.0271722554	0	4.53055191	214	True	checkpoint replay
+no-motility-noadha-basesec	2	0	0.200261168	0.199772138	0.000475464339	1.35653141e-05	0	0.586637974	173	True	checkpoint replay
+no-motility-noadha-basesec	2	1	0.200279313	0.199772138	0.000492730291	1.44446112e-05	0	0.606258869	256	True	checkpoint replay
+no-motility-noadha-basesec	2	2	0.200299959	0.199674482	0.000606994236	1.84827925e-05	0	0.680967093	190	True	checkpoint replay
+no-motility-noadha-basesec	2	3	0.200214872	0.199316409	0.000880863949	1.75987952e-05	0	0.516050816	89	True	checkpoint replay
+no-motility-noadha-basesec	2	4	0.199595461	0.199381513	0.000210742955	3.20458381e-06	0	0.499147415	36	True	checkpoint replay
+no-motility-noadha-basesec	2	5	0.201405222	0.199609378	0.00170981931	8.60245298e-05	0	0.984605551	256	True	checkpoint replay
+no-motility-noadha-basesec	2	6	0.199806971	0.199414066	0.00038453523	8.37007813e-06	0	0.541744947	256	True	checkpoint replay
+no-motility-noadha-basesec	2	7	0.200178418	0.199674482	0.000493379663	1.05561108e-05	0	0.538027763	60	True	checkpoint replay
+no-motility-noadha-basesec	2	8	0.201126359	0.199707034	0.00135827783	6.1047053e-05	0	0.969245672	230	True	checkpoint replay
+no-motility-noadha-basesec	2	9	0.200603465	0.199316409	0.00124017405	4.68814397e-05	0	0.791119337	256	True	checkpoint replay
+no-motility-noadha-basesec	2	10	0.200534696	0.199576826	0.000934596914	2.32735953e-05	0	0.717008591	47	True	checkpoint replay
+no-motility-noadha-basesec	2	11	0.200259414	0.199674482	0.000572075613	1.28559703e-05	0	0.670416355	176	True	checkpoint replay
+no-motility-noadha-basesec	2	12	0.200459007	0.19964193	0.000790662776	2.64138486e-05	0	0.638126135	170	True	checkpoint replay
+no-motility-noadha-basesec	2	13	0.201187615	0.199609378	0.00150366064	7.45760333e-05	0	0.88277626	214	True	checkpoint replay
+no-motility-noadha-basesec	2	14	0.201390311	0.199576826	0.00176377404	4.97106132e-05	0	0.690472841	183	True	checkpoint replay
+no-motility-noadha-basesec	2	15	0.2002063	0.199837243	0.000363444149	5.61322361e-06	0	0.622313976	41	True	checkpoint replay
+no-motility-noadha-basesec-ko	0	0	0.272727508					4.54214191	248	False	archived native evaluation
+no-motility-noadha-basesec-ko	0	1	0.12115172					1.06360054	52	False	archived native evaluation
+no-motility-noadha-basesec-ko	0	2	0.143928792					1.09444904	85	False	archived native evaluation
+no-motility-noadha-basesec-ko	0	3	0.210308563					1.99088001	256	False	archived native evaluation
+no-motility-noadha-basesec-ko	0	4	0.252792274					3.81356621	256	False	archived native evaluation
+no-motility-noadha-basesec-ko	0	5	0.184121586					1.20880508	60	False	archived native evaluation
+no-motility-noadha-basesec-ko	0	6	0.314367031					5.80356884	240	False	archived native evaluation
+no-motility-noadha-basesec-ko	0	7	0.292315882					5.58824444	256	False	archived native evaluation
+no-motility-noadha-basesec-ko	0	8	0.270368532					4.18686628	194	False	archived native evaluation
+no-motility-noadha-basesec-ko	0	9	0.303632105					5.48608494	248	False	archived native evaluation
+no-motility-noadha-basesec-ko	0	10	0.31482952					5.42045689	249	False	archived native evaluation
+no-motility-noadha-basesec-ko	0	11	0.285636441					4.74634457	256	False	archived native evaluation
+no-motility-noadha-basesec-ko	0	12	0.313139329					5.24310303	256	False	archived native evaluation
+no-motility-noadha-basesec-ko	0	13	0.293144178					5.1663208	243	False	archived native evaluation
+no-motility-noadha-basesec-ko	0	14	0.291796375					4.62213945	256	False	archived native evaluation
+no-motility-noadha-basesec-ko	0	15	0.285309041					4.57931948	203	False	archived native evaluation
+no-motility-noadha-basesec-ko	1	0	0.199950714	0.199121097	0.000818109709	1.1506955e-05	0	0.856585979	40	True	checkpoint replay
+no-motility-noadha-basesec-ko	1	1	0.217051817	0.199739586	0.0151393493	0.00217288089	0	2.00417662	144	True	checkpoint replay
+no-motility-noadha-basesec-ko	1	2	0.260100123	0.199576826	0.0417263608	0.0187969361	0	4.59477758	253	True	checkpoint replay
+no-motility-noadha-basesec-ko	1	3	0.226633435	0.199348961	0.0218361277	0.00544834594	0	2.14745235	191	True	checkpoint replay
+no-motility-noadha-basesec-ko	1	4	0.210922151	0.199414066	0.00973445373	0.00177363125	0	2.02659035	163	True	checkpoint replay
+no-motility-noadha-basesec-ko	1	5	0.193926613	0.187109379	0.00616449025	0.000652743931	0	1.58566904	256	True	checkpoint replay
+no-motility-noadha-basesec-ko	1	6	0.20043194	0.199283857	0.00111965888	2.84234053e-05	0	0.792557716	226	True	checkpoint replay
+no-motility-noadha-basesec-ko	1	7	0.244834344	0.199707034	0.0318333133	0.0132939962	0	3.90625191	256	True	checkpoint replay
+no-motility-noadha-basesec-ko	1	8	0.24952614	0.199707034	0.0359819775	0.0138371285	0	4.06399918	256	True	checkpoint replay
+no-motility-noadha-basesec-ko	1	9	0.299304048	0.199348961	0.0620239847	0.0379311023	0	5.94412518	236	True	checkpoint replay
+no-motility-noadha-basesec-ko	1	10	0.278882759	0.199609378	0.0512321661	0.028041215	0	5.02105141	256	True	checkpoint replay
+no-motility-noadha-basesec-ko	1	11	0.243564933	0.19964193	0.0324578658	0.0114651374	0	3.41964722	203	True	checkpoint replay
+no-motility-noadha-basesec-ko	1	12	0.27607467	0.19964193	0.0495909244	0.0268418157	0	4.8921833	256	True	checkpoint replay
+no-motility-noadha-basesec-ko	1	13	0.201202691	0.199544274	0.00161941839	3.89986246e-05	0	0.8256464	73	True	checkpoint replay
+no-motility-noadha-basesec-ko	1	14	0.273918802	0.199576826	0.0483875656	0.0259544101	0	5.16028881	248	True	checkpoint replay
+no-motility-noadha-basesec-ko	1	15	0.201185468	0.199772138	0.00137881979	3.45100501e-05	0	0.753839493	131	True	checkpoint replay
+no-motility-noadha-basesec-ko	2	0	0.199957284	0.199609378	0.000342511783	5.39465885e-06	0	0.493775368	253	True	checkpoint replay
+no-motility-noadha-basesec-ko	2	1	0.200477253	0.199739586	0.00071185873	2.58080245e-05	0	0.755249262	242	True	checkpoint replay
+no-motility-noadha-basesec-ko	2	2	0.199949313	0.199381513	0.000552662938	1.51370306e-05	0	0.931548357	229	True	checkpoint replay
+no-motility-noadha-basesec-ko	2	3	0.199835295	0.199283857	0.000543612518	7.82548358e-06	0	0.681845903	256	True	checkpoint replay
+no-motility-noadha-basesec-ko	2	4	0.200023158	0.199283857	0.000714257889	2.50432339e-05	0	0.937541723	236	True	checkpoint replay
+no-motility-noadha-basesec-ko	2	5	0.200815583	0.199414066	0.00135186997	4.96477874e-05	0	0.854128838	220	True	checkpoint replay
+no-motility-noadha-basesec-ko	2	6	0.200379469	0.199414066	0.0009018696	6.35340139e-05	0	1.17900229	241	True	checkpoint replay
+no-motility-noadha-basesec-ko	2	7	0.199998429	0.199511722	0.000473004863	1.3702183e-05	0	0.651373148	217	True	checkpoint replay
+no-motility-noadha-basesec-ko	2	8	0.201628838	0.199707034	0.00182948242	9.23211743e-05	0	0.898373127	202	True	checkpoint replay
+no-motility-noadha-basesec-ko	2	9	0.200192306	0.199023441	0.00113173029	3.71351748e-05	0	0.76107645	252	True	checkpoint replay
+no-motility-noadha-basesec-ko	2	10	0.200587362	0.199544274	0.00101036964	3.27188252e-05	0	0.699406147	57	True	checkpoint replay
+no-motility-noadha-basesec-ko	2	11	0.202899434	0.199609378	0.00307781272	0.000212243123	0	1.2245636	199	True	checkpoint replay
+no-motility-noadha-basesec-ko	2	12	0.20011083	0.199544274	0.00055433852	1.22174191e-05	0	0.654323339	235	True	checkpoint replay
+no-motility-noadha-basesec-ko	2	13	0.200089823	0.199576826	0.000503721912	9.27532894e-06	0	0.557117462	51	True	checkpoint replay
+no-motility-noadha-basesec-ko	2	14	0.200459183	0.199544274	0.000895030509	1.98791337e-05	0	0.668246269	247	True	checkpoint replay
+no-motility-noadha-basesec-ko	2	15	0.200149408	0.199674482	0.000463569371	1.13560178e-05	0	0.570497513	220	True	checkpoint replay
+no-motility-noadha-basesec-noise	0	0	0.288226684					4.47572517	256	False	archived native evaluation
+no-motility-noadha-basesec-noise	0	1	0.295503903					4.23693752	256	False	archived native evaluation
+no-motility-noadha-basesec-noise	0	2	0.313329317					5.39387465	256	False	archived native evaluation
+no-motility-noadha-basesec-noise	0	3	0.290358992					4.33036041	256	False	archived native evaluation
+no-motility-noadha-basesec-noise	0	4	0.181165049					1.53752565	85	False	archived native evaluation
+no-motility-noadha-basesec-noise	0	5	0.278468782					4.7755785	256	False	archived native evaluation
+no-motility-noadha-basesec-noise	0	6	0.145035771					1.35320234	75	False	archived native evaluation
+no-motility-noadha-basesec-noise	0	7	0.202178702					1.74786663	256	False	archived native evaluation
+no-motility-noadha-basesec-noise	0	8	0.262855388					3.32510471	181	False	archived native evaluation
+no-motility-noadha-basesec-noise	0	9	0.288265755					4.09327793	256	False	archived native evaluation
+no-motility-noadha-basesec-noise	0	10	0.276616938					4.08052397	245	False	archived native evaluation
+no-motility-noadha-basesec-noise	0	11	0.29939317					4.84537172	243	False	archived native evaluation
+no-motility-noadha-basesec-noise	0	12	0.279113157					4.86980391	256	False	archived native evaluation
+no-motility-noadha-basesec-noise	0	13	0.26186281					3.60865021	256	False	archived native evaluation
+no-motility-noadha-basesec-noise	0	14	0.282944454					4.21549654	256	False	archived native evaluation
+no-motility-noadha-basesec-noise	0	15	0.236587958					3.07962656	256	False	archived native evaluation
+no-motility-noadha-basesec-noise	1	0	0.200210296	0.199772138	0.000432010039	6.14729026e-06	0	0.47693491	28	True	checkpoint replay
+no-motility-noadha-basesec-noise	1	1	0.201044782	0.199772138	0.00124395455	2.86894071e-05	0	0.4968853	48	True	checkpoint replay
+no-motility-noadha-basesec-noise	1	2	0.199886317	0.199772138	0.000113134036	1.04500166e-06	0	0.470328808	19	True	checkpoint replay
+no-motility-noadha-basesec-noise	1	3	0.200397781	0.199511722	0.000867500616	1.85588355e-05	0	0.517616272	186	True	checkpoint replay
+no-motility-noadha-basesec-noise	1	4	0.19999563	0.199576826	0.000411323482	7.48031013e-06	0	0.580319881	51	True	checkpoint replay
+no-motility-noadha-basesec-noise	1	5	0.199892181	0.19964193	0.000246725937	3.52529058e-06	0	0.410659313	29	True	checkpoint replay
+no-motility-noadha-basesec-noise	1	6	0.199579684	0.199414066	0.000163888518	1.72963631e-06	0	0.375960827	29	True	checkpoint replay
+no-motility-noadha-basesec-noise	1	7	0.200235453	0.199772138	0.000455133733	8.1810543e-06	0	0.414635181	16	True	checkpoint replay
+no-motility-noadha-basesec-noise	1	8	0.200497544	0.199739586	0.000741394501	1.65634818e-05	0	0.46762085	157	True	checkpoint replay
+no-motility-noadha-basesec-noise	1	9	0.200086802	0.199381513	0.000688430763	1.68573692e-05	0	0.568002224	56	True	checkpoint replay
+no-motility-noadha-basesec-noise	1	10	0.20099076	0.199674482	0.00127958132	3.66968623e-05	0	0.634501934	62	True	checkpoint replay
+no-motility-noadha-basesec-noise	1	11	0.199902735	0.199674482	0.000224019265	4.2336534e-06	0	0.622513771	32	True	checkpoint replay
+no-motility-noadha-basesec-noise	1	12	0.199874947	0.199674482	0.000197679546	2.78478688e-06	0	0.474896431	13	True	checkpoint replay
+no-motility-noadha-basesec-noise	1	13	0.200217541	0.19964193	0.000565152062	1.04583068e-05	0	0.556003094	49	True	checkpoint replay
+no-motility-noadha-basesec-noise	1	14	0.200045251	0.199674482	0.000365513694	5.2549347e-06	0	0.468178272	59	True	checkpoint replay
+no-motility-noadha-basesec-noise	1	15	0.200889557	0.199837243	0.00100032258	5.19920742e-05	0	0.69695735	208	True	checkpoint replay
+no-motility-noadha-basesec-noise	2	0	0.200210296	0.199772138	0.000432010039	6.14729026e-06	0	0.47693491	28	True	checkpoint replay
+no-motility-noadha-basesec-noise	2	1	0.201044782	0.199772138	0.00124395455	2.86894071e-05	0	0.4968853	48	True	checkpoint replay
+no-motility-noadha-basesec-noise	2	2	0.199886317	0.199772138	0.000113134036	1.04500166e-06	0	0.470328808	19	True	checkpoint replay
+no-motility-noadha-basesec-noise	2	3	0.200397781	0.199511722	0.000867500616	1.85588355e-05	0	0.517616272	186	True	checkpoint replay
+no-motility-noadha-basesec-noise	2	4	0.19999563	0.199576826	0.000411323482	7.48031013e-06	0	0.580319881	51	True	checkpoint replay
+no-motility-noadha-basesec-noise	2	5	0.199802193	0.19964193	0.000158233325	2.02937503e-06	0	0.401683807	29	True	checkpoint replay
+no-motility-noadha-basesec-noise	2	6	0.199593902	0.199414066	0.000178139954	1.69699234e-06	0	0.375960827	29	True	checkpoint replay
+no-motility-noadha-basesec-noise	2	7	0.200235453	0.199772138	0.000455133733	8.1810543e-06	0	0.414635181	16	True	checkpoint replay
+no-motility-noadha-basesec-noise	2	8	0.200497544	0.199739586	0.000741394501	1.65634818e-05	0	0.46762085	157	True	checkpoint replay
+no-motility-noadha-basesec-noise	2	9	0.199758504	0.199381513	0.000370478354	6.51209854e-06	0	0.506979465	31	True	checkpoint replay
+no-motility-noadha-basesec-noise	2	10	0.20099076	0.199674482	0.00127958132	3.66968623e-05	0	0.634501934	62	True	checkpoint replay
+no-motility-noadha-basesec-noise	2	11	0.199999779	0.199674482	0.000319667398	5.62931786e-06	0	0.622513771	32	True	checkpoint replay
+no-motility-noadha-basesec-noise	2	12	0.199874947	0.199674482	0.000197679546	2.78478688e-06	0	0.474896431	13	True	checkpoint replay
+no-motility-noadha-basesec-noise	2	13	0.200217541	0.19964193	0.000565152062	1.04583068e-05	0	0.556003094	49	True	checkpoint replay
+no-motility-noadha-basesec-noise	2	14	0.200045251	0.199674482	0.000365513694	5.2549347e-06	0	0.468178272	59	True	checkpoint replay
+no-motility-noadha-basesec-noise	2	15	0.200889557	0.199837243	0.00100032258	5.19920742e-05	0	0.69695735	208	True	checkpoint replay
+seca-surfa-move	0	0	0.210687552					1.79505253	247	False	archived native evaluation
+seca-surfa-move	0	1	0.162870394					1.74906111	255	False	archived native evaluation
+seca-surfa-move	0	2	0.223703871					2.1715517	211	False	archived native evaluation
+seca-surfa-move	0	3	0.223370227					2.27030587	247	False	archived native evaluation
+seca-surfa-move	0	4	0.204060136					1.14604568	175	False	archived native evaluation
+seca-surfa-move	0	5	0.217149818					1.66309094	219	False	archived native evaluation
+seca-surfa-move	0	6	0.20462264					1.33424449	139	False	archived native evaluation
+seca-surfa-move	0	7	0.203256497					0.87277317	144	False	archived native evaluation
+seca-surfa-move	0	8	0.221077532					2.08105969	178	False	archived native evaluation
+seca-surfa-move	0	9	0.209587476					2.04354501	253	False	archived native evaluation
+seca-surfa-move	0	10	0.21255687					1.62746	215	False	archived native evaluation
+seca-surfa-move	0	11	0.211889583					1.57471919	244	False	archived native evaluation
+seca-surfa-move	0	12	0.203917247					0.950200796	219	False	archived native evaluation
+seca-surfa-move	0	13	0.225713486					2.16466999	140	False	archived native evaluation
+seca-surfa-move	0	14	0.2074969					1.59660006	254	False	archived native evaluation
+seca-surfa-move	0	15	0.218487866					1.92714214	177	False	archived native evaluation
+seca-surfa-move	1	0	0.203792989					2.43028593	244	False	archived native evaluation
+seca-surfa-move	1	1	0.205653935					1.92050219	142	False	archived native evaluation
+seca-surfa-move	1	2	0.219389421					2.01773357	240	False	archived native evaluation
+seca-surfa-move	1	3	0.223802809					2.19882202	185	False	archived native evaluation
+seca-surfa-move	1	4	0.209546889					1.99627542	102	False	archived native evaluation
+seca-surfa-move	1	5	0.215326315					2.41053724	91	False	archived native evaluation
+seca-surfa-move	1	6	0.215648599					2.83336973	243	False	archived native evaluation
+seca-surfa-move	1	7	0.217150535					2.00078487	84	False	archived native evaluation
+seca-surfa-move	1	8	0.197799111					1.76443958	64	False	archived native evaluation
+seca-surfa-move	1	9	0.203902532					2.2601161	122	False	archived native evaluation
+seca-surfa-move	1	10	0.210681934					1.73622632	242	False	archived native evaluation
+seca-surfa-move	1	11	0.203054783					1.42483473	53	False	archived native evaluation
+seca-surfa-move	1	12	0.21340277					2.2498858	200	False	archived native evaluation
+seca-surfa-move	1	13	0.207276505					1.54025841	197	False	archived native evaluation
+seca-surfa-move	1	14	0.212065542					1.81729889	114	False	archived native evaluation
+seca-surfa-move	1	15	0.215045406					2.17580986	219	False	archived native evaluation
+seca-surfa-move	2	0	0.200330833					0.722263813	19	False	archived native evaluation
+seca-surfa-move	2	1	0.200217535					0.614283323	221	False	archived native evaluation
+seca-surfa-move	2	2	0.200607354					0.743969202	170	False	archived native evaluation
+seca-surfa-move	2	3	0.20031287					0.930100679	241	False	archived native evaluation
+seca-surfa-move	2	4	0.200062941					0.79180479	252	False	archived native evaluation
+seca-surfa-move	2	5	0.200156254					0.741853237	254	False	archived native evaluation
+seca-surfa-move	2	6	0.199940509					0.539449453	157	False	archived native evaluation
+seca-surfa-move	2	7	0.200004427					0.546906948	249	False	archived native evaluation
+seca-surfa-move	2	8	0.200300434					0.76180768	202	False	archived native evaluation
+seca-surfa-move	2	9	0.200140803					0.648802519	236	False	archived native evaluation
+seca-surfa-move	2	10	0.200544242					0.691334724	53	False	archived native evaluation
+seca-surfa-move	2	11	0.200747177					0.790758371	165	False	archived native evaluation
+seca-surfa-move	2	12	0.200611074					0.942245007	255	False	archived native evaluation
+seca-surfa-move	2	13	0.200193414					0.8592062	223	False	archived native evaluation
+seca-surfa-move	2	14	0.201640342					1.0975585	205	False	archived native evaluation
+seca-surfa-move	2	15	0.200243092					0.609847069	19	False	archived native evaluation
+seca-surfa-move	3	0	0.2108437					1.90993714	133	False	archived native evaluation
+seca-surfa-move	3	1	0.207997539					2.05021667	123	False	archived native evaluation
+seca-surfa-move	3	2	0.210891329					2.25415134	229	False	archived native evaluation
+seca-surfa-move	3	3	0.19878881					1.81782532	197	False	archived native evaluation
+seca-surfa-move	3	4	0.20304421					1.58098531	150	False	archived native evaluation
+seca-surfa-move	3	5	0.212082974					2.19821978	139	False	archived native evaluation
+seca-surfa-move	3	6	0.206529285					1.98923278	178	False	archived native evaluation
+seca-surfa-move	3	7	0.198867845					2.21590853	193	False	archived native evaluation
+seca-surfa-move	3	8	0.212583605					2.5044179	225	False	archived native evaluation
+seca-surfa-move	3	9	0.206384389					2.60116005	254	False	archived native evaluation
+seca-surfa-move	3	10	0.203770084					2.07646465	186	False	archived native evaluation
+seca-surfa-move	3	11	0.204828208					1.58527303	183	False	archived native evaluation
+seca-surfa-move	3	12	0.194453502					1.87484789	143	False	archived native evaluation
+seca-surfa-move	3	13	0.206807883					1.58705378	244	False	archived native evaluation
+seca-surfa-move	3	14	0.207980655					1.79530525	69	False	archived native evaluation
+seca-surfa-move	3	15	0.206189549					1.65735435	165	False	archived native evaluation
+seca-surfa-move	4	0	0.20100769					0.795111418	224	False	archived native evaluation
+seca-surfa-move	4	1	0.203177063					1.21717501	256	False	archived native evaluation
+seca-surfa-move	4	2	0.200637168					0.999399662	122	False	archived native evaluation
+seca-surfa-move	4	3	0.200588226					0.93699646	214	False	archived native evaluation
+seca-surfa-move	4	4	0.207307745					1.23097324	201	False	archived native evaluation
+seca-surfa-move	4	5	0.200420508					0.825222254	224	False	archived native evaluation
+seca-surfa-move	4	6	0.200847723					0.913300514	254	False	archived native evaluation
+seca-surfa-move	4	7	0.201133116					1.10260487	41	False	archived native evaluation
+seca-surfa-move	4	8	0.203753356					1.40293503	206	False	archived native evaluation
+seca-surfa-move	4	9	0.20590684					1.20894837	206	False	archived native evaluation
+seca-surfa-move	4	10	0.201951414					1.02875829	180	False	archived native evaluation
+seca-surfa-move	4	11	0.202303206					1.23087978	39	False	archived native evaluation
+seca-surfa-move	4	12	0.201255858					0.829638958	41	False	archived native evaluation
+seca-surfa-move	4	13	0.202840851					1.09374213	250	False	archived native evaluation
+seca-surfa-move	4	14	0.201044276					0.870324612	253	False	archived native evaluation
+seca-surfa-move	4	15	0.201293393					1.07856846	34	False	archived native evaluation
+seca-surfa-move	5	0	0.200093527					1.20399761	224	False	archived native evaluation
+seca-surfa-move	5	1	0.200105794					1.3304472	245	False	archived native evaluation
+seca-surfa-move	5	2	0.200061456					1.13022041	240	False	archived native evaluation
+seca-surfa-move	5	3	0.199730109					0.902827978	254	False	archived native evaluation
+seca-surfa-move	5	4	0.199898151					1.55720448	249	False	archived native evaluation
+seca-surfa-move	5	5	0.199864986					1.23746037	248	False	archived native evaluation
+seca-surfa-move	5	6	0.199694641					1.35126686	252	False	archived native evaluation
+seca-surfa-move	5	7	0.200052096					0.825820208	256	False	archived native evaluation
+seca-surfa-move	5	8	0.200124903					1.269665	234	False	archived native evaluation
+seca-surfa-move	5	9	0.200577447					1.16307926	220	False	archived native evaluation
+seca-surfa-move	5	10	0.200350868					1.1138916	252	False	archived native evaluation
+seca-surfa-move	5	11	0.200036494					1.54994059	234	False	archived native evaluation
+seca-surfa-move	5	12	0.200122115					0.924341917	215	False	archived native evaluation
+seca-surfa-move	5	13	0.200057584					1.48367667	220	False	archived native evaluation
+seca-surfa-move	5	14	0.20044169					1.5162065	232	False	archived native evaluation
+seca-surfa-move	5	15	0.200192998					1.24195123	198	False	archived native evaluation
+seca-surfa-nomove	0	0	0.221610166					2.5278101	238	False	archived native evaluation
+seca-surfa-nomove	0	1	0.198741918					1.08961678	76	False	archived native evaluation
+seca-surfa-nomove	0	2	0.200901309					0.749980927	256	False	archived native evaluation
+seca-surfa-nomove	0	3	0.212231509					1.89172554	191	False	archived native evaluation
+seca-surfa-nomove	0	4	0.208169445					1.73162794	167	False	archived native evaluation
+seca-surfa-nomove	0	5	0.206255534					1.58890438	223	False	archived native evaluation
+seca-surfa-nomove	0	6	0.214449568					1.8835907	192	False	archived native evaluation
+seca-surfa-nomove	0	7	0.200158705					0.697387695	33	False	archived native evaluation
+seca-surfa-nomove	0	8	0.218733363					1.98891854	182	False	archived native evaluation
+seca-surfa-nomove	0	9	0.213987772					1.72915888	129	False	archived native evaluation
+seca-surfa-nomove	0	10	0.201389165					1.08142757	187	False	archived native evaluation
+seca-surfa-nomove	0	11	0.232407763					2.92309809	207	False	archived native evaluation
+seca-surfa-nomove	0	12	0.211277774					1.76326251	233	False	archived native evaluation
+seca-surfa-nomove	0	13	0.202111442					1.28137493	84	False	archived native evaluation
+seca-surfa-nomove	0	14	0.226182435					2.76365805	202	False	archived native evaluation
+seca-surfa-nomove	0	15	0.204559964					1.39821911	218	False	archived native evaluation
+seca-surfa-nomove	1	0	0.203430676					1.21111393	191	False	archived native evaluation
+seca-surfa-nomove	1	1	0.201958336					0.976513386	235	False	archived native evaluation
+seca-surfa-nomove	1	2	0.213749921					1.46725059	233	False	archived native evaluation
+seca-surfa-nomove	1	3	0.209512864					1.49404621	148	False	archived native evaluation
+seca-surfa-nomove	1	4	0.209006968					1.26353168	162	False	archived native evaluation
+seca-surfa-nomove	1	5	0.200376348					0.904473066	248	False	archived native evaluation
+seca-surfa-nomove	1	6	0.209459991					1.71033573	237	False	archived native evaluation
+seca-surfa-nomove	1	7	0.201407098					1.7607522	251	False	archived native evaluation
+seca-surfa-nomove	1	8	0.207750473					2.26137829	247	False	archived native evaluation
+seca-surfa-nomove	1	9	0.207561148					1.40485549	218	False	archived native evaluation
+seca-surfa-nomove	1	10	0.210576596					1.51394725	208	False	archived native evaluation
+seca-surfa-nomove	1	11	0.210426913					1.72190523	256	False	archived native evaluation
+seca-surfa-nomove	1	12	0.204526063					1.01071882	193	False	archived native evaluation
+seca-surfa-nomove	1	13	0.200908463					0.719227791	93	False	archived native evaluation
+seca-surfa-nomove	1	14	0.205031786					1.14580345	216	False	archived native evaluation
+seca-surfa-nomove	1	15	0.202959983					0.75515914	159	False	archived native evaluation
+seca-surfa-nomove	2	0	0.202201714					0.839488506	61	False	archived native evaluation
+seca-surfa-nomove	2	1	0.228684445					2.32309365	175	False	archived native evaluation
+seca-surfa-nomove	2	2	0.209193447					1.12435865	113	False	archived native evaluation
+seca-surfa-nomove	2	3	0.218744507					1.24070954	256	False	archived native evaluation
+seca-surfa-nomove	2	4	0.202964822					0.854005575	185	False	archived native evaluation
+seca-surfa-nomove	2	5	0.203789547					1.36706734	70	False	archived native evaluation
+seca-surfa-nomove	2	6	0.0615438679					1.17393112	75	False	archived native evaluation
+seca-surfa-nomove	2	7	0.204227788					1.68898344	66	False	archived native evaluation
+seca-surfa-nomove	2	8	0.227666209					1.91810155	172	False	archived native evaluation
+seca-surfa-nomove	2	9	0.229124612					2.43229961	112	False	archived native evaluation
+seca-surfa-nomove	2	10	0.207795329					0.914340496	52	False	archived native evaluation
+seca-surfa-nomove	2	11	0.202330601					0.982280254	73	False	archived native evaluation
+seca-surfa-nomove	2	12	0.206855772					0.856258631	154	False	archived native evaluation
+seca-surfa-nomove	2	13	0.21857214					1.34147716	122	False	archived native evaluation
+seca-surfa-nomove	2	14	0.209738031					0.92842865	208	False	archived native evaluation
+seca-surfa-nomove	2	15	0.205438025					0.940525532	67	False	archived native evaluation
+seca-surfa-nomove	3	0	0.211320005					2.7544961	131	False	archived native evaluation
+seca-surfa-nomove	3	1	0.214630793					2.57296181	157	False	archived native evaluation
+seca-surfa-nomove	3	2	0.205739293					1.94961357	86	False	archived native evaluation
+seca-surfa-nomove	3	3	0.21859055					3.44663429	162	False	archived native evaluation
+seca-surfa-nomove	3	4	0.207953217					2.22633791	94	False	archived native evaluation
+seca-surfa-nomove	3	5	0.204452301					1.3787837	70	False	archived native evaluation
+seca-surfa-nomove	3	6	0.208788764					2.28078556	165	False	archived native evaluation
+seca-surfa-nomove	3	7	0.211664876					2.8518033	152	False	archived native evaluation
+seca-surfa-nomove	3	8	0.226257167					3.19693756	162	False	archived native evaluation
+seca-surfa-nomove	3	9	0.218167839					3.08656931	150	False	archived native evaluation
+seca-surfa-nomove	3	10	0.218886933					2.64821768	151	False	archived native evaluation
+seca-surfa-nomove	3	11	0.210965813					3.18189049	170	False	archived native evaluation
+seca-surfa-nomove	3	12	0.209201699					1.95602798	96	False	archived native evaluation
+seca-surfa-nomove	3	13	0.221609842					2.77627516	211	False	archived native evaluation
+seca-surfa-nomove	3	14	0.230778897					2.76280022	172	False	archived native evaluation
+seca-surfa-nomove	3	15	0.238249697					3.28609324	173	False	archived native evaluation
+seca-surfa-nomove	4	0	0.241139589					4.26966667	216	False	archived native evaluation
+seca-surfa-nomove	4	1	0.229842513					2.89292526	245	False	archived native evaluation
+seca-surfa-nomove	4	2	0.229949211					4.19847202	256	False	archived native evaluation
+seca-surfa-nomove	4	3	0.122723148					1.06932735	56	False	archived native evaluation
+seca-surfa-nomove	4	4	0.229872661					3.53229618	154	False	archived native evaluation
+seca-surfa-nomove	4	5	0.239705533					4.27868414	228	False	archived native evaluation
+seca-surfa-nomove	4	6	0.218675931					2.65272856	254	False	archived native evaluation
+seca-surfa-nomove	4	7	0.253144832					4.41919661	251	False	archived native evaluation
+seca-surfa-nomove	4	8	0.229196963					4.37988329	213	False	archived native evaluation
+seca-surfa-nomove	4	9	0.047783107					0.911219597	38	False	archived native evaluation
+seca-surfa-nomove	4	10	0.225217949					2.33726263	129	False	archived native evaluation
+seca-surfa-nomove	4	11	0.25289952					4.91014767	256	False	archived native evaluation
+seca-surfa-nomove	4	12	0.219498181					3.16475773	146	False	archived native evaluation
+seca-surfa-nomove	4	13	0.225315046					2.71915007	232	False	archived native evaluation
+seca-surfa-nomove	4	14	0.249843746					4.7195363	239	False	archived native evaluation
+seca-surfa-nomove	4	15	0.222910486					3.01121473	237	False	archived native evaluation
+seca-surfa-nomove	5	0	0.204145131					1.52808619	227	False	archived native evaluation
+seca-surfa-nomove	5	1	0.220015608					2.41741562	219	False	archived native evaluation
+seca-surfa-nomove	5	2	0.221399438					2.83817434	222	False	archived native evaluation
+seca-surfa-nomove	5	3	0.205994313					1.70370197	250	False	archived native evaluation
+seca-surfa-nomove	5	4	0.220367584					2.07837868	156	False	archived native evaluation
+seca-surfa-nomove	5	5	0.202963909					1.41937733	115	False	archived native evaluation
+seca-surfa-nomove	5	6	0.22214945					1.82893038	85	False	archived native evaluation
+seca-surfa-nomove	5	7	0.221502902					2.44910049	195	False	archived native evaluation
+seca-surfa-nomove	5	8	0.220382424					2.02254152	160	False	archived native evaluation
+seca-surfa-nomove	5	9	0.202773759					1.18806124	256	False	archived native evaluation
+seca-surfa-nomove	5	10	0.203148911					1.17856121	178	False	archived native evaluation
+seca-surfa-nomove	5	11	0.202777952					1.60838509	225	False	archived native evaluation
+seca-surfa-nomove	5	12	0.212435851					2.33666086	158	False	archived native evaluation
+seca-surfa-nomove	5	13	0.21456963					1.48028803	94	False	archived native evaluation
+seca-surfa-nomove	5	14	0.229867883					2.4693222	224	False	archived native evaluation
+seca-surfa-nomove	5	15	0.201313529					0.796654701	195	False	archived native evaluation
+seca-surfa-tf005	0	0	0.208237836					2.06323099	235	False	archived native evaluation
+seca-surfa-tf005	0	1	0.206424978					1.66708755	200	False	archived native evaluation
+seca-surfa-tf005	0	2	0.219180849					3.01720381	202	False	archived native evaluation
+seca-surfa-tf005	0	3	0.177374709					2.01352978	189	False	archived native evaluation
+seca-surfa-tf005	0	4	0.206856418					1.41198468	215	False	archived native evaluation
+seca-surfa-tf005	0	5	0.216061677					2.66116619	248	False	archived native evaluation
+seca-surfa-tf005	0	6	0.204672133					3.06328201	212	False	archived native evaluation
+seca-surfa-tf005	0	7	0.191629085					2.29091692	214	False	archived native evaluation
+seca-surfa-tf005	0	8	0.208215598					2.49398899	252	False	archived native evaluation
+seca-surfa-tf005	0	9	0.189405251					1.42447281	221	False	archived native evaluation
+seca-surfa-tf005	0	10	0.166799627					2.16893053	193	False	archived native evaluation
+seca-surfa-tf005	0	11	0.216589698					2.49765968	247	False	archived native evaluation
+seca-surfa-tf005	0	12	0.206984043					1.92501736	231	False	archived native evaluation
+seca-surfa-tf005	0	13	0.200102721					3.0718708	219	False	archived native evaluation
+seca-surfa-tf005	0	14	0.201649252					2.03651667	244	False	archived native evaluation
+seca-surfa-tf005	0	15	0.17778327					2.02637672	206	False	archived native evaluation
+seca-surfa-tf005	1	0	0.205049334					1.46158981	241	False	archived native evaluation
+seca-surfa-tf005	1	1	0.205748758					1.67402339	244	False	archived native evaluation
+seca-surfa-tf005	1	2	0.210966035					2.65864611	255	False	archived native evaluation
+seca-surfa-tf005	1	3	0.208961822					1.54998589	178	False	archived native evaluation
+seca-surfa-tf005	1	4	0.20736143					2.278759	215	False	archived native evaluation
+seca-surfa-tf005	1	5	0.209955705					2.55839992	248	False	archived native evaluation
+seca-surfa-tf005	1	6	0.202829704					1.32486677	191	False	archived native evaluation
+seca-surfa-tf005	1	7	0.208084044					2.14740276	256	False	archived native evaluation
+seca-surfa-tf005	1	8	0.203725772					1.39579296	240	False	archived native evaluation
+seca-surfa-tf005	1	9	0.205300267					1.37935495	254	False	archived native evaluation
+seca-surfa-tf005	1	10	0.211783026					2.14455128	246	False	archived native evaluation
+seca-surfa-tf005	1	11	0.204707245					2.19880104	254	False	archived native evaluation
+seca-surfa-tf005	1	12	0.202871689					1.36697197	227	False	archived native evaluation
+seca-surfa-tf005	1	13	0.209748699					2.11328363	255	False	archived native evaluation
+seca-surfa-tf005	1	14	0.205092552					1.60389876	127	False	archived native evaluation
+seca-surfa-tf005	1	15	0.21895989					3.63908911	243	False	archived native evaluation
+seca-surfa-tf005	2	0	0.204658613					1.21187019	230	False	archived native evaluation
+seca-surfa-tf005	2	1	0.206988414					1.87521315	256	False	archived native evaluation
+seca-surfa-tf005	2	2	0.202098282					1.36628461	240	False	archived native evaluation
+seca-surfa-tf005	2	3	0.201070978					1.12078428	252	False	archived native evaluation
+seca-surfa-tf005	2	4	0.202013856					1.33915424	217	False	archived native evaluation
+seca-surfa-tf005	2	5	0.203055842					1.2739296	225	False	archived native evaluation
+seca-surfa-tf005	2	6	0.202742151					1.29821539	253	False	archived native evaluation
+seca-surfa-tf005	2	7	0.20508164					1.64036942	250	False	archived native evaluation
+seca-surfa-tf005	2	8	0.208942926					1.22236538	250	False	archived native evaluation
+seca-surfa-tf005	2	9	0.203226459					1.21396518	238	False	archived native evaluation
+seca-surfa-tf005	2	10	0.199560929					1.83679533	213	False	archived native evaluation
+seca-surfa-tf005	2	11	0.201875073					0.965870857	255	False	archived native evaluation
+seca-surfa-tf005	2	12	0.203597319					1.42690015	241	False	archived native evaluation
+seca-surfa-tf005	2	13	0.20462823					1.42372084	251	False	archived native evaluation
+seca-surfa-tf005	2	14	0.202742086					1.51986146	242	False	archived native evaluation
+seca-surfa-tf005	2	15	0.201671014					1.70700502	233	False	archived native evaluation
+seca-tf005	0	0	0.203245161					1.44193435	253	False	archived native evaluation
+seca-tf005	0	1	0.20324735					1.4881649	256	False	archived native evaluation
+seca-tf005	0	2	0.208242911					2.4119935	254	False	archived native evaluation
+seca-tf005	0	3	0.2053725					3.09196758	254	False	archived native evaluation
+seca-tf005	0	4	0.213368492					2.89867258	226	False	archived native evaluation
+seca-tf005	0	5	0.201619633					1.32887793	256	False	archived native evaluation
+seca-tf005	0	6	0.205223344					1.90796328	208	False	archived native evaluation
+seca-tf005	0	7	0.205908211					2.38731837	256	False	archived native evaluation
+seca-tf005	0	8	0.213810307					2.57482171	241	False	archived native evaluation
+seca-tf005	0	9	0.202032657					1.29833364	227	False	archived native evaluation
+seca-tf005	0	10	0.202367361					1.13826966	226	False	archived native evaluation
+seca-tf005	0	11	0.207152295					2.1682992	254	False	archived native evaluation
+seca-tf005	0	12	0.202184457					1.97450352	255	False	archived native evaluation
+seca-tf005	0	13	0.20956201					2.29776096	251	False	archived native evaluation
+seca-tf005	0	14	0.201696317					1.52056074	245	False	archived native evaluation
+seca-tf005	0	15	0.201405917					1.91328859	227	False	archived native evaluation
+seca-tf005	1	0	0.202803926					1.44338226	237	False	archived native evaluation
+seca-tf005	1	1	0.206778783					1.75123024	216	False	archived native evaluation
+seca-tf005	1	2	0.202994151					1.38248539	256	False	archived native evaluation
+seca-tf005	1	3	0.202552281					1.44786882	247	False	archived native evaluation
+seca-tf005	1	4	0.204009864					1.78937626	254	False	archived native evaluation
+seca-tf005	1	5	0.208901357					2.00956678	230	False	archived native evaluation
+seca-tf005	1	6	0.200758909					1.10482693	237	False	archived native evaluation
+seca-tf005	1	7	0.201734943					1.5540247	197	False	archived native evaluation
+seca-tf005	1	8	0.201428085					1.16865253	256	False	archived native evaluation
+seca-tf005	1	9	0.205321668					1.60087299	175	False	archived native evaluation
+seca-tf005	1	10	0.204857645					1.47498989	221	False	archived native evaluation
+seca-tf005	1	11	0.20034418					1.64279318	193	False	archived native evaluation
+seca-tf005	1	12	0.201849964					1.12547827	185	False	archived native evaluation
+seca-tf005	1	13	0.210299141					2.16693306	256	False	archived native evaluation
+seca-tf005	1	14	0.21061108					2.22093868	232	False	archived native evaluation
+seca-tf005	1	15	0.207327731					2.26103783	202	False	archived native evaluation
+seca-tf005	2	0	0.205741716					1.9677341	210	False	archived native evaluation
+seca-tf005	2	1	0.205193108					1.53716707	253	False	archived native evaluation
+seca-tf005	2	2	0.205363969					1.69779992	217	False	archived native evaluation
+seca-tf005	2	3	0.212835294					2.19911098	83	False	archived native evaluation
+seca-tf005	2	4	0.20925391					1.81280041	123	False	archived native evaluation
+seca-tf005	2	5	0.205531746					1.39324737	199	False	archived native evaluation
+seca-tf005	2	6	0.206791097					1.53658056	75	False	archived native evaluation
+seca-tf005	2	7	0.213385599					1.94866538	255	False	archived native evaluation
+seca-tf005	2	8	0.206502792					1.24686551	166	False	archived native evaluation
+seca-tf005	2	9	0.206146476					1.54388094	172	False	archived native evaluation
+seca-tf005	2	10	0.218978073					2.65124655	109	False	archived native evaluation
+seca-tf005	2	11	0.212663047					2.45350647	254	False	archived native evaluation
+seca-tf005	2	12	0.202131102					1.20508957	171	False	archived native evaluation
+seca-tf005	2	13	0.208338994					2.33824039	244	False	archived native evaluation
+seca-tf005	2	14	0.201682612					1.29367995	146	False	archived native evaluation
+seca-tf005	2	15	0.206157819					1.95309758	256	False	archived native evaluation
+secad-move	0	0	0.214385221	0.199772138	0.0121439123	0.00246917012	0	1.88365316	173	True	checkpoint replay
+secad-move	0	1	0.242761577	0.199772138	0.031411705	0.0115777338	0	3.53485203	254	True	checkpoint replay
+secad-move	0	2	0.23812984	0.187532556	0.0356471359	0.0149501489	0	4.5090251	194	True	checkpoint replay
+secad-move	0	3	0.201856323	0.19947917	0.00229259155	8.45618108e-05	0	0.9265275	51	True	checkpoint replay
+secad-move	0	4	0.217110931	0.199576826	0.0142675994	0.00326650571	0	2.23644781	201	True	checkpoint replay
+secad-move	0	5	0.219426521	0.19964193	0.0155579961	0.00422659475	0	2.73186541	168	True	checkpoint replay
+secad-move	0	6	0.256603111	0.199414066	0.0396316279	0.0175574176	0	4.33729267	215	True	checkpoint replay
+secad-move	0	7	0.220023134	0.199772138	0.0161726649	0.00407833099	0	2.3212347	189	True	checkpoint replay
+secad-move	0	8	0.245854681	0.198307295	0.0336534806	0.0138939055	0	4.17731571	195	True	checkpoint replay
+secad-move	0	9	0.202166909	0.199381513	0.00265169792	0.000133697967	0	1.0413022	111	True	checkpoint replay
+secad-move	0	10	0.251883193	0.199576826	0.037489581	0.0148167864	0	3.89864826	195	True	checkpoint replay
+secad-move	0	11	0.247428849	0.199674482	0.0341505439	0.0136038225	0	3.92823315	211	True	checkpoint replay
+secad-move	0	12	0.250518646	0.194596357	0.0393685597	0.0165537292	0	4.21900415	190	True	checkpoint replay
+secad-move	0	13	0.226451409	0.19964193	0.019800802	0.007008677	0	2.97941351	238	True	checkpoint replay
+secad-move	0	14	0.227556261	0.199674482	0.0217579432	0.0061238352	0	2.56966019	251	True	checkpoint replay
+secad-move	0	15	0.201670248	0.199837243	0.00176875634	6.42485574e-05	0	0.819311619	79	True	checkpoint replay
+secad-move	1	0	0.201707573	0.199772138	0.00181743717	0.000117997433	0	1.70970392	28	True	checkpoint replay
+secad-move	1	1	0.203457409	0.199772138	0.00355136012	0.000133910385	0	1.46429157	25	True	checkpoint replay
+secad-move	1	2	0.201218943	0.199772138	0.00140039199	4.64126124e-05	0	1.62779093	36	True	checkpoint replay
+secad-move	1	3	0.201997594	0.19947917	0.00234975433	0.000168670374	0	1.63230038	34	True	checkpoint replay
+secad-move	1	4	0.201846273	0.199576826	0.0021011726	0.000168274424	0	1.61821318	40	True	checkpoint replay
+secad-move	1	5	0.202550597	0.19964193	0.00276498361	0.000143683266	0	1.4423728	34	True	checkpoint replay
+secad-move	1	6	0.202277522	0.199414066	0.00268750817	0.000175948307	0	1.47165108	28	True	checkpoint replay
+secad-move	1	7	0.201979748	0.199772138	0.00210945392	9.81554499e-05	0	1.27199888	252	True	checkpoint replay
+secad-move	1	8	0.202527287	0.199739586	0.00264170774	0.000145993178	0	1.46066499	255	True	checkpoint replay
+secad-move	1	9	0.201164139	0.199381513	0.0017227309	5.9894954e-05	0	1.41771841	29	True	checkpoint replay
+secad-move	1	10	0.201972792	0.199674482	0.00216679846	0.000131511768	0	1.63227081	28	True	checkpoint replay
+secad-move	1	11	0.203254821	0.199674482	0.00340598941	0.000174349054	0	1.62504959	33	True	checkpoint replay
+secad-move	1	12	0.20196614	0.199674482	0.0020932275	0.000198430656	0	2.07730865	39	True	checkpoint replay
+secad-move	1	13	0.201587432	0.19964193	0.00185306372	9.24384167e-05	0	1.51866722	29	True	checkpoint replay
+secad-move	1	14	0.202380561	0.199674482	0.00256914023	0.000136938886	0	1.52127695	38	True	checkpoint replay
+secad-move	1	15	0.212076185	0.199837243	0.0108899423	0.00134899997	0	2.35377336	254	True	checkpoint replay
+secad-move	2	0	0.284638011	0.199772138	0.0370383894	0.0478274835	0	6.45084476	208	True	checkpoint replay
+secad-move	2	1	0.25494985	0.199772138	0.027135567	0.0280421442	0	5.6003437	215	True	checkpoint replay
+secad-move	2	2	0.250156195	0.199772138	0.0309533813	0.0194306758	0	5.18595028	248	True	checkpoint replay
+secad-move	2	3	0.337302113	0.19947917	0.0637102084	0.074112735	0	6.16141176	217	True	checkpoint replay
+secad-move	2	4	0.313019305	0.199576826	0.0557759872	0.0576664921	0	6.05900145	233	True	checkpoint replay
+secad-move	2	5	0.263225815	0.19964193	0.0274242219	0.036159663	0	5.90863991	213	True	checkpoint replay
+secad-move	2	6	0.328692136	0.199414066	0.0652033661	0.0640747043	0	5.863801	242	True	checkpoint replay
+secad-move	2	7	0.334769753	0.199772138	0.0649018221	0.0700957926	0	6.22510242	233	True	checkpoint replay
+secad-move	2	8	0.283574812	0.199739586	0.0385762503	0.0452589749	0	5.86968851	249	True	checkpoint replay
+secad-move	2	9	0.242495378	0.199381513	0.0227925988	0.020321266	0	5.46142435	246	True	checkpoint replay
+secad-move	2	10	0.254671741	0.199576826	0.0243197563	0.0307751593	0	5.56358576	189	True	checkpoint replay
+secad-move	2	11	0.203306423	0.199674482	0.00300712427	0.000624816088	0	2.5047965	77	True	checkpoint replay
+secad-move	2	12	0.333062948	0.199674482	0.0654285378	0.0679599282	0	6.17991877	212	True	checkpoint replay
+secad-move	2	13	0.204244947	0.19964193	0.00387949923	0.000723517589	0	2.11043358	205	True	checkpoint replay
+secad-move	2	14	0.247423285	0.199674482	0.0236794405	0.0240693628	0	5.49934435	207	True	checkpoint replay
+secad-move	2	15	0.293808705	0.199837243	0.0493558934	0.0446155686	0	5.8038516	188	True	checkpoint replay
+secad-move	3	0	0.226395293	0.199511722	0.0205869581	0.00629661347	0	3.05626488	190	True	checkpoint replay
+secad-move	3	1	0.217297149	0.199707034	0.0135782547	0.00401185983	0	2.82305813	246	True	checkpoint replay
+secad-move	3	2	0.246312499	0.199772138	0.0336709481	0.0128694129	0	3.81975031	200	True	checkpoint replay
+secad-move	3	3	0.220071915	0.198177086	0.0151413279	0.00675350093	0	4.03024912	229	True	checkpoint replay
+secad-move	3	4	0.208668992	0.199511722	0.00788181537	0.00127545435	0	2.09597874	218	True	checkpoint replay
+secad-move	3	5	0.208598996	0.19964193	0.00749363202	0.00146343386	0	2.2489152	153	True	checkpoint replay
+secad-move	3	6	0.205751143	0.197688805	0.00681696607	0.00124537156	0	2.08935213	219	True	checkpoint replay
+secad-move	3	7	0.205453317	0.199772138	0.00493050262	0.000750676057	0	2.10306501	138	True	checkpoint replay
+secad-move	3	8	0.240876511	0.199739586	0.0290185508	0.0121183741	0	3.77307701	241	True	checkpoint replay
+secad-move	3	9	0.211912392	0.199381513	0.010358784	0.00217209487	0	2.18363476	246	True	checkpoint replay
+secad-move	3	10	0.218740791	0.199674482	0.0150027929	0.00406351565	0	2.95551825	178	True	checkpoint replay
+secad-move	3	11	0.216690495	0.199609378	0.0129615835	0.00411953305	0	2.95025682	218	True	checkpoint replay
+secad-move	3	12	0.209136798	0.199674482	0.00802546634	0.00143684925	0	1.98302078	186	True	checkpoint replay
+secad-move	3	13	0.220447512	0.199446618	0.0153494405	0.00565145356	0	3.32111311	172	True	checkpoint replay
+secad-move	3	14	0.250554725	0.199674482	0.0368031845	0.0140770583	0	3.92403269	236	True	checkpoint replay
+secad-move	3	15	0.210466052	0.199837243	0.00896607036	0.00166273924	0	2.18694019	245	True	checkpoint replay
+secad-move	4	0	0.200625451	0.199772138	0.000776560444	7.67519834e-05	0	3.01726389	184	True	checkpoint replay
+secad-move	4	1	0.200732447	0.199739586	0.000899238176	9.36226587e-05	0	2.98240709	237	True	checkpoint replay
+secad-move	4	2	0.200546121	0.199772138	0.000701479555	7.25034057e-05	0	2.85435247	229	True	checkpoint replay
+secad-move	4	3	0.200675045	0.199446618	0.00110315441	0.000125272882	0	3.60799551	227	True	checkpoint replay
+secad-move	4	4	0.200374777	0.199511722	0.000783897811	7.91573784e-05	0	2.80658913	227	True	checkpoint replay
+secad-move	4	5	0.200401454	0.19964193	0.000667198658	9.23253872e-05	0	3.02018309	239	True	checkpoint replay
+secad-move	4	6	0.20044737	0.199414066	0.000918976047	0.000114328336	0	3.33319616	247	True	checkpoint replay
+secad-move	4	7	0.20061837	0.199772138	0.000788536832	5.76949427e-05	0	2.46996212	255	True	checkpoint replay
+secad-move	4	8	0.201471891	0.199739586	0.00151391039	0.000218394169	0	3.52358246	216	True	checkpoint replay
+secad-move	4	9	0.200234359	0.199381513	0.000787237906	6.56075459e-05	0	2.75056314	180	True	checkpoint replay
+secad-move	4	10	0.200624148	0.199674482	0.000867253954	8.24122425e-05	0	2.68093824	254	True	checkpoint replay
+secad-move	4	11	0.200824255	0.199674482	0.00103686497	0.00011290819	0	2.87739229	198	True	checkpoint replay
+secad-move	4	12	0.200889565	0.19964193	0.00114361163	0.000104023129	0	3.35697317	220	True	checkpoint replay
+secad-move	4	13	0.200467261	0.199511722	0.000884240888	7.12981142e-05	0	3.01793575	221	True	checkpoint replay
+secad-move	4	14	0.200640095	0.199674482	0.000861539389	0.000104073435	0	3.41069603	232	True	checkpoint replay
+secad-move	4	15	0.200848003	0.199837243	0.000883002711	0.000127758146	0	3.42044353	213	True	checkpoint replay
+secad-move	5	0	0.270680467	0.199772138	0.0409624269	0.0299459019	0	5.17329693	251	True	checkpoint replay
+secad-move	5	1	0.232100299	0.199772138	0.0217779912	0.0105501699	0	3.06564522	199	True	checkpoint replay
+secad-move	5	2	0.221284385	0.197428389	0.0188752898	0.0049807061	0	2.99297619	223	True	checkpoint replay
+secad-move	5	3	0.210953951	0.19947917	0.00929936426	0.00217541704	0	1.95880747	255	True	checkpoint replay
+secad-move	5	4	0.259723944	0.199576826	0.0386137213	0.0215333964	0	4.00059986	247	True	checkpoint replay
+secad-move	5	5	0.220337806	0.19964193	0.0154313934	0.00526448223	0	2.59958601	214	True	checkpoint replay
+secad-move	5	6	0.247478883	0.198730472	0.0327640604	0.0159843504	0	3.35182667	216	True	checkpoint replay
+secad-move	5	7	0.226440972	0.199772138	0.0185022741	0.00816655931	0	2.81274891	139	True	checkpoint replay
+secad-move	5	8	0.282626021	0.199739586	0.0478857628	0.0350006722	0	4.64193106	254	True	checkpoint replay
+secad-move	5	9	0.22779461	0.197428388	0.0224718979	0.00789432333	0	3.04818344	239	True	checkpoint replay
+secad-move	5	10	0.288331965	0.199674482	0.052081995	0.0365754881	0	5.29688931	242	True	checkpoint replay
+secad-move	5	11	0.216926011	0.199674482	0.0126389744	0.00461255456	0	3.37330627	251	True	checkpoint replay
+secad-move	5	12	0.227018859	0.197428389	0.0229529944	0.00663747631	0	2.58899403	211	True	checkpoint replay
+secad-move	5	13	0.213209461	0.19964193	0.0105245144	0.00304301659	0	2.36460352	127	True	checkpoint replay
+secad-move	5	14	0.251277777	0.199609378	0.0331277164	0.0185406826	0	3.82638168	252	True	checkpoint replay
+secad-move	5	15	0.226756109	0.199837243	0.0189034123	0.00801545424	0	3.05479193	136	True	checkpoint replay
+secad-move-noadha	0	0	0.224925931					3.13172293	256	False	archived native evaluation
+secad-move-noadha	0	1	0.221548749					2.3398633	197	False	archived native evaluation
+secad-move-noadha	0	2	0.238340539					3.60725546	249	False	archived native evaluation
+secad-move-noadha	0	3	0.244922272					3.45365477	228	False	archived native evaluation
+secad-move-noadha	0	4	0.200473863					0.670075417	74	False	archived native evaluation
+secad-move-noadha	0	5	0.228643562					2.7117691	214	False	archived native evaluation
+secad-move-noadha	0	6	0.236589562					3.45405817	183	False	archived native evaluation
+secad-move-noadha	0	7	0.229167747					2.93758774	234	False	archived native evaluation
+secad-move-noadha	0	8	0.214380948					2.3652606	253	False	archived native evaluation
+secad-move-noadha	0	9	0.246756756					3.63347435	224	False	archived native evaluation
+secad-move-noadha	0	10	0.209922044					1.68566751	221	False	archived native evaluation
+secad-move-noadha	0	11	0.228213492					2.77279377	231	False	archived native evaluation
+secad-move-noadha	0	12	0.200267948					0.49720192	71	False	archived native evaluation
+secad-move-noadha	0	13	0.24198248					3.06804752	182	False	archived native evaluation
+secad-move-noadha	0	14	0.229453657					2.95177126	246	False	archived native evaluation
+secad-move-noadha	0	15	0.223901813					2.43403387	252	False	archived native evaluation
+secad-move-noadha	1	0	0.27529814					4.38246489	242	False	archived native evaluation
+secad-move-noadha	1	1	0.295011311					4.71785831	245	False	archived native evaluation
+secad-move-noadha	1	2	0.210379502					2.77821589	255	False	archived native evaluation
+secad-move-noadha	1	3	0.277638027					4.96656656	243	False	archived native evaluation
+secad-move-noadha	1	4	0.213837544					2.86680698	119	False	archived native evaluation
+secad-move-noadha	1	5	0.244035536					3.73422766	133	False	archived native evaluation
+secad-move-noadha	1	6	0.298843822					5.44085836	251	False	archived native evaluation
+secad-move-noadha	1	7	0.205430184					2.72101736	128	False	archived native evaluation
+secad-move-noadha	1	8	0.221734896					2.67219067	244	False	archived native evaluation
+secad-move-noadha	1	9	0.278478582					5.18930149	254	False	archived native evaluation
+secad-move-noadha	1	10	0.305348995					5.52691746	253	False	archived native evaluation
+secad-move-noadha	1	11	0.235954572					3.65626574	242	False	archived native evaluation
+secad-move-noadha	1	12	0.247251029					4.042377	245	False	archived native evaluation
+secad-move-noadha	1	13	0.227896132					3.9749918	223	False	archived native evaluation
+secad-move-noadha	1	14	0.232787881					3.20281792	136	False	archived native evaluation
+secad-move-noadha	1	15	0.185639586					2.8805232	121	False	archived native evaluation
+secad-move-noadha	2	0	0.278570792					4.56783915	256	False	archived native evaluation
+secad-move-noadha	2	1	0.282135757					4.58810711	252	False	archived native evaluation
+secad-move-noadha	2	2	0.291753886					4.79693699	191	False	archived native evaluation
+secad-move-noadha	2	3	0.262630168					4.8508234	247	False	archived native evaluation
+secad-move-noadha	2	4	0.204869512					2.80344629	82	False	archived native evaluation
+secad-move-noadha	2	5	0.201480596					1.80705738	90	False	archived native evaluation
+secad-move-noadha	2	6	0.20006082					0.763195515	47	False	archived native evaluation
+secad-move-noadha	2	7	0.200497029					1.38619375	46	False	archived native evaluation
+secad-move-noadha	2	8	0.237419383					3.15875053	129	False	archived native evaluation
+secad-move-noadha	2	9	0.26547138					4.36541843	190	False	archived native evaluation
+secad-move-noadha	2	10	0.295615916					4.95612288	253	False	archived native evaluation
+secad-move-noadha	2	11	0.203597941					2.58777523	93	False	archived native evaluation
+secad-move-noadha	2	12	0.204526942					2.44004154	94	False	archived native evaluation
+secad-move-noadha	2	13	0.220722321					3.36822605	125	False	archived native evaluation
+secad-move-noadha	2	14	0.292400065					4.78460836	254	False	archived native evaluation
+secad-move-noadha	2	15	0.282383733					4.37894106	202	False	archived native evaluation
+secad-move-noadha	3	0	0.237511411					3.63258886	183	False	archived native evaluation
+secad-move-noadha	3	1	0.217987143					2.682271	237	False	archived native evaluation
+secad-move-noadha	3	2	0.224094618					2.59085035	221	False	archived native evaluation
+secad-move-noadha	3	3	0.235863286					4.10282803	185	False	archived native evaluation
+secad-move-noadha	3	4	0.217897308					2.31588364	200	False	archived native evaluation
+secad-move-noadha	3	5	0.227747958					4.09507179	196	False	archived native evaluation
+secad-move-noadha	3	6	0.195257821					3.36436653	148	False	archived native evaluation
+secad-move-noadha	3	7	0.239180896					3.78540325	224	False	archived native evaluation
+secad-move-noadha	3	8	0.204339899					1.85421991	254	False	archived native evaluation
+secad-move-noadha	3	9	0.220853863					2.81018925	198	False	archived native evaluation
+secad-move-noadha	3	10	0.224134566					3.04937506	197	False	archived native evaluation
+secad-move-noadha	3	11	0.222280421					2.90554285	235	False	archived native evaluation
+secad-move-noadha	3	12	0.232180788					3.45084429	199	False	archived native evaluation
+secad-move-noadha	3	13	0.236201801					3.40646648	181	False	archived native evaluation
+secad-move-noadha	3	14	0.24101567					3.80119467	208	False	archived native evaluation
+secad-move-noadha	3	15	0.207525039					1.80505323	198	False	archived native evaluation
+secad-move-noadha	4	0	0.274089243					5.67613268	256	False	archived native evaluation
+secad-move-noadha	4	1	0.278333045					5.70538235	256	False	archived native evaluation
+secad-move-noadha	4	2	0.269586607					4.67378569	232	False	archived native evaluation
+secad-move-noadha	4	3	0.207238048					4.33593893	245	False	archived native evaluation
+secad-move-noadha	4	4	0.250693389					4.01218033	249	False	archived native evaluation
+secad-move-noadha	4	5	0.200245231					2.22100687	137	False	archived native evaluation
+secad-move-noadha	4	6	0.258319804					4.46917295	256	False	archived native evaluation
+secad-move-noadha	4	7	0.280934327					5.33877325	242	False	archived native evaluation
+secad-move-noadha	4	8	0.254445281					4.04448652	256	False	archived native evaluation
+secad-move-noadha	4	9	0.19921269					3.12217712	148	False	archived native evaluation
+secad-move-noadha	4	10	0.200457974					2.39755154	129	False	archived native evaluation
+secad-move-noadha	4	11	0.190225524					2.135602	132	False	archived native evaluation
+secad-move-noadha	4	12	0.257821451					4.2128396	255	False	archived native evaluation
+secad-move-noadha	4	13	0.275180574					4.93234777	230	False	archived native evaluation
+secad-move-noadha	4	14	0.271887343					4.54457998	254	False	archived native evaluation
+secad-move-noadha	4	15	0.251869488					4.40811777	220	False	archived native evaluation
+secad-move-noadha	5	0	0.211262696					2.13110495	243	False	archived native evaluation
+secad-move-noadha	5	1	0.254445945					4.43676329	167	False	archived native evaluation
+secad-move-noadha	5	2	0.219069871					2.28506756	133	False	archived native evaluation
+secad-move-noadha	5	3	0.219131559					2.29971075	174	False	archived native evaluation
+secad-move-noadha	5	4	0.224170402					2.56640434	152	False	archived native evaluation
+secad-move-noadha	5	5	0.212809029					1.9032402	175	False	archived native evaluation
+secad-move-noadha	5	6	0.270672345					4.73213291	177	False	archived native evaluation
+secad-move-noadha	5	7	0.237134992					4.14078236	164	False	archived native evaluation
+secad-move-noadha	5	8	0.224469033					2.79097033	147	False	archived native evaluation
+secad-move-noadha	5	9	0.24476675					4.2091403	177	False	archived native evaluation
+secad-move-noadha	5	10	0.258011419					4.62126923	199	False	archived native evaluation
+secad-move-noadha	5	11	0.260739298					4.35480118	221	False	archived native evaluation
+secad-move-noadha	5	12	0.259638311					4.69513655	231	False	archived native evaluation
+secad-move-noadha	5	13	0.228301574					3.13519621	156	False	archived native evaluation
+secad-move-noadha	5	14	0.206588223					1.83753347	115	False	archived native evaluation
+secad-move-noadha	5	15	0.203546958					1.43656921	122	False	archived native evaluation
+secad-nomove	0	0	0.231809831					3.44463348	197	False	archived native evaluation
+secad-nomove	0	1	0.231802768					2.77578211	252	False	archived native evaluation
+secad-nomove	0	2	0.240933746					3.54338026	176	False	archived native evaluation
+secad-nomove	0	3	0.209666389					3.22205973	256	False	archived native evaluation
+secad-nomove	0	4	0.201575726					2.68574905	252	False	archived native evaluation
+secad-nomove	0	5	0.237983752					3.46242094	190	False	archived native evaluation
+secad-nomove	0	6	0.250429433					3.86045456	198	False	archived native evaluation
+secad-nomove	0	7	0.250033089					3.48570824	237	False	archived native evaluation
+secad-nomove	0	8	0.231088762					3.25547361	188	False	archived native evaluation
+secad-nomove	0	9	0.197229756					1.0767746	67	False	archived native evaluation
+secad-nomove	0	10	0.199935573					1.35369921	74	False	archived native evaluation
+secad-nomove	0	11	0.201146079					1.43082619	72	False	archived native evaluation
+secad-nomove	0	12	0.243491807					3.66618204	180	False	archived native evaluation
+secad-nomove	0	13	0.196951342					0.843802929	40	False	archived native evaluation
+secad-nomove	0	14	0.22805225					3.28717518	251	False	archived native evaluation
+secad-nomove	0	15	0.202866142					2.62701082	213	False	archived native evaluation
+secad-nomove	1	0	0.200196639					0.498007298	139	False	archived native evaluation
+secad-nomove	1	1	0.200262849					0.459555149	78	False	archived native evaluation
+secad-nomove	1	2	0.200977634					0.476791143	253	False	archived native evaluation
+secad-nomove	1	3	0.199967555					0.478129148	90	False	archived native evaluation
+secad-nomove	1	4	0.199717084					0.478453636	51	False	archived native evaluation
+secad-nomove	1	5	0.200160035					0.439664841	243	False	archived native evaluation
+secad-nomove	1	6	0.199705617					0.443521976	53	False	archived native evaluation
+secad-nomove	1	7	0.200356936					0.469487667	39	False	archived native evaluation
+secad-nomove	1	8	0.200232834					0.476055145	132	False	archived native evaluation
+secad-nomove	1	9	0.199963016					0.493402004	32	False	archived native evaluation
+secad-nomove	1	10	0.20019647					0.499997616	27	False	archived native evaluation
+secad-nomove	1	11	0.200296918					0.423428059	19	False	archived native evaluation
+secad-nomove	1	12	0.199960128					0.520106792	45	False	archived native evaluation
+secad-nomove	1	13	0.19983099					0.478104591	53	False	archived native evaluation
+secad-nomove	1	14	0.199996159					0.466869354	50	False	archived native evaluation
+secad-nomove	1	15	0.200662037					0.521075726	252	False	archived native evaluation
+secad-nomove	2	0	0.199048409					1.61674738	118	False	archived native evaluation
+secad-nomove	2	1	0.268799334					4.42158175	247	False	archived native evaluation
+secad-nomove	2	2	0.196256426					1.60194254	146	False	archived native evaluation
+secad-nomove	2	3	0.235591921					2.97383833	252	False	archived native evaluation
+secad-nomove	2	4	0.251408755					4.35624743	256	False	archived native evaluation
+secad-nomove	2	5	0.205264219					2.88302898	140	False	archived native evaluation
+secad-nomove	2	6	0.255032905					3.86131525	256	False	archived native evaluation
+secad-nomove	2	7	0.236433921					2.66186333	254	False	archived native evaluation
+secad-nomove	2	8	0.229995838					2.59645939	251	False	archived native evaluation
+secad-nomove	2	9	0.25059963					4.8402915	256	False	archived native evaluation
+secad-nomove	2	10	0.285653765					5.33705902	256	False	archived native evaluation
+secad-nomove	2	11	0.254087555					3.7996769	256	False	archived native evaluation
+secad-nomove	2	12	0.246977025					4.09634113	256	False	archived native evaluation
+secad-nomove	2	13	0.200766422					2.08456755	130	False	archived native evaluation
+secad-nomove	2	14	0.199143181					1.73265505	148	False	archived native evaluation
+secad-nomove	2	15	0.23469902					3.01494837	249	False	archived native evaluation
+secad-nomove	3	0	0.229463876					2.90971565	256	False	archived native evaluation
+secad-nomove	3	1	0.228130662					2.75449181	134	False	archived native evaluation
+secad-nomove	3	2	0.183534214					3.18671513	151	False	archived native evaluation
+secad-nomove	3	3	0.211446063					2.5290556	135	False	archived native evaluation
+secad-nomove	3	4	0.265202362					4.46525002	255	False	archived native evaluation
+secad-nomove	3	5	0.20788429					2.17326355	132	False	archived native evaluation
+secad-nomove	3	6	0.224506166					2.63185596	128	False	archived native evaluation
+secad-nomove	3	7	0.182227932					2.46058178	142	False	archived native evaluation
+secad-nomove	3	8	0.198749649					1.98712873	141	False	archived native evaluation
+secad-nomove	3	9	0.213442386					2.55018091	137	False	archived native evaluation
+secad-nomove	3	10	0.2166581					2.52579689	137	False	archived native evaluation
+secad-nomove	3	11	0.214993464					2.64532566	256	False	archived native evaluation
+secad-nomove	3	12	0.231072865					3.04277658	141	False	archived native evaluation
+secad-nomove	3	13	0.212602114					2.6128087	256	False	archived native evaluation
+secad-nomove	3	14	0.260396605					3.46935701	150	False	archived native evaluation
+secad-nomove	3	15	0.212991439					2.99895906	256	False	archived native evaluation
+secad-nomove	4	0	0.219168294					2.9836812	247	False	archived native evaluation
+secad-nomove	4	1	0.222192416					2.81658936	226	False	archived native evaluation
+secad-nomove	4	2	0.226449938					3.06422615	228	False	archived native evaluation
+secad-nomove	4	3	0.187203545					1.45700836	88	False	archived native evaluation
+secad-nomove	4	4	0.214932736					2.30432415	230	False	archived native evaluation
+secad-nomove	4	5	0.216627235					3.13489532	256	False	archived native evaluation
+secad-nomove	4	6	0.218766667					3.21319437	245	False	archived native evaluation
+secad-nomove	4	7	0.22780513					3.77870512	246	False	archived native evaluation
+secad-nomove	4	8	0.211543615					2.89859533	256	False	archived native evaluation
+secad-nomove	4	9	0.218773873					3.07426453	256	False	archived native evaluation
+secad-nomove	4	10	0.233777792					3.36535406	240	False	archived native evaluation
+secad-nomove	4	11	0.215891938					2.81563902	253	False	archived native evaluation
+secad-nomove	4	12	0.226428325					3.1221633	251	False	archived native evaluation
+secad-nomove	4	13	0.211258026					2.7349534	255	False	archived native evaluation
+secad-nomove	4	14	0.230527729					3.21728086	220	False	archived native evaluation
+secad-nomove	4	15	0.217311721					3.10662222	235	False	archived native evaluation
+secad-nomove	5	0	0.247654815					3.57153988	194	False	archived native evaluation
+secad-nomove	5	1	0.25112797					3.75933027	227	False	archived native evaluation
+secad-nomove	5	2	0.251446292					3.49701595	215	False	archived native evaluation
+secad-nomove	5	3	0.234324241					3.1513114	251	False	archived native evaluation
+secad-nomove	5	4	0.19857303					0.661452293	34	False	archived native evaluation
+secad-nomove	5	5	0.19962604					0.784678459	51	False	archived native evaluation
+secad-nomove	5	6	0.258653042					4.27018213	233	False	archived native evaluation
+secad-nomove	5	7	0.221366712					2.21563387	148	False	archived native evaluation
+secad-nomove	5	8	0.237930566					3.15165424	224	False	archived native evaluation
+secad-nomove	5	9	0.199386656					0.982992172	65	False	archived native evaluation
+secad-nomove	5	10	0.257801456					3.39838934	256	False	archived native evaluation
+secad-nomove	5	11	0.254398912					3.83653021	212	False	archived native evaluation
+secad-nomove	5	12	0.262386276					3.74635029	203	False	archived native evaluation
+secad-nomove	5	13	0.199085505					1.04905319	58	False	archived native evaluation
+secad-nomove	5	14	0.270903507					4.34283972	237	False	archived native evaluation
+secad-nomove	5	15	0.199379245					0.851128578	45	False	archived native evaluation
+secad-nomove-noadha	0	0	0.246086525	0.199772138	0.0339726296	0.0123417571	0	3.31633329	252	True	checkpoint replay
+secad-nomove-noadha	0	1	0.234102736	0.199772138	0.0267543983	0.00757619897	0	2.98821878	241	True	checkpoint replay
+secad-nomove-noadha	0	2	0.223208356	0.199772138	0.0187051035	0.00473111387	0	2.23282051	192	True	checkpoint replay
+secad-nomove-noadha	0	3	0.243582372	0.19947917	0.0332688312	0.0108343716	0	2.98083401	226	True	checkpoint replay
+secad-nomove-noadha	0	4	0.25028777	0.199576826	0.0360455234	0.0146654207	0	3.44728994	212	True	checkpoint replay
+secad-nomove-noadha	0	5	0.244473272	0.19964193	0.0318528054	0.0129785363	0	3.12505484	256	True	checkpoint replay
+secad-nomove-noadha	0	6	0.200379102	0.19573568	0.00404865969	0.000594762849	0	1.70852852	256	True	checkpoint replay
+secad-nomove-noadha	0	7	0.235831881	0.199772138	0.0269526752	0.00910706686	0	2.89129257	214	True	checkpoint replay
+secad-nomove-noadha	0	8	0.212759313	0.199739586	0.0112530183	0.00176670877	0	1.80856371	256	True	checkpoint replay
+secad-nomove-noadha	0	9	0.243591941	0.199381513	0.0330993885	0.0111110394	0	2.8175292	219	True	checkpoint replay
+secad-nomove-noadha	0	10	0.239915538	0.199674482	0.0295635773	0.0106774785	0	3.3097868	243	True	checkpoint replay
+secad-nomove-noadha	0	11	0.23735572	0.199674482	0.0270859643	0.0105952731	0	2.98840237	254	True	checkpoint replay
+secad-nomove-noadha	0	12	0.238979243	0.199674482	0.0292479172	0.0100568438	0	3.17793846	256	True	checkpoint replay
+secad-nomove-noadha	0	13	0.246729814	0.19964193	0.0340909577	0.0129969266	0	3.15071917	256	True	checkpoint replay
+secad-nomove-noadha	0	14	0.239459881	0.199674482	0.0302748167	0.00951058197	0	2.92115545	195	True	checkpoint replay
+secad-nomove-noadha	0	15	0.214913664	0.199837243	0.0133039924	0.00177242902	0	1.78587627	148	True	checkpoint replay
+secad-nomove-noadha	1	0	0.252207241	0.199772138	0.0370673956	0.0153677075	0	4.31941795	182	True	checkpoint replay
+secad-nomove-noadha	1	1	0.212006217	0.199772138	0.00958706351	0.00264701555	0	2.63665867	249	True	checkpoint replay
+secad-nomove-noadha	1	2	0.254541057	0.199772138	0.0395595581	0.0152093608	0	3.87498617	168	True	checkpoint replay
+secad-nomove-noadha	1	3	0.245573782	0.199348961	0.0334543762	0.0127704448	0	3.72154903	221	True	checkpoint replay
+secad-nomove-noadha	1	4	0.248949514	0.199576826	0.0360757352	0.0132969531	0	4.11413193	224	True	checkpoint replay
+secad-nomove-noadha	1	5	0.247287335	0.19964193	0.0354638084	0.0121815961	0	3.98978853	209	True	checkpoint replay
+secad-nomove-noadha	1	6	0.250281246	0.199055993	0.0364460222	0.0147792311	0	4.03831053	229	True	checkpoint replay
+secad-nomove-noadha	1	7	0.206779584	0.199186201	0.00593619829	0.00165718443	0	2.44449568	146	True	checkpoint replay
+secad-nomove-noadha	1	8	0.201687941	0.199576826	0.00189408772	0.000217027039	0	1.4704504	92	True	checkpoint replay
+secad-nomove-noadha	1	9	0.200418934	0.194075524	0.00547277423	0.000870635552	0	1.61589026	143	True	checkpoint replay
+secad-nomove-noadha	1	10	0.249666091	0.199674482	0.0374294322	0.0125621766	0	4.02425432	256	True	checkpoint replay
+secad-nomove-noadha	1	11	0.248487716	0.199576826	0.0355208771	0.0133900129	0	3.91064072	187	True	checkpoint replay
+secad-nomove-noadha	1	12	0.252575152	0.199674482	0.0378362414	0.0150644281	0	3.98545027	198	True	checkpoint replay
+secad-nomove-noadha	1	13	0.250475034	0.19964193	0.0380450392	0.0127880649	0	3.58137465	160	True	checkpoint replay
+secad-nomove-noadha	1	14	0.250713021	0.199674482	0.0373732164	0.0136653224	0	3.83610725	194	True	checkpoint replay
+secad-nomove-noadha	1	15	0.2032019	0.199837243	0.0028498191	0.000514837847	0	1.78670502	122	True	checkpoint replay
+secad-nomove-noadha	2	0	0.22898454	0.199772138	0.0226849001	0.00652750126	0	2.75459051	254	True	checkpoint replay
+secad-nomove-noadha	2	1	0.208592162	0.199772138	0.00742983817	0.00139018584	0	1.98130846	140	True	checkpoint replay
+secad-nomove-noadha	2	2	0.26441358	0.199772138	0.0447882189	0.0198532222	0	4.27873898	244	True	checkpoint replay
+secad-nomove-noadha	2	3	0.2715191	0.19947917	0.0478191084	0.0242208217	0	4.74296618	214	True	checkpoint replay
+secad-nomove-noadha	2	4	0.205817955	0.198307295	0.00611954363	0.00139111678	0	2.14229202	124	True	checkpoint replay
+secad-nomove-noadha	2	5	0.212114542	0.19964193	0.0108712411	0.00160137104	0	1.89967656	232	True	checkpoint replay
+secad-nomove-noadha	2	6	0.286733269	0.199414066	0.0543761939	0.0329430096	0	5.56091976	246	True	checkpoint replay
+secad-nomove-noadha	2	7	0.251199127	0.199772138	0.0357009605	0.0157260284	0	4.77189445	255	True	checkpoint replay
+secad-nomove-noadha	2	8	0.257940525	0.199739586	0.0410707491	0.0171301898	0	4.41247606	248	True	checkpoint replay
+secad-nomove-noadha	2	9	0.237622164	0.199381513	0.0286106148	0.00963003607	0	3.4433732	213	True	checkpoint replay
+secad-nomove-noadha	2	10	0.226340205	0.199674482	0.021733168	0.004932555	0	2.50706053	215	True	checkpoint replay
+secad-nomove-noadha	2	11	0.256211402	0.199674482	0.0400444281	0.0164924922	0	4.25735712	223	True	checkpoint replay
+secad-nomove-noadha	2	12	0.258686079	0.199674482	0.040780142	0.018231455	0	4.4053297	256	True	checkpoint replay
+secad-nomove-noadha	2	13	0.273615986	0.19964193	0.0489315555	0.0250425003	0	5.15663719	239	True	checkpoint replay
+secad-nomove-noadha	2	14	0.272232008	0.199674482	0.0478145441	0.0247429815	0	5.15946102	249	True	checkpoint replay
+secad-nomove-noadha	2	15	0.247538475	0.199837243	0.0358743632	0.0118268694	0	3.49682617	182	True	checkpoint replay
+secad-nomove-noadha	3	0	0.205968092	0.199772138	0.00530916755	0.000886786214	0	2.34807444	161	True	checkpoint replay
+secad-nomove-noadha	3	1	0.2012745	0.199772138	0.00132685221	0.000175508957	0	2.13703251	247	True	checkpoint replay
+secad-nomove-noadha	3	2	0.206520773	0.199772138	0.00566322112	0.00108541383	0	2.62728786	205	True	checkpoint replay
+secad-nomove-noadha	3	3	0.203036018	0.19947917	0.00304454707	0.000512300829	0	2.79336643	209	True	checkpoint replay
+secad-nomove-noadha	3	4	0.210322507	0.199576826	0.00862274305	0.00212293843	0	3.36732435	248	True	checkpoint replay
+secad-nomove-noadha	3	5	0.201945176	0.19964193	0.00199217886	0.0003110668	0	2.80781746	179	True	checkpoint replay
+secad-nomove-noadha	3	6	0.204379396	0.199414066	0.00421135968	0.000753971242	0	2.98129463	209	True	checkpoint replay
+secad-nomove-noadha	3	7	0.204786742	0.199772138	0.00415883899	0.000855764406	0	3.22144938	231	True	checkpoint replay
+secad-nomove-noadha	3	8	0.203758578	0.199739586	0.00309263211	0.000926359239	0	3.05518246	212	True	checkpoint replay
+secad-nomove-noadha	3	9	0.203501359	0.199381513	0.00352111885	0.000598727168	0	2.87763023	210	True	checkpoint replay
+secad-nomove-noadha	3	10	0.205743295	0.199674482	0.0050016981	0.00106711512	0	2.7704649	220	True	checkpoint replay
+secad-nomove-noadha	3	11	0.207273887	0.199674482	0.00641809284	0.00118131178	0	2.28793144	204	True	checkpoint replay
+secad-nomove-noadha	3	12	0.20616083	0.199674482	0.00559468869	0.000891659188	0	2.49089909	187	True	checkpoint replay
+secad-nomove-noadha	3	13	0.206119724	0.19964193	0.00521151478	0.00126627954	0	2.79599762	229	True	checkpoint replay
+secad-nomove-noadha	3	14	0.204970867	0.199674482	0.0043529667	0.000943418221	0	2.94414377	215	True	checkpoint replay
+secad-nomove-noadha	3	15	0.202740354	0.199837243	0.0025108731	0.000392238389	0	2.22689152	256	True	checkpoint replay
+secad-nomove-noadha	4	0	0.227449883	0.199772138	0.0229004859	0.00477725877	0	2.80967569	187	True	checkpoint replay
+secad-nomove-noadha	4	1	0.254291337	0.199772138	0.0398622985	0.0146569001	0	3.68305254	197	True	checkpoint replay
+secad-nomove-noadha	4	2	0.225195184	0.199772138	0.0204066531	0.0050163926	0	2.52841043	191	True	checkpoint replay
+secad-nomove-noadha	4	3	0.222974931	0.19886068	0.0187624188	0.00535183213	0	2.75526905	158	True	checkpoint replay
+secad-nomove-noadha	4	4	0.258782795	0.199576826	0.0431945617	0.0160114077	0	3.99434042	211	True	checkpoint replay
+secad-nomove-noadha	4	5	0.208543472	0.199609378	0.00713670498	0.00179738872	0	2.44277859	244	True	checkpoint replay
+secad-nomove-noadha	4	6	0.250678835	0.199381513	0.039445541	0.0118517804	0	3.29549313	181	True	checkpoint replay
+secad-nomove-noadha	4	7	0.216847578	0.199772138	0.0134583149	0.00361712416	0	2.42945719	254	True	checkpoint replay
+secad-nomove-noadha	4	8	0.224440484	0.199707034	0.0168145277	0.00791892242	0	3.347435	250	True	checkpoint replay
+secad-nomove-noadha	4	9	0.257177123	0.199121097	0.0429419029	0.0151141231	0	3.47836733	256	True	checkpoint replay
+secad-nomove-noadha	4	10	0.242616788	0.199576826	0.0332264834	0.00981347887	0	3.14401913	170	True	checkpoint replay
+secad-nomove-noadha	4	11	0.269256625	0.19964193	0.0480367792	0.0215779154	0	4.12162447	219	True	checkpoint replay
+secad-nomove-noadha	4	12	0.250414877	0.19964193	0.0380707693	0.0127021775	0	3.33461714	195	True	checkpoint replay
+secad-nomove-noadha	4	13	0.215274995	0.199414066	0.0121748865	0.00368604313	0	2.97772074	256	True	checkpoint replay
+secad-nomove-noadha	4	14	0.250894489	0.199674482	0.0363128782	0.0149071291	0	3.34734678	240	True	checkpoint replay
+secad-nomove-noadha	4	15	0.251128549	0.199837243	0.0353959658	0.0158953402	0	3.74040699	256	True	checkpoint replay
+secad-nomove-noadha	5	0	0.256046649	0.199576826	0.035160108	0.021309715	0	3.49436665	240	True	checkpoint replay
+secad-nomove-noadha	5	1	0.200668828	0.196614587	0.00327314478	0.000781096395	0	2.32766485	138	True	checkpoint replay
+secad-nomove-noadha	5	2	0.203386603	0.199772138	0.00308307703	0.000531387262	0	2.12348413	140	True	checkpoint replay
+secad-nomove-noadha	5	3	0.275639974	0.19947917	0.0396129862	0.0365478185	0	5.01988125	255	True	checkpoint replay
+secad-nomove-noadha	5	4	0.25511294	0.199576826	0.0329117775	0.0226243361	0	3.89651871	254	True	checkpoint replay
+secad-nomove-noadha	5	5	0.270683735	0.19964193	0.0443912564	0.0266505481	0	5.14809608	233	True	checkpoint replay
+secad-nomove-noadha	5	6	0.26320736	0.199414066	0.0414968817	0.0222964129	0	4.10779333	256	True	checkpoint replay
+secad-nomove-noadha	5	7	0.244381761	0.199772138	0.0273578463	0.0172517764	0	3.61961365	256	True	checkpoint replay
+secad-nomove-noadha	5	8	0.263473328	0.199707034	0.0388073304	0.0249589631	0	4.19129801	256	True	checkpoint replay
+secad-nomove-noadha	5	9	0.235837579	0.198307295	0.0250369448	0.0124933391	0	2.98948622	159	True	checkpoint replay
+secad-nomove-noadha	5	10	0.258144617	0.199674482	0.0332888789	0.0251812555	0	4.12962389	256	True	checkpoint replay
+secad-nomove-noadha	5	11	0.273927555	0.199674482	0.0448964452	0.0293566276	0	4.76267815	242	True	checkpoint replay
+secad-nomove-noadha	5	12	0.276484829	0.199674482	0.0465865408	0.0302238063	0	4.67202091	255	True	checkpoint replay
+secad-nomove-noadha	5	13	0.250026467	0.199609378	0.032093462	0.0183236271	0	3.64966488	256	True	checkpoint replay
+secad-nomove-noadha	5	14	0.244677149	0.199023441	0.031220628	0.0144330809	0	3.98568964	226	True	checkpoint replay
+secad-nomove-noadha	5	15	0.200349035	0.199446618	0.000834809788	6.76072308e-05	0	2.06309414	125	True	checkpoint replay
+surfa-tf005	0	0	0.20902491					3.1118803	239	False	archived native evaluation
+surfa-tf005	0	1	0.201990875					0.986050129	256	False	archived native evaluation
+surfa-tf005	0	2	0.214107536					2.98473167	242	False	archived native evaluation
+surfa-tf005	0	3	0.225674059					4.12097979	248	False	archived native evaluation
+surfa-tf005	0	4	0.207467619					1.42977667	253	False	archived native evaluation
+surfa-tf005	0	5	0.196082282					2.47085428	233	False	archived native evaluation
+surfa-tf005	0	6	0.19657943					2.71691608	226	False	archived native evaluation
+surfa-tf005	0	7	0.204793226					1.10903525	228	False	archived native evaluation
+surfa-tf005	0	8	0.218981731					3.921947	253	False	archived native evaluation
+surfa-tf005	0	9	0.215922225					3.27348614	252	False	archived native evaluation
+surfa-tf005	0	10	0.212405628					3.19217205	242	False	archived native evaluation
+surfa-tf005	0	11	0.21728286					3.74513102	256	False	archived native evaluation
+surfa-tf005	0	12	0.204274392					1.38046694	246	False	archived native evaluation
+surfa-tf005	0	13	0.210364746					2.4378643	246	False	archived native evaluation
+surfa-tf005	0	14	0.212157522					2.79117584	256	False	archived native evaluation
+surfa-tf005	0	15	0.219356125					4.14810658	256	False	archived native evaluation
+surfa-tf005	1	0	0.24247478					4.04912519	157	False	archived native evaluation
+surfa-tf005	1	1	0.1840943					2.7050066	201	False	archived native evaluation
+surfa-tf005	1	2	0.23023824					3.67305183	155	False	archived native evaluation
+surfa-tf005	1	3	0.214319872					2.24156237	141	False	archived native evaluation
+surfa-tf005	1	4	0.227244834					4.28311586	184	False	archived native evaluation
+surfa-tf005	1	5	0.225847986					3.63469458	166	False	archived native evaluation
+surfa-tf005	1	6	0.137618025					2.27536345	108	False	archived native evaluation
+surfa-tf005	1	7	0.174702991					1.70293665	156	False	archived native evaluation
+surfa-tf005	1	8	0.244665981					3.92497921	166	False	archived native evaluation
+surfa-tf005	1	9	0.241820184					4.59831381	184	False	archived native evaluation
+surfa-tf005	1	10	0.192357727					2.65988207	160	False	archived native evaluation
+surfa-tf005	1	11	0.234982297					3.65027475	136	False	archived native evaluation
+surfa-tf005	1	12	0.191092865					2.88153458	158	False	archived native evaluation
+surfa-tf005	1	13	0.206778824					2.21408367	163	False	archived native evaluation
+surfa-tf005	1	14	0.220698239					2.61398411	180	False	archived native evaluation
+surfa-tf005	1	15	0.172910659					3.15545225	155	False	archived native evaluation
+surfa-tf005	2	0	0.235426361					5.79817963	256	False	archived native evaluation
+surfa-tf005	2	1	0.222446184					2.72906446	164	False	archived native evaluation
+surfa-tf005	2	2	0.228563881					3.21086431	218	False	archived native evaluation
+surfa-tf005	2	3	0.248667591					4.49356508	220	False	archived native evaluation
+surfa-tf005	2	4	0.207044741					1.9943552	207	False	archived native evaluation
+surfa-tf005	2	5	0.183664796					3.45999861	197	False	archived native evaluation
+surfa-tf005	2	6	0.20877285					1.38104248	229	False	archived native evaluation
+surfa-tf005	2	7	0.232837231					4.21559429	250	False	archived native evaluation
+surfa-tf005	2	8	0.241508861					4.215271	190	False	archived native evaluation
+surfa-tf005	2	9	0.22625943					3.32583523	228	False	archived native evaluation
+surfa-tf005	2	10	0.228158345					3.74316597	231	False	archived native evaluation
+surfa-tf005	2	11	0.226329732					3.67555904	246	False	archived native evaluation
+surfa-tf005	2	12	0.20597678					3.30107021	198	False	archived native evaluation
+surfa-tf005	2	13	0.202036165					3.03694963	244	False	archived native evaluation
+surfa-tf005	2	14	0.0801601043					1.38499498	56	False	archived native evaluation
+surfa-tf005	2	15	0.23201624					5.5571394	256	False	archived native evaluation
+v01-contact1-only	0	0	0.217702793					1.44800496	235	False	archived native evaluation
+v01-contact1-only	0	1	0.202193346					1.17762613	239	False	archived native evaluation
+v01-contact1-only	0	2	0.20260628					0.734569788	193	False	archived native evaluation
+v01-contact1-only	0	3	0.210455378					1.2528336	254	False	archived native evaluation
+v01-contact1-only	0	4	0.210574942					1.30582762	68	False	archived native evaluation
+v01-contact1-only	0	5	0.206120651					1.00382853	150	False	archived native evaluation
+v01-contact1-only	0	6	0.202054697					0.929093122	150	False	archived native evaluation
+v01-contact1-only	0	7	0.209106646					1.29108763	250	False	archived native evaluation
+v01-contact1-only	0	8	0.20965057					1.0668447	188	False	archived native evaluation
+v01-contact1-only	0	9	0.206025116					0.983164549	251	False	archived native evaluation
+v01-contact1-only	0	10	0.217962419					1.54249573	123	False	archived native evaluation
+v01-contact1-only	0	11	0.211762972					1.4755106	228	False	archived native evaluation
+v01-contact1-only	0	12	0.216382299					1.40616012	215	False	archived native evaluation
+v01-contact1-only	0	13	0.208335756					1.8217721	210	False	archived native evaluation
+v01-contact1-only	0	14	0.205911694					1.11670089	201	False	archived native evaluation
+v01-contact1-only	0	15	0.204100246					0.997314453	86	False	archived native evaluation
+v01-contact1-only	1	0	0.207139901	0.199772138	0.00667623661	0.000691526015	0	1.60323191	168	True	checkpoint replay
+v01-contact1-only	1	1	0.204534506	0.199739586	0.00432387772	0.000471041943	0	1.3533721	221	True	checkpoint replay
+v01-contact1-only	1	2	0.209845556	0.199772138	0.0088575623	0.00121585558	0	1.84176421	141	True	checkpoint replay
+v01-contact1-only	1	3	0.206238762	0.19886068	0.00665936004	0.000718721279	0	1.451051	205	True	checkpoint replay
+v01-contact1-only	1	4	0.203391256	0.199381513	0.00359181574	0.000417927345	0	1.62662935	214	True	checkpoint replay
+v01-contact1-only	1	5	0.20359514	0.19964193	0.00355031617	0.000402894047	0	1.43479061	230	True	checkpoint replay
+v01-contact1-only	1	6	0.201772598	0.199088545	0.00246737084	0.000216682055	0	1.29776192	104	True	checkpoint replay
+v01-contact1-only	1	7	0.205429746	0.199772138	0.00503291841	0.000624688887	0	1.9031868	205	True	checkpoint replay
+v01-contact1-only	1	8	0.203952739	0.198795576	0.00471308655	0.000444076835	0	1.30244589	144	True	checkpoint replay
+v01-contact1-only	1	9	0.20515858	0.199381513	0.00503777393	0.000739292791	0	2.06469584	206	True	checkpoint replay
+v01-contact1-only	1	10	0.201749082	0.199674482	0.00196397906	0.000110621115	0	1.12417698	256	True	checkpoint replay
+v01-contact1-only	1	11	0.212045249	0.199348961	0.0111629733	0.00153331393	0	1.75542593	248	True	checkpoint replay
+v01-contact1-only	1	12	0.205096529	0.199674482	0.00506121374	0.000360832586	0	1.21396565	203	True	checkpoint replay
+v01-contact1-only	1	13	0.204758271	0.19964193	0.00450783373	0.000608507332	0	1.8512702	232	True	checkpoint replay
+v01-contact1-only	1	14	0.204279933	0.199576826	0.0042957235	0.000407383885	0	1.45982242	248	True	checkpoint replay
+v01-contact1-only	1	15	0.201418594	0.199837243	0.00147356449	0.000107786423	0	1.34198117	245	True	checkpoint replay
+v01-contact1-only	2	0	0.200317397	0.199772138	0.000528241427	1.70172233e-05	0	0.62575984	244	True	checkpoint replay
+v01-contact1-only	2	1	0.200245274	0.199772138	0.000460977386	1.21580936e-05	0	0.554403305	49	True	checkpoint replay
+v01-contact1-only	2	2	0.201104498	0.199772138	0.00128092005	5.14394735e-05	0	0.865171194	248	True	checkpoint replay
+v01-contact1-only	2	3	0.199836334	0.199511722	0.000315602742	9.00913282e-06	0	0.63193059	253	True	checkpoint replay
+v01-contact1-only	2	4	0.200583966	0.199576826	0.000975450846	3.16896885e-05	0	0.676438093	253	True	checkpoint replay
+v01-contact1-only	2	5	0.200079076	0.19964193	0.000427678786	9.46759324e-06	0	0.504094839	254	True	checkpoint replay
+v01-contact1-only	2	6	0.200223054	0.199414066	0.000791934483	1.70536251e-05	0	0.490622044	76	True	checkpoint replay
+v01-contact1-only	2	7	0.200169061	0.199772138	0.000389099394	7.8229195e-06	0	0.516963005	47	True	checkpoint replay
+v01-contact1-only	2	8	0.201467563	0.199739586	0.00164095369	8.70233193e-05	0	0.835564613	144	True	checkpoint replay
+v01-contact1-only	2	9	0.199881899	0.199381513	0.000488016245	1.23696301e-05	0	0.607216597	235	True	checkpoint replay
+v01-contact1-only	2	10	0.200439895	0.199674482	0.000746661675	1.87511879e-05	0	0.562710285	245	True	checkpoint replay
+v01-contact1-only	2	11	0.200344356	0.199674482	0.000652156469	1.77172105e-05	0	0.555812836	117	True	checkpoint replay
+v01-contact1-only	2	12	0.200028726	0.199674482	0.000347957461	6.28582013e-06	0	0.479016304	256	True	checkpoint replay
+v01-contact1-only	2	13	0.199892894	0.19964193	0.000247339634	3.62397459e-06	0	0.467202663	248	True	checkpoint replay
+v01-contact1-only	2	14	0.200666803	0.199674482	0.000961968056	3.03525878e-05	0	0.734418631	255	True	checkpoint replay
+v01-contact1-only	2	15	0.200395934	0.199837243	0.000545285899	1.34052251e-05	0	0.519748688	232	True	checkpoint replay
+v01-contact4-only	0	0	0.203345108	0.199381514	0.00360472024	0.000358874197	0	1.48018527	210	True	checkpoint replay
+v01-contact4-only	0	1	0.201967784	0.195182295	0.00615918024	0.000626308866	0	1.31598997	213	True	checkpoint replay
+v01-contact4-only	0	2	0.204500632	0.199576826	0.00446364255	0.000460163449	0	1.50580812	249	True	checkpoint replay
+v01-contact4-only	0	3	0.211405786	0.198763024	0.0107998697	0.00184289254	0	2.33873749	215	True	checkpoint replay
+v01-contact4-only	0	4	0.20610849	0.198893232	0.00632837082	0.000886886974	0	2.05948949	221	True	checkpoint replay
+v01-contact4-only	0	5	0.206528495	0.198763024	0.00690433643	0.00086113498	0	1.60846663	243	True	checkpoint replay
+v01-contact4-only	0	6	0.20102528	0.196061201	0.00446850797	0.000495571252	0	1.79532051	188	True	checkpoint replay
+v01-contact4-only	0	7	0.204012254	0.199316409	0.00427890747	0.000416937115	0	1.60479426	242	True	checkpoint replay
+v01-contact4-only	0	8	0.207617062	0.199316409	0.00729580399	0.00100484919	0	1.7848134	228	True	checkpoint replay
+v01-contact4-only	0	9	0.209066112	0.199316409	0.00843744664	0.00131225587	0	1.69303012	254	True	checkpoint replay
+v01-contact4-only	0	10	0.215314141	0.198990888	0.0140573391	0.00226591293	0	1.90513515	207	True	checkpoint replay
+v01-contact4-only	0	11	0.200324442	0.195768232	0.00420706332	0.000349146133	0	1.35894585	255	True	checkpoint replay
+v01-contact4-only	0	12	0.202978806	0.198632816	0.00399213061	0.00035385995	0	1.61676407	215	True	checkpoint replay
+v01-contact4-only	0	13	0.205612911	0.19807943	0.00667813229	0.000855348102	0	1.63506889	202	True	checkpoint replay
+v01-contact4-only	0	14	0.204769258	0.199544274	0.00484914901	0.000375835403	0	1.3059392	165	True	checkpoint replay
+v01-contact4-only	0	15	0.213505918	0.199837243	0.0119867306	0.00168194478	0	2.03597951	251	True	checkpoint replay
+v01-contact4-only	1	0	0.200694706	0.199609378	0.00102354278	6.17854212e-05	0	1.31139755	71	True	checkpoint replay
+v01-contact4-only	1	1	0.202385041	0.19947917	0.002690687	0.000215183797	0	1.59801722	234	True	checkpoint replay
+v01-contact4-only	1	2	0.209822233	0.197428389	0.0106379725	0.00175587181	0	1.99817562	182	True	checkpoint replay
+v01-contact4-only	1	3	0.205737719	0.199218753	0.00586543379	0.000653532501	0	1.63003278	246	True	checkpoint replay
+v01-contact4-only	1	4	0.200571222	0.199576826	0.000947919992	4.64761243e-05	0	1.24849629	141	True	checkpoint replay
+v01-contact4-only	1	5	0.202534033	0.198990889	0.00322196927	0.000321175329	0	1.80931187	244	True	checkpoint replay
+v01-contact4-only	1	6	0.202213143	0.198730472	0.00314577704	0.000336893879	0	1.70282173	239	True	checkpoint replay
+v01-contact4-only	1	7	0.204058303	0.199576826	0.00405109153	0.000430385914	0	1.48340201	177	True	checkpoint replay
+v01-contact4-only	1	8	0.202379465	0.19869792	0.00320091154	0.0004806335	0	1.96342921	230	True	checkpoint replay
+v01-contact4-only	1	9	0.21330236	0.199153649	0.0112540875	0.00289462392	0	2.45965791	155	True	checkpoint replay
+v01-contact4-only	1	10	0.202097441	0.199348961	0.00249172071	0.000256759355	0	1.49550557	205	True	checkpoint replay
+v01-contact4-only	1	11	0.202876462	0.198795576	0.0037027096	0.00037817685	0	1.77450252	256	True	checkpoint replay
+v01-contact4-only	1	12	0.201629845	0.199348961	0.00208618901	0.000194694665	0	1.29658079	234	True	checkpoint replay
+v01-contact4-only	1	13	0.205444042	0.198470055	0.0061274722	0.000846514909	0	1.66015506	216	True	checkpoint replay
+v01-contact4-only	1	14	0.208960024	0.199316409	0.00815984863	0.00148376583	0	2.50656128	153	True	checkpoint replay
+v01-contact4-only	1	15	0.203353022	0.199739586	0.00321558762	0.000397848024	0	2.12953973	132	True	checkpoint replay
+v01-contact4-only	2	0	0.207567291	0.199772138	0.00725635415	0.000538798057	0	1.30529165	156	True	checkpoint replay
+v01-contact4-only	2	1	0.205631109	0.199772138	0.00549766104	0.000361309106	0	1.30333948	208	True	checkpoint replay
+v01-contact4-only	2	2	0.213177677	0.199707034	0.0121803422	0.00129030067	0	1.53665853	217	True	checkpoint replay
+v01-contact4-only	2	3	0.214490456	0.198535159	0.0141619722	0.00179332427	0	1.58425403	201	True	checkpoint replay
+v01-contact4-only	2	4	0.203530559	0.198470055	0.00470517155	0.000355332381	0	1.14346743	187	True	checkpoint replay
+v01-contact4-only	2	5	0.203181969	0.199511722	0.00347310215	0.000197145426	0	1.09605289	209	True	checkpoint replay
+v01-contact4-only	2	6	0.203446132	0.199414066	0.00378275242	0.000249314359	0	1.14727259	241	True	checkpoint replay
+v01-contact4-only	2	7	0.214140106	0.199674482	0.0123937423	0.00207188146	0	2.31475353	235	True	checkpoint replay
+v01-contact4-only	2	8	0.210093219	0.199707034	0.00949049168	0.000895692944	0	1.64773703	238	True	checkpoint replay
+v01-contact4-only	2	9	0.204984127	0.199283857	0.0053270527	0.000373216974	0	1.069345	148	True	checkpoint replay
+v01-contact4-only	2	10	0.201132313	0.199609378	0.00146434386	5.85914642e-05	0	1.05357313	253	True	checkpoint replay
+v01-contact4-only	2	11	0.213482819	0.197005212	0.0139411562	0.00253645121	0	2.09980392	149	True	checkpoint replay
+v01-contact4-only	2	12	0.202346375	0.197721357	0.00436047031	0.000264547178	0	1.09045553	73	True	checkpoint replay
+v01-contact4-only	2	13	0.201062544	0.19964193	0.00137117805	4.94356149e-05	0	0.773073435	192	True	checkpoint replay
+v01-contact4-only	2	14	0.203499436	0.199511722	0.00377201581	0.00021569806	0	1.0060935	195	True	checkpoint replay
+v01-contact4-only	2	15	0.206678577	0.199837243	0.00632900888	0.000512325074	0	1.41805959	243	True	checkpoint replay
+v01-sec1-only	0	0	0.201940835	0.199772138	0.00170546439	0.000463232518	0	4.07555246	239	True	checkpoint replay
+v01-sec1-only	0	1	0.200898891	0.199772138	0.000999701646	0.000127051213	0	3.45781994	142	True	checkpoint replay
+v01-sec1-only	0	2	0.200571279	0.199772138	0.000716682305	8.24579884e-05	0	3.69316244	175	True	checkpoint replay
+v01-sec1-only	0	3	0.201112906	0.19947917	0.00134682415	0.000286911749	0	4.30235481	188	True	checkpoint replay
+v01-sec1-only	0	4	0.200903657	0.199576826	0.00117064217	0.00015618854	0	3.37068701	187	True	checkpoint replay
+v01-sec1-only	0	5	0.201889477	0.19964193	0.00174944865	0.000498097831	0	4.0355382	217	True	checkpoint replay
+v01-sec1-only	0	6	0.200995925	0.199414066	0.0013283273	0.000253531926	0	3.93575335	151	True	checkpoint replay
+v01-sec1-only	0	7	0.201549849	0.199772138	0.00147916181	0.000298548773	0	3.87790346	171	True	checkpoint replay
+v01-sec1-only	0	8	0.20342344	0.199739586	0.00274660711	0.00093724624	0	5.07304716	209	True	checkpoint replay
+v01-sec1-only	0	9	0.200168075	0.199381513	0.00065386145	0.000132699834	0	4.53533745	167	True	checkpoint replay
+v01-sec1-only	0	10	0.201290225	0.199674482	0.00131367176	0.000302070963	0	3.69026423	209	True	checkpoint replay
+v01-sec1-only	0	11	0.200663609	0.199674482	0.000826059664	0.000163067016	0	3.38795447	189	True	checkpoint replay
+v01-sec1-only	0	12	0.201567523	0.199674482	0.00155064502	0.000342395903	0	4.04169846	162	True	checkpoint replay
+v01-sec1-only	0	13	0.200335173	0.19964193	0.000566206566	0.000127035919	0	4.92769194	219	True	checkpoint replay
+v01-sec1-only	0	14	0.200371012	0.199674482	0.000611571928	8.49578858e-05	0	3.02295446	176	True	checkpoint replay
+v01-sec1-only	0	15	0.20200292	0.199837243	0.00169927487	0.000466402914	0	3.6895566	198	True	checkpoint replay
+v01-sec1-only	1	0	0.210048006	0.199772138	0.00894387224	0.00133199555	0	1.6129446	74	True	checkpoint replay
+v01-sec1-only	1	1	0.201068559	0.199511722	0.00133372312	0.00022311382	0	3.23336124	246	True	checkpoint replay
+v01-sec1-only	1	2	0.199115611	0.198242191	0.000775683679	9.77361749e-05	0	2.16873407	72	True	checkpoint replay
+v01-sec1-only	1	3	0.193655222	0.192252608	0.00114178455	0.000260829985	0	2.483006	106	True	checkpoint replay
+v01-sec1-only	1	4	0.211701308	0.199576826	0.0104181511	0.00170633092	0	2.04408741	88	True	checkpoint replay
+v01-sec1-only	1	5	0.206125669	0.199414066	0.00576498507	0.000946617824	0	2.32547855	131	True	checkpoint replay
+v01-sec1-only	1	6	0.217003561	0.199414066	0.0147358658	0.00285362997	0	2.15798473	227	True	checkpoint replay
+v01-sec1-only	1	7	0.205549502	0.199772138	0.0050487518	0.000728611569	0	1.72560143	251	True	checkpoint replay
+v01-sec1-only	1	8	0.212487296	0.199739586	0.0107706542	0.00197705536	0	2.03316879	133	True	checkpoint replay
+v01-sec1-only	1	9	0.212912122	0.199381513	0.0114244784	0.00210613039	0	2.17367172	134	True	checkpoint replay
+v01-sec1-only	1	10	0.197190089	0.194075525	0.00274149963	0.000373064979	0	2.37853813	225	True	checkpoint replay
+v01-sec1-only	1	11	0.204484985	0.199576826	0.00404463969	0.000863519378	0	2.94495678	206	True	checkpoint replay
+v01-sec1-only	1	12	0.192291261	0.1905599	0.00153351795	0.000197843065	0	2.42693901	176	True	checkpoint replay
+v01-sec1-only	1	13	0.211686764	0.19964193	0.0101583554	0.00188647806	0	2.07158709	246	True	checkpoint replay
+v01-sec1-only	1	14	0.18935922	0.188802087	0.000490817692	6.63153591e-05	0	2.53321314	247	True	checkpoint replay
+v01-sec1-only	1	15	0.200408104	0.190332035	0.00673647346	0.00333959526	0	4.70943117	246	True	checkpoint replay
+v01-sec1-only	2	0	0.200364302	0.199772138	0.000566173811	2.59893555e-05	0	1.2754283	29	True	checkpoint replay
+v01-sec1-only	2	1	0.200669775	0.199772138	0.00083772472	5.99122575e-05	0	1.42227125	256	True	checkpoint replay
+v01-sec1-only	2	2	0.200537509	0.199772138	0.000721707121	4.36631466e-05	0	1.40041971	246	True	checkpoint replay
+v01-sec1-only	2	3	0.20017571	0.199511722	0.00062524119	3.87471966e-05	0	1.42028308	244	True	checkpoint replay
+v01-sec1-only	2	4	0.200319574	0.199576826	0.000694995147	4.77531433e-05	0	1.30255961	222	True	checkpoint replay
+v01-sec1-only	2	5	0.200297362	0.19964193	0.000629568219	2.58638863e-05	0	1.26965523	197	True	checkpoint replay
+v01-sec1-only	2	6	0.199823702	0.199414066	0.000393884449	1.57524882e-05	0	1.16286993	252	True	checkpoint replay
+v01-sec1-only	2	7	0.200391318	0.199772138	0.000596532007	2.26477745e-05	0	1.36678386	189	True	checkpoint replay
+v01-sec1-only	2	8	0.200490119	0.199739586	0.000722943378	2.75891733e-05	0	1.12179613	221	True	checkpoint replay
+v01-sec1-only	2	9	0.199871534	0.199381513	0.000470092188	1.99285366e-05	0	1.09772992	96	True	checkpoint replay
+v01-sec1-only	2	10	0.200369011	0.199674482	0.000671696352	2.28322339e-05	0	1.15765953	243	True	checkpoint replay
+v01-sec1-only	2	11	0.200426035	0.199674482	0.000709923146	4.1629968e-05	0	1.53385091	190	True	checkpoint replay
+v01-sec1-only	2	12	0.200228725	0.199674482	0.0005226477	3.15948325e-05	0	1.3628118	166	True	checkpoint replay
+v01-sec1-only	2	13	0.200195099	0.19964193	0.000524784884	2.83836715e-05	0	1.26148677	245	True	checkpoint replay
+v01-sec1-only	2	14	0.200471132	0.199674482	0.000754795641	4.18537316e-05	0	1.59852576	201	True	checkpoint replay
+v01-sec1-only	2	15	0.200323912	0.199837243	0.000463273517	2.33963757e-05	0	1.36433363	190	True	checkpoint replay
+v01-sec4-only	0	0	0.295084518	0.199772138	0.0610774309	0.0342349484	0	5.16794062	256	True	checkpoint replay
+v01-sec4-only	0	1	0.24214173	0.199739586	0.0310670557	0.0113350881	0	3.76902914	247	True	checkpoint replay
+v01-sec4-only	0	2	0.200478065	0.199609378	0.000845698481	2.29886765e-05	0	0.787525177	52	True	checkpoint replay
+v01-sec4-only	0	3	0.200799538	0.198567712	0.00211216936	0.000119656856	0	1.51824331	62	True	checkpoint replay
+v01-sec4-only	0	4	0.286833325	0.199576826	0.0597535057	0.0275029933	0	4.36087465	172	True	checkpoint replay
+v01-sec4-only	0	5	0.267253867	0.199609378	0.0454316863	0.0222128024	0	4.89919043	255	True	checkpoint replay
+v01-sec4-only	0	6	0.30378259	0.199414066	0.0668230189	0.0375455058	0	5.43990231	245	True	checkpoint replay
+v01-sec4-only	0	7	0.20292553	0.198925785	0.00375676359	0.000242982273	0	1.47426033	60	True	checkpoint replay
+v01-sec4-only	0	8	0.307973493	0.199707034	0.0680664938	0.0401999648	0	5.57876635	251	True	checkpoint replay
+v01-sec4-only	0	9	0.295412927	0.199283857	0.061135513	0.0349935568	0	4.95416832	253	True	checkpoint replay
+v01-sec4-only	0	10	0.28558401	0.199674482	0.0567686173	0.0291409107	0	5.20994806	256	True	checkpoint replay
+v01-sec4-only	0	11	0.253361688	0.199674482	0.037850426	0.01583678	0	4.41946983	256	True	checkpoint replay
+v01-sec4-only	0	12	0.274914211	0.19964193	0.0500339542	0.0252383269	0	4.62921047	255	True	checkpoint replay
+v01-sec4-only	0	13	0.307930418	0.199609378	0.0683569152	0.0399641248	0	5.88503885	238	True	checkpoint replay
+v01-sec4-only	0	14	0.291136186	0.199576826	0.0592598105	0.0322995497	0	5.32399035	250	True	checkpoint replay
+v01-sec4-only	0	15	0.274725009	0.199837243	0.049192905	0.0256948614	0	4.49911833	254	True	checkpoint replay
+v01-sec4-only	1	0	0.236352023	0.199772138	0.0254304046	0.0111494796	0	4.68621254	240	True	checkpoint replay
+v01-sec4-only	1	1	0.240459983	0.199772138	0.027293927	0.0133939175	0	4.64763212	162	True	checkpoint replay
+v01-sec4-only	1	2	0.237389578	0.199772138	0.0249879672	0.0126294721	0	5.35678053	176	True	checkpoint replay
+v01-sec4-only	1	3	0.254744229	0.19947917	0.0362336137	0.0190314458	0	6.54226255	213	True	checkpoint replay
+v01-sec4-only	1	4	0.249334084	0.199576826	0.0317893709	0.0179678872	0	5.98647976	186	True	checkpoint replay
+v01-sec4-only	1	5	0.251260498	0.19964193	0.0331603893	0.018458179	0	5.63329935	207	True	checkpoint replay
+v01-sec4-only	1	6	0.199102306	0.19713542	0.0016154498	0.000351436243	0	4.89807177	155	True	checkpoint replay
+v01-sec4-only	1	7	0.233274118	0.199772138	0.0235572059	0.00994477379	0	4.46546459	177	True	checkpoint replay
+v01-sec4-only	1	8	0.233480962	0.199739586	0.0231093072	0.0106320688	0	5.08338881	162	True	checkpoint replay
+v01-sec4-only	1	9	0.214641925	0.199381513	0.0111711813	0.00408922985	0	4.26341963	129	True	checkpoint replay
+v01-sec4-only	1	10	0.274366876	0.199674482	0.0456926507	0.0289997427	0	6.48663664	256	True	checkpoint replay
+v01-sec4-only	1	11	0.228345738	0.199674482	0.0208688019	0.00780245402	0	4.81619072	255	True	checkpoint replay
+v01-sec4-only	1	12	0.287167774	0.199674482	0.0520589436	0.0354343483	0	6.38145208	248	True	checkpoint replay
+v01-sec4-only	1	13	0.244251705	0.19964193	0.0313870108	0.0132227636	0	5.44835758	245	True	checkpoint replay
+v01-sec4-only	1	14	0.219093781	0.199674482	0.0150306798	0.00438861893	0	4.24939537	149	True	checkpoint replay
+v01-sec4-only	1	15	0.24952723	0.199837243	0.0326436222	0.0170463654	0	4.60535765	256	True	checkpoint replay
+v01-sec4-only	2	0	0.406959789	0.199772138	0.0997048321	0.107482819	0	7.27276421	214	True	checkpoint replay
+v01-sec4-only	2	1	0.213077963	0.199674482	0.0108475794	0.00255590162	0	2.22250891	75	True	checkpoint replay
+v01-sec4-only	2	2	0.426856127	0.199772138	0.104915125	0.122168864	0	7.98151493	256	True	checkpoint replay
+v01-sec4-only	2	3	0.42395565	0.19947917	0.104351372	0.120125108	0	7.97259712	256	True	checkpoint replay
+v01-sec4-only	2	4	0.387448304	0.199576826	0.0925688039	0.0953026741	0	7.42417955	240	True	checkpoint replay
+v01-sec4-only	2	5	0.383215785	0.19964193	0.0927727481	0.0908011071	0	6.63883972	199	True	checkpoint replay
+v01-sec4-only	2	6	0.209480304	0.199414066	0.0079121153	0.00215412331	0	2.65794706	98	True	checkpoint replay
+v01-sec4-only	2	7	0.30578241	0.199772138	0.0659391009	0.0400711707	0	5.5272727	218	True	checkpoint replay
+v01-sec4-only	2	8	0.387649784	0.199739586	0.0921560468	0.0957541506	0	6.77830219	246	True	checkpoint replay
+v01-sec4-only	2	9	0.335926759	0.199381513	0.0713696184	0.0651756275	0	6.3917532	216	True	checkpoint replay
+v01-sec4-only	2	10	0.394325944	0.199609378	0.0978300553	0.0968865107	0	6.59429169	210	True	checkpoint replay
+v01-sec4-only	2	11	0.13707801	0.135742192	0.00130740581	2.84115191e-05	0	1.11049366	37	True	checkpoint replay
+v01-sec4-only	2	12	0.334283598	0.199674482	0.0755432865	0.0590658291	0	6.65162468	255	True	checkpoint replay
+v01-sec4-only	2	13	0.377072949	0.19964193	0.0863243203	0.0911066986	0	5.89306259	208	True	checkpoint replay
+v01-sec4-only	2	14	0.372341854	0.196647139	0.0882204623	0.0874742527	0	8.00041103	256	True	checkpoint replay
+v01-sec4-only	2	15	0.412636842	0.199837243	0.102372842	0.110426757	0	7.82448292	253	True	checkpoint replay

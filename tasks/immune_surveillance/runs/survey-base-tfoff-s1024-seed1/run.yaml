@@ -1,0 +1,19 @@
+task: immune_surveillance
+paper_name: Immune surveillance
+run: survey-base-tfoff-s1024-seed1
+source_run: immune-surveillance-survey-base-tfoff-s1024-seed1-20260930-001630584-24b053af8139
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 1
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  B_params.npz: 28df5af4cf99e82187cf4c29690528911ee69165bd43577febb9b5d072befff0
+saved_json_sha256_before_export:
+  configs/experiment.json: 2585ecdf7b400b1b9fcfd09d92866ad43198aaee987f4c2c25023fbe859df9f1
+  configs/training.json: 8bc3550c8d821b4b7b972b33a9baa96049016c14f84841b60466f520a8b3ebc3
+  metadata.json: 843f47a42cb9ad1b795a9a54cf6eb8dd7848e2b2e27b51d050a3b83f228a73af
+mechanism: {}
+training_identity:
+  framework_source_digest: sha256:a6b334e2dead4950ece1c77d3db625bb570457aee5f240bdff733529c424c9ef
+  package_digest: sha256:403cf3fa163a7101049b033ecbd16d5c1453e4ce9ccd4810ca8c37d539e5f5a6
+  task_source_digest: sha256:b30c80151e8328bd097b5fd41906f048045d8fe5e5b9c96f0da93c4b103e412b

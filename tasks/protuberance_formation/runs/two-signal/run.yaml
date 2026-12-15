@@ -1,0 +1,40 @@
+task: protuberance_formation
+paper_name: Protuberance formation
+run: two-signal
+source_run: protuberance-formation-protrusion-secad-move-seed2-20261123-190129055-4c5e50eb54f3
+used_in: Fig. 3C–J (two-signal variant, key secad-move-train2)
+training_seed: 2
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: c46ae7299e11cf5084dba8e867f6d26dc7b302929d767be0c74629e858b386b7
+  Base_params.npz: 4afc57e13092445c139da933e28ee046bc2d296cc826dc96cebc46166580b9c5
+saved_json_sha256_before_export:
+  configs/experiment.json: 68642d010a1189f1c088d6285f9338d0fae86310d95cd67e170eccfc70fce9f1
+  configs/training.json: 1a9bf66eb6c73dd3dfbd4a1e6824d4134112fd33fbe94e23b982b02105ca8f36
+  metadata.json: 52e189803347697bb436adf7bdce4646d066be7283f5b6627d0b2c8eff06e057
+mechanism:
+  README.md:
+    sha256: eb923f54ae991d4a7bec9280ebf9e843f953117103629487fb98008a0bce5b15
+    original_sha256: eb8990bb6484c237a15938c040efee67e892cb818b3a8857ddd01cf6f07d9768
+    adapted_from: paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/README.md
+  extension-policy.md:
+    sha256: 929a6897dff5b0175118b07a56d94384b4386941deab7229008e27ac463bbd6e
+    original_sha256: b93bbbe471d575806fe1b18d6a23ae91f066779cf51dd25e29245f68dba5a4d7
+    adapted_from: paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/extension-policy.md
+  symbolic_policy.py:
+    sha256: 44e56c9e58b10ed3664236181ab648943ae5190db3d27f1c87e0bccdc662b9e2
+    copy_of: paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/extension_policy.py
+    original_sha256: 609650020dbd4d2f40c8f48938b09c1bd88509f1679b9cbe70af43fa81914e41
+  extension_coefficients.json:
+    sha256: 0451c618762f6440a161955ca5bffd2dd1148515ac655e75d71b8441f2e10f54
+    copy_of: paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/extension_coefficients.json
+    original_sha256: ca7049b40a9f3d500a5d68255209e4bdc27e47b00a6834629dfb63056570c376
+mechanism_note: The analysis folder holds several symbolic policies (extension_policy.py, cell_policy.py, corrected_policy.py).
+  The high-extension controller is exported; confirm it is the one the paper reports.
+training_identity:
+  framework_source_digest: sha256:cfcf1689d47566cf3cfbc0db5310ee197fa47f529845f0f6d8620c81389a3938
+  package_digest: sha256:8039db4df4950d90a284d0b9cd5a7b08c19e605aa7f23051bd8a1e03d2135aa8
+  task_source_digest: sha256:df35844999336c640c6b6aec82a85344023378bc6138a9589d0dedae883f8ebd
+original_provider_digests:
+- sha256:3258afbc2cf3fb01dcd662414be9fa25fd75296df97b3b0f652a20f66b6b48ad

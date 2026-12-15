@@ -1,0 +1,29 @@
+{
+  "capabilities": [
+    "artifact-v2",
+    "episode-program-ppo-v1",
+    "exogenous-function-provider-v1",
+    "experiment-schema-v2",
+    "hex-packed-placement-v1",
+    "hierarchical-control-v1",
+    "installed-runner-v1",
+    "isolated-task-workspace-v1",
+    "reward-provider-api-v1",
+    "reward-signal-population-fractions-v1",
+    "shared-focal-events-v1",
+    "task-assets-v1",
+    "variant-workflow-v1"
+  ],
+  "framework": {
+    "base_commit": null,
+    "diff_digest": null,
+    "dirty": false,
+    "distribution": "biomarl",
+    "head_commit": null,
+    "patch": null,
+    "repository": null,
+    "runtime_source_digest": "sha256:8e6547cf61131b6c1633ff1c8503e3fcfe37af2943a8553c36a33e7bc8461afb",
+    "version": "0.5.0"
+  },
+  "schema_version": 1
+}

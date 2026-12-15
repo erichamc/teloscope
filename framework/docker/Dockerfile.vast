@@ -1,0 +1,32 @@
+# Teloscope
+# Copyright 2025-2026 California Institute of Technology (Caltech)
+# Author: Ethan Richman
+# If you find this work useful, please cite Richman and Elowitz (2026).
+# Licensed under the Apache License, Version 2.0 (see LICENSE).
+# SPDX-License-Identifier: Apache-2.0
+
+FROM nvidia/cuda:12.4.1-cudnn-runtime-ubuntu22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV UV_CACHE_DIR=/workspace/.uv-cache
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        python3.11 \
+        python3.11-venv \
+        python3-pip \
+        git \
+        rsync \
+        curl \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python3.11 -m pip install --no-cache-dir uv
+
+WORKDIR /workspace/biomarl
+COPY . /workspace/biomarl
+
+RUN uv sync --extra cuda12
+
+ENV PATH="/workspace/biomarl/.venv/bin:${PATH}"
+
+CMD ["bash"]

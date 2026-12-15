@@ -1,0 +1,278 @@
+biophysics:
+  adhesion_pad: 0.0
+  constraints: []
+  k_adhesion: 0.0
+  k_repulsion: 0.3
+  machinery:
+    endocytosis:
+      enabled: false
+    production:
+      enabled: false
+    secretion:
+      enabled: false
+  surface_mechanics:
+    adhesion_affinity: {}
+    enabled: false
+    molecules: []
+    repulsion_affinity: {}
+exogenous:
+  functions: []
+  surface_density:
+    enabled: false
+rewards:
+  burn_in_steps: 0
+  terms:
+    global_proximity:
+      scope: global
+      weight: 1.0
+      types:
+      - A
+      target_type: emitter
+      radius: 2.0
+      periodic: false
+schema_version: 2
+time:
+  step_duration: 1.0
+  step_unit: hour
+types:
+  A:
+    actions:
+      clip_rates: 1.0
+      death:
+        enabled: false
+        min_death_time: 0.0
+        min_death_time_unit: hour
+      differentiate: false
+      differentiate_targets: []
+      field_endocytosis_channels:
+      - secA
+      - secB
+      - secC
+      - secD
+      locomotion_mode: velocity
+      proliferation:
+        enabled: false
+        min_division_time: 0.0
+        min_division_time_unit: hour
+      receptor_decay_channels: []
+      receptor_prod_channels: []
+      secreted_decay_channels:
+      - secB
+      - secC
+      - secD
+      secreted_prod_channels:
+      - secB
+      - secC
+      - secD
+      secreted_release_channels:
+      - secB
+      - secC
+      - secD
+      stem: false
+      surface_decay_channels:
+      - surfA
+      - surfB
+      surface_prod_channels:
+      - surfA
+      - surfB
+      velocity: true
+    biochem:
+      receptors: []
+      secreted:
+      - secB
+      - secC
+      - secD
+      surface:
+      - surfA
+      - surfB
+      tf_dim: 2
+      tf_init_mode: orthogonal_by_type
+      tf_update_alpha: 0.0
+    contact:
+      neighbor_limit: 32
+      radius: 0.5
+      reducers:
+      - sum
+    initial_placement:
+      mode: annulus
+      center:
+      - 5.0
+      - 5.0
+      radius_min: 0.0
+      radius_max: 1.75
+      spacing: random
+    max_agents: 32
+    max_initial: 32
+    min_initial: 32
+    name: A
+    observables:
+      features:
+      - contact:surfA:sum
+      - contactdir:surfA:x
+      - contactdir:surfA:y
+      - contact:surfB:sum
+      - contactdir:surfB:x
+      - contactdir:surfB:y
+      - field:secA:mean
+      - grad:secA:x
+      - grad:secA:y
+      - field:secB:mean
+      - grad:secB:x
+      - grad:secB:y
+      - field:secC:mean
+      - grad:secC:x
+      - grad:secC:y
+      - field:secD:mean
+      - grad:secD:x
+      - grad:secD:y
+    perturbations:
+      death_prob: 0.0
+      proliferation_prob: 0.0
+      spontaneous_births:
+        count: 0
+        probability: 0.0
+    physics:
+      cell_radius: 0.25
+      drag: 0.05
+      stationary: false
+      vmax: 0.15
+    policy:
+      kind: generic
+      params:
+        rate_cap: 1.0
+    static_actions:
+      differentiate: {}
+      field_endocytosis: {}
+      random_move_scale: 0.0
+      receptor_decay: {}
+      receptor_prod: {}
+      secreted_decay: {}
+      secreted_prod: {}
+      secreted_release: {}
+      surface_decay: {}
+      surface_prod: {}
+    susceptibility:
+      field: {}
+      surface: {}
+    trainable: true
+  emitter:
+    actions:
+      clip_rates: 1.0
+      death:
+        enabled: false
+        min_death_time: 0.0
+        min_death_time_unit: hour
+      differentiate: false
+      differentiate_targets: []
+      field_endocytosis_channels: []
+      locomotion_mode: velocity
+      proliferation:
+        enabled: false
+        min_division_time: 0.0
+        min_division_time_unit: hour
+      receptor_decay_channels: []
+      receptor_prod_channels: []
+      secreted_decay_channels:
+      - secA
+      secreted_prod_channels:
+      - secA
+      secreted_release_channels:
+      - secA
+      stem: false
+      surface_decay_channels: []
+      surface_prod_channels: []
+      velocity: false
+    biochem:
+      receptors: []
+      secreted:
+      - secA
+      surface: []
+      tf_dim: 2
+      tf_init_mode: orthogonal_by_type
+      tf_update_alpha: 0.0
+    contact:
+      neighbor_limit: 32
+      radius: 0.5
+      reducers:
+      - sum
+    initial_placement:
+      mode: annulus
+      center:
+      - 5.0
+      - 5.0
+      radius_min: 3.5
+      radius_max: 4.0
+      spacing: random
+    max_agents: 1
+    max_initial: 1
+    min_initial: 1
+    name: emitter
+    observables:
+      features: []
+    perturbations:
+      death_prob: 0.0
+      proliferation_prob: 0.0
+      spontaneous_births:
+        count: 0
+        probability: 0.0
+    physics:
+      cell_radius: 0.25
+      drag: 0.05
+      stationary: true
+      vmax: 0.0
+    policy:
+      kind: generic
+      params:
+        rate_cap: 1.0
+    static_actions:
+      differentiate: {}
+      field_endocytosis: {}
+      random_move_scale: 0.0
+      receptor_decay: {}
+      receptor_prod: {}
+      secreted_decay:
+        secA: 0.02
+      secreted_prod:
+        secA: 1.0
+      secreted_release:
+        secA: 1.0
+      surface_decay: {}
+      surface_prod: {}
+    susceptibility:
+      field: {}
+      surface: {}
+    trainable: false
+world:
+  boundary: clamp
+  dim: 2
+  field_solver:
+    method: spectral_neumann
+  fields:
+    secA:
+      decay: 0.02
+      diffusion: 0.2
+      init: zero
+      environment_noise:
+        scale: 2.0
+      spatial_noise:
+        scale: 1.0
+        kernel_size: 5
+    secB:
+      decay: 0.02
+      diffusion: 0.02
+      init: zero
+    secC:
+      decay: 0.2
+      diffusion: 0.2
+      init: zero
+    secD:
+      decay: 0.02
+      diffusion: 0.2
+      init: zero
+  grid:
+  - 64
+  - 64
+  size:
+  - 10
+  - 10
+  symmetry: all

@@ -1,0 +1,120 @@
+# Find the source.
+#
+# Sixteen moving cells start in a cluster at the centre of the world. One
+# fixed source cell sits 3.5 to 4 units away, in a new random direction in
+# every run, and releases a signal that spreads and decays. Each moving cell
+# senses the signal level where it is and which way the level rises, and
+# chooses how to move. The group is scored on how close its cells get to the
+# source. Because the direction changes from run to run, heading one fixed way
+# does not work: the cells have to follow the signal.
+#
+# The geometry is that of the "noisy migration" task in the paper's survey
+# (Figure 4), without its noise.
+
+schema_version: 2
+time:
+  step_duration: 1.0
+  step_unit: hour
+
+biophysics:
+  constraints: []
+  adhesion_pad: 0.0
+  k_repulsion: 0.3      # cells that overlap push each other apart
+  k_adhesion: 0.0
+  machinery:
+    production: {enabled: false}
+    secretion: {enabled: false}
+    endocytosis: {enabled: false}
+  surface_mechanics: {enabled: false, molecules: [], adhesion_affinity: {}, repulsion_affinity: {}}
+
+world:
+  dim: 2
+  size: [10, 10]        # [height, width]; positions are written [y, x] with y pointing down
+  grid: [32, 32]        # the signal is computed on a 32 x 32 grid
+  boundary: clamp       # walls: cells and signal stay inside
+  field_solver: {method: spectral_neumann}
+  fields:
+    # The signal released by the source. To make the task harder, add sensing
+    # noise here, as the paper's version does:  environment_noise: {scale: 2.0}
+    source_cue: {diffusion: 0.2, decay: 0.02, init: zero}
+    # A signal the moving cells can make themselves, if it helps them.
+    cell_signal: {diffusion: 0.2, decay: 0.2, init: zero}
+
+types:
+  source:
+    name: source
+    trainable: false                 # the source follows fixed rules; nothing is learned for it
+    max_agents: 1
+    min_initial: 1
+    max_initial: 1
+    # Somewhere on a ring 3.5 to 4 units from the centre: a new direction each run.
+    initial_placement: {mode: annulus, center: [5.0, 5.0], radius_min: 3.5, radius_max: 4.0, spacing: random}
+    physics: {stationary: true, vmax: 0.0, drag: 0.05, cell_radius: 0.25}
+    biochem: {surface: [], secreted: [source_cue], receptors: [], tf_dim: 2, tf_init_mode: orthogonal_by_type, tf_update_alpha: 0.0}
+    contact: {radius: 0.25, neighbor_limit: 16, reducers: [sum]}
+    observables:
+      features: []
+    actions:
+      velocity: false
+      surface_prod_channels: []
+      surface_decay_channels: []
+      secreted_prod_channels: [source_cue]
+      secreted_decay_channels: [source_cue]
+      secreted_release_channels: [source_cue]
+      field_endocytosis_channels: []
+      receptor_prod_channels: []
+      receptor_decay_channels: []
+      proliferation: {enabled: false, min_division_time: 0.0, min_division_time_unit: hour}
+      death: {enabled: false, min_death_time: 0.0, min_death_time_unit: hour}
+      clip_rates: 1.0
+    perturbations: {death_prob: 0.0, proliferation_prob: 0.0}
+    static_actions:
+      # Fixed rates: the source makes and releases its signal steadily.
+      secreted_prod: {source_cue: 1.0}
+      secreted_decay: {source_cue: 0.02}
+      secreted_release: {source_cue: 1.0}
+
+  cell:
+    name: cell
+    trainable: true
+    max_agents: 16
+    min_initial: 16
+    max_initial: 16
+    # A cluster within 1.75 units of the centre.
+    initial_placement: {mode: annulus, center: [5.0, 5.0], radius_min: 0.0, radius_max: 1.75, spacing: random}
+    physics: {stationary: false, vmax: 0.15, drag: 0.05, cell_radius: 0.25}   # top speed: 0.15 units per hour
+    biochem: {surface: [], secreted: [cell_signal], receptors: [], tf_dim: 2, tf_init_mode: orthogonal_by_type, tf_update_alpha: 0.0}
+    contact: {radius: 0.25, neighbor_limit: 16, reducers: [sum]}
+    observables:
+      # What a cell can sense: each signal's local level and the direction in which it rises.
+      features:
+        - field:source_cue:mean
+        - grad:source_cue:x
+        - grad:source_cue:y
+        - field:cell_signal:mean
+        - grad:cell_signal:x
+        - grad:cell_signal:y
+    actions:
+      # What a cell can control. Listed channels are learned; empty lists are off.
+      velocity: true
+      locomotion_mode: velocity
+      surface_prod_channels: []
+      surface_decay_channels: []
+      secreted_prod_channels: [cell_signal]
+      secreted_decay_channels: [cell_signal]
+      secreted_release_channels: [cell_signal]
+      field_endocytosis_channels: []
+      receptor_prod_channels: []
+      receptor_decay_channels: []
+      proliferation: {enabled: false, min_division_time: 0.0, min_division_time_unit: hour}
+      death: {enabled: false, min_death_time: 0.0, min_death_time_unit: hour}
+      clip_rates: 1.0
+    perturbations: {death_prob: 0.0, proliferation_prob: 0.0}
+    static_actions: {random_move_scale: 0.0}
+
+rewards:
+  burn_in_steps: 0
+  terms:
+    # Score for the whole group: the average of exp(-distance to the source / 2)
+    # over the moving cells, so 1.0 means every cell sits on the source.
+    global_proximity: {scope: global, weight: 1.0, types: [cell], target_type: source, radius: 2.0, periodic: false}

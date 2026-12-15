@@ -1,0 +1,137 @@
+time:
+  step_duration: 1.0
+  step_unit: hour
+
+world:
+  dim: 0
+  fields:
+    secA: {diffusion: 0.2, decay: 1.0, init: zero}
+    secB: {diffusion: 0.2, decay: 1.0, init: zero}
+    secC: {diffusion: 0.2, decay: 1.0, init: zero}
+
+types:
+  SC:
+    name: SC
+    trainable: true
+    max_agents: 3
+    min_initial: 1
+    max_initial: 3
+    physics: {stationary: true, vmax: 8.0, drag: 0.05}
+    biochem: {surface: [], secreted: [secA, secB, secC], receptors: [recA, recB, recC], tf_dim: 6}
+    contact: {radius: 25.0, neighbor_limit: 67, reducers: [mean, count]}
+    observables:
+      features:
+        - "field:secA:mean"
+        - "field:secB:mean"
+        - "field:secC:mean"
+    actions:
+      velocity: false
+      surface_prod_channels: []
+      surface_decay_channels: []
+      secreted_prod_channels: [secA, secB, secC]
+      secreted_decay_channels: [secA, secB, secC]
+      secreted_release_channels: [secA, secB, secC]
+      receptor_prod_channels: [recA, recB, recC]
+      receptor_decay_channels: [recA, recB, recC]
+      field_endocytosis_channels: [secA, secB, secC]
+      proliferation: {enabled: true, min_division_time: 0.0, min_division_time_unit: hour}
+      death: {enabled: true, min_death_time: 0.0, min_death_time_unit: hour}
+      differentiate: true
+      differentiate_targets: [A, B]
+      stem: true
+    perturbations:
+      transient_population_pulse:
+        enabled: true
+        delta: {min: -2, max: 2}
+        interval_steps: {min: 48, max: 80}
+        clamp_after: {min_alive: 0, max_alive: 3}
+
+  A:
+    name: A
+    trainable: true
+    max_agents: 32
+    min_initial: 0
+    max_initial: 0
+    physics: {stationary: true, vmax: 8.0, drag: 0.05}
+    biochem: {surface: [], secreted: [secA, secB, secC], receptors: [recA, recB, recC], tf_dim: 6}
+    contact: {radius: 25.0, neighbor_limit: 67, reducers: [mean, count]}
+    observables:
+      features:
+        - "field:secA:mean"
+        - "field:secB:mean"
+        - "field:secC:mean"
+    actions:
+      velocity: false
+      surface_prod_channels: []
+      surface_decay_channels: []
+      secreted_prod_channels: [secA, secB, secC]
+      secreted_decay_channels: [secA, secB, secC]
+      secreted_release_channels: [secA, secB, secC]
+      receptor_prod_channels: [recA, recB, recC]
+      receptor_decay_channels: [recA, recB, recC]
+      field_endocytosis_channels: [secA, secB, secC]
+      proliferation: {enabled: true, min_division_time: 0.0, min_division_time_unit: hour}
+      death: {enabled: true, min_death_time: 0.0, min_death_time_unit: hour}
+      differentiate: true
+      differentiate_targets: [SC]
+      stem: false
+    perturbations:
+      transient_population_pulse:
+        enabled: true
+        delta: {min: -16, max: 16}
+        interval_steps: {min: 48, max: 80}
+        clamp_after: {min_alive: 0, max_alive: 32}
+
+  B:
+    name: B
+    trainable: true
+    max_agents: 32
+    min_initial: 0
+    max_initial: 0
+    physics: {stationary: true, vmax: 8.0, drag: 0.05}
+    biochem: {surface: [], secreted: [secA, secB, secC], receptors: [recA, recB, recC], tf_dim: 6}
+    contact: {radius: 25.0, neighbor_limit: 67, reducers: [mean, count]}
+    observables:
+      features:
+        - "field:secA:mean"
+        - "field:secB:mean"
+        - "field:secC:mean"
+    actions:
+      velocity: false
+      surface_prod_channels: []
+      surface_decay_channels: []
+      secreted_prod_channels: [secA, secB, secC]
+      secreted_decay_channels: [secA, secB, secC]
+      secreted_release_channels: [secA, secB, secC]
+      receptor_prod_channels: [recA, recB, recC]
+      receptor_decay_channels: [recA, recB, recC]
+      field_endocytosis_channels: [secA, secB, secC]
+      proliferation: {enabled: true, min_division_time: 0.0, min_division_time_unit: hour}
+      death: {enabled: true, min_death_time: 0.0, min_death_time_unit: hour}
+      differentiate: true
+      differentiate_targets: [SC]
+      stem: false
+    perturbations:
+      transient_population_pulse:
+        enabled: true
+        delta: {min: -16, max: 16}
+        interval_steps: {min: 48, max: 80}
+        clamp_after: {min_alive: 0, max_alive: 32}
+
+rewards:
+  burn_in_steps: 0
+  terms:
+    proliferation:
+      scope: global
+      weight: 1.0
+      types: [A]
+      source_types: [A, B]
+      target: 32
+      permissivity: 4.0
+    count_ratio:
+      scope: global
+      weight: 1.0
+      numerator_types: [A]
+      denominator_types: [A, B]
+      target: 0.75
+      permissivity: 0.12
