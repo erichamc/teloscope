@@ -1,7 +1,5 @@
 # Teloscope
 
-Teloscope trains simulated cells to solve tasks together. Can cells find a signal, recover after a sudden loss or form a tissue? Watch them try, then change what they can sense or do.
-
 ## Start with an AI assistant
 
 Open the **Teloscope folder** in a coding assistant that can read files and run commands, such as Codex or Claude Code. Ask in your own words. You can do the whole tour without typing a terminal command.
