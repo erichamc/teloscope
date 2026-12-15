@@ -26,6 +26,8 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 FRAMEWORK = REPO / "framework"
 INDEX = HERE / "replays.json"
+# Matches the notice verified by biomarl.release_runtime._training_sources.
+RELEASE_HEADER_SHA256 = "dc7c73c33a62d6ddd9c659d048a9b188c28e42be5298146b71d1650e32296218"
 
 _index = None
 _runs = None
@@ -37,6 +39,15 @@ def index():
     if _index is None:
         _index = json.loads(INDEX.read_text())["rollouts"] if INDEX.is_file() else {}
     return _index
+
+
+def replay_worker_sha256():
+    """Hash the original worker bytes that identified the paper's rollouts."""
+    worker = HERE / "replay_worker.py"
+    notice, separator, source = worker.read_bytes().partition(b"\n\n")
+    if hashlib.sha256(notice + separator).hexdigest() != RELEASE_HEADER_SHA256:
+        raise ValueError(f"Invalid release header in {worker}")
+    return hashlib.sha256(source).hexdigest()
 
 
 def rollout_key(identity):

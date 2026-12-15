@@ -112,7 +112,7 @@ def ensure_rollout(row, artifact, settings, cache, mode):
     training = read_json(artifact / "configs/training.json")
     steps = settings.get("steps") or training["horizon"]
     identity = {"files": artifact_identity(artifact),
-                "steps": steps, "seed": settings["seed"], "worker": sha256(HERE / "replay_worker.py")}
+                "steps": steps, "seed": settings["seed"], "worker": store.replay_worker_sha256()}
     key = store.rollout_key(identity)
     path = cache / "rollouts" / f"{row['survey']}_{key}.npz"
     if mode != "replay" and cache_valid(path, key, "npz_sha256"):

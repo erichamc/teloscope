@@ -50,9 +50,8 @@ def get_rollout(panel, seed):
     case = panel["survey"]
     original = panel["rollout_provenance"]
     artifact = grid.store.run_folder(panel["selection"]["local_artifact"])
-    worker = GRID / "replay_worker.py"
     identity = dict(original["identity"], seed=seed)
-    if artifact_files(artifact) != identity["files"] or grid.sha256(worker) != identity["worker"]:
+    if artifact_files(artifact) != identity["files"] or grid.store.replay_worker_sha256() != identity["worker"]:
         raise ValueError(f"Checkpoint or replay implementation differs from Figure 4A for {grid.task_label(case)}")
     if original["steps"] != identity["steps"] or original["reset_frame"] != 0:
         raise ValueError(f"Inconsistent Figure 4A time basis for {grid.task_label(case)}")
