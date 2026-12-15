@@ -10,7 +10,7 @@
 
 Each tile plays the rollout, policy and render settings of its Figure 4A panel. A tile spans the times
 of that panel's first to last frame unless WINDOWS widens it, so tasks play at different speeds and
-each tile carries its own clock. Run from the repository root with
+each tile carries its own clock. Periodic worlds keep one camera position throughout a tile. Run from the repository root with
 
     uv run --locked --group paper python paper/supplement_analyses/survey_task_grid/movie.py
 """
@@ -126,6 +126,11 @@ def frames(task, count):
     renderer._prepare_signal_scales(pops, bio)
     contexts = renderer._prepare_frame_contexts(pops)
     first, last = task["window"]
+    if centered:
+        # One camera for the whole tile, centered on the cells of the last frame. Centering each frame
+        # on its own cells, as the stills do, would make the view jump between frames.
+        view = periodic.periodic_center(pops[last], renderer.view_world_size)
+        periodic.periodic_center = lambda populations, world_size: dict(view)
     wanted = [round(first + (last - first) * i / (count - 1)) for i in range(count)]
     length = max(1, renderer.config.agents.trail_length)
     for index in wanted:
