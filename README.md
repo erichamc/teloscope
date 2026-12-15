@@ -2,6 +2,10 @@
 
 Tissue homeostasis, development and immunity emerge from multicellular circuits, in which cells of distinct types sense and respond to one another. The space of possible circuit designs is large, combinatorial and unintuitive, and has remained largely unexplored. Teloscope is a computational framework for de novo design of multicellular circuits. Given a biological task, it finds a circuit that performs the task by multi-agent reinforcement learning, starting from random policies, and formalizes that circuit as an interpretable mathematical model using language-model agents.
 
+![Simulations of the trained policies for the 18 survey tasks, playing side by side](docs/survey.webp)
+
+*Circuits learned for the 18 tasks of the survey ([Figure 4A](paper/main_figures/figure4/figure4.png)). Each tile simulates a trained policy for one task. Discs are cells, colored by type within each task, and glows are the ligand fields they secrete. In every task, the cells were rewarded only for the collective outcome. Tiles play at different speeds, and each shows its own clock. The movie is built from the paper's saved simulations by [this script](paper/supplement_analyses/survey_task_grid/movie.py).*
+
 This repository accompanies **Richman and Elowitz (2026)**. It contains the simulation and training framework, the 21 tasks reported in the paper with their trained policies and extracted mechanisms, and the analyses that build the figures.
 
 [What Teloscope does](#what-teloscope-does) · [Installation](#installation) · [Getting started](#getting-started) · [The paper's tasks](#the-papers-tasks) · [Repository layout](#repository-layout) · [Reproducing the figures](#reproducing-the-figures)
