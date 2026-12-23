@@ -23,7 +23,7 @@ mechanism:
     original_sha256: f76534d3d45a2cdfa4b4de01979577c7d578c43ba48b375cb7e203d3fb88eb7d
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_scale_dependent_gradient.md
   mathematics.md:
-    sha256: 63453f00e3485852ab171020e11ce754746ca10fd621dcd6012eb3332d648f47
+    sha256: c0af10cad33124b7afe69b12896fe133298a83439d5d5cc9ac50d689c398b8ec
     original_sha256: a3309a9027c5b13e3c47a77a61ef5c35f616fd8beaa428d556529364ae633cd7
     adapted_from: paper/supplement_analyses/survey_mechanisms/math/scale_dependent_gradient.md
 training_identity:

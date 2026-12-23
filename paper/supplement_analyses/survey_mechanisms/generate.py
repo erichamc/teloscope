@@ -91,40 +91,85 @@ def verified_scores(refined):
     return cases, pd.DataFrame(rows)
 
 
+def fidelity_panels(fig, y):
+    """B, C: how well the symbolic policy predicts the effects of interventions and the responses of single cells.
+
+    One R² per task from fidelity/collect.py: over its interventions (B), and the mean over its response panels, each
+    floored at 0 (C). The two best and two worst tasks of each are named. Returns the axes, whose left spine is hidden.
+    """
+    data = read(HERE/"fidelity/data.json")
+    assert list(data) == list(ENDPOINTS), "Run fidelity/collect.py"
+    wide, tall, low, high = .290, .076, -.03, 1.02
+    size = np.array([wide*PAGE_W*72/(high-low), tall*PAGE_H*72])         # points per data unit
+    axes = []
+    for kind, letter, left, title, words in (("interventions","B",.055,"Intervention effects","R² of intervention effects"),
+                                             ("responses","C",.525,"Response functions","Mean R² of response functions")):
+        values = {case: d[kind]["r2"] for case, d in data.items()}
+        assert min(values.values()) >= 0
+        ranked = sorted(values, key=values.get)
+        worst, best = ranked[:2], ranked[-2:]
+        median = np.median(list(values.values()))
+        panel(fig,left,y,letter,title)
+        ax = axis(fig,[left+.007,y-.040-tall,wide,tall])
+        ax.set(xlim=(low,high),ylim=(0,1),yticks=[],xticks=[0,.5,1],xticklabels=["0","0.5","1"])
+        ax.tick_params(labelsize=7.5)
+        ax.set_xlabel(f"{words} ({len(values)} tasks)",fontsize=8)
+        ax.axvline(median,color=GREY,lw=.8,ls="--",ymax=.99,zorder=0)
+        ax.text(median,1.01,f"Median {median:.2f}",fontsize=7.5,ha="center",va="bottom",color=MUTED)
+        placed, radius = [], 2.6
+        for name in [n for n in ranked if n not in best] + best:         # the best last, on top of the pile
+            level = radius + 2.5
+            while any(np.hypot((values[name]-x)*size[0], level-h) < 2*radius+.4 for x,h in placed):
+                level += .4
+            placed.append((values[name],level))
+            named = name in worst + best
+            ax.plot(values[name],level/size[1],"o",ms=2*radius,mew=0,color=SYMBOLIC,alpha=1 if named else .45,clip_on=False)
+            if name in best:
+                place = dict(x=high+4/size[0],y=(level + (3 if name == best[1] else -3))/size[1],ha="left",va="center")
+            elif name in worst:                                          # over the dot, on a short leader
+                lift = 34 if name == worst[0] else 21
+                ax.plot([values[name]]*2,[(level+radius+1)/size[1],(lift-5)/size[1]],color=MUTED,lw=.5)
+                place = dict(x=values[name]-2/size[0],y=lift/size[1],ha="left",va="center")
+            if named:
+                ax.text(s=ENDPOINTS[name][0],fontsize=7.3,color=INK,**place)
+        assert max(h for _,h in placed) + radius < size[1], "The dots reach the median label"
+        axes.append(ax)
+    return axes
+
+
 def overview(summary):
     fig = sheet(1, f"Reconstructing collective behavior across {len(summary)} tasks",
                 "The trained neural policy and its symbolic reconstruction start from the same 24 worlds in each task.")
     arms = [("checkpoint","Neural",NEURAL,"o"),("updated","Symbolic",SYMBOLIC,"s")]
     columns = [.283,.353]
-    panel(fig,.055,.839,"A","Task score")
-    panel(fig,.395,.839,"B","Relative score")
-    panel(fig,.625,.839,"C","Tissue behavior")
-    label(fig,.055,.791,"Task",8.6)
+    panel(fig,.055,.860,"A","Task score")
+    label(fig,.485,.860,"Relative score",10.5,ha="center")      # columns of panel A
+    label(fig,.617,.860,"Tissue behavior",10.5)
+    label(fig,.055,.826,"Task",8.6)
     for x, arm in zip(columns, arms):
-        label(fig,x,.791,arm[1],8.1,ha="right",color=arm[2])
-    label(fig,.617,.791,"Measurement",8.3)
+        label(fig,x,.826,arm[1],8.1,ha="right",color=arm[2])
+    label(fig,.617,.826,"Measurement",8.3)
     for x, role in zip([.880,.960], ROLES):
-        label(fig,x,.791,role[1],8.1,ha="right",color=role[2])
-    rule(fig,.768)
+        label(fig,x,.826,role[1],8.1,ha="right",color=role[2])
+    rule(fig,.807)
     n=len(summary)
-    start, step=.751,.5358/n               # the rows fill the space between the two rules
+    start, step=.793,.4500/n               # row pitch 21 pt
     top, bottom=start+step/2,start-step*(n-.5)
     ax=axis(fig,[.385,bottom,.200,top-bottom])
     ax.axvline(0,color=GREY,lw=.8,ls="--")
     ax.set(ylim=(n-.5,-.5),xlim=(-50,50),yticks=[],xticks=[-40,-20,0,20,40])
-    ax.spines["left"].set_visible(False)
     ax.set_xlabel("Difference from neural score (%)",fontsize=8)
     ax.tick_params(labelsize=7.5)
     for i,(case,(name,metric,index)) in enumerate(ENDPOINTS.items()):
         c=summary[case]
-        y=start-i*step+.0064
-        fig.add_artist(Rectangle((.045,y-.0165),.0035,.0195,transform=fig.transFigure,
+        y=start-i*step+.0057
+        fig.add_artist(Rectangle((.045,y-.0145),.0035,.0175,transform=fig.transFigure,
                                  facecolor=FAMILY[case]["color"],edgecolor="none"))
         label(fig,.055,y,name,7.3)
         for (role,_,color,_),x in zip(arms,columns):
             label(fig,x,y,f"{c['arms'][role]['score']:.3f}",8.2,ha="right",color=color)
         e=c["relative"]["updated"]
-        assert -50 < e["lo"] and e["hi"] < 50, f"The symbolic interval of task {case} leaves panel B"
+        assert -50 < e["lo"] and e["hi"] < 50, f"The symbolic interval of task {case} leaves its axis"
         ax.plot([e["lo"],e["hi"]],[i,i],color=SYMBOLIC,lw=1.05)
         ax.plot(e["mean"],i,"s",ms=3.6,color=SYMBOLIC,mew=.9)
         k=list(c["arms"]["checkpoint"]["endpoints"])[index]
@@ -137,13 +182,12 @@ def overview(summary):
     above = sum(e["lo"] > 0 for e in intervals)
     crossing = len(intervals) - below - above
     share = [100*c["arms"]["updated"]["score"]/c["arms"]["checkpoint"]["score"] for c in summary.values()]
-    rule(fig,.158)
-    label(fig,.055,.139,"Symbolic rules recover most of the neural score",10.5,weight="bold")
-    label(fig,.055,.113,f"The symbolic policies reach a median of {np.median(share):.0f}% of the neural score (range {min(share):.0f}% to {max(share):.0f}%). By the paired 95% intervals, the symbolic\n"
-          f"score is lower than neural in {below} tasks and higher in {above}. In the other {crossing}, the interval includes zero. Similar scores can accompany\n"
-          "different tissue behavior. In noisy migration the symbolic tissue spends longer near the source at an equal score.",9.2)
-    label(fig,.055,.050,"Intervals are pointwise paired t intervals across 24 starting worlds for one trained policy per task, divided by that task’s mean neural score.\n"
-          "Tasks are grouped by the task families of the main figure, which the colored bars mark.",8.1,color=MUTED)
+    for each in (ax, *fidelity_panels(fig,.297)):          # last, because conform_style shows the left spine of every axis again
+        each.spines["left"].set_visible(False)
+    label(fig,.055,.110,f"The symbolic policies reach a median of {np.median(share):.0f}% of the neural score (range {min(share):.0f}% to {max(share):.0f}%). By the paired 95% intervals in A, the symbolic\n"
+          f"score is lower in {below} tasks, higher in {above} and not distinguished in {crossing}. B and C: agreement of the symbolic with the neural policy in the interventions\n"
+          "and response panels of the task pages. R² = 1 is a perfect match. The R² of each response panel is floored at 0 before averaging within a task.\n"
+          "Each dot is one task, and the two best and two worst are named. Colored bars mark the task families of the main figure.",8.1)
     return fig
 
 

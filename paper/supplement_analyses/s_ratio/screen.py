@@ -189,4 +189,4 @@ def draw_screen(p):
     for n in range(9):
         tile(284 + 5 * n, y, n, w=5)
     p.words(331, 118, "8", ha="left")
-    p.words(337, 118, "of 8 cultures hold A fraction 0.45–0.55 and their mutant-free size", ha="left")
+    p.words(337, 118, "of 8 simulations hold A fraction 0.45–0.55 and their mutant-free size", ha="left")

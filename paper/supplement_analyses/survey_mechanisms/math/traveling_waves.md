@@ -94,7 +94,7 @@ with $\ell=0.27$ the hourly loss of D to uptake. A long wave has a shallow slope
 
 $$T(f)\simeq\frac{Q}{f\,\langle p_A\rangle},$$
 
-which grows as supply falls. The model gives 13.5, 14.8, 16.8, 18.7 and 24.0 h at $f=0.9$ to 0.5, and the symbolic sheet 13.3, 14.65, 16.15, 17.8 and 20.35 h. The wave lengthens with it, to 11.5 units in the model and 11.65 in the symbolic sheet at $f=0.6$. The neural sheet does the opposite. Its period falls to 11.3, 10.8, 10.3, 9.8 and 9.6 h, its pulses shrink from 8.3 to 5.3 units at $f=0.6$, and its wavelength stays between 4.3 and 5.1 units. The rule therefore does not describe the neural policy at reduced supply. Two cuts at 60% loading (from hour 72, where the neural period is 9.9 h) trace part of the neural speed-up to responses that the rule lacks: hiding the D slope from D loading, store loss, export and uptake lengthens the neural period by 1.3 h [1.1, 1.4], and holding the A level at the same actions by 1.3 h [1.0, 1.6]. Holding its C reading adds 0.2 h. The rise of neural export at low A is not the route: with the A reading of export bounded below at 4, the period at 60% loading is 9.5 h.
+which grows as supply falls. The model gives 13.5, 14.8, 16.8, 18.7 and 24.0 h at $f=0.9$ to 0.5, and the symbolic sheet 13.3, 14.65, 16.15, 17.8 and 20.35 h. The wave lengthens with it, to 11.4 units in the model and 11.65 in the symbolic sheet at $f=0.6$. The neural sheet does the opposite. Its period falls to 11.3, 10.8, 10.3, 9.8 and 9.6 h, its pulses shrink from 8.3 to 5.3 units at $f=0.6$, and its wavelength stays between 4.3 and 5.1 units. The rule therefore does not describe the neural policy at reduced supply. Two cuts at 60% loading (from hour 72, where the neural period is 9.9 h) trace part of the neural speed-up to responses that the rule lacks: hiding the D slope from D loading, store loss, export and uptake lengthens the neural period by 1.3 h [1.1, 1.4], and holding the A level at the same actions by 1.3 h [1.0, 1.6]. Holding its C reading adds 0.2 h. The rise of neural export at low A is not the route: with the A reading of export bounded below at 4, the period at 60% loading is 9.5 h.
 
 ## Limits of the reduction
 
@@ -118,6 +118,6 @@ The reduction treats A as autocrine and D as a continuum field, and takes the sy
 | Period at D diffusivity 0.1 and 0.4 (h) | 13.2, 11.5 | 13.75, 11.5 | 12.7, 11.8 |
 | Decay time of an imposed spacing (h) | 41 | 34 | 42 |
 | Period at 80% and 60% A supply (h) | 14.8, 18.7 | 14.65, 17.8 | 10.8, 9.8 |
-| Wavelength at 80% and 60% A supply | 7.8, 11.5 | 8.3, 11.65 | 4.6, 4.3 |
+| Wavelength at 80% and 60% A supply | 7.8, 11.4 | 8.3, 11.65 | 4.6, 4.3 |
 | A released per pulse at full and 60% supply | | 8.5, 8.9 | 8.3, 5.3 |
 | Onset on an unbounded sheet (linear theory) | 4.5 units, 9.7 h | | |

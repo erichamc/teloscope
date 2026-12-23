@@ -22,7 +22,7 @@ mechanism:
     original_sha256: 4b91831cfd426dce5603d13135d697905988e9617bfa1dc8a4713fefb6f857dd
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_group_sizing.md
   mathematics.md:
-    sha256: 26158d50742fc2a244723efcd51c3fae69634efc8d5302cd64780a69fed762d7
+    sha256: a3ff5d828c69d0d7085b1eef4e0b97237055b9761b871781934715bc7c2c1607
     original_sha256: e44d0671f4de8214476dbe301f40efb644e17eb50808ccc88d24511802210e47
     adapted_from: paper/supplement_analyses/survey_mechanisms/math/group_sizing.md
 commit_fields_removed_from_metadata:

@@ -194,12 +194,17 @@ def ratio_configuration(ax):
     if (term["numerator_types"], term["denominator_types"], term["weight"]) != (["A"], ["A", "B"], 1.0):
         raise ValueError("The annotated reward requires the unit-weight A/(A+B) ratio term")
     target, permissivity = term["target"], term["permissivity"]
-    text(ax, 96.95, 274.85, r"$R_t^{\mathrm{ratio}}=$", size=7.5)
-    text(ax, 120.25, 275.05, "e", style="italic", size=8)
-    text(ax, 125.0, 270.15, "−", size=6)
-    text(ax, 151.40, 267.95, rf"$|A_t/(A_t+B_t)-{target:g}|$", size=5.8, align="center")
-    line(ax, [(129.55,269.75),(173.20,269.75)], lw=.3)
-    text(ax, 151.40, 275.35, f"{permissivity:g}", size=5.8, align="center")
+    text(ax, 95.75, 275.95, r"$R_t^{\mathrm{ratio}}=$", size=7.5)
+    text(ax, 119.05, 276.15, "e", style="italic", size=8)
+    text(ax, 123.8, 271.25, "−", size=6)
+    # The absolute value bars are rules, taller than the parentheses and set off from the terms.
+    # As text they stand at capital height against the 0.5 and read as a letter or a 1.
+    center, bar = 150.8, 21.5
+    text(ax, center, 267.95, rf"$A_t/(A_t+B_t)-{target:g}$", size=5.8, align="center")
+    for x in (center-bar, center+bar):
+        line(ax, [(x,262.1),(x,269.9)], lw=.45)
+    line(ax, [(center-bar-.8,270.95),(center+bar+.8,270.95)], lw=.3)
+    text(ax, center, 276.55, f"{permissivity:g}", size=5.8, align="center")
 
 
 def reciprocal_model(ax):

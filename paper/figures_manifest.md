@@ -1,5 +1,7 @@
 # Building the Teloscope figures
 
+The [manuscript, Extended Data and Supplementary Information](submission/README.md) are in `submission/`, with the source folder of each figure.
+
 From the repository root, use the locked paper dependencies. The default build produces the four main figures, seven supplementary figures, a 21-page mechanism atlas and the combined 49-page supplement. Each builder writes beside its source. It can replace a reference PNG, so use a fresh checkout for comparisons.
 
 ```sh
@@ -22,7 +24,7 @@ To build a subset, supply one or more names, for example `python paper/build.py 
 | `bud` | [Protuberance growth](supplement_analyses/s_bud/s_bud.png) | Growth, steering, pruning and turnover measurements |
 | `survey_configs` | [Task configurations](supplement_analyses/s_survey_configs/s_survey_configs.png) | Overview and 18 task diagrams |
 | `survey_rollouts` | [Survey performance](supplement_analyses/s_survey_rollouts/s_survey_rollouts.png) | Three training seeds per task, normalized scores and filmstrips |
-| `mechanisms` | [Mechanism atlas](supplement_analyses/survey_mechanisms/survey_mechanisms_01.png) | Matched scores and 18 task accounts using recorded interventions and filmstrip images |
+| `mechanisms` | [Mechanism atlas](supplement_analyses/survey_mechanisms/survey_mechanisms_01.png) | Matched scores, agreement of the neural and symbolic policies, and 18 task accounts using recorded interventions and filmstrip images |
 
 ## Reproducing the survey trajectories
 

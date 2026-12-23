@@ -22,7 +22,7 @@ mechanism:
     original_sha256: 0b5918d80ec0c76e7b1cf519b740d544c3c55ecaf174f44952414a24efdba736
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_immune_surveillance.md
   mathematics.md:
-    sha256: 84e269aa044d89bbf43fcf07186514f4c88585276b9d37200d5d224aa01497c5
+    sha256: 9e5ba958b9a30bee2c97ecea04297589fb43997daa94e8e1990c90019b7da7c9
     original_sha256: be9c23e7895efcff3036114868d35d81408aba22620a2639da1ec17c95c4039c
     adapted_from: paper/supplement_analyses/survey_mechanisms/math/immune_surveillance.md
 training_identity:

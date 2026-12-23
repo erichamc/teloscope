@@ -23,7 +23,7 @@ mechanism:
     original_sha256: d918ab62a75c58ffc0cef9b23dbfc05aaa73920297e0840dc243740cbe3579e7
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_partner_sorting.md
   mathematics.md:
-    sha256: 0d1285fc547504d0b635e21ae70d4faabe06d057fb6d9359847ad6218d53c958
+    sha256: 2ac7aad7a674c1cea857eb1425136c62377f568853dbb32e65990ad14006bf61
     copy_of: paper/supplement_analyses/survey_mechanisms/math/partner_sorting.md
 commit_fields_removed_from_metadata:
 - provenance.framework_lock.record.repository

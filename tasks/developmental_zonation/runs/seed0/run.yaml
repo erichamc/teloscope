@@ -26,7 +26,7 @@ mechanism:
     original_sha256: 475126fd7ae46e3054254ef07f49748d9936fda1e98e7600966404024e4272da
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_developmental_zonation.md
   mathematics.md:
-    sha256: b2e12cf415ba0a16b52182d02ba5e23997dcee26c4e274dca65c04022abb0707
+    sha256: 8b8c1fbcf4274da9c42b9555fcd38c2b4a0595ab5d5ceaf80927400e1999265f
     copy_of: paper/supplement_analyses/survey_mechanisms/math/developmental_zonation.md
     original_sha256: 5b6918790191935301828e7916872fae3b4e78b83e06f5c98ab663656b773430
 training_identity:

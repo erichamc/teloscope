@@ -22,7 +22,7 @@ mechanism:
     original_sha256: ce48bf68a9d5074323542d7cb51ba0a7fa3bde55cc8a8b9dc2ee8ecc80658a44
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_scale_invariant_morphogen.md
   mathematics.md:
-    sha256: 805bc089213697056e07c73ec30f19405911207073a5502a3b690e16cd389b68
+    sha256: a0d96811286e8ca0fcee87843599c569215fa663373f5df9d2440524fcc4ff94
     copy_of: paper/supplement_analyses/survey_mechanisms/math/scale_invariant_morphogen.md
     original_sha256: c6c46353c47bd277afeb32af07b80ddd9677164e456854ea57f39642cde54304
 commit_fields_removed_from_metadata:

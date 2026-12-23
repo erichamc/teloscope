@@ -24,7 +24,7 @@ mechanism:
     original_sha256: 3443bf7db1e45884c918239bf1812c9b2ea774f846ee409777928613da023875
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_stem_proportioning.md
   mathematics.md:
-    sha256: 894f11e2759235e72e1bbf81a9168052b998bc00c6b7bd19f2fd78650e195647
+    sha256: b0a67191795eeda9e25a822118bf5cbda9285a6b719233f0963bff25654dfe48
     copy_of: paper/supplement_analyses/survey_mechanisms/math/stem_proportioning.md
 commit_fields_removed_from_metadata:
 - framework.commit

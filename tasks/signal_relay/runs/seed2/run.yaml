@@ -22,7 +22,7 @@ mechanism:
     original_sha256: e89c4fa110855cd4b879d1607d26cf87037c8a4e8415b899c051a7c329ad0b26
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_signal_relay.md
   mathematics.md:
-    sha256: cf5cef3d49859e55f3d7bd8d61cd9b9f0728aff47763ea58a635d970a76ddad9
+    sha256: 76d96193b471509a167700350bc54d3aef3f6be9b154af9612244e44d3b0722f
     copy_of: paper/supplement_analyses/survey_mechanisms/math/signal_relay.md
 training_identity:
   framework_source_digest: sha256:b8769af0a1db8159091c5f9dfd16c102e5dddb06d773862b411a2857384e5cf6

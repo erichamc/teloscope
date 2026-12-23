@@ -112,7 +112,7 @@ def draw_a(p,d):
         ax.plot(trace,color=OUTCOMES[kind][0] if kind<3 else "#8a8a8a",lw=.6)
     ax.axhline(12,color="black",ls="--",lw=.45)
     ax.set(xlim=(0,160),xticks=[0,80,160],ylim=(-1,25),yticks=[0,12,24])
-    ax=p.axis(162,84,"Outcome by 160 h","Target (cells)","Cultures (%)")
+    ax=p.axis(162,84,"Outcome by 160 h","Target (cells)","Simulations (%)")
     traces=d["untrained"].astype(int)
     extinct=traces[:,:,-1]==0
     cap=(traces==24).any(-1)
@@ -135,7 +135,7 @@ def draw_c(p,d):
     p.title("Size control as the Figure 1 policy trains")
     target_key(p,97)
     axes = [p.axis(x,84,title,"Training update",label) for x,title,label in [
-        (30,"Distance to target","Error (cells)"),(166,"Extinct or at cap","Cultures (%)")]]
+        (30,"Distance to target","Error (cells)"),(166,"Extinct or at cap","Simulations (%)")]]
     y=d["checkpoints"][:,:,-1].astype(float)
     for t,color in zip(TARGETS,TARGET):
         chosen=y[:,d["cases"][:,0]==t]

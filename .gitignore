@@ -279,6 +279,7 @@ runner_summary.json
 /paper/**/panels/*.pdf
 /paper/**/pages/*.pdf
 /paper/**/*.pdf
+!/paper/submission/*.pdf
 /paper/supplement_analyses/s_survey_rollouts/seed_scores.csv
 /paper/supplement_analyses/s_survey_rollouts/selected_worlds.csv
 /paper/supplement_analyses/survey_mechanisms/*.csv

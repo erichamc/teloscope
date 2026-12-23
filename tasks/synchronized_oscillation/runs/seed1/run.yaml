@@ -22,7 +22,7 @@ mechanism:
     original_sha256: ba7a66175e57dfd26ea37442b6a87abf6a0c8d3b86e7be7d0889f065792463dc
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_synchronized_oscillation.md
   mathematics.md:
-    sha256: 82430e6eac998a16d4bdc616182a95ae8d0b2384dafdf37c3e27612bcb17a398
+    sha256: 468b62ab076399108a8ea6254b15a5a29116c85b78652376b1f77d174c9be5f4
     copy_of: paper/supplement_analyses/survey_mechanisms/math/synchronized_oscillation.md
 training_identity:
   framework_source_digest: sha256:59a6d86304e7153b43a80589b1f8a09b6d55562c9c498e913a12277e012af890

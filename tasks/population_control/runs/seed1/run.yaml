@@ -23,7 +23,7 @@ mechanism:
     original_sha256: fd3668d24588966013f12830b24ddfd8269e813555e41f958a9230454725c95a
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_population_control.md
   mathematics.md:
-    sha256: e9a765e0e80469026a5caae9b6678c059769b807b0ad5b073b2740e3974b4001
+    sha256: f58f3508c78cb4ac1fabb2076644ae2a9c2c2b74a72ade0ffe9d4a4e65fb555d
     copy_of: paper/supplement_analyses/survey_mechanisms/math/population_control.md
     original_sha256: 5d6fbd2378820c36e6c14f0b55b58cd59317c6d2d2be796eae91d5eac47a9fe4
 training_identity:

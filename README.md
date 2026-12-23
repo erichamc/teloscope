@@ -121,7 +121,7 @@ The [task index](tasks/README.md) lists all 21 tasks and 421 trained runs. Each 
 | [framework/](framework/README.md) | BioMARL, the simulator, learning algorithm, analysis and rendering tools, with two starter examples. Its README describes the model and the method in detail. |
 | [tasks/](tasks/README.md) | One installable package per task, with configurations, reward code, trained policies and extracted mechanisms |
 | [runtimes/](runtimes/README.md) | Archived framework and task code for runs trained with an earlier version, and the checks that select the code for each run |
-| [paper/](paper/figures_manifest.md) | Figures, measurements, replay checks and build commands |
+| [paper/](paper/figures_manifest.md) | Figures, measurements, replay checks and build commands, with the [manuscript and supplementary files](paper/submission/README.md) |
 | [docs/](docs/start/README.md) | The first experiment and the [compute guide](docs/compute.md) |
 | [framework/.agents/skills/](framework/.agents/skills/) and [framework/skills/](framework/skills/) | Written instructions for coding agents: the tour, task specification and evaluation, training launch and assessment, mechanism extraction and grading, and figure conventions |
 

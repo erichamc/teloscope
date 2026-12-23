@@ -256,7 +256,7 @@ def a3(p):
 
 def a4(p):
     ax = p.axis(0, "Training seed", "A fraction", "168 h after pulse")
-    p.words(52, 23, "Dot area, cultures · bar, mean")
+    p.words(52, 23, "Dot area, simulations · bar, mean")
     for j, seed in enumerate((14, 15)):
         counts, cases = assay("recovery", seed)
         vals = frac(counts[-1, (cases[:, 4:6] != 0).any(-1)])
@@ -276,7 +276,7 @@ def a4(p):
 
 
 def b1(p):
-    p.words(80, 23, "Signals relative to a balanced culture")
+    p.words(80, 23, "Signals relative to a balanced population")
     for i, cell in enumerate("AB"):
         ax = p.axis(i, "A signal (×)", "B signal (×)" if i == 0 else "", f"Type {cell}")
         p.signal_label(ax, "A")
@@ -336,14 +336,14 @@ def b4(p):
     p.words(93, 23, "One naive A cell loses its B-signal reading")
     until_lost = np.argmax(marked == 0, axis=0)
     assert np.all(until_lost > 0) and not np.any(marked[until_lost.max() :])
-    ax = p.axis(0, "Hours after loss", "Culture", "Founder lineage present")
+    ax = p.axis(0, "Hours after loss", "Simulation", "Founder lineage present")
     for i, hour in enumerate(until_lost):
         ax.hlines(i + 1, 0, hour, color=NAIVE, lw=0.85)
         ax.plot(hour, i + 1, "o", ms=2, color=NAIVE)
     ax.set(xlim=(0, 16), xticks=[0, 8, 16], ylim=(0.5, 8.5), yticks=[1, 4, 8])
     # No founder divided, so the mean count is the fraction of cultures with a living mutant.
     assert marked.max() == 1
-    ax = p.axis(1, "Hours after loss", "Cultures (fraction)", "Mutant alive")
+    ax = p.axis(1, "Hours after loss", "Simulations (fraction)", "Mutant alive")
     ax.step(range(17), marked[:17].mean(1), where="post", color=NAIVE, lw=0.9)
     ax.set(xlim=(0, 16), xticks=[0, 8, 16], ylim=(-0.04, 1.06), yticks=[0, 0.5, 1])
 
@@ -354,9 +354,9 @@ def b5(p):
     p.words(242, 23, "One A cell loses its A-signal reading")
     for j, (title, ylabel) in enumerate(
         (
-            ("Descendants in culture", "Mutant fraction"),
+            ("Descendants in population", "Mutant fraction"),
             ("Descendants within A", "Mutant fraction"),
-            ("Whole culture", "Total cells"),
+            ("Whole population", "Total cells"),
         )
     ):
         ax = p.axis(j, "Hours after loss", ylabel, title)

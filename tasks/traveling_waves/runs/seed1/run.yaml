@@ -22,7 +22,7 @@ mechanism:
     original_sha256: 8fcdfaa0e1a58629656e37ce3675cd57cade5330d058bdc2e4c82fda1bb2aeb5
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_traveling_waves.md
   mathematics.md:
-    sha256: 5e21b6f5862d0fa150b5237fff7d0915fba47e2a680358f7dbcf09fc4e13ce18
+    sha256: ccec6130b80271631b2f2bae846de83de98f1bd1a72ed07f2dbbc4722f0b7c26
     copy_of: paper/supplement_analyses/survey_mechanisms/math/traveling_waves.md
 training_identity:
   framework_source_digest: sha256:b8769af0a1db8159091c5f9dfd16c102e5dddb06d773862b411a2857384e5cf6

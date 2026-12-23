@@ -23,7 +23,7 @@ mechanism:
     original_sha256: 6053781eeb00543219abb7fbfd2107080edc89cff0938a597298606f93cea3b8
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_spot_spacing.md
   mathematics.md:
-    sha256: 2a3bb22b2ce6c97b83374bfa321b05bce60a8915d86bb693eb6b0c82163d832a
+    sha256: 2a8eeb647f74499196b2cbfbbe3a445479f6b8c558fd9458d28935c7e83f824d
     copy_of: paper/supplement_analyses/survey_mechanisms/math/spot_spacing.md
     original_sha256: 1bfc5616645d726a6e665c56e94bc8c52e2fe88fb35f823a8a019e66bb993170
 commit_fields_removed_from_metadata:

@@ -10,6 +10,7 @@ from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 
 import numpy as np
+from matplotlib.lines import Line2D
 from biomarl.viz import plotting
 
 from replay_mutants import CULTURES, HOURS, MUTANT, NAIVE, REV
@@ -47,11 +48,15 @@ def axes(fig, box, index, n, title, xlabel, ylabel):
     return ax
 
 
-def key(fig,box,labels,colors,offsets):
+def key(fig,box):
+    """Name the two training conditions beside a swatch of their line."""
     x,y,w,h=box
     width,height=fig.get_size_inches()*72
-    for text,color,offset in zip(labels,colors,offsets,strict=True):
-        fig.text(x+offset/width,y+91/height,text,color=color,fontsize=6,va="baseline")
+    for text,color,offset in zip(("Naive","Mutant-trained"),COLORS,(4,36),strict=True):
+        left=x+offset/width
+        fig.add_artist(Line2D([left,left+7/width],[y+93.1/height]*2,color=color,lw=.8,
+                              solid_capstyle="butt"))
+        fig.text(left+9/width,y+91/height,text,color=color,fontsize=6,va="baseline")
 
 
 def crossings(x,y):
@@ -62,8 +67,7 @@ def crossings(x,y):
 
 def draw_g(fig, box):
     x, curves, _ = read_assays()
-    key(fig, box, ("Naive", "Mutant-trained", "Four policies per condition"),
-        (*COLORS, "#626363"), (4,26,75))
+    key(fig, box)
     for i,(title,units,ylim,ticks) in enumerate((
         ("Proliferation","Probability",(-.03,1.02),[0,.5,1]),
         ("Death","Probability",(-.015,.415),[0,.2,.4]),
@@ -85,7 +89,7 @@ def draw_g(fig, box):
 
 def draw_h(fig, box):
     _, _, counts = read_assays()
-    key(fig, box, ("Naive", "Mutant-trained", "Cultures starting with mutants"), (*COLORS, "#626363"), (4,26,75))
+    key(fig, box)
     for i,(title,ylabel,ylim,ticks) in enumerate((
         ("Mutant fraction","Fraction",(-.03,1.03),[0,.5,1]),
         ("Population size","Cells",(0,25),[0,12,24]))):
@@ -96,11 +100,10 @@ def draw_h(fig, box):
             assert np.all(n>0)
             values=m/n if i==0 else n
             ax.plot(np.arange(len(n)),values.mean(axis=1),c=COLORS[k//4],lw=.7)
-            if k in (0,4):
-                rng=np.random.default_rng(325)
-                weights=rng.multinomial(n.shape[1],np.full(n.shape[1],1/n.shape[1]),size=2000)
-                lo,hi=np.percentile(values@weights.T/n.shape[1],[2.5,97.5],axis=1)
-                ax.fill_between(np.arange(len(n)),lo,hi,color=COLORS[k//4],alpha=.14,lw=0)
+            rng=np.random.default_rng(325)
+            weights=rng.multinomial(n.shape[1],np.full(n.shape[1],1/n.shape[1]),size=2000)
+            lo,hi=np.percentile(values@weights.T/n.shape[1],[2.5,97.5],axis=1)
+            ax.fill_between(np.arange(len(n)),lo,hi,color=COLORS[k//4],alpha=.14,lw=0)
         if i==1:
             ax.axhline(12,color="#646567",lw=.5,ls="--",zorder=0)
         else:

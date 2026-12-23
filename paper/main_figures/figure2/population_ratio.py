@@ -48,7 +48,7 @@ def render(letter, ax, art):
     elif letter in "NOS":
         cell = "B" if letter == "O" else "A"
         net, _ = receiver("ab-ko" if letter == "S" else "clean", cell)
-        image = seed14.draw_heatmap(ax, net, show_slice=letter == "S", cmap=GROWTH)
+        image = seed14.draw_heatmap(ax, net, cmap=GROWTH)
         label_x, label_y, a_x, a_y, b_x, b_y = {
             "N": (300.95, 213.87, 293.57, 278.34, 276.21, 256.22),
             "O": (377.31, 213.87, 370.76, 278.34, 353.40, 256.22),
@@ -94,7 +94,7 @@ def render(letter, ax, art):
             _, section = receiver(condition, "A")
             ax.plot(seed14.LEVELS, section[:, 0] - section[:, 1], lw=.85, color=color)
         ax.axhline(0, color=".73", lw=.4, zorder=0)
-        ax.set(xlim=(0, 2), ylim=(-1.02, 1.02), xticks=[0, 1, 2], yticks=[-1, 0, 1],
+        ax.set(xlim=(0, 2), ylim=(-.25, 1.02), xticks=[0, 1, 2], yticks=[0, .5, 1],
                xlabel="A signal (×)", ylabel="Growth rate")
         signal_axes(art, 387.57, 368.55)
         circuit_key(art, 410.59, 303.56)

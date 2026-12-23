@@ -22,7 +22,7 @@ mechanism:
     original_sha256: 6d43acad4393f95a2371983d399898817ac9dd179bf46b99699387eae72e8e68
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_axis_selection.md
   mathematics.md:
-    sha256: 6694357faff0df149b9db6af93bcdcd48589edfc0cea197128d45470e61d843f
+    sha256: 3f074b40c34d72fcc38472c13626dd1b10bbf328c1e24cc8847eb36d4e683190
     copy_of: paper/supplement_analyses/survey_mechanisms/math/axis_selection.md
 commit_fields_removed_from_metadata:
 - provenance.framework_lock.record.repository

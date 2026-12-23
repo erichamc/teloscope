@@ -283,16 +283,19 @@ def protrusion_states(config):
     return start, {**start, "A": np.vstack((start["A"], bud))}
 
 
-def protrusion_target(ax, config):
+def protrusion_target(ax, config, *, lefts=(6, 83), top=51, frame=56, score_name="$R$"):
     start, grown = protrusion_states(config)
     radii = {key: config["types"][name]["physics"]["cell_radius"]
              for key, name in [("A", "A"), ("B", "Base")]}
-    for left, title, state, score in [(6, "Start", start, "1/6"), (83, "High reward", grown, "1")]:
-        d.label(ax, (left + 28, 41), title)
-        d.population_snapshot(ax, (left, 51), 56, world_size=config["world"]["size"],
+    for left, title, state, score in zip(lefts, ("Start", "High reward"), (start, grown), ("1/6", "1"),
+                                         strict=True):
+        d.label(ax, (left + frame / 2, top - 10), title)
+        d.population_snapshot(ax, (left, top), frame, world_size=config["world"]["size"],
                               positions=state, radii=radii)
-        d.label(ax, (left + 28, 115), rf"$R={score}$")
-    d.link(ax, (65, 79), (80, 79))
+        value = rf"$R={score}$" if score_name == "$R$" else f"{score_name} = {score}"
+        d.label(ax, (left + frame / 2, top + frame + 8), value)
+    middle = top + frame / 2
+    d.link(ax, (lefts[0] + frame + 3, middle), (lefts[1] - 3, middle))
 
 
 def protrusion_cell_key(ax):
@@ -306,10 +309,16 @@ def protrusion_rate_arrow(ax, xy, shaft, head):
     protrusion_arrow(ax, xy, (x + shaft + head, y), head=head)
 
 
-def protrusion_actions(ax, config):
+def protrusion_actions(ax, config, *, center=(33, 60), scale=1, adhesion_x=107, adhesion_ys=(52, 84)):
+    """Draw A's actions around center. The scale enlarges cells and arrows, not type or strokes."""
     fields = config["types"]["A"]["actions"]["secreted_release_channels"]
-    radius = 5
-    a, base = (33, 60), (63, 60)
+    radius = 5 * scale
+    a = np.asarray(center, dtype=float)
+
+    def place(dx, dy):
+        return a + scale * np.array([dx, dy])
+
+    base = place(30, 0)
     d.cell(ax, a, "A", radius=radius)
     d.cell(ax, base, "B", radius=radius)
     markers = {"anchorA": "p", "anchorBase": "P", "adhA": "X"}
@@ -322,7 +331,7 @@ def protrusion_actions(ax, config):
         theta = np.deg2rad(angle)
         direction = np.array([np.cos(theta), np.sin(theta)])
         start = cell + (radius + 2) * direction
-        tip = start + length * direction
+        tip = start + scale * length * direction
         protrusion_arrow(ax, start, tip)
         return tip, direction
 
@@ -330,22 +339,25 @@ def protrusion_actions(ax, config):
         tip, direction = radial_arrow(cell, angle, 13)
         signal = tip + 3 * direction
         d.signal(ax, signal, PROTRUSION_SIGNALS[field])
-        if cell == a:
+        if cell is a:
             d.label(ax, (signal[0] - 6, signal[1]), "Secrete", align="right", style="italic")
     for angle, length in [(60, 10), (120, 10), (180, 13)]:
-        radial_arrow(a, angle, length)
-    d.label(ax, (63, 68), "Fixed\nbase", valign="top")
-    d.label(ax, (10, 60), "Move", align="right", style="italic")
-    for daughter in ((9.2, 80.4), (19.2, 80.4)):
-        d.cell(ax, daughter, radius=radius, fill=d.CELL_FILLS["A"])
-    caption(ax, (14.2, 92), "Divide")
-    d.loss(ax, (46, 79))
-    caption(ax, (46, 92), "Die")
+        move_tip, _ = radial_arrow(a, angle, length)
+    d.label(ax, (base[0], base[1] + radius + 3), "Fixed\nbase", valign="top")
+    d.label(ax, (move_tip[0] - 3, a[1]), "Move", align="right", style="italic")
+    divide = place(-18.8, 20.4)
+    for side in (-1, 1):
+        d.cell(ax, divide + (side * radius, 0), radius=radius, fill=d.CELL_FILLS["A"])
+    die = place(13, 19)
+    d.loss(ax, die)
+    caption_y = divide[1] + radius + 6.6
+    caption(ax, (divide[0], caption_y), "Divide")
+    caption(ax, (die[0], caption_y), "Die")
     for y, left_ligand, partner, ligand, qualifier in [
-        (52, "anchorA", "B", "anchorBase", "Fixed"),
-        (84, "adhA", "A", "adhA", "Regulated"),
+        (adhesion_ys[0], "anchorA", "B", "anchorBase", "Fixed"),
+        (adhesion_ys[1], "adhA", "A", "adhA", "Regulated"),
     ]:
-        d.ligand_interaction(ax, (107, y), left=("A", left_ligand), right=(partner, ligand),
+        d.ligand_interaction(ax, (adhesion_x, y), left=("A", left_ligand), right=(partner, ligand),
                              markers=markers, interaction="adhesion", qualifier=qualifier,
                              label_ligands=False, tip_size=tip_size, cell_radius=radius, draw_link=protrusion_arrow)
 
@@ -421,8 +433,16 @@ def protrusion_behavior_annotations(ax):
     return panel_artists
 
 
+# Figure 3 B and C, in points on a 312 × 132 canvas whose y runs from 18 to 150.
+# The rate table and the cell key share the foot of the row.
+PANEL_FOOT_Y = 143
+PANEL_FRAMES = {"lefts": (7, 85), "top": 54, "frame": 62}
+PANEL_ACTIONS = {"center": (195, 71), "scale": 1.15, "adhesion_x": 271, "adhesion_ys": (59, 103)}
+PANEL_RATES_XY = (177, PANEL_FOOT_Y - 16)
+
+
 def save_behavior_actions_panel(config, rates, rate_scale, *, parts_dir=None):
-    """Compose the two drawings at print scale above a shared two-row reward table."""
+    """Compose the task sketch and the cell configuration side by side at print scale."""
     width, top, bottom = 312, 18, 150
     height = bottom - top
     # The placed PDF measures 311.94 × 131.94 pt (400-dpi canvas rounding).
@@ -430,47 +450,35 @@ def save_behavior_actions_panel(config, rates, rate_scale, *, parts_dir=None):
     page_width, page_height = (311.94, 131.94) if parts_dir else (width, height)
     fig = plt.figure(figsize=(page_width / 72, page_height / 72))
 
-    def canvas(left, span):
-        ax = fig.add_axes((left / width, 0, span / width, 1))
-        d.canvas(ax, span, height)
+    def canvas():
+        ax = fig.add_axes((0, 0, 1, 1))
+        d.canvas(ax, width, height)
         ax.set_ylim(bottom, top)
         return ax
 
-    behavior_x, actions_x = 9, 166
-    behavior = canvas(behavior_x, BEHAVIOR_WIDTH)
-    protrusion_target(behavior, config)
-    frames = [patch for patch in behavior.patches if isinstance(patch, Rectangle)]
-    for frame in frames:
-        frame.set_fill(False)
-    protrusion_start_key(behavior)
-    d.label(behavior, (BEHAVIOR_WIDTH / 2, PROTRUSION_TITLE_BASELINE),
+    behavior = canvas()
+    protrusion_target(behavior, config, score_name="Reward", **PANEL_FRAMES)
+    for patch in behavior.patches:
+        if isinstance(patch, Rectangle):
+            patch.set_fill(False)
+    lefts, frame = PANEL_FRAMES["lefts"], PANEL_FRAMES["frame"]
+    for left, name in zip(lefts, "AB", strict=True):
+        x = left + frame / 2 - 14
+        d.cell(behavior, (x, PANEL_FOOT_Y), radius=2.7, fill=d.CELL_FILLS[name])
+        d.label(behavior, (x + 6, PANEL_FOOT_Y), f"Cell type {name}", align="left")
+    d.label(behavior, ((lefts[0] + lefts[1] + frame) / 2, PROTRUSION_TITLE_BASELINE),
             "Protuberance formation task", valign="baseline")
 
-    actions = canvas(actions_x, 143)
-    protrusion_actions(actions, config)
-    d.field_rates(actions, PROTRUSION_RATES_XY, rates, rate_arrow=protrusion_rate_arrow, signal_styles=PROTRUSION_SIGNALS, **rate_scale)
+    actions = canvas()
+    protrusion_actions(actions, config, **PANEL_ACTIONS)
+    d.field_rates(actions, PANEL_RATES_XY, rates, rate_arrow=protrusion_rate_arrow, signal_styles=PROTRUSION_SIGNALS, **rate_scale)
     bounds = d.content_bounds(actions)
     d.label(actions, ((bounds.xmin + bounds.xmax) / 2, PROTRUSION_TITLE_BASELINE),
             "Task configuration", valign="baseline")
-
-    footer = canvas(0, width)
-    size = 6
-    left = behavior_x + min(frame.get_x() for frame in frames)
-    right = actions_x + max(cell.center[0] + cell.radius for cell in actions.patches
-                            if isinstance(cell, Circle))
-    first_pair = rf"${SCHEMATIC_REWARD}\qquad {BUD_SHARE}$"
-    third_x = right - text_width(footer, SHAPE_FACTOR, size)
-    first_end = left + text_width(footer, VIABILITY, size)
-    gap = (third_x - first_end - text_width(footer, HEIGHT_FACTOR, size)) / 2
-    middle_x = first_end + gap
-    for x, y, term, align in [(left, 131, first_pair, "left"), (third_x, 131, EXTINCTION, "left"),
-                              (left, 145, VIABILITY, "left"), (middle_x, 145, HEIGHT_FACTOR, "left"),
-                              (right, 145, SHAPE_FACTOR, "right")]:
-        d.label(footer, (x, y), term, size=size, align=align, valign="baseline")
     if parts_dir:
-        # Keep the shared two-row equations intact. Each PDF gets only its own artists.
-        for name, active in [("B", behavior), ("C", actions), ("reward", footer)]:
-            for layer in (behavior, actions, footer):
+        # Each PDF gets only its own artists.
+        for name, active in [("B", behavior), ("C", actions)]:
+            for layer in (behavior, actions):
                 layer.set_visible(layer is active)
             with plotting.temporary_style(**{"savefig.bbox": None}):
                 plotting.save_figure(fig, parts_dir / name, formats=("pdf",), close=False)
@@ -518,7 +526,7 @@ def save_protrusion_columns(fig, columns):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--protrusion", action="store_true", help="Export the two-signal mechanism checkpoint's configuration")
-    parser.add_argument("--manuscript-parts", type=Path, help="Write B, C and the shared reward strip here")
+    parser.add_argument("--manuscript-parts", type=Path, help="Write the Figure 3 B and C drawings here")
     args = parser.parse_args()
     if args.manuscript_parts and not args.protrusion:
         parser.error("--manuscript-parts requires --protrusion")

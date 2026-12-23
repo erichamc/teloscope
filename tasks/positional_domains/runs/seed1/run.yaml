@@ -22,7 +22,7 @@ mechanism:
     original_sha256: 83ef49f814ea80301fab6a7b5aeed26f054215288699fb21fd1cef309cbdea62
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_positional_domains.md
   mathematics.md:
-    sha256: 6c702da49de12004635aa310da7304630dcc9cd3818b2db6bddbf286c3e2bbcf
+    sha256: 72305e4c79c56e1df19df1a35723d0b854e99a642fd49f6fe6798a25426a7ee1
     original_sha256: 088036fe6148269e7d4710d09e653679ac668686195e82b2875e3c365eb1559e
     adapted_from: paper/supplement_analyses/survey_mechanisms/math/positional_domains.md
 commit_fields_removed_from_metadata:
