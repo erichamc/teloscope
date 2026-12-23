@@ -112,6 +112,9 @@ def load():
     norms = {(r["survey"],r["seed"]):r for r in scores["records"]}
     relay_first = read(HERE / "relay_controls.json")
     relay_final = {r["seed"]:r["training_global_reward"]["episode_values"] for r in traj["selection"]["runs"] if r["survey"]=="110"}
+    # Runs pinned by the trajectory grid: their final scores are checked against its selection.
+    pinned = {(r["survey"], r["seed"]): r for r in traj["selection"]["runs"]
+              if r["survey"] in traj["selection"]["directional_runs"]["tasks"]}
     data = defaultdict(dict)
     for x in traj["series"]:
         case, seed = x["survey"], x["training_seed"]
@@ -134,6 +137,9 @@ def load():
             term = cfg["rewards"]["terms"]["per_annulus_persistence"]
             assert term["weight"] == cap == 1 and term["kind"].endswith(".per_annulus_persistence")
             assert term["scope"] == "global" and len(term["params"]["centers"]) == 2
+        if key in pinned:
+            assert Path(pinned[key]["local_artifact_dir"]).name == artifact
+            np.testing.assert_allclose(np.mean(last), pinned[key]["training_global_reward"]["value"], atol=2e-6)
         else:
             source = norms[key]
             assert Path(source["artifact"]).name == artifact
@@ -143,19 +149,17 @@ def load():
         data[case][seed] = dict(trace=x, first=first, last=last, artifact=artifact, ceiling=cap,
                                 outer=neighborhood_counts(x, cfg) if case == "002" else None)
     assert set(data)==set(FIGURE_TASKS) and all(len(v)==3 for v in data.values())
-    pictured = {r["survey"]:r for r in read(HERE/"pictured_controls.json")}
     tasks = {}
     for case, seeds in data.items():
         selected = panels[case]["selection"]
         checkpoint = Path(selected["local_artifact"]).name
         worlds, outcome, definition = task_worlds(case, checkpoint)
-        control = pictured.get(case)
-        if control:
-            assert control["artifact"] == checkpoint and len(control["first"]) == len(control["final"]) == 64
+        # C and D show the pictured policy, which must be one of the three in A and B.
+        assert seeds[selected["training_seed"]]["artifact"] == checkpoint
         assert np.isfinite(np.array(worlds)).all()
         tasks[case] = dict(seeds=seeds, worlds=worlds, outcome=outcome, definition=definition,
                            label=legends[case].get("label",panels[case]["label"]),
-                           selected=checkpoint, pictured_batches=control, selected_seed=selected["training_seed"],
+                           selected=checkpoint, selected_seed=selected["training_seed"],
                            metric=traj["metric_definitions"][case])
     return tasks, grid["settings"]["categories"]
 

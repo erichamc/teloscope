@@ -30,7 +30,6 @@ commit_fields_removed_from_metadata:
 - provenance.framework_lock.record.repository
 - provenance.framework_lock.record.base_commit
 - provenance.framework_lock.record.head_commit
-note: The Fig. 4A rollout grid shows a different run of this task.
 training_identity:
   framework_source_digest: sha256:6fb1a0ddd4097e79f25e92c9e7c8fc693a34197bddac001c709770c16f15ecac
   package_digest: sha256:ae81723b034119476d4b693aff392bfb07f6f202975724410f7724eb6e3ad936

@@ -4,9 +4,9 @@ Each task’s `framework.lock.json` describes its current framework. A run’s `
 
 | Runs | Code used in this checkout |
 | --- | --- |
-| 383 | The current framework and task. Loading permits the historical framework digest to differ. |
+| 381 | The current framework and task. Loading permits the historical framework digest to differ. |
 | 37 Protuberance formation runs | Three archived framework versions with the corresponding task providers. |
-| 4 Organizer election runs | Two archived framework versions that include the position history required by the reward. |
+| 3 Organizer election runs | One archived framework version that includes the position history required by the reward. |
 
 [The runtime index](index.json) binds each exception to local source. The distributed Python files carry a Teloscope attribution header. The dispatcher removes only that exact header in a separate cached copy, checks the resulting bytes against the original source and task digests, builds the framework into a separate cache, checks its installed package against training metadata and starts a fresh Python process. It shares the locked workspace dependencies. The first build may need network access for build tools. Set `BIOMARL_RUNTIME_CACHE` to choose another cache directory.
 
@@ -38,8 +38,8 @@ The last command runs your own script, passing its arguments unchanged. Run only
 
 ## What the checks establish
 
-[The inventory](inventory.json) hashes each public run record and its exported metadata and configs. Each run also records weight hashes and the hashes of the original JSON before path redaction. The release checker validates these files, verifies task locks, and loads parameters under the selected code. For the 41 archived runs, the loader requires strict replay compatibility. For the other runs, successful loading establishes compatibility with the current reader.
+[The inventory](inventory.json) hashes each public run record and its exported metadata and configs. Each run also records weight hashes and the hashes of the original JSON before path redaction. The release checker validates these files, verifies task locks, and loads parameters under the selected code. For the 40 archived runs, the loader requires strict replay compatibility. For the other runs, successful loading establishes compatibility with the current reader.
 
-The paper has [98 numerical references](../paper/supplement_analyses/survey_task_grid/replays.json) from 55 runs. Replaying compares array names, shapes, dtypes and values against the stored hashes. This is a narrower test than reproducing training or every behavior of every policy.
+The paper has [95 numerical references](../paper/supplement_analyses/survey_task_grid/replays.json) from 52 runs. Replaying compares array names, shapes, dtypes and values against the stored hashes. This is a narrower test than reproducing training or every behavior of every policy.
 
-The separate `teloscope-historical-frameworks.zip` contains the other 14 framework snapshots and an index covering all 19 known source digests. Five are already here. These historical sources preserve their original messages and deployment defaults. Use the current checkout’s commands for local work.
+The separate `teloscope-historical-frameworks.zip` contains the other 14 framework snapshots and an index covering all 19 known source digests. Five are already here, including one (`42a1130ce9df`) that no run in this checkout uses. These historical sources preserve their original messages and deployment defaults. Use the current checkout’s commands for local work.

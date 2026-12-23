@@ -1,29 +1,21 @@
 {
-  "tasks/organizer_election/runs/canonical-clean-tfoff-s1024-seed0": {
-    "framework": "runtimes/frameworks/42a1130ce9df",
-    "framework_source_digest": "sha256:42a1130ce9df087007f299c489ac0a79def468e2238a7fdc96b9e4b44204b42e",
-    "package_digest": "sha256:7f725dd63e5d6a1f8f4f5a7368524faa81b3ade971c0e8565b55fa34fcdd91e0",
+  "tasks/organizer_election/runs/seed0": {
+    "framework": "runtimes/frameworks/6fb1a0ddd409",
+    "framework_source_digest": "sha256:6fb1a0ddd4097e79f25e92c9e7c8fc693a34197bddac001c709770c16f15ecac",
+    "package_digest": "sha256:ae81723b034119476d4b693aff392bfb07f6f202975724410f7724eb6e3ad936",
     "task_code": "runtimes/tasks/organizer_election/per-annulus",
     "task_source_digest": "sha256:55702a936e297e259306fc561113b6e092507d829bed4d332addde51a1a942b9",
-    "tree_digest": "sha256:5d74e8466da5c99e0d8446e15f360be7084c260b540cd17d29642e7b1ba633ed"
-  },
-  "tasks/organizer_election/runs/canonical-clean-tfoff-s1024-seed1": {
-    "framework": "runtimes/frameworks/42a1130ce9df",
-    "framework_source_digest": "sha256:42a1130ce9df087007f299c489ac0a79def468e2238a7fdc96b9e4b44204b42e",
-    "package_digest": "sha256:7f725dd63e5d6a1f8f4f5a7368524faa81b3ade971c0e8565b55fa34fcdd91e0",
-    "task_code": "runtimes/tasks/organizer_election/per-annulus",
-    "task_source_digest": "sha256:55702a936e297e259306fc561113b6e092507d829bed4d332addde51a1a942b9",
-    "tree_digest": "sha256:5d74e8466da5c99e0d8446e15f360be7084c260b540cd17d29642e7b1ba633ed"
-  },
-  "tasks/organizer_election/runs/canonical-clean-tfoff-s1024-seed2": {
-    "framework": "runtimes/frameworks/42a1130ce9df",
-    "framework_source_digest": "sha256:42a1130ce9df087007f299c489ac0a79def468e2238a7fdc96b9e4b44204b42e",
-    "package_digest": "sha256:7f725dd63e5d6a1f8f4f5a7368524faa81b3ade971c0e8565b55fa34fcdd91e0",
-    "task_code": "runtimes/tasks/organizer_election/per-annulus",
-    "task_source_digest": "sha256:55702a936e297e259306fc561113b6e092507d829bed4d332addde51a1a942b9",
-    "tree_digest": "sha256:5d74e8466da5c99e0d8446e15f360be7084c260b540cd17d29642e7b1ba633ed"
+    "tree_digest": "sha256:cf9b8e22874ce3aed3fa9629311e5e762e9aea71f1ad8db187c07c0775369245"
   },
   "tasks/organizer_election/runs/seed1": {
+    "framework": "runtimes/frameworks/6fb1a0ddd409",
+    "framework_source_digest": "sha256:6fb1a0ddd4097e79f25e92c9e7c8fc693a34197bddac001c709770c16f15ecac",
+    "package_digest": "sha256:ae81723b034119476d4b693aff392bfb07f6f202975724410f7724eb6e3ad936",
+    "task_code": "runtimes/tasks/organizer_election/per-annulus",
+    "task_source_digest": "sha256:55702a936e297e259306fc561113b6e092507d829bed4d332addde51a1a942b9",
+    "tree_digest": "sha256:cf9b8e22874ce3aed3fa9629311e5e762e9aea71f1ad8db187c07c0775369245"
+  },
+  "tasks/organizer_election/runs/seed2": {
     "framework": "runtimes/frameworks/6fb1a0ddd409",
     "framework_source_digest": "sha256:6fb1a0ddd4097e79f25e92c9e7c8fc693a34197bddac001c709770c16f15ecac",
     "package_digest": "sha256:ae81723b034119476d4b693aff392bfb07f6f202975724410f7724eb6e3ad936",

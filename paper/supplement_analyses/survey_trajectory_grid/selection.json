@@ -718,356 +718,96 @@
     },
     {
       "survey": "009",
-      "tf_update_alpha": 0.0,
       "seed": 0,
       "status": "completed",
-      "preferred_attempt": 0,
-      "remote_artifact_dir": "recorded/workspaces/axis_selection/runs/multirun/axis_selection-05184e9ed1c7-f40040faf9d0-20260817_212725018/0/wandb/run-20260817_212805-rsw7wyfu/files/artifacts/axis-selection-seca-polarity-base-s1024-seed0-20260818-042800829-e1e927daa117",
-      "remote_run_dir": "recorded/workspaces/axis_selection/runs/multirun/axis_selection-05184e9ed1c7-f40040faf9d0-20260817_212725018/0/wandb/run-20260817_212805-rsw7wyfu/files",
+      "tf_update_alpha": 0,
+      "sensing_condition": "without_noise",
+      "agent_condition": "original",
+      "remote_artifact_dir": "recorded/workspaces/dev/axis_selection/axis-scalar-control-20261116-062101-2d7ec7c9-a702ff/multirun/dev-ec00444943c4d2a4-2330260c4a16-20261115_222202836/0/wandb/run-20261115_222455-v9ulc6er/files/artifacts/axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672",
+      "local_artifact_dir": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/fetched/remote/workspaces/dev-ec00444943c4d2a4/multirun/dev-ec00444943c4d2a4-2330260c4a16-20261115_222202836/0/wandb/run-20261115_222455-v9ulc6er/files/artifacts/axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672",
       "attempts": [
         {
-          "source_registry": null,
-          "evidence": "recorded/experiments/axis_selection/launches/axis-selection-production-l40s-hpc-20260818-042629-673bbe0f-5a7137_fetched/run_registry.probe.001.jsonl",
-          "status": "completed",
-          "updates": 1024,
-          "remote_artifact_dir": "recorded/workspaces/axis_selection/runs/multirun/axis_selection-05184e9ed1c7-f40040faf9d0-20260817_212725018/0/wandb/run-20260817_212805-rsw7wyfu/files/artifacts/axis-selection-seca-polarity-base-s1024-seed0-20260818-042800829-e1e927daa117",
-          "local_artifact_dir": "recorded/experiments/axis_selection/launches/axis-selection-production-l40s-hpc-20260818-042629-673bbe0f-5a7137_fetched/remote/runs/multirun/axis_selection-05184e9ed1c7-f40040faf9d0-20260817_212725018/0/wandb/run-20260817_212805-rsw7wyfu/files/artifacts/axis-selection-seca-polarity-base-s1024-seed0-20260818-042800829-e1e927daa117",
-          "ts": "axis_selection-05184e9ed1c7-f40040faf9d0-20260817_212725018",
-          "idx": 0,
-          "run_id": "axis-selection-seca-polarity-base-s1024-seed0-20260818-042800829-e1e927daa117",
-          "job_id": "job-42",
-          "remote_run_dir": "recorded/workspaces/axis_selection/runs/multirun/axis_selection-05184e9ed1c7-f40040faf9d0-20260817_212725018/0/wandb/run-20260817_212805-rsw7wyfu/files",
-          "note": "Original manuscript seed 0; historical completion evidence, remote existence not rechecked.",
-          "compute_cost_estimate": {
-            "job_id": "job-42",
-            "job_id_raw": "job-42",
-            "scheduler_state": "COMPLETED",
-            "elapsed_seconds": 331,
-            "gpu_allocation": {
-              "nvidia_l40s": 1.0
-            },
-            "gpu_hours": 0.09194444444444444,
-            "allocated_cpus": 1,
-            "cpu_core_hours": 0.09194444444444444,
-            "billing_units_per_hour": 62.0,
-            "compute_units": 5.700555555555555,
-            "usd_by_tier": {
-              "tier_1": 0.068407,
-              "tier_2": 0.039904,
-              "tier_3": 0.034203
-            },
-            "compute_units_if_active_jobs_reach_time_limit": 5.700555555555555,
-            "usd_if_time_limit_by_tier": {
-              "tier_1": 0.068407,
-              "tier_2": 0.039904,
-              "tier_3": 0.034203
-            },
-            "is_accruing": false,
-            "start": "2026-08-17T21:27:52",
-            "end": "2026-08-17T21:33:23"
-          }
+          "source_registry": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/run_registry.json"
         }
       ],
+      "signaling_condition": "original",
+      "sensing_noise_scope": "none",
+      "preferred_attempt": 0,
       "training_global_reward": {
-        "value": 0.6386145293945447,
+        "value": 0.6267895658966154,
         "status": "available",
         "metric_key": "global_reward",
-        "aggregation": "Final recorded training update (1024), mean over environments; within each environment the trainer already averages over rollout timesteps. Duplicated global values across cell types are averaged, not summed.",
-        "units": "mean global reward per rollout timestep",
-        "recorded_global_total": 0.6386145293945447,
-        "last_100_updates_mean": 0.6559347697688644,
-        "final_update_environment_std": 0.1772254897650834,
+        "objective_metric_key": "global_reward_term/seca_polarity_global",
+        "aggregation": "Final recorded training update (1024), mean over environments and rollout timesteps; duplicated cell-type global values are averaged.",
         "included_global_terms": [
           "seca_polarity_global"
         ],
-        "weighted_term_values_final_update": {
-          "seca_polarity_global": 0.6386145293945447
-        },
         "excluded_shaping_terms": [],
-        "shaping_handling": "No separately removable or embedded shaping contribution identified in the configured global reward. Retain the complete global total, including movement, fate, crowding, and persistence penalties where configured.",
-        "source_metrics": "recorded/workspaces/axis_selection/runs/multirun/axis_selection-05184e9ed1c7-f40040faf9d0-20260817_212725018/0/wandb/run-20260817_212805-rsw7wyfu/files/artifacts/axis-selection-seca-polarity-base-s1024-seed0-20260818-042800829-e1e927daa117/metrics/metrics_time_env.npz",
-        "source_sha256": "41b49163751364ddb8fe85c29e2c4f06ffe138cc5fd7b2ea36287fd11b25e143",
-        "evidence_file": "recorded/workspaces/survey-results-two-tf-conditions-20260911/reward_metrics_evidence.json"
-      },
-      "sensing_condition": "without_noise",
-      "compute_cost_estimate": {
-        "currency": "USD",
-        "selected_attempt": {
-          "job_id": "job-42",
-          "job_id_raw": "job-42",
-          "scheduler_state": "COMPLETED",
-          "elapsed_seconds": 331,
-          "gpu_allocation": {
-            "nvidia_l40s": 1.0
-          },
-          "gpu_hours": 0.09194444444444444,
-          "allocated_cpus": 1,
-          "cpu_core_hours": 0.09194444444444444,
-          "billing_units_per_hour": 62.0,
-          "compute_units": 5.700555555555555,
-          "usd_by_tier": {
-            "tier_1": 0.068407,
-            "tier_2": 0.039904,
-            "tier_3": 0.034203
-          },
-          "compute_units_if_active_jobs_reach_time_limit": 5.700555555555555,
-          "usd_if_time_limit_by_tier": {
-            "tier_1": 0.068407,
-            "tier_2": 0.039904,
-            "tier_3": 0.034203
-          },
-          "is_accruing": false,
-          "start": "2026-08-17T21:27:52",
-          "end": "2026-08-17T21:33:23"
-        },
-        "all_recorded_attempts_compute_units": 5.700555555555555,
-        "all_recorded_attempts_usd_by_tier": {
-          "tier_1": 0.068407,
-          "tier_2": 0.039904,
-          "tier_3": 0.034203
-        },
-        "billing_basis": "Slurm AllocTRES billing × elapsed seconds / 3600; includes allocated GPU and CPU cores.",
-        "actual_charge_known": false
-      },
-      "sensing_noise_scope": "none",
-      "agent_condition": "original",
-      "local_artifact_dir": "recorded/experiments/axis_selection/launches/axis-selection-production-l40s-hpc-20260818-042629-673bbe0f-5a7137_fetched/remote/runs/multirun/axis_selection-05184e9ed1c7-f40040faf9d0-20260817_212725018/0/wandb/run-20260817_212805-rsw7wyfu/files/artifacts/axis-selection-seca-polarity-base-s1024-seed0-20260818-042800829-e1e927daa117"
+        "source_metrics": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/fetched/remote/workspaces/dev-ec00444943c4d2a4/multirun/dev-ec00444943c4d2a4-2330260c4a16-20261115_222202836/0/wandb/run-20261115_222455-v9ulc6er/files/artifacts/axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672/metrics/metrics_time_env.npz",
+        "source_sha256": "496eca7540d0e0c65d9cecf25b29e3b10a9f92cc04127ae99f54f4d5b7854df3"
+      }
     },
     {
       "survey": "009",
-      "tf_update_alpha": 0.0,
       "seed": 1,
+      "status": "completed",
+      "tf_update_alpha": 0,
+      "sensing_condition": "without_noise",
+      "agent_condition": "original",
+      "remote_artifact_dir": "recorded/workspaces/dev/axis_selection/axis-scalar-control-20261116-062101-2d7ec7c9-a702ff/multirun/dev-ec00444943c4d2a4-2330260c4a16-20261115_222202836/1/wandb/run-20261115_222459-8zce82js/files/artifacts/axis-selection-axis-scalar-control-seed1-20261116-062451587-4163ffb97659",
+      "local_artifact_dir": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/fetched/remote/workspaces/dev-ec00444943c4d2a4/multirun/dev-ec00444943c4d2a4-2330260c4a16-20261115_222202836/1/wandb/run-20261115_222459-8zce82js/files/artifacts/axis-selection-axis-scalar-control-seed1-20261116-062451587-4163ffb97659",
       "attempts": [
         {
-          "source_registry": "recorded/workspaces/survey-retrain-p100-defaultcpu-20260910/submission/run_registry.json",
-          "evidence": "recorded/workspaces/survey-results-two-tf-conditions-20260911/fetched/probe_registry.probe.004.jsonl",
-          "variant_id": "axis-selection-manifest-retrain-p100-defaultcpu-20260911-054759-cf5681a1-828735",
-          "ts": "dev-37af82511d5a2c1a-3dd38df2c41a-20260910_224913830",
-          "idx": 0,
-          "job_id": "job-10",
-          "gpu": "p100",
-          "status": "completed",
-          "updates": 1024,
-          "remote_artifact_dir": "recorded/workspaces/dev/axis_selection/axis-selection-manifest-retrain-p100-defaultcpu-20260911-054759-cf5681a1-828735/multirun/dev-37af82511d5a2c1a-3dd38df2c41a-20260910_224913830/0/wandb/run-20260910_230044-1ooyun7s/files/artifacts/axis-selection-manifest-retrain-s1024-p100-seed1-20260911-060039239-123f6157616c",
-          "remote_run_dir": "recorded/workspaces/dev/axis_selection/axis-selection-manifest-retrain-p100-defaultcpu-20260911-054759-cf5681a1-828735/multirun/dev-37af82511d5a2c1a-3dd38df2c41a-20260910_224913830/0",
-          "remote_launcher_log": "recorded/workspaces/dev/axis_selection/axis-selection-manifest-retrain-p100-defaultcpu-20260911-054759-cf5681a1-828735/logs/runner.dev-37af82511d5a2c1a-3dd38df2c41a-20260910_224913830.log",
-          "failure_evidence": [],
-          "compute_cost_estimate": {
-            "job_id": "job-10",
-            "job_id_raw": "job-11",
-            "scheduler_state": "COMPLETED",
-            "elapsed_seconds": 767,
-            "gpu_allocation": {
-              "p100": 1.0
-            },
-            "gpu_hours": 0.21305555555555555,
-            "allocated_cpus": 1,
-            "cpu_core_hours": 0.21305555555555555,
-            "billing_units_per_hour": 11.0,
-            "compute_units": 2.343611111111111,
-            "usd_by_tier": {
-              "tier_1": 0.028123,
-              "tier_2": 0.016405,
-              "tier_3": 0.014062
-            },
-            "compute_units_if_active_jobs_reach_time_limit": 2.343611111111111,
-            "usd_if_time_limit_by_tier": {
-              "tier_1": 0.028123,
-              "tier_2": 0.016405,
-              "tier_3": 0.014062
-            },
-            "is_accruing": false,
-            "start": "2026-09-10T23:00:34",
-            "end": "2026-09-10T23:13:21"
-          }
+          "source_registry": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/run_registry.json"
         }
       ],
-      "status": "completed",
+      "signaling_condition": "original",
+      "sensing_noise_scope": "none",
       "preferred_attempt": 0,
-      "remote_artifact_dir": "recorded/workspaces/dev/axis_selection/axis-selection-manifest-retrain-p100-defaultcpu-20260911-054759-cf5681a1-828735/multirun/dev-37af82511d5a2c1a-3dd38df2c41a-20260910_224913830/0/wandb/run-20260910_230044-1ooyun7s/files/artifacts/axis-selection-manifest-retrain-s1024-p100-seed1-20260911-060039239-123f6157616c",
-      "remote_run_dir": "recorded/workspaces/dev/axis_selection/axis-selection-manifest-retrain-p100-defaultcpu-20260911-054759-cf5681a1-828735/multirun/dev-37af82511d5a2c1a-3dd38df2c41a-20260910_224913830/0",
       "training_global_reward": {
-        "value": 0.6539606333244592,
+        "value": 0.549581247381866,
         "status": "available",
         "metric_key": "global_reward",
-        "aggregation": "Final recorded training update (1024), mean over environments; within each environment the trainer already averages over rollout timesteps. Duplicated global values across cell types are averaged, not summed.",
-        "units": "mean global reward per rollout timestep",
-        "recorded_global_total": 0.6539606333244592,
-        "last_100_updates_mean": 0.6237832069688739,
-        "final_update_environment_std": 0.1279096543448148,
+        "objective_metric_key": "global_reward_term/seca_polarity_global",
+        "aggregation": "Final recorded training update (1024), mean over environments and rollout timesteps; duplicated cell-type global values are averaged.",
         "included_global_terms": [
           "seca_polarity_global"
         ],
-        "weighted_term_values_final_update": {
-          "seca_polarity_global": 0.6539606333244592
-        },
         "excluded_shaping_terms": [],
-        "shaping_handling": "No separately removable or embedded shaping contribution identified in the configured global reward. Retain the complete global total, including movement, fate, crowding, and persistence penalties where configured.",
-        "source_metrics": "recorded/workspaces/dev/axis_selection/axis-selection-manifest-retrain-p100-defaultcpu-20260911-054759-cf5681a1-828735/multirun/dev-37af82511d5a2c1a-3dd38df2c41a-20260910_224913830/0/wandb/run-20260910_230044-1ooyun7s/files/artifacts/axis-selection-manifest-retrain-s1024-p100-seed1-20260911-060039239-123f6157616c/metrics/metrics_time_env.npz",
-        "source_sha256": "d075de24fa71c71dcc0cc675c739b57c79351200f854e09d48be6ae2884276aa",
-        "evidence_file": "recorded/workspaces/survey-results-two-tf-conditions-20260911/reward_metrics_evidence.json"
-      },
-      "sensing_condition": "without_noise",
-      "compute_cost_estimate": {
-        "currency": "USD",
-        "selected_attempt": {
-          "job_id": "job-10",
-          "job_id_raw": "job-11",
-          "scheduler_state": "COMPLETED",
-          "elapsed_seconds": 767,
-          "gpu_allocation": {
-            "p100": 1.0
-          },
-          "gpu_hours": 0.21305555555555555,
-          "allocated_cpus": 1,
-          "cpu_core_hours": 0.21305555555555555,
-          "billing_units_per_hour": 11.0,
-          "compute_units": 2.343611111111111,
-          "usd_by_tier": {
-            "tier_1": 0.028123,
-            "tier_2": 0.016405,
-            "tier_3": 0.014062
-          },
-          "compute_units_if_active_jobs_reach_time_limit": 2.343611111111111,
-          "usd_if_time_limit_by_tier": {
-            "tier_1": 0.028123,
-            "tier_2": 0.016405,
-            "tier_3": 0.014062
-          },
-          "is_accruing": false,
-          "start": "2026-09-10T23:00:34",
-          "end": "2026-09-10T23:13:21"
-        },
-        "all_recorded_attempts_compute_units": 2.343611111111111,
-        "all_recorded_attempts_usd_by_tier": {
-          "tier_1": 0.028123,
-          "tier_2": 0.016405,
-          "tier_3": 0.014062
-        },
-        "billing_basis": "Slurm AllocTRES billing × elapsed seconds / 3600; includes allocated GPU and CPU cores.",
-        "actual_charge_known": false
-      },
-      "sensing_noise_scope": "none",
-      "agent_condition": "original",
-      "local_artifact_dir": "recorded/paper/supplement_analyses/survey_task_grid/cache/artifacts/axis-selection-manifest-retrain-s1024-p100-seed1-20260911-060039239-123f6157616c"
+        "source_metrics": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/fetched/remote/workspaces/dev-ec00444943c4d2a4/multirun/dev-ec00444943c4d2a4-2330260c4a16-20261115_222202836/1/wandb/run-20261115_222459-8zce82js/files/artifacts/axis-selection-axis-scalar-control-seed1-20261116-062451587-4163ffb97659/metrics/metrics_time_env.npz",
+        "source_sha256": "9a29211444c7d48dcc745ef8ee48c40e7c51af32ea477a17d176f603e9d544bf"
+      }
     },
     {
       "survey": "009",
-      "tf_update_alpha": 0.0,
       "seed": 2,
+      "status": "completed",
+      "tf_update_alpha": 0,
+      "sensing_condition": "without_noise",
+      "agent_condition": "original",
+      "remote_artifact_dir": "recorded/workspaces/dev/axis_selection/axis-scalar-control-20261116-062101-2d7ec7c9-a702ff/multirun/dev-ec00444943c4d2a4-2330260c4a16-20261115_222202836/2/wandb/run-20261115_222527-ypvkrbvr/files/artifacts/axis-selection-axis-scalar-control-seed2-20261116-062522470-c54d2ef3df4e",
+      "local_artifact_dir": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/fetched/remote/workspaces/dev-ec00444943c4d2a4/multirun/dev-ec00444943c4d2a4-2330260c4a16-20261115_222202836/2/wandb/run-20261115_222527-ypvkrbvr/files/artifacts/axis-selection-axis-scalar-control-seed2-20261116-062522470-c54d2ef3df4e",
       "attempts": [
         {
-          "source_registry": "recorded/workspaces/survey-retrain-p100-defaultcpu-20260910/submission/run_registry.json",
-          "evidence": "recorded/workspaces/survey-results-two-tf-conditions-20260911/fetched/probe_registry.probe.004.jsonl",
-          "variant_id": "axis-selection-manifest-retrain-p100-defaultcpu-20260911-054759-cf5681a1-828735",
-          "ts": "dev-37af82511d5a2c1a-3dd38df2c41a-20260910_224913830",
-          "idx": 1,
-          "job_id": "job-43",
-          "gpu": "p100",
-          "status": "completed",
-          "updates": 1024,
-          "remote_artifact_dir": "recorded/workspaces/dev/axis_selection/axis-selection-manifest-retrain-p100-defaultcpu-20260911-054759-cf5681a1-828735/multirun/dev-37af82511d5a2c1a-3dd38df2c41a-20260910_224913830/1/wandb/run-20260910_230243-ecgmciht/files/artifacts/axis-selection-manifest-retrain-s1024-p100-seed2-20260911-060237093-aa013c7e984a",
-          "remote_run_dir": "recorded/workspaces/dev/axis_selection/axis-selection-manifest-retrain-p100-defaultcpu-20260911-054759-cf5681a1-828735/multirun/dev-37af82511d5a2c1a-3dd38df2c41a-20260910_224913830/1",
-          "remote_launcher_log": "recorded/workspaces/dev/axis_selection/axis-selection-manifest-retrain-p100-defaultcpu-20260911-054759-cf5681a1-828735/logs/runner.dev-37af82511d5a2c1a-3dd38df2c41a-20260910_224913830.log",
-          "failure_evidence": [],
-          "compute_cost_estimate": {
-            "job_id": "job-43",
-            "job_id_raw": "job-44",
-            "scheduler_state": "COMPLETED",
-            "elapsed_seconds": 785,
-            "gpu_allocation": {
-              "p100": 1.0
-            },
-            "gpu_hours": 0.21805555555555556,
-            "allocated_cpus": 1,
-            "cpu_core_hours": 0.21805555555555556,
-            "billing_units_per_hour": 11.0,
-            "compute_units": 2.3986111111111112,
-            "usd_by_tier": {
-              "tier_1": 0.028783,
-              "tier_2": 0.01679,
-              "tier_3": 0.014392
-            },
-            "compute_units_if_active_jobs_reach_time_limit": 2.3986111111111112,
-            "usd_if_time_limit_by_tier": {
-              "tier_1": 0.028783,
-              "tier_2": 0.01679,
-              "tier_3": 0.014392
-            },
-            "is_accruing": false,
-            "start": "2026-09-10T23:02:27",
-            "end": "2026-09-10T23:15:32"
-          }
+          "source_registry": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/run_registry.json"
         }
       ],
-      "status": "completed",
+      "signaling_condition": "original",
+      "sensing_noise_scope": "none",
       "preferred_attempt": 0,
-      "remote_artifact_dir": "recorded/workspaces/dev/axis_selection/axis-selection-manifest-retrain-p100-defaultcpu-20260911-054759-cf5681a1-828735/multirun/dev-37af82511d5a2c1a-3dd38df2c41a-20260910_224913830/1/wandb/run-20260910_230243-ecgmciht/files/artifacts/axis-selection-manifest-retrain-s1024-p100-seed2-20260911-060237093-aa013c7e984a",
-      "remote_run_dir": "recorded/workspaces/dev/axis_selection/axis-selection-manifest-retrain-p100-defaultcpu-20260911-054759-cf5681a1-828735/multirun/dev-37af82511d5a2c1a-3dd38df2c41a-20260910_224913830/1",
       "training_global_reward": {
         "value": 0.41025444958359003,
         "status": "available",
         "metric_key": "global_reward",
-        "aggregation": "Final recorded training update (1024), mean over environments; within each environment the trainer already averages over rollout timesteps. Duplicated global values across cell types are averaged, not summed.",
-        "units": "mean global reward per rollout timestep",
-        "recorded_global_total": 0.41025444958359003,
-        "last_100_updates_mean": 0.4019005604623817,
-        "final_update_environment_std": 0.1516993277858329,
+        "objective_metric_key": "global_reward_term/seca_polarity_global",
+        "aggregation": "Final recorded training update (1024), mean over environments and rollout timesteps; duplicated cell-type global values are averaged.",
         "included_global_terms": [
           "seca_polarity_global"
         ],
-        "weighted_term_values_final_update": {
-          "seca_polarity_global": 0.41025444958359003
-        },
         "excluded_shaping_terms": [],
-        "shaping_handling": "No separately removable or embedded shaping contribution identified in the configured global reward. Retain the complete global total, including movement, fate, crowding, and persistence penalties where configured.",
-        "source_metrics": "recorded/workspaces/dev/axis_selection/axis-selection-manifest-retrain-p100-defaultcpu-20260911-054759-cf5681a1-828735/multirun/dev-37af82511d5a2c1a-3dd38df2c41a-20260910_224913830/1/wandb/run-20260910_230243-ecgmciht/files/artifacts/axis-selection-manifest-retrain-s1024-p100-seed2-20260911-060237093-aa013c7e984a/metrics/metrics_time_env.npz",
-        "source_sha256": "39fbf9e0519bf9d8481e0468433880a762a74a573ad78d6712cc934d4b45678a",
-        "evidence_file": "recorded/workspaces/survey-results-two-tf-conditions-20260911/reward_metrics_evidence.json"
-      },
-      "sensing_condition": "without_noise",
-      "compute_cost_estimate": {
-        "currency": "USD",
-        "selected_attempt": {
-          "job_id": "job-43",
-          "job_id_raw": "job-44",
-          "scheduler_state": "COMPLETED",
-          "elapsed_seconds": 785,
-          "gpu_allocation": {
-            "p100": 1.0
-          },
-          "gpu_hours": 0.21805555555555556,
-          "allocated_cpus": 1,
-          "cpu_core_hours": 0.21805555555555556,
-          "billing_units_per_hour": 11.0,
-          "compute_units": 2.3986111111111112,
-          "usd_by_tier": {
-            "tier_1": 0.028783,
-            "tier_2": 0.01679,
-            "tier_3": 0.014392
-          },
-          "compute_units_if_active_jobs_reach_time_limit": 2.3986111111111112,
-          "usd_if_time_limit_by_tier": {
-            "tier_1": 0.028783,
-            "tier_2": 0.01679,
-            "tier_3": 0.014392
-          },
-          "is_accruing": false,
-          "start": "2026-09-10T23:02:27",
-          "end": "2026-09-10T23:15:32"
-        },
-        "all_recorded_attempts_compute_units": 2.3986111111111112,
-        "all_recorded_attempts_usd_by_tier": {
-          "tier_1": 0.028783,
-          "tier_2": 0.01679,
-          "tier_3": 0.014392
-        },
-        "billing_basis": "Slurm AllocTRES billing × elapsed seconds / 3600; includes allocated GPU and CPU cores.",
-        "actual_charge_known": false
-      },
-      "sensing_noise_scope": "none",
-      "agent_condition": "original",
-      "local_artifact_dir": "recorded/paper/supplement_analyses/survey_trajectory_grid/cache/artifacts/axis-selection-manifest-retrain-s1024-p100-seed2-20260911-060237093-aa013c7e984a"
+        "source_metrics": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/fetched/remote/workspaces/dev-ec00444943c4d2a4/multirun/dev-ec00444943c4d2a4-2330260c4a16-20261115_222202836/2/wandb/run-20261115_222527-ypvkrbvr/files/artifacts/axis-selection-axis-scalar-control-seed2-20261116-062522470-c54d2ef3df4e/metrics/metrics_time_env.npz",
+        "source_sha256": "39fbf9e0519bf9d8481e0468433880a762a74a573ad78d6712cc934d4b45678a"
+      }
     },
     {
       "survey": "025",
@@ -3280,658 +3020,102 @@
     },
     {
       "survey": "014",
-      "tf_update_alpha": 0.0,
-      "sensing_condition": "without_noise",
-      "agent_condition": "original",
-      "signaling_condition": "original",
       "seed": 0,
-      "superseded_results": [
+      "status": "completed",
+      "tf_update_alpha": 0,
+      "sensing_condition": "without_noise",
+      "agent_condition": "original",
+      "remote_artifact_dir": "recorded/workspaces/dev/organizer_election/organizer-base-so2-postpos-20261116-062824-9b96af0b-fb6ca6/multirun/dev-39ee1f1e7f883df5-0e5c1f13c898-20261115_222859263/0/wandb/run-20261115_222926-k7k7e6sy/files/artifacts/organizer-election-organizer-base-so2-seed0-20261116-062921977-d137685ba982",
+      "local_artifact_dir": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/organizer-retry/fetched/remote/multirun/dev-39ee1f1e7f883df5-0e5c1f13c898-20261115_222859263/0/wandb/run-20261115_222926-k7k7e6sy/files/artifacts/organizer-election-organizer-base-so2-seed0-20261116-062921977-d137685ba982",
+      "attempts": [
         {
-          "survey": "014",
-          "tf_update_alpha": 0.0,
-          "seed": 0,
-          "status": "completed",
-          "preferred_attempt": 0,
-          "remote_artifact_dir": "recorded/workspaces/organizer-election-v100-cuda12/tasks/organizer_election/runs/artifacts/organizer-election-one-b-annuli-s1024-seed0-20260818-184903668-06057f98a6c9",
-          "remote_run_dir": null,
-          "attempts": [
-            {
-              "source_registry": null,
-              "evidence": "recorded/experiments/organizer_election/launches/hpc-bind-e4defa4a-20260818-184641-e4defa4a-c72335_fetched/run_registry.probe.001.jsonl",
-              "status": "completed",
-              "updates": 1024,
-              "remote_artifact_dir": "recorded/workspaces/organizer-election-v100-cuda12/tasks/organizer_election/runs/artifacts/organizer-election-one-b-annuli-s1024-seed0-20260818-184903668-06057f98a6c9",
-              "local_artifact_dir": "recorded/experiments/organizer_election/launches/hpc-bind-e4defa4a-20260818-184641-e4defa4a-c72335_fetched/remote/runs/artifacts/organizer-election-one-b-annuli-s1024-seed0-20260818-184903668-06057f98a6c9",
-              "ts": "organizer_election-20f3ebb6d922-eee62efbc788-20260818_114806776",
-              "idx": 0,
-              "run_id": "organizer-election-one-b-annuli-s1024-seed0-20260818-184903668-06057f98a6c9",
-              "job_id": "job-20",
-              "remote_run_dir": null,
-              "note": "Original manuscript seed 0; historical completion evidence, remote existence not rechecked.",
-              "compute_cost_estimate": {
-                "job_id": "job-20",
-                "job_id_raw": "job-20",
-                "scheduler_state": "COMPLETED",
-                "elapsed_seconds": 1393,
-                "gpu_allocation": {
-                  "v100": 1.0
-                },
-                "gpu_hours": 0.3869444444444444,
-                "allocated_cpus": 1,
-                "cpu_core_hours": 0.3869444444444444,
-                "billing_units_per_hour": 11.0,
-                "compute_units": 4.256388888888889,
-                "usd_by_tier": {
-                  "tier_1": 0.051077,
-                  "tier_2": 0.029795,
-                  "tier_3": 0.025538
-                },
-                "compute_units_if_active_jobs_reach_time_limit": 4.256388888888889,
-                "usd_if_time_limit_by_tier": {
-                  "tier_1": 0.051077,
-                  "tier_2": 0.029795,
-                  "tier_3": 0.025538
-                },
-                "is_accruing": false,
-                "start": "2026-08-18T11:48:27",
-                "end": "2026-08-18T12:11:40"
-              }
-            }
-          ],
-          "training_global_reward": {
-            "value": 0.1274414101135335,
-            "status": "available",
-            "metric_key": "global_reward",
-            "aggregation": "Final recorded training update (1024), mean over environments; within each environment the trainer already averages over rollout timesteps. Duplicated global values across cell types are averaged, not summed.",
-            "units": "mean global reward per rollout timestep",
-            "recorded_global_total": 0.1274414101135335,
-            "last_100_updates_mean": 0.11038004872483725,
-            "final_update_environment_std": 0.06895492691831764,
-            "included_global_terms": [
-              "one_b_per_annulus"
-            ],
-            "weighted_term_values_final_update": {
-              "one_b_per_annulus": 0.1274414101135335
-            },
-            "excluded_shaping_terms": [],
-            "shaping_handling": "No separately removable or embedded shaping contribution identified in the configured global reward. Retain the complete global total, including movement, fate, crowding, and persistence penalties where configured.",
-            "source_metrics": "recorded/workspaces/organizer-election-v100-cuda12/tasks/organizer_election/runs/artifacts/organizer-election-one-b-annuli-s1024-seed0-20260818-184903668-06057f98a6c9/metrics/metrics_time_env.npz",
-            "source_sha256": "13e4699efb0a95268d6817f62b8a79f7f718071605d573507fbcff60f93305d2",
-            "evidence_file": "recorded/workspaces/survey-results-two-tf-conditions-20260911/reward_metrics_evidence.json"
-          },
-          "sensing_condition": "without_noise",
-          "compute_cost_estimate": {
-            "currency": "USD",
-            "selected_attempt": {
-              "job_id": "job-20",
-              "job_id_raw": "job-20",
-              "scheduler_state": "COMPLETED",
-              "elapsed_seconds": 1393,
-              "gpu_allocation": {
-                "v100": 1.0
-              },
-              "gpu_hours": 0.3869444444444444,
-              "allocated_cpus": 1,
-              "cpu_core_hours": 0.3869444444444444,
-              "billing_units_per_hour": 11.0,
-              "compute_units": 4.256388888888889,
-              "usd_by_tier": {
-                "tier_1": 0.051077,
-                "tier_2": 0.029795,
-                "tier_3": 0.025538
-              },
-              "compute_units_if_active_jobs_reach_time_limit": 4.256388888888889,
-              "usd_if_time_limit_by_tier": {
-                "tier_1": 0.051077,
-                "tier_2": 0.029795,
-                "tier_3": 0.025538
-              },
-              "is_accruing": false,
-              "start": "2026-08-18T11:48:27",
-              "end": "2026-08-18T12:11:40"
-            },
-            "all_recorded_attempts_compute_units": 4.256388888888889,
-            "all_recorded_attempts_usd_by_tier": {
-              "tier_1": 0.051077,
-              "tier_2": 0.029795,
-              "tier_3": 0.025538
-            },
-            "billing_basis": "Slurm AllocTRES billing × elapsed seconds / 3600; includes allocated GPU and CPU cores.",
-            "actual_charge_known": false
-          },
-          "sensing_noise_scope": "none",
-          "agent_condition": "original"
+          "source_registry": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/organizer_election/variants/organizer-base-so2-postpos-20261116-062824-9b96af0b-fb6ca6/deployments/hpc-39ee1f1e7f883df5/run_registry.json"
         }
       ],
+      "signaling_condition": "original",
+      "sensing_noise_scope": "none",
+      "preferred_attempt": 0,
       "training_global_reward": {
-        "value": 0.46350098866969347,
+        "value": 0.44913738523609936,
         "status": "available",
         "metric_key": "global_reward",
         "objective_metric_key": "global_reward_term/per_annulus_persistence",
         "aggregation": "Final recorded training update (1024), mean over environments and rollout timesteps; duplicated cell-type global values are averaged.",
-        "units": "mean independent-annulus persistence reward per rollout timestep",
-        "recorded_global_total": 0.46350098866969347,
-        "last_100_updates_mean": 0.4249121213599574,
-        "final_update_environment_std": 0.12127168926026216,
         "included_global_terms": [
           "per_annulus_persistence"
         ],
-        "weighted_term_values_final_update": {
-          "per_annulus_persistence": 0.46350098866969347,
-          "local_shaping": 0.0
-        },
         "excluded_shaping_terms": [
           "local_shaping"
         ],
-        "shaping_handling": "Use independent-annulus persistence; auxiliary shaping is verified zero from update 512 through the end.",
-        "source_metrics": "recorded/workspaces/organizer-election-canonical-survey-rerun-20260929/retry-startup/fetched/remote/workspaces/dev-8793253b188a86ad/multirun/dev-8793253b188a86ad-2654948d6482-20260929_184514612/0/wandb/run-20260929_184541-ujwr84z4/files/artifacts/organizer-election-canonical-clean-tfoff-s1024-seed0-20260930-014532472-3597806670c5/metrics/metrics_time_env.npz",
-        "source_sha256": "de362d43695f376fc8f9e14dbb435774316ca72a4f89e387d6a075dcaa3406ba",
-        "evidence_file": "recorded/workspaces/organizer-election-canonical-survey-rerun-20260929/artifact_verifications.json"
-      },
-      "source_variant_id": "organizer-election-canonical-clean-tfoff-retry-20260930-014109-87b37cff-cc7a09",
-      "source_registry": "recorded/workspaces/organizer-election-canonical-survey-rerun-20260929/retry-startup/run_registry.json",
-      "source_submission_id": "2654948d648246e18f1e902c0dbfdf0e",
-      "reference_selection": "canonical_014_partial_fade512_20260929",
-      "status": "completed",
-      "remote_artifact_dir": "recorded/workspaces/dev/organizer_election/organizer-election-canonical-clean-tfoff-retry-20260930-014109-87b37cff-cc7a09/multirun/dev-8793253b188a86ad-2654948d6482-20260929_184514612/0/wandb/run-20260929_184541-ujwr84z4/files/artifacts/organizer-election-canonical-clean-tfoff-s1024-seed0-20260930-014532472-3597806670c5",
-      "remote_run_dir": "recorded/workspaces/dev/organizer_election/organizer-election-canonical-clean-tfoff-retry-20260930-014109-87b37cff-cc7a09/multirun/dev-8793253b188a86ad-2654948d6482-20260929_184514612/0",
-      "preferred_attempt": 1,
-      "sensing_noise_scope": "none",
-      "canonical_reference": {
-        "schema_version": 1,
-        "task_id": "teloscope.organizer_election",
-        "selection_status": "user_selected",
-        "selected_on": "2026-09-29",
-        "selection_scope": "Current canonical scientific task and training recipe, selected by the user after policy rendering. Hardware belongs to deployment metadata.",
-        "variant_id": "organizer-election-tfon-partial-fade512-l40s-20260930-003219-c125603c-81d84e",
-        "run_id": "organizer-election-tfon-partial-fade512-s1024-seed2-l40s-20260930-005456760-b8e35006123a",
-        "source_task_root": "recorded/workspaces/organizer-election-shaping-followups-20260929/task",
-        "variant_record": "recorded/workspaces/organizer-election-shaping-followups-20260929/task/variants/organizer-election-tfon-partial-fade512-l40s-20260930-003219-c125603c-81d84e/variant.json",
-        "resolved_config": "recorded/workspaces/organizer-election-shaping-followups-20260929/task/variants/organizer-election-tfon-partial-fade512-l40s-20260930-003219-c125603c-81d84e/resolved_runner.yaml",
-        "run_registry": "recorded/workspaces/organizer-election-shaping-followups-20260929/task/variants/organizer-election-tfon-partial-fade512-l40s-20260930-003219-c125603c-81d84e/deployments/hpc-bb1a6b864585da7c/run_registry.json",
-        "artifact": "recorded/workspaces/organizer-election-tfon-partial-fade512-20260929/fetched/remote/multirun/dev-bb1a6b864585da7c-2f3f8cfbf511-20260929_173317381/0/wandb/run-20260929_175500-vjadbyjs/files/artifacts/organizer-election-tfon-partial-fade512-s1024-seed2-l40s-20260930-005456760-b8e35006123a",
-        "framework_root": "recorded/workspaces/organizer-election-shaping-followups-20260929/framework",
-        "fingerprints": {
-          "assets": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-          "config": "sha256:c125603cc6a6066d59137827d0439f56a2c2fd95aa71893d2fb9be0f294bda4d",
-          "environment": null,
-          "framework": "sha256:42a1130ce9df087007f299c489ac0a79def468e2238a7fdc96b9e4b44204b42e",
-          "framework_lock": "sha256:cb758bd79b06df7f42b48c8c735fab0e765dbeb872d618bf671fe6c2cfbbfc3f",
-          "runtime_source": "sha256:68289ba192b18ee1cf3ff828c336a913b7324b8ab47748f13f660fd2fd49314f",
-          "task": "sha256:84f639d8c53310df6a20ca3cbc351be296bd2118abbdb25549fd43a60c730ad0"
-        },
-        "named_runner": "configs/organizer_election_canonical_runner.yaml",
-        "objective": "Mean of independent per-annulus persistent single-B scores: half credit for one annulus, full for both.",
-        "shaping": {
-          "term": "local_organizer_shaping",
-          "start": 1.0,
-          "end": 0.0,
-          "fade_end_update": 512
-        },
-        "training": {
-          "steps": 1024,
-          "num_envs": 64,
-          "horizon": 192,
-          "gamma": 0.9,
-          "global_return_gamma": 0.9,
-          "lam": 0.95
-        },
-        "catalog_promotion": "Provider 0.3.3 and canonical source config promoted; packaged choice references the same source config."
-      },
-      "training_base": {
-        "steps": 1024,
-        "num_envs": 64,
-        "horizon": 192,
-        "gamma": 0.9,
-        "global_return_gamma": 0.9,
-        "lam": 0.95,
-        "main_reward": "per_annulus_persistence",
-        "shaping_fade_end": 512
-      },
-      "framework_root": "recorded/workspaces/organizer-election-shaping-followups-20260929/framework",
-      "attempts": [
-        {
-          "source_registry": "recorded/workspaces/organizer-election-canonical-survey-rerun-20260929/submission/run_registry.json",
-          "variant_id": "organizer-election-canonical-clean-tfoff-20260930-013115-87b37cff-818f8a",
-          "ts": "dev-e0808687665ba028-f89aaa634c75-20260929_183243827",
-          "idx": 0,
-          "job_id": "job-65",
-          "seed": 0,
-          "status": "failed",
-          "gpu": "p100",
-          "failure_reason": "CUDA backend startup: no supported devices found",
-          "remote_launcher_log": "recorded/workspaces/dev/organizer_election/organizer-election-canonical-clean-tfoff-20260930-013115-87b37cff-818f8a/logs/runner.dev-e0808687665ba028-f89aaa634c75-20260929_183243827.log"
-        },
-        {
-          "source_registry": "recorded/workspaces/organizer-election-canonical-survey-rerun-20260929/retry-startup/run_registry.json",
-          "variant_id": "organizer-election-canonical-clean-tfoff-retry-20260930-014109-87b37cff-cc7a09",
-          "submission_id": "2654948d648246e18f1e902c0dbfdf0e",
-          "ts": "dev-8793253b188a86ad-2654948d6482-20260929_184514612",
-          "idx": 0,
-          "seed": 0,
-          "job_id": "job-66",
-          "job_ids": [
-            "3647188"
-          ],
-          "gpu": "p100",
-          "status": "completed",
-          "remote_artifact_dir": "recorded/workspaces/dev/organizer_election/organizer-election-canonical-clean-tfoff-retry-20260930-014109-87b37cff-cc7a09/multirun/dev-8793253b188a86ad-2654948d6482-20260929_184514612/0/wandb/run-20260929_184541-ujwr84z4/files/artifacts/organizer-election-canonical-clean-tfoff-s1024-seed0-20260930-014532472-3597806670c5",
-          "remote_run_dir": "recorded/workspaces/dev/organizer_election/organizer-election-canonical-clean-tfoff-retry-20260930-014109-87b37cff-cc7a09/multirun/dev-8793253b188a86ad-2654948d6482-20260929_184514612/0",
-          "remote_launcher_log": "recorded/workspaces/dev/organizer_election/organizer-election-canonical-clean-tfoff-retry-20260930-014109-87b37cff-cc7a09/logs/runner.dev-8793253b188a86ad-2654948d6482-20260929_184514612.log",
-          "local_artifact_dir": "recorded/workspaces/organizer-election-canonical-survey-rerun-20260929/retry-startup/fetched/remote/workspaces/dev-8793253b188a86ad/multirun/dev-8793253b188a86ad-2654948d6482-20260929_184514612/0/wandb/run-20260929_184541-ujwr84z4/files/artifacts/organizer-election-canonical-clean-tfoff-s1024-seed0-20260930-014532472-3597806670c5",
-          "verification_status": "verified",
-          "updates": 1024
-        }
-      ],
-      "artifact_verification": {
-        "status": "verified",
-        "variant_id": "organizer-election-canonical-clean-tfoff-retry-20260930-014109-87b37cff-cc7a09",
-        "seed": 0,
-        "submission_id": "2654948d648246e18f1e902c0dbfdf0e",
-        "framework_source_digest": "sha256:42a1130ce9df087007f299c489ac0a79def468e2238a7fdc96b9e4b44204b42e",
-        "provider_source_files": {
-          "teloscope_organizer_election.rewards:rewards.py": "sha256:0edebb10e346255251e03253f71d0fc18fb84370f2cc11fbe8bdaf452f550c10"
-        },
-        "checkpoint_step": 1024,
-        "config_sha256": "sha256:332a14798fbb084f2f4e5eb10cc400b0b7b569b793538563152ec0357905e144",
-        "metadata_sha256": "sha256:fccf8a07f5537cd44b257863d04adef02d426ac4e107b83afbbb91b982710de7",
-        "metrics_sha256": "sha256:de362d43695f376fc8f9e14dbb435774316ca72a4f89e387d6a075dcaa3406ba",
-        "gpu": "p100",
-        "accelerator": "cuda12"
-      },
-      "local_artifact_dir": "recorded/workspaces/organizer-election-canonical-survey-rerun-20260929/retry-startup/fetched/remote/workspaces/dev-8793253b188a86ad/multirun/dev-8793253b188a86ad-2654948d6482-20260929_184514612/0/wandb/run-20260929_184541-ujwr84z4/files/artifacts/organizer-election-canonical-clean-tfoff-s1024-seed0-20260930-014532472-3597806670c5",
-      "training_steps": 1024
+        "source_metrics": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/organizer-retry/fetched/remote/multirun/dev-39ee1f1e7f883df5-0e5c1f13c898-20261115_222859263/0/wandb/run-20261115_222926-k7k7e6sy/files/artifacts/organizer-election-organizer-base-so2-seed0-20261116-062921977-d137685ba982/metrics/metrics_time_env.npz",
+        "source_sha256": "24477d7ef5cb0787f7b06ceba1ef30843fb4464000a6b667153d81567eb5121f"
+      }
     },
     {
       "survey": "014",
-      "tf_update_alpha": 0.0,
-      "sensing_condition": "without_noise",
-      "agent_condition": "original",
-      "signaling_condition": "original",
       "seed": 1,
+      "status": "completed",
+      "tf_update_alpha": 0,
+      "sensing_condition": "without_noise",
+      "agent_condition": "original",
+      "remote_artifact_dir": "recorded/workspaces/dev/organizer_election/organizer-base-so2-postpos-20261116-062824-9b96af0b-fb6ca6/multirun/dev-39ee1f1e7f883df5-0e5c1f13c898-20261115_222859263/1/wandb/run-20261115_222934-qfyxl3t0/files/artifacts/organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722",
+      "local_artifact_dir": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/organizer-retry/fetched/remote/multirun/dev-39ee1f1e7f883df5-0e5c1f13c898-20261115_222859263/1/wandb/run-20261115_222934-qfyxl3t0/files/artifacts/organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722",
+      "attempts": [
+        {
+          "source_registry": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/organizer_election/variants/organizer-base-so2-postpos-20261116-062824-9b96af0b-fb6ca6/deployments/hpc-39ee1f1e7f883df5/run_registry.json"
+        }
+      ],
+      "signaling_condition": "original",
+      "sensing_noise_scope": "none",
+      "preferred_attempt": 0,
       "training_global_reward": {
-        "value": 0.44319662638008595,
+        "value": 0.6149902543984354,
         "status": "available",
         "metric_key": "global_reward",
         "objective_metric_key": "global_reward_term/per_annulus_persistence",
         "aggregation": "Final recorded training update (1024), mean over environments and rollout timesteps; duplicated cell-type global values are averaged.",
-        "units": "mean independent-annulus persistence reward per rollout timestep",
-        "recorded_global_total": 0.44319662638008595,
-        "last_100_updates_mean": 0.40092774567427114,
-        "final_update_environment_std": 0.10924886552137189,
         "included_global_terms": [
           "per_annulus_persistence"
         ],
-        "weighted_term_values_final_update": {
-          "per_annulus_persistence": 0.44319662638008595,
-          "local_shaping": 0.0
-        },
         "excluded_shaping_terms": [
           "local_shaping"
         ],
-        "shaping_handling": "Use independent-annulus persistence; auxiliary shaping is verified zero from update 512 through the end.",
-        "source_metrics": "recorded/workspaces/organizer-election-canonical-survey-rerun-20260929/fetched/remote/workspaces/dev-e0808687665ba028/multirun/dev-e0808687665ba028-f89aaa634c75-20260929_183243827/1/wandb/run-20260929_183303-3shgw98p/files/artifacts/organizer-election-canonical-clean-tfoff-s1024-seed1-20260930-013257098-41b05f88bb91/metrics/metrics_time_env.npz",
-        "source_sha256": "c381e196e0687154eb937554065ca0390788204ec7e6e7b17b0cbab0198e175c",
-        "evidence_file": "recorded/workspaces/organizer-election-canonical-survey-rerun-20260929/artifact_verifications.json"
-      },
-      "source_variant_id": "organizer-election-canonical-clean-tfoff-20260930-013115-87b37cff-818f8a",
-      "source_registry": "recorded/workspaces/organizer-election-canonical-survey-rerun-20260929/submission/run_registry.json",
-      "source_submission_id": "f89aaa634c7543809a2cdab91b3b473a",
-      "reference_selection": "canonical_014_partial_fade512_20260929",
-      "status": "completed",
-      "remote_artifact_dir": "recorded/workspaces/dev/organizer_election/organizer-election-canonical-clean-tfoff-20260930-013115-87b37cff-818f8a/multirun/dev-e0808687665ba028-f89aaa634c75-20260929_183243827/1/wandb/run-20260929_183303-3shgw98p/files/artifacts/organizer-election-canonical-clean-tfoff-s1024-seed1-20260930-013257098-41b05f88bb91",
-      "remote_run_dir": "recorded/workspaces/dev/organizer_election/organizer-election-canonical-clean-tfoff-20260930-013115-87b37cff-818f8a/multirun/dev-e0808687665ba028-f89aaa634c75-20260929_183243827/1",
-      "preferred_attempt": 0,
-      "sensing_noise_scope": "none",
-      "canonical_reference": {
-        "schema_version": 1,
-        "task_id": "teloscope.organizer_election",
-        "selection_status": "user_selected",
-        "selected_on": "2026-09-29",
-        "selection_scope": "Current canonical scientific task and training recipe, selected by the user after policy rendering. Hardware belongs to deployment metadata.",
-        "variant_id": "organizer-election-tfon-partial-fade512-l40s-20260930-003219-c125603c-81d84e",
-        "run_id": "organizer-election-tfon-partial-fade512-s1024-seed2-l40s-20260930-005456760-b8e35006123a",
-        "source_task_root": "recorded/workspaces/organizer-election-shaping-followups-20260929/task",
-        "variant_record": "recorded/workspaces/organizer-election-shaping-followups-20260929/task/variants/organizer-election-tfon-partial-fade512-l40s-20260930-003219-c125603c-81d84e/variant.json",
-        "resolved_config": "recorded/workspaces/organizer-election-shaping-followups-20260929/task/variants/organizer-election-tfon-partial-fade512-l40s-20260930-003219-c125603c-81d84e/resolved_runner.yaml",
-        "run_registry": "recorded/workspaces/organizer-election-shaping-followups-20260929/task/variants/organizer-election-tfon-partial-fade512-l40s-20260930-003219-c125603c-81d84e/deployments/hpc-bb1a6b864585da7c/run_registry.json",
-        "artifact": "recorded/workspaces/organizer-election-tfon-partial-fade512-20260929/fetched/remote/multirun/dev-bb1a6b864585da7c-2f3f8cfbf511-20260929_173317381/0/wandb/run-20260929_175500-vjadbyjs/files/artifacts/organizer-election-tfon-partial-fade512-s1024-seed2-l40s-20260930-005456760-b8e35006123a",
-        "framework_root": "recorded/workspaces/organizer-election-shaping-followups-20260929/framework",
-        "fingerprints": {
-          "assets": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-          "config": "sha256:c125603cc6a6066d59137827d0439f56a2c2fd95aa71893d2fb9be0f294bda4d",
-          "environment": null,
-          "framework": "sha256:42a1130ce9df087007f299c489ac0a79def468e2238a7fdc96b9e4b44204b42e",
-          "framework_lock": "sha256:cb758bd79b06df7f42b48c8c735fab0e765dbeb872d618bf671fe6c2cfbbfc3f",
-          "runtime_source": "sha256:68289ba192b18ee1cf3ff828c336a913b7324b8ab47748f13f660fd2fd49314f",
-          "task": "sha256:84f639d8c53310df6a20ca3cbc351be296bd2118abbdb25549fd43a60c730ad0"
-        },
-        "named_runner": "configs/organizer_election_canonical_runner.yaml",
-        "objective": "Mean of independent per-annulus persistent single-B scores: half credit for one annulus, full for both.",
-        "shaping": {
-          "term": "local_organizer_shaping",
-          "start": 1.0,
-          "end": 0.0,
-          "fade_end_update": 512
-        },
-        "training": {
-          "steps": 1024,
-          "num_envs": 64,
-          "horizon": 192,
-          "gamma": 0.9,
-          "global_return_gamma": 0.9,
-          "lam": 0.95
-        },
-        "catalog_promotion": "Provider 0.3.3 and canonical source config promoted; packaged choice references the same source config."
-      },
-      "training_base": {
-        "steps": 1024,
-        "num_envs": 64,
-        "horizon": 192,
-        "gamma": 0.9,
-        "global_return_gamma": 0.9,
-        "lam": 0.95,
-        "main_reward": "per_annulus_persistence",
-        "shaping_fade_end": 512
-      },
-      "framework_root": "recorded/workspaces/organizer-election-shaping-followups-20260929/framework",
-      "attempts": [
-        {
-          "source_registry": "recorded/workspaces/organizer-election-canonical-survey-rerun-20260929/submission/run_registry.json",
-          "variant_id": "organizer-election-canonical-clean-tfoff-20260930-013115-87b37cff-818f8a",
-          "submission_id": "f89aaa634c7543809a2cdab91b3b473a",
-          "ts": "dev-e0808687665ba028-f89aaa634c75-20260929_183243827",
-          "idx": 1,
-          "seed": 1,
-          "job_id": "job-67",
-          "job_ids": [
-            "3646616_0",
-            "3646616_1",
-            "3646616_2"
-          ],
-          "gpu": "p100",
-          "status": "completed",
-          "remote_artifact_dir": "recorded/workspaces/dev/organizer_election/organizer-election-canonical-clean-tfoff-20260930-013115-87b37cff-818f8a/multirun/dev-e0808687665ba028-f89aaa634c75-20260929_183243827/1/wandb/run-20260929_183303-3shgw98p/files/artifacts/organizer-election-canonical-clean-tfoff-s1024-seed1-20260930-013257098-41b05f88bb91",
-          "remote_run_dir": "recorded/workspaces/dev/organizer_election/organizer-election-canonical-clean-tfoff-20260930-013115-87b37cff-818f8a/multirun/dev-e0808687665ba028-f89aaa634c75-20260929_183243827/1",
-          "remote_launcher_log": "recorded/workspaces/dev/organizer_election/organizer-election-canonical-clean-tfoff-20260930-013115-87b37cff-818f8a/logs/runner.dev-e0808687665ba028-f89aaa634c75-20260929_183243827.log",
-          "local_artifact_dir": "recorded/workspaces/organizer-election-canonical-survey-rerun-20260929/fetched/remote/workspaces/dev-e0808687665ba028/multirun/dev-e0808687665ba028-f89aaa634c75-20260929_183243827/1/wandb/run-20260929_183303-3shgw98p/files/artifacts/organizer-election-canonical-clean-tfoff-s1024-seed1-20260930-013257098-41b05f88bb91",
-          "verification_status": "verified",
-          "updates": 1024
-        }
-      ],
-      "artifact_verification": {
-        "status": "verified",
-        "variant_id": "organizer-election-canonical-clean-tfoff-20260930-013115-87b37cff-818f8a",
-        "seed": 1,
-        "submission_id": "f89aaa634c7543809a2cdab91b3b473a",
-        "framework_source_digest": "sha256:42a1130ce9df087007f299c489ac0a79def468e2238a7fdc96b9e4b44204b42e",
-        "provider_source_files": {
-          "teloscope_organizer_election.rewards:rewards.py": "sha256:0edebb10e346255251e03253f71d0fc18fb84370f2cc11fbe8bdaf452f550c10"
-        },
-        "checkpoint_step": 1024,
-        "config_sha256": "sha256:332a14798fbb084f2f4e5eb10cc400b0b7b569b793538563152ec0357905e144",
-        "metadata_sha256": "sha256:32cce6543579ca84f547ea1181357ae6dc0f64053734efdc86d6b67bbd25197b",
-        "metrics_sha256": "sha256:c381e196e0687154eb937554065ca0390788204ec7e6e7b17b0cbab0198e175c",
-        "gpu": "p100",
-        "accelerator": "cuda12"
-      },
-      "local_artifact_dir": "recorded/workspaces/organizer-election-canonical-survey-rerun-20260929/fetched/remote/workspaces/dev-e0808687665ba028/multirun/dev-e0808687665ba028-f89aaa634c75-20260929_183243827/1/wandb/run-20260929_183303-3shgw98p/files/artifacts/organizer-election-canonical-clean-tfoff-s1024-seed1-20260930-013257098-41b05f88bb91",
-      "training_steps": 1024
+        "source_metrics": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/organizer-retry/fetched/remote/multirun/dev-39ee1f1e7f883df5-0e5c1f13c898-20261115_222859263/1/wandb/run-20261115_222934-qfyxl3t0/files/artifacts/organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722/metrics/metrics_time_env.npz",
+        "source_sha256": "ff94b9922b372b3aed790cfef4f4c0a0885418c8b65521e27b7ae77355a7f569"
+      }
     },
     {
       "survey": "014",
-      "tf_update_alpha": 0.0,
+      "seed": 2,
+      "status": "completed",
+      "tf_update_alpha": 0,
       "sensing_condition": "without_noise",
       "agent_condition": "original",
-      "signaling_condition": "original",
-      "seed": 2,
-      "superseded_results": [
+      "remote_artifact_dir": "recorded/workspaces/dev/organizer_election/organizer-base-so2-postpos-20261116-062824-9b96af0b-fb6ca6/multirun/dev-39ee1f1e7f883df5-0e5c1f13c898-20261115_222859263/2/wandb/run-20261115_222934-4z6rk4ko/files/artifacts/organizer-election-organizer-base-so2-seed2-20261116-062928049-c217c3b75d41",
+      "local_artifact_dir": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/organizer-retry/fetched/remote/multirun/dev-39ee1f1e7f883df5-0e5c1f13c898-20261115_222859263/2/wandb/run-20261115_222934-4z6rk4ko/files/artifacts/organizer-election-organizer-base-so2-seed2-20261116-062928049-c217c3b75d41",
+      "attempts": [
         {
-          "survey": "014",
-          "tf_update_alpha": 0.0,
-          "seed": 2,
-          "attempts": [
-            {
-              "source_registry": "recorded/workspaces/survey-retrain-p100-defaultcpu-20260910/submission/run_registry.json",
-              "evidence": "recorded/workspaces/survey-results-two-tf-conditions-20260911/fetched/probe_registry.probe.005.jsonl",
-              "variant_id": "organizer-election-manifest-retrain-p100-defaultcpu-20260911-054759-34deb72f-6a3ff9",
-              "ts": "dev-19549bafa3c30b0c-3dd38df2c41a-20260910_224915058",
-              "idx": 0,
-              "job_id": "job-68",
-              "gpu": "p100",
-              "status": "completed",
-              "updates": 1024,
-              "remote_artifact_dir": "recorded/workspaces/dev/organizer_election/organizer-election-manifest-retrain-p100-defaultcpu-20260911-054759-34deb72f-6a3ff9/multirun/dev-19549bafa3c30b0c-3dd38df2c41a-20260910_224915058/0/wandb/run-20260910_230546-ugt5tdnm/files/artifacts/organizer-election-manifest-retrain-s1024-p100-seed2-20260911-060541374-27f1dee13070",
-              "remote_run_dir": "recorded/workspaces/dev/organizer_election/organizer-election-manifest-retrain-p100-defaultcpu-20260911-054759-34deb72f-6a3ff9/multirun/dev-19549bafa3c30b0c-3dd38df2c41a-20260910_224915058/0",
-              "remote_launcher_log": "recorded/workspaces/dev/organizer_election/organizer-election-manifest-retrain-p100-defaultcpu-20260911-054759-34deb72f-6a3ff9/logs/runner.dev-19549bafa3c30b0c-3dd38df2c41a-20260910_224915058.log",
-              "failure_evidence": [],
-              "compute_cost_estimate": {
-                "job_id": "job-68",
-                "job_id_raw": "job-69",
-                "scheduler_state": "COMPLETED",
-                "elapsed_seconds": 2181,
-                "gpu_allocation": {
-                  "p100": 1.0
-                },
-                "gpu_hours": 0.6058333333333333,
-                "allocated_cpus": 1,
-                "cpu_core_hours": 0.6058333333333333,
-                "billing_units_per_hour": 11.0,
-                "compute_units": 6.664166666666667,
-                "usd_by_tier": {
-                  "tier_1": 0.07997,
-                  "tier_2": 0.046649,
-                  "tier_3": 0.039985
-                },
-                "compute_units_if_active_jobs_reach_time_limit": 6.664166666666667,
-                "usd_if_time_limit_by_tier": {
-                  "tier_1": 0.07997,
-                  "tier_2": 0.046649,
-                  "tier_3": 0.039985
-                },
-                "is_accruing": false,
-                "start": "2026-09-10T23:05:36",
-                "end": "2026-09-10T23:41:57"
-              }
-            }
-          ],
-          "status": "completed",
-          "preferred_attempt": 0,
-          "remote_artifact_dir": "recorded/workspaces/dev/organizer_election/organizer-election-manifest-retrain-p100-defaultcpu-20260911-054759-34deb72f-6a3ff9/multirun/dev-19549bafa3c30b0c-3dd38df2c41a-20260910_224915058/0/wandb/run-20260910_230546-ugt5tdnm/files/artifacts/organizer-election-manifest-retrain-s1024-p100-seed2-20260911-060541374-27f1dee13070",
-          "remote_run_dir": "recorded/workspaces/dev/organizer_election/organizer-election-manifest-retrain-p100-defaultcpu-20260911-054759-34deb72f-6a3ff9/multirun/dev-19549bafa3c30b0c-3dd38df2c41a-20260910_224915058/0",
-          "training_global_reward": {
-            "value": 0.09993489913176745,
-            "status": "available",
-            "metric_key": "global_reward",
-            "aggregation": "Final recorded training update (1024), mean over environments; within each environment the trainer already averages over rollout timesteps. Duplicated global values across cell types are averaged, not summed.",
-            "units": "mean global reward per rollout timestep",
-            "recorded_global_total": 0.09993489913176745,
-            "last_100_updates_mean": 0.07995524312551425,
-            "final_update_environment_std": 0.03590629235429523,
-            "included_global_terms": [
-              "one_b_per_annulus"
-            ],
-            "weighted_term_values_final_update": {
-              "one_b_per_annulus": 0.09993489913176745
-            },
-            "excluded_shaping_terms": [],
-            "shaping_handling": "No separately removable or embedded shaping contribution identified in the configured global reward. Retain the complete global total, including movement, fate, crowding, and persistence penalties where configured.",
-            "source_metrics": "recorded/workspaces/dev/organizer_election/organizer-election-manifest-retrain-p100-defaultcpu-20260911-054759-34deb72f-6a3ff9/multirun/dev-19549bafa3c30b0c-3dd38df2c41a-20260910_224915058/0/wandb/run-20260910_230546-ugt5tdnm/files/artifacts/organizer-election-manifest-retrain-s1024-p100-seed2-20260911-060541374-27f1dee13070/metrics/metrics_time_env.npz",
-            "source_sha256": "d0c606671734fc0e0ab0572dfa50bebda79ca40df26919ee77f89cc9d3fb2655",
-            "evidence_file": "recorded/workspaces/survey-results-two-tf-conditions-20260911/reward_metrics_evidence.json"
-          },
-          "sensing_condition": "without_noise",
-          "compute_cost_estimate": {
-            "currency": "USD",
-            "selected_attempt": {
-              "job_id": "job-68",
-              "job_id_raw": "job-69",
-              "scheduler_state": "COMPLETED",
-              "elapsed_seconds": 2181,
-              "gpu_allocation": {
-                "p100": 1.0
-              },
-              "gpu_hours": 0.6058333333333333,
-              "allocated_cpus": 1,
-              "cpu_core_hours": 0.6058333333333333,
-              "billing_units_per_hour": 11.0,
-              "compute_units": 6.664166666666667,
-              "usd_by_tier": {
-                "tier_1": 0.07997,
-                "tier_2": 0.046649,
-                "tier_3": 0.039985
-              },
-              "compute_units_if_active_jobs_reach_time_limit": 6.664166666666667,
-              "usd_if_time_limit_by_tier": {
-                "tier_1": 0.07997,
-                "tier_2": 0.046649,
-                "tier_3": 0.039985
-              },
-              "is_accruing": false,
-              "start": "2026-09-10T23:05:36",
-              "end": "2026-09-10T23:41:57"
-            },
-            "all_recorded_attempts_compute_units": 6.664166666666667,
-            "all_recorded_attempts_usd_by_tier": {
-              "tier_1": 0.07997,
-              "tier_2": 0.046649,
-              "tier_3": 0.039985
-            },
-            "billing_basis": "Slurm AllocTRES billing × elapsed seconds / 3600; includes allocated GPU and CPU cores.",
-            "actual_charge_known": false
-          },
-          "sensing_noise_scope": "none",
-          "agent_condition": "original"
+          "source_registry": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/organizer_election/variants/organizer-base-so2-postpos-20261116-062824-9b96af0b-fb6ca6/deployments/hpc-39ee1f1e7f883df5/run_registry.json"
         }
       ],
+      "signaling_condition": "original",
+      "sensing_noise_scope": "none",
+      "preferred_attempt": 0,
       "training_global_reward": {
-        "value": 0.6122640196699649,
+        "value": 0.42199708241969347,
         "status": "available",
         "metric_key": "global_reward",
         "objective_metric_key": "global_reward_term/per_annulus_persistence",
         "aggregation": "Final recorded training update (1024), mean over environments and rollout timesteps; duplicated cell-type global values are averaged.",
-        "units": "mean independent-annulus persistence reward per rollout timestep",
-        "recorded_global_total": 0.6122640196699649,
-        "last_100_updates_mean": 0.581470557213761,
-        "final_update_environment_std": 0.1393154048305954,
         "included_global_terms": [
           "per_annulus_persistence"
         ],
-        "weighted_term_values_final_update": {
-          "per_annulus_persistence": 0.6122640196699649,
-          "local_shaping": 0.0
-        },
         "excluded_shaping_terms": [
           "local_shaping"
         ],
-        "shaping_handling": "Use independent-annulus persistence; auxiliary shaping is verified zero from update 512 through the end.",
-        "source_metrics": "recorded/workspaces/organizer-election-canonical-survey-rerun-20260929/fetched/remote/workspaces/dev-e0808687665ba028/multirun/dev-e0808687665ba028-f89aaa634c75-20260929_183243827/2/wandb/run-20260929_183303-35i7twlg/files/artifacts/organizer-election-canonical-clean-tfoff-s1024-seed2-20260930-013257098-3d751ee288f2/metrics/metrics_time_env.npz",
-        "source_sha256": "02c7ff07226bbc2109bdb985ba0dcc4088446bdf00e3b73b46be59120f56f098",
-        "evidence_file": "recorded/workspaces/organizer-election-canonical-survey-rerun-20260929/artifact_verifications.json"
-      },
-      "source_variant_id": "organizer-election-canonical-clean-tfoff-20260930-013115-87b37cff-818f8a",
-      "source_registry": "recorded/workspaces/organizer-election-canonical-survey-rerun-20260929/submission/run_registry.json",
-      "source_submission_id": "f89aaa634c7543809a2cdab91b3b473a",
-      "reference_selection": "canonical_014_partial_fade512_20260929",
-      "status": "completed",
-      "remote_artifact_dir": "recorded/workspaces/dev/organizer_election/organizer-election-canonical-clean-tfoff-20260930-013115-87b37cff-818f8a/multirun/dev-e0808687665ba028-f89aaa634c75-20260929_183243827/2/wandb/run-20260929_183303-35i7twlg/files/artifacts/organizer-election-canonical-clean-tfoff-s1024-seed2-20260930-013257098-3d751ee288f2",
-      "remote_run_dir": "recorded/workspaces/dev/organizer_election/organizer-election-canonical-clean-tfoff-20260930-013115-87b37cff-818f8a/multirun/dev-e0808687665ba028-f89aaa634c75-20260929_183243827/2",
-      "preferred_attempt": 0,
-      "sensing_noise_scope": "none",
-      "canonical_reference": {
-        "schema_version": 1,
-        "task_id": "teloscope.organizer_election",
-        "selection_status": "user_selected",
-        "selected_on": "2026-09-29",
-        "selection_scope": "Current canonical scientific task and training recipe, selected by the user after policy rendering. Hardware belongs to deployment metadata.",
-        "variant_id": "organizer-election-tfon-partial-fade512-l40s-20260930-003219-c125603c-81d84e",
-        "run_id": "organizer-election-tfon-partial-fade512-s1024-seed2-l40s-20260930-005456760-b8e35006123a",
-        "source_task_root": "recorded/workspaces/organizer-election-shaping-followups-20260929/task",
-        "variant_record": "recorded/workspaces/organizer-election-shaping-followups-20260929/task/variants/organizer-election-tfon-partial-fade512-l40s-20260930-003219-c125603c-81d84e/variant.json",
-        "resolved_config": "recorded/workspaces/organizer-election-shaping-followups-20260929/task/variants/organizer-election-tfon-partial-fade512-l40s-20260930-003219-c125603c-81d84e/resolved_runner.yaml",
-        "run_registry": "recorded/workspaces/organizer-election-shaping-followups-20260929/task/variants/organizer-election-tfon-partial-fade512-l40s-20260930-003219-c125603c-81d84e/deployments/hpc-bb1a6b864585da7c/run_registry.json",
-        "artifact": "recorded/workspaces/organizer-election-tfon-partial-fade512-20260929/fetched/remote/multirun/dev-bb1a6b864585da7c-2f3f8cfbf511-20260929_173317381/0/wandb/run-20260929_175500-vjadbyjs/files/artifacts/organizer-election-tfon-partial-fade512-s1024-seed2-l40s-20260930-005456760-b8e35006123a",
-        "framework_root": "recorded/workspaces/organizer-election-shaping-followups-20260929/framework",
-        "fingerprints": {
-          "assets": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-          "config": "sha256:c125603cc6a6066d59137827d0439f56a2c2fd95aa71893d2fb9be0f294bda4d",
-          "environment": null,
-          "framework": "sha256:42a1130ce9df087007f299c489ac0a79def468e2238a7fdc96b9e4b44204b42e",
-          "framework_lock": "sha256:cb758bd79b06df7f42b48c8c735fab0e765dbeb872d618bf671fe6c2cfbbfc3f",
-          "runtime_source": "sha256:68289ba192b18ee1cf3ff828c336a913b7324b8ab47748f13f660fd2fd49314f",
-          "task": "sha256:84f639d8c53310df6a20ca3cbc351be296bd2118abbdb25549fd43a60c730ad0"
-        },
-        "named_runner": "configs/organizer_election_canonical_runner.yaml",
-        "objective": "Mean of independent per-annulus persistent single-B scores: half credit for one annulus, full for both.",
-        "shaping": {
-          "term": "local_organizer_shaping",
-          "start": 1.0,
-          "end": 0.0,
-          "fade_end_update": 512
-        },
-        "training": {
-          "steps": 1024,
-          "num_envs": 64,
-          "horizon": 192,
-          "gamma": 0.9,
-          "global_return_gamma": 0.9,
-          "lam": 0.95
-        },
-        "catalog_promotion": "Provider 0.3.3 and canonical source config promoted; packaged choice references the same source config."
-      },
-      "training_base": {
-        "steps": 1024,
-        "num_envs": 64,
-        "horizon": 192,
-        "gamma": 0.9,
-        "global_return_gamma": 0.9,
-        "lam": 0.95,
-        "main_reward": "per_annulus_persistence",
-        "shaping_fade_end": 512
-      },
-      "framework_root": "recorded/workspaces/organizer-election-shaping-followups-20260929/framework",
-      "attempts": [
-        {
-          "source_registry": "recorded/workspaces/organizer-election-canonical-survey-rerun-20260929/submission/run_registry.json",
-          "variant_id": "organizer-election-canonical-clean-tfoff-20260930-013115-87b37cff-818f8a",
-          "submission_id": "f89aaa634c7543809a2cdab91b3b473a",
-          "ts": "dev-e0808687665ba028-f89aaa634c75-20260929_183243827",
-          "idx": 2,
-          "seed": 2,
-          "job_id": "job-70",
-          "job_ids": [
-            "3646616_0",
-            "3646616_1",
-            "3646616_2"
-          ],
-          "gpu": "p100",
-          "status": "completed",
-          "remote_artifact_dir": "recorded/workspaces/dev/organizer_election/organizer-election-canonical-clean-tfoff-20260930-013115-87b37cff-818f8a/multirun/dev-e0808687665ba028-f89aaa634c75-20260929_183243827/2/wandb/run-20260929_183303-35i7twlg/files/artifacts/organizer-election-canonical-clean-tfoff-s1024-seed2-20260930-013257098-3d751ee288f2",
-          "remote_run_dir": "recorded/workspaces/dev/organizer_election/organizer-election-canonical-clean-tfoff-20260930-013115-87b37cff-818f8a/multirun/dev-e0808687665ba028-f89aaa634c75-20260929_183243827/2",
-          "remote_launcher_log": "recorded/workspaces/dev/organizer_election/organizer-election-canonical-clean-tfoff-20260930-013115-87b37cff-818f8a/logs/runner.dev-e0808687665ba028-f89aaa634c75-20260929_183243827.log",
-          "local_artifact_dir": "recorded/workspaces/organizer-election-canonical-survey-rerun-20260929/fetched/remote/workspaces/dev-e0808687665ba028/multirun/dev-e0808687665ba028-f89aaa634c75-20260929_183243827/2/wandb/run-20260929_183303-35i7twlg/files/artifacts/organizer-election-canonical-clean-tfoff-s1024-seed2-20260930-013257098-3d751ee288f2",
-          "verification_status": "verified",
-          "updates": 1024
-        }
-      ],
-      "artifact_verification": {
-        "status": "verified",
-        "variant_id": "organizer-election-canonical-clean-tfoff-20260930-013115-87b37cff-818f8a",
-        "seed": 2,
-        "submission_id": "f89aaa634c7543809a2cdab91b3b473a",
-        "framework_source_digest": "sha256:42a1130ce9df087007f299c489ac0a79def468e2238a7fdc96b9e4b44204b42e",
-        "provider_source_files": {
-          "teloscope_organizer_election.rewards:rewards.py": "sha256:0edebb10e346255251e03253f71d0fc18fb84370f2cc11fbe8bdaf452f550c10"
-        },
-        "checkpoint_step": 1024,
-        "config_sha256": "sha256:332a14798fbb084f2f4e5eb10cc400b0b7b569b793538563152ec0357905e144",
-        "metadata_sha256": "sha256:d4484018ae02a3ac5642c8f9de62bc108578ec6836fce84d50ddc7616bc0b967",
-        "metrics_sha256": "sha256:02c7ff07226bbc2109bdb985ba0dcc4088446bdf00e3b73b46be59120f56f098",
-        "gpu": "p100",
-        "accelerator": "cuda12"
-      },
-      "local_artifact_dir": "recorded/workspaces/organizer-election-canonical-survey-rerun-20260929/fetched/remote/workspaces/dev-e0808687665ba028/multirun/dev-e0808687665ba028-f89aaa634c75-20260929_183243827/2/wandb/run-20260929_183303-35i7twlg/files/artifacts/organizer-election-canonical-clean-tfoff-s1024-seed2-20260930-013257098-3d751ee288f2",
-      "training_steps": 1024
+        "source_metrics": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/organizer-retry/fetched/remote/multirun/dev-39ee1f1e7f883df5-0e5c1f13c898-20261115_222859263/2/wandb/run-20261115_222934-4z6rk4ko/files/artifacts/organizer-election-organizer-base-so2-seed2-20261116-062928049-c217c3b75d41/metrics/metrics_time_env.npz",
+        "source_sha256": "a56d0c507e7da559a671be84b09a7ce34cdb106a15e7908201469d6577f7bc30"
+      }
     },
     {
       "survey": "023",
@@ -5528,623 +4712,96 @@
     },
     {
       "survey": "017",
-      "tf_update_alpha": 0.0,
-      "sensing_condition": "without_noise",
-      "sensing_noise_scope": "none",
-      "agent_condition": "original",
-      "signaling_condition": "original",
       "seed": 0,
       "status": "completed",
-      "source_variant_id": "spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a",
-      "source_registry": "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/submission/run_registry.json",
-      "source_submission_id": "95ec84f5563c41fba8711ead9289f936",
-      "preferred_attempt": 0,
+      "tf_update_alpha": 0,
+      "sensing_condition": "without_noise",
+      "agent_condition": "original",
+      "remote_artifact_dir": "recorded/workspaces/dev/spot_spacing/spots-base-so2-20261116-062102-08af0837-024aae/multirun/dev-20a1c0c46ca62efb-2330260c4a16-20261115_222206752/0/wandb/run-20261115_222612-n6iwq7z7/files/artifacts/spot-spacing-spots-base-so2-seed0-20261116-062606704-d5a45b152e0c",
+      "local_artifact_dir": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/fetched/remote/workspaces/dev-20a1c0c46ca62efb/multirun/dev-20a1c0c46ca62efb-2330260c4a16-20261115_222206752/0/wandb/run-20261115_222612-n6iwq7z7/files/artifacts/spot-spacing-spots-base-so2-seed0-20261116-062606704-d5a45b152e0c",
       "attempts": [
         {
-          "source_registry": "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/submission/run_registry.json",
-          "submission_id": "95ec84f5563c41fba8711ead9289f936",
-          "variant_id": "spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a",
-          "ts": "dev-6f795883096ef691-95ec84f5563c-20260928_110553157",
-          "idx": 0,
-          "seed": 0,
-          "job_id": "job-90",
-          "gpu": "p100",
-          "status": "completed",
-          "remote_artifact_dir": "recorded/workspaces/dev/spot_spacing/spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/0/wandb/run-20260928_110616-nov043oc/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed0-20260928-180610240-db6cccf9010c",
-          "remote_run_dir": "recorded/workspaces/dev/spot_spacing/spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/0",
-          "remote_launcher_log": "recorded/workspaces/dev/spot_spacing/spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a/logs/runner.dev-6f795883096ef691-95ec84f5563c-20260928_110553157.log",
-          "local_artifact_dir": "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/submission/terminal-fetched/remote/workspaces/dev-6f795883096ef691/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/0/wandb/run-20260928_110616-nov043oc/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed0-20260928-180610240-db6cccf9010c",
-          "environment_root": "recorded/.cache/biomarl/environments/env-af79805712a502641dad",
-          "capsule_manifest_digest": "sha256:5a3451dd7e504f519066bc4e0d765da12ee9e0fbaef22e9bbdd61d6139ba0d3a"
+          "source_registry": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/run_registry.json"
         }
       ],
-      "remote_artifact_dir": "recorded/workspaces/dev/spot_spacing/spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/0/wandb/run-20260928_110616-nov043oc/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed0-20260928-180610240-db6cccf9010c",
-      "remote_run_dir": "recorded/workspaces/dev/spot_spacing/spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/0",
-      "local_artifact_dir": "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/submission/terminal-fetched/remote/workspaces/dev-6f795883096ef691/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/0/wandb/run-20260928_110616-nov043oc/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed0-20260928-180610240-db6cccf9010c",
-      "workflow_level": "dev",
-      "rerun_guarantee": "none",
-      "training_base": {
-        "parent": "recorded/workspaces/survey17-18-cell-state-patterns-20260831/spot_spacing/variants/spot-spacing-cell-type-isolated-b-20260901-043156-5b031d98-8c017d/variant.json",
-        "reward": "isolated_b_spots_v1",
-        "updates": 1024,
-        "horizon": 256,
-        "lam": 0.95,
-        "gamma": 0.9,
-        "canonical_type_order": [
-          "A",
-          "B"
-        ],
-        "workspace": "recorded/workspaces/spot-spacing-isolated-b-registry-20260928"
-      },
+      "signaling_condition": "original",
+      "sensing_noise_scope": "none",
+      "preferred_attempt": 0,
       "training_global_reward": {
-        "value": 0.2526050703600049,
+        "value": 0.2549784465227276,
         "status": "available",
         "metric_key": "global_reward",
-        "aggregation": "Final training update (1024), mean over environments and rollout timesteps.",
-        "units": "mean global reward per rollout timestep",
-        "recorded_global_total": 0.2526050703600049,
-        "last_100_updates_mean": 0.2530240500275977,
+        "objective_metric_key": "global_reward_term/isolated_b_spots",
+        "aggregation": "Final recorded training update (1024), mean over environments and rollout timesteps; duplicated cell-type global values are averaged.",
         "included_global_terms": [
           "isolated_b_spots"
         ],
-        "weighted_term_values_final_update": {
-          "isolated_b_spots": 0.2526050703600049
-        },
         "excluded_shaping_terms": [],
-        "source_metrics": "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/submission/terminal-fetched/remote/workspaces/dev-6f795883096ef691/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/0/wandb/run-20260928_110616-nov043oc/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed0-20260928-180610240-db6cccf9010c/metrics/metrics_time_env.npz",
-        "source_sha256": "6eac0c4834f06438a35d6d4a9e693821d5e069fffdfbe87cf98ea4f99d063d04",
-        "evidence_file": "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/replacement_rows.json"
-      },
-      "artifact_verification": {
-        "status": "verified",
-        "variant_id": "spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a",
-        "submission_id": "95ec84f5563c41fba8711ead9289f936",
-        "framework_source_digest": "sha256:59a6d86304e7153b43a80589b1f8a09b6d55562c9c498e913a12277e012af890",
-        "provider_sha256": "sha256:c1b50e329974d492174c6fe32f034d69107e344790a63c4c0406528a91bac7b7",
-        "canonical_type_order_verified": true,
-        "isolated_b_base_verified": true
-      },
-      "reference_selection": "isolated_b_017_20260928",
-      "canonical_reference": {
-        "status": "canonical",
-        "scope": "survey_results_registry",
-        "selection": "isolated_b_017_20260928",
-        "parent": "recorded/workspaces/survey17-18-cell-state-patterns-20260831/spot_spacing/variants/spot-spacing-cell-type-isolated-b-20260901-043156-5b031d98-8c017d/variant.json",
-        "reward": "isolated_b_spots_v1"
-      },
-      "superseded_results": [
-        {
-          "survey": "017",
-          "tf_update_alpha": 0.0,
-          "seed": 0,
-          "status": "completed",
-          "preferred_attempt": 0,
-          "remote_artifact_dir": "recorded/workspaces/races/h200_l40s_debug_20260818/tasks/spot_spacing/runs/multirun/spot_spacing-8364fb380f50-02440de2e4e5-20260818_150245669/0/wandb/run-20260818_171853-ihpbgzew/files/artifacts/spot-spacing-seca-spots-h200-1h-s1024-seed0-20260819-001843661-5f1bdaae8e9d",
-          "remote_run_dir": "recorded/workspaces/races/h200_l40s_debug_20260818/tasks/spot_spacing/runs/multirun/spot_spacing-8364fb380f50-02440de2e4e5-20260818_150245669/0/wandb/run-20260818_171853-ihpbgzew/files",
-          "attempts": [
-            {
-              "source_registry": null,
-              "evidence": "recorded/experiments/spot_spacing/launches/hpc-bind-7bfe31cd-20260818-220154-7bfe31cd-5b461c_fetched/run_registry.probe.001.jsonl",
-              "status": "completed",
-              "updates": 1024,
-              "remote_artifact_dir": "recorded/workspaces/races/h200_l40s_debug_20260818/tasks/spot_spacing/runs/multirun/spot_spacing-8364fb380f50-02440de2e4e5-20260818_150245669/0/wandb/run-20260818_171853-ihpbgzew/files/artifacts/spot-spacing-seca-spots-h200-1h-s1024-seed0-20260819-001843661-5f1bdaae8e9d",
-              "local_artifact_dir": "recorded/experiments/spot_spacing/launches/hpc-bind-7bfe31cd-20260818-220154-7bfe31cd-5b461c_fetched/remote/runs/multirun/spot_spacing-8364fb380f50-02440de2e4e5-20260818_150245669/0/wandb/run-20260818_171853-ihpbgzew/files/artifacts/spot-spacing-seca-spots-h200-1h-s1024-seed0-20260819-001843661-5f1bdaae8e9d",
-              "ts": "spot_spacing-8364fb380f50-02440de2e4e5-20260818_150245669",
-              "idx": 0,
-              "run_id": "spot-spacing-seca-spots-h200-1h-s1024-seed0-20260819-001843661-5f1bdaae8e9d",
-              "job_id": "job-91",
-              "remote_run_dir": "recorded/workspaces/races/h200_l40s_debug_20260818/tasks/spot_spacing/runs/multirun/spot_spacing-8364fb380f50-02440de2e4e5-20260818_150245669/0/wandb/run-20260818_171853-ihpbgzew/files",
-              "note": "Original manuscript seed 0; historical completion evidence, remote existence not rechecked.",
-              "compute_cost_estimate": {
-                "job_id": "job-91",
-                "job_id_raw": "job-91",
-                "scheduler_state": "COMPLETED",
-                "elapsed_seconds": 2437,
-                "gpu_allocation": {
-                  "nvidia_h200": 1.0
-                },
-                "gpu_hours": 0.6769444444444445,
-                "allocated_cpus": 1,
-                "cpu_core_hours": 0.6769444444444445,
-                "billing_units_per_hour": 157.0,
-                "compute_units": 106.28027777777778,
-                "usd_by_tier": {
-                  "tier_1": 1.275363,
-                  "tier_2": 0.743962,
-                  "tier_3": 0.637682
-                },
-                "compute_units_if_active_jobs_reach_time_limit": 106.28027777777778,
-                "usd_if_time_limit_by_tier": {
-                  "tier_1": 1.275363,
-                  "tier_2": 0.743962,
-                  "tier_3": 0.637682
-                },
-                "is_accruing": false,
-                "start": "2026-08-18T17:18:20",
-                "end": "2026-08-18T17:58:57"
-              }
-            }
-          ],
-          "training_global_reward": {
-            "value": 0.33703959360718727,
-            "status": "available",
-            "metric_key": "global_reward",
-            "aggregation": "Final recorded training update (1024), mean over environments; within each environment the trainer already averages over rollout timesteps. Duplicated global values across cell types are averaged, not summed.",
-            "units": "mean global reward per rollout timestep",
-            "recorded_global_total": 0.33703959360718727,
-            "last_100_updates_mean": 0.3597790357610211,
-            "final_update_environment_std": 0.040861564907949906,
-            "included_global_terms": [
-              "regular_spots"
-            ],
-            "weighted_term_values_final_update": {
-              "regular_spots": 0.33703959360718727
-            },
-            "excluded_shaping_terms": [],
-            "shaping_handling": "No separately removable or embedded shaping contribution identified in the configured global reward. Retain the complete global total, including movement, fate, crowding, and persistence penalties where configured.",
-            "source_metrics": "recorded/workspaces/races/h200_l40s_debug_20260818/tasks/spot_spacing/runs/multirun/spot_spacing-8364fb380f50-02440de2e4e5-20260818_150245669/0/wandb/run-20260818_171853-ihpbgzew/files/artifacts/spot-spacing-seca-spots-h200-1h-s1024-seed0-20260819-001843661-5f1bdaae8e9d/metrics/metrics_time_env.npz",
-            "source_sha256": "87328d160aa2f5609b46d4b94e90f18b791bc67ec245e34d36991d7aec93f917",
-            "evidence_file": "recorded/workspaces/survey-results-two-tf-conditions-20260911/reward_metrics_evidence.json"
-          },
-          "sensing_condition": "without_noise",
-          "compute_cost_estimate": {
-            "currency": "USD",
-            "selected_attempt": {
-              "job_id": "job-91",
-              "job_id_raw": "job-91",
-              "scheduler_state": "COMPLETED",
-              "elapsed_seconds": 2437,
-              "gpu_allocation": {
-                "nvidia_h200": 1.0
-              },
-              "gpu_hours": 0.6769444444444445,
-              "allocated_cpus": 1,
-              "cpu_core_hours": 0.6769444444444445,
-              "billing_units_per_hour": 157.0,
-              "compute_units": 106.28027777777778,
-              "usd_by_tier": {
-                "tier_1": 1.275363,
-                "tier_2": 0.743962,
-                "tier_3": 0.637682
-              },
-              "compute_units_if_active_jobs_reach_time_limit": 106.28027777777778,
-              "usd_if_time_limit_by_tier": {
-                "tier_1": 1.275363,
-                "tier_2": 0.743962,
-                "tier_3": 0.637682
-              },
-              "is_accruing": false,
-              "start": "2026-08-18T17:18:20",
-              "end": "2026-08-18T17:58:57"
-            },
-            "all_recorded_attempts_compute_units": 106.28027777777778,
-            "all_recorded_attempts_usd_by_tier": {
-              "tier_1": 1.275363,
-              "tier_2": 0.743962,
-              "tier_3": 0.637682
-            },
-            "billing_basis": "Slurm AllocTRES billing × elapsed seconds / 3600; includes allocated GPU and CPU cores.",
-            "actual_charge_known": false
-          },
-          "sensing_noise_scope": "none",
-          "agent_condition": "original",
-          "superseded_reason": "Task 17 selected base is isolated-B spots with reversible A/B differentiation and fieldX; replaced by the matched P100 training."
-        }
-      ]
+        "source_metrics": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/fetched/remote/workspaces/dev-20a1c0c46ca62efb/multirun/dev-20a1c0c46ca62efb-2330260c4a16-20261115_222206752/0/wandb/run-20261115_222612-n6iwq7z7/files/artifacts/spot-spacing-spots-base-so2-seed0-20261116-062606704-d5a45b152e0c/metrics/metrics_time_env.npz",
+        "source_sha256": "f400ea8cddf5d2c4c33021a6c3a3b1e46702169e851e735667855c45dc1aeb4a"
+      }
     },
     {
       "survey": "017",
-      "tf_update_alpha": 0.0,
-      "sensing_condition": "without_noise",
-      "sensing_noise_scope": "none",
-      "agent_condition": "original",
-      "signaling_condition": "original",
       "seed": 1,
       "status": "completed",
-      "source_variant_id": "spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a",
-      "source_registry": "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/submission/run_registry.json",
-      "source_submission_id": "95ec84f5563c41fba8711ead9289f936",
-      "preferred_attempt": 0,
+      "tf_update_alpha": 0,
+      "sensing_condition": "without_noise",
+      "agent_condition": "original",
+      "remote_artifact_dir": "recorded/workspaces/dev/spot_spacing/spots-base-so2-20261116-062102-08af0837-024aae/multirun/dev-20a1c0c46ca62efb-2330260c4a16-20261115_222206752/1/wandb/run-20261115_222644-zhktzalk/files/artifacts/spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2",
+      "local_artifact_dir": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/fetched/remote/workspaces/dev-20a1c0c46ca62efb/multirun/dev-20a1c0c46ca62efb-2330260c4a16-20261115_222206752/1/wandb/run-20261115_222644-zhktzalk/files/artifacts/spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2",
       "attempts": [
         {
-          "source_registry": "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/submission/run_registry.json",
-          "submission_id": "95ec84f5563c41fba8711ead9289f936",
-          "variant_id": "spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a",
-          "ts": "dev-6f795883096ef691-95ec84f5563c-20260928_110553157",
-          "idx": 1,
-          "seed": 1,
-          "job_id": "job-29",
-          "gpu": "p100",
-          "status": "completed",
-          "remote_artifact_dir": "recorded/workspaces/dev/spot_spacing/spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/1/wandb/run-20260928_110618-19tpj1r6/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed1-20260928-180610169-db52bb2132a8",
-          "remote_run_dir": "recorded/workspaces/dev/spot_spacing/spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/1",
-          "remote_launcher_log": "recorded/workspaces/dev/spot_spacing/spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a/logs/runner.dev-6f795883096ef691-95ec84f5563c-20260928_110553157.log",
-          "local_artifact_dir": "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/submission/terminal-fetched/remote/workspaces/dev-6f795883096ef691/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/1/wandb/run-20260928_110618-19tpj1r6/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed1-20260928-180610169-db52bb2132a8",
-          "environment_root": "recorded/.cache/biomarl/environments/env-af79805712a502641dad",
-          "capsule_manifest_digest": "sha256:5a3451dd7e504f519066bc4e0d765da12ee9e0fbaef22e9bbdd61d6139ba0d3a"
+          "source_registry": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/run_registry.json"
         }
       ],
-      "remote_artifact_dir": "recorded/workspaces/dev/spot_spacing/spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/1/wandb/run-20260928_110618-19tpj1r6/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed1-20260928-180610169-db52bb2132a8",
-      "remote_run_dir": "recorded/workspaces/dev/spot_spacing/spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/1",
-      "local_artifact_dir": "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/submission/terminal-fetched/remote/workspaces/dev-6f795883096ef691/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/1/wandb/run-20260928_110618-19tpj1r6/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed1-20260928-180610169-db52bb2132a8",
-      "workflow_level": "dev",
-      "rerun_guarantee": "none",
-      "training_base": {
-        "parent": "recorded/workspaces/survey17-18-cell-state-patterns-20260831/spot_spacing/variants/spot-spacing-cell-type-isolated-b-20260901-043156-5b031d98-8c017d/variant.json",
-        "reward": "isolated_b_spots_v1",
-        "updates": 1024,
-        "horizon": 256,
-        "lam": 0.95,
-        "gamma": 0.9,
-        "canonical_type_order": [
-          "A",
-          "B"
-        ],
-        "workspace": "recorded/workspaces/spot-spacing-isolated-b-registry-20260928"
-      },
+      "signaling_condition": "original",
+      "sensing_noise_scope": "none",
+      "preferred_attempt": 0,
       "training_global_reward": {
-        "value": 0.2557521746493876,
+        "value": 0.25523832510225475,
         "status": "available",
         "metric_key": "global_reward",
-        "aggregation": "Final training update (1024), mean over environments and rollout timesteps.",
-        "units": "mean global reward per rollout timestep",
-        "recorded_global_total": 0.2557521746493876,
-        "last_100_updates_mean": 0.25596131626982244,
+        "objective_metric_key": "global_reward_term/isolated_b_spots",
+        "aggregation": "Final recorded training update (1024), mean over environments and rollout timesteps; duplicated cell-type global values are averaged.",
         "included_global_terms": [
           "isolated_b_spots"
         ],
-        "weighted_term_values_final_update": {
-          "isolated_b_spots": 0.2557521746493876
-        },
         "excluded_shaping_terms": [],
-        "source_metrics": "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/submission/terminal-fetched/remote/workspaces/dev-6f795883096ef691/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/1/wandb/run-20260928_110618-19tpj1r6/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed1-20260928-180610169-db52bb2132a8/metrics/metrics_time_env.npz",
-        "source_sha256": "7432e4c45c2c7e601a13dda6e7ec78d0bf74d89a730ee5e7fa09d423a902723a",
-        "evidence_file": "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/replacement_rows.json"
-      },
-      "artifact_verification": {
-        "status": "verified",
-        "variant_id": "spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a",
-        "submission_id": "95ec84f5563c41fba8711ead9289f936",
-        "framework_source_digest": "sha256:59a6d86304e7153b43a80589b1f8a09b6d55562c9c498e913a12277e012af890",
-        "provider_sha256": "sha256:c1b50e329974d492174c6fe32f034d69107e344790a63c4c0406528a91bac7b7",
-        "canonical_type_order_verified": true,
-        "isolated_b_base_verified": true
-      },
-      "reference_selection": "isolated_b_017_20260928",
-      "canonical_reference": {
-        "status": "canonical",
-        "scope": "survey_results_registry",
-        "selection": "isolated_b_017_20260928",
-        "parent": "recorded/workspaces/survey17-18-cell-state-patterns-20260831/spot_spacing/variants/spot-spacing-cell-type-isolated-b-20260901-043156-5b031d98-8c017d/variant.json",
-        "reward": "isolated_b_spots_v1"
-      },
-      "superseded_results": [
-        {
-          "survey": "017",
-          "tf_update_alpha": 0.0,
-          "seed": 1,
-          "attempts": [
-            {
-              "source_registry": "recorded/workspaces/survey-retrain-p100-defaultcpu-20260910/submission/run_registry.json",
-              "evidence": "recorded/workspaces/survey-results-two-tf-conditions-20260911/fetched/probe_registry.probe.006.jsonl",
-              "variant_id": "spot-spacing-manifest-retrain-p100-defaultcpu-20260911-054759-1ae53013-1a5d6a",
-              "ts": "dev-4749e6bf45a31e2c-3dd38df2c41a-20260910_224916289",
-              "idx": 0,
-              "job_id": "job-92",
-              "gpu": "p100",
-              "status": "completed",
-              "updates": 1024,
-              "remote_artifact_dir": "recorded/workspaces/dev/spot_spacing/spot-spacing-manifest-retrain-p100-defaultcpu-20260911-054759-1ae53013-1a5d6a/multirun/dev-4749e6bf45a31e2c-3dd38df2c41a-20260910_224916289/0/wandb/run-20260910_230855-ef5fjyyt/files/artifacts/spot-spacing-manifest-retrain-s1024-p100-seed1-20260911-060851009-319d39912f5c",
-              "remote_run_dir": "recorded/workspaces/dev/spot_spacing/spot-spacing-manifest-retrain-p100-defaultcpu-20260911-054759-1ae53013-1a5d6a/multirun/dev-4749e6bf45a31e2c-3dd38df2c41a-20260910_224916289/0",
-              "remote_launcher_log": "recorded/workspaces/dev/spot_spacing/spot-spacing-manifest-retrain-p100-defaultcpu-20260911-054759-1ae53013-1a5d6a/logs/runner.dev-4749e6bf45a31e2c-3dd38df2c41a-20260910_224916289.log",
-              "failure_evidence": [],
-              "compute_cost_estimate": {
-                "job_id": "job-92",
-                "job_id_raw": "job-93",
-                "scheduler_state": "COMPLETED",
-                "elapsed_seconds": 6289,
-                "gpu_allocation": {
-                  "p100": 1.0
-                },
-                "gpu_hours": 1.7469444444444444,
-                "allocated_cpus": 1,
-                "cpu_core_hours": 1.7469444444444444,
-                "billing_units_per_hour": 11.0,
-                "compute_units": 19.21638888888889,
-                "usd_by_tier": {
-                  "tier_1": 0.230597,
-                  "tier_2": 0.134515,
-                  "tier_3": 0.115298
-                },
-                "compute_units_if_active_jobs_reach_time_limit": 19.21638888888889,
-                "usd_if_time_limit_by_tier": {
-                  "tier_1": 0.230597,
-                  "tier_2": 0.134515,
-                  "tier_3": 0.115298
-                },
-                "is_accruing": false,
-                "start": "2026-09-10T23:08:45",
-                "end": "2026-09-11T00:53:34"
-              }
-            }
-          ],
-          "status": "completed",
-          "preferred_attempt": 0,
-          "remote_artifact_dir": "recorded/workspaces/dev/spot_spacing/spot-spacing-manifest-retrain-p100-defaultcpu-20260911-054759-1ae53013-1a5d6a/multirun/dev-4749e6bf45a31e2c-3dd38df2c41a-20260910_224916289/0/wandb/run-20260910_230855-ef5fjyyt/files/artifacts/spot-spacing-manifest-retrain-s1024-p100-seed1-20260911-060851009-319d39912f5c",
-          "remote_run_dir": "recorded/workspaces/dev/spot_spacing/spot-spacing-manifest-retrain-p100-defaultcpu-20260911-054759-1ae53013-1a5d6a/multirun/dev-4749e6bf45a31e2c-3dd38df2c41a-20260910_224916289/0",
-          "training_global_reward": {
-            "value": 0.38351303507806733,
-            "status": "available",
-            "metric_key": "global_reward",
-            "aggregation": "Final recorded training update (1024), mean over environments; within each environment the trainer already averages over rollout timesteps. Duplicated global values across cell types are averaged, not summed.",
-            "units": "mean global reward per rollout timestep",
-            "recorded_global_total": 0.38351303507806733,
-            "last_100_updates_mean": 0.2828405954319533,
-            "final_update_environment_std": 0.17285123681056824,
-            "included_global_terms": [
-              "regular_spots"
-            ],
-            "weighted_term_values_final_update": {
-              "regular_spots": 0.38351303507806733
-            },
-            "excluded_shaping_terms": [],
-            "shaping_handling": "No separately removable or embedded shaping contribution identified in the configured global reward. Retain the complete global total, including movement, fate, crowding, and persistence penalties where configured.",
-            "source_metrics": "recorded/workspaces/dev/spot_spacing/spot-spacing-manifest-retrain-p100-defaultcpu-20260911-054759-1ae53013-1a5d6a/multirun/dev-4749e6bf45a31e2c-3dd38df2c41a-20260910_224916289/0/wandb/run-20260910_230855-ef5fjyyt/files/artifacts/spot-spacing-manifest-retrain-s1024-p100-seed1-20260911-060851009-319d39912f5c/metrics/metrics_time_env.npz",
-            "source_sha256": "ee1803dbf1b3916b3623767b4eb90a21c5b80dd334cd0f57300381cbacba947e",
-            "evidence_file": "recorded/workspaces/survey-results-two-tf-conditions-20260911/reward_metrics_evidence.json"
-          },
-          "sensing_condition": "without_noise",
-          "compute_cost_estimate": {
-            "currency": "USD",
-            "selected_attempt": {
-              "job_id": "job-92",
-              "job_id_raw": "job-93",
-              "scheduler_state": "COMPLETED",
-              "elapsed_seconds": 6289,
-              "gpu_allocation": {
-                "p100": 1.0
-              },
-              "gpu_hours": 1.7469444444444444,
-              "allocated_cpus": 1,
-              "cpu_core_hours": 1.7469444444444444,
-              "billing_units_per_hour": 11.0,
-              "compute_units": 19.21638888888889,
-              "usd_by_tier": {
-                "tier_1": 0.230597,
-                "tier_2": 0.134515,
-                "tier_3": 0.115298
-              },
-              "compute_units_if_active_jobs_reach_time_limit": 19.21638888888889,
-              "usd_if_time_limit_by_tier": {
-                "tier_1": 0.230597,
-                "tier_2": 0.134515,
-                "tier_3": 0.115298
-              },
-              "is_accruing": false,
-              "start": "2026-09-10T23:08:45",
-              "end": "2026-09-11T00:53:34"
-            },
-            "all_recorded_attempts_compute_units": 19.21638888888889,
-            "all_recorded_attempts_usd_by_tier": {
-              "tier_1": 0.230597,
-              "tier_2": 0.134515,
-              "tier_3": 0.115298
-            },
-            "billing_basis": "Slurm AllocTRES billing × elapsed seconds / 3600; includes allocated GPU and CPU cores.",
-            "actual_charge_known": false
-          },
-          "sensing_noise_scope": "none",
-          "agent_condition": "original",
-          "superseded_reason": "Task 17 selected base is isolated-B spots with reversible A/B differentiation and fieldX; replaced by the matched P100 training."
-        }
-      ]
+        "source_metrics": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/fetched/remote/workspaces/dev-20a1c0c46ca62efb/multirun/dev-20a1c0c46ca62efb-2330260c4a16-20261115_222206752/1/wandb/run-20261115_222644-zhktzalk/files/artifacts/spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2/metrics/metrics_time_env.npz",
+        "source_sha256": "5807bcca6040b386ccfb93aafa33dd46bb0e73c6bd0cb2b5a7e714d860b2e484"
+      }
     },
     {
       "survey": "017",
-      "tf_update_alpha": 0.0,
-      "sensing_condition": "without_noise",
-      "sensing_noise_scope": "none",
-      "agent_condition": "original",
-      "signaling_condition": "original",
       "seed": 2,
       "status": "completed",
-      "source_variant_id": "spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a",
-      "source_registry": "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/submission/run_registry.json",
-      "source_submission_id": "95ec84f5563c41fba8711ead9289f936",
-      "preferred_attempt": 0,
+      "tf_update_alpha": 0,
+      "sensing_condition": "without_noise",
+      "agent_condition": "original",
+      "remote_artifact_dir": "recorded/workspaces/dev/spot_spacing/spots-base-so2-20261116-062102-08af0837-024aae/multirun/dev-20a1c0c46ca62efb-2330260c4a16-20261115_222206752/2/wandb/run-20261115_222644-rqyzi1f7/files/artifacts/spot-spacing-spots-base-so2-seed2-20261116-062639049-dc0fa43e5f11",
+      "local_artifact_dir": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/fetched/remote/workspaces/dev-20a1c0c46ca62efb/multirun/dev-20a1c0c46ca62efb-2330260c4a16-20261115_222206752/2/wandb/run-20261115_222644-rqyzi1f7/files/artifacts/spot-spacing-spots-base-so2-seed2-20261116-062639049-dc0fa43e5f11",
       "attempts": [
         {
-          "source_registry": "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/submission/run_registry.json",
-          "submission_id": "95ec84f5563c41fba8711ead9289f936",
-          "variant_id": "spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a",
-          "ts": "dev-6f795883096ef691-95ec84f5563c-20260928_110553157",
-          "idx": 2,
-          "seed": 2,
-          "job_id": "job-94",
-          "gpu": "p100",
-          "status": "completed",
-          "remote_artifact_dir": "recorded/workspaces/dev/spot_spacing/spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/2/wandb/run-20260928_110618-yhqtlkuv/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed2-20260928-180610169-f8bef62fbb33",
-          "remote_run_dir": "recorded/workspaces/dev/spot_spacing/spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/2",
-          "remote_launcher_log": "recorded/workspaces/dev/spot_spacing/spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a/logs/runner.dev-6f795883096ef691-95ec84f5563c-20260928_110553157.log",
-          "local_artifact_dir": "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/submission/terminal-fetched/remote/workspaces/dev-6f795883096ef691/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/2/wandb/run-20260928_110618-yhqtlkuv/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed2-20260928-180610169-f8bef62fbb33",
-          "environment_root": "recorded/.cache/biomarl/environments/env-af79805712a502641dad",
-          "capsule_manifest_digest": "sha256:5a3451dd7e504f519066bc4e0d765da12ee9e0fbaef22e9bbdd61d6139ba0d3a"
+          "source_registry": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/run_registry.json"
         }
       ],
-      "remote_artifact_dir": "recorded/workspaces/dev/spot_spacing/spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/2/wandb/run-20260928_110618-yhqtlkuv/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed2-20260928-180610169-f8bef62fbb33",
-      "remote_run_dir": "recorded/workspaces/dev/spot_spacing/spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/2",
-      "local_artifact_dir": "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/submission/terminal-fetched/remote/workspaces/dev-6f795883096ef691/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/2/wandb/run-20260928_110618-yhqtlkuv/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed2-20260928-180610169-f8bef62fbb33",
-      "workflow_level": "dev",
-      "rerun_guarantee": "none",
-      "training_base": {
-        "parent": "recorded/workspaces/survey17-18-cell-state-patterns-20260831/spot_spacing/variants/spot-spacing-cell-type-isolated-b-20260901-043156-5b031d98-8c017d/variant.json",
-        "reward": "isolated_b_spots_v1",
-        "updates": 1024,
-        "horizon": 256,
-        "lam": 0.95,
-        "gamma": 0.9,
-        "canonical_type_order": [
-          "A",
-          "B"
-        ],
-        "workspace": "recorded/workspaces/spot-spacing-isolated-b-registry-20260928"
-      },
+      "signaling_condition": "original",
+      "sensing_noise_scope": "none",
+      "preferred_attempt": 0,
       "training_global_reward": {
-        "value": 0.06336174864554778,
+        "value": 0.06505778047721833,
         "status": "available",
         "metric_key": "global_reward",
-        "aggregation": "Final training update (1024), mean over environments and rollout timesteps.",
-        "units": "mean global reward per rollout timestep",
-        "recorded_global_total": 0.06336174864554778,
-        "last_100_updates_mean": 0.06334688832459506,
+        "objective_metric_key": "global_reward_term/isolated_b_spots",
+        "aggregation": "Final recorded training update (1024), mean over environments and rollout timesteps; duplicated cell-type global values are averaged.",
         "included_global_terms": [
           "isolated_b_spots"
         ],
-        "weighted_term_values_final_update": {
-          "isolated_b_spots": 0.06336174864554778
-        },
         "excluded_shaping_terms": [],
-        "source_metrics": "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/submission/terminal-fetched/remote/workspaces/dev-6f795883096ef691/multirun/dev-6f795883096ef691-95ec84f5563c-20260928_110553157/2/wandb/run-20260928_110618-yhqtlkuv/files/artifacts/spot-spacing-isolated-b-base-tf0-s1024-seed2-20260928-180610169-f8bef62fbb33/metrics/metrics_time_env.npz",
-        "source_sha256": "cfc18a963c12b65daf9fab89420d01f331501acbb17e6e169d4708285a395600",
-        "evidence_file": "recorded/workspaces/spot-spacing-isolated-b-registry-20260928/replacement_rows.json"
-      },
-      "artifact_verification": {
-        "status": "verified",
-        "variant_id": "spot-spacing-isolated-b-base-tf0-20260928-180417-5d78c70a-d5875a",
-        "submission_id": "95ec84f5563c41fba8711ead9289f936",
-        "framework_source_digest": "sha256:59a6d86304e7153b43a80589b1f8a09b6d55562c9c498e913a12277e012af890",
-        "provider_sha256": "sha256:c1b50e329974d492174c6fe32f034d69107e344790a63c4c0406528a91bac7b7",
-        "canonical_type_order_verified": true,
-        "isolated_b_base_verified": true
-      },
-      "reference_selection": "isolated_b_017_20260928",
-      "canonical_reference": {
-        "status": "canonical",
-        "scope": "survey_results_registry",
-        "selection": "isolated_b_017_20260928",
-        "parent": "recorded/workspaces/survey17-18-cell-state-patterns-20260831/spot_spacing/variants/spot-spacing-cell-type-isolated-b-20260901-043156-5b031d98-8c017d/variant.json",
-        "reward": "isolated_b_spots_v1"
-      },
-      "superseded_results": [
-        {
-          "survey": "017",
-          "tf_update_alpha": 0.0,
-          "seed": 2,
-          "attempts": [
-            {
-              "source_registry": "recorded/workspaces/survey-retrain-p100-defaultcpu-20260910/submission/run_registry.json",
-              "evidence": "recorded/workspaces/survey-results-two-tf-conditions-20260911/fetched/probe_registry.probe.006.jsonl",
-              "variant_id": "spot-spacing-manifest-retrain-p100-defaultcpu-20260911-054759-1ae53013-1a5d6a",
-              "ts": "dev-4749e6bf45a31e2c-3dd38df2c41a-20260910_224916289",
-              "idx": 1,
-              "job_id": "job-95",
-              "gpu": "p100",
-              "status": "completed",
-              "updates": 1024,
-              "remote_artifact_dir": "recorded/workspaces/dev/spot_spacing/spot-spacing-manifest-retrain-p100-defaultcpu-20260911-054759-1ae53013-1a5d6a/multirun/dev-4749e6bf45a31e2c-3dd38df2c41a-20260910_224916289/1/wandb/run-20260910_230940-f1bgka4u/files/artifacts/spot-spacing-manifest-retrain-s1024-p100-seed2-20260911-060934651-ea07e4ae0483",
-              "remote_run_dir": "recorded/workspaces/dev/spot_spacing/spot-spacing-manifest-retrain-p100-defaultcpu-20260911-054759-1ae53013-1a5d6a/multirun/dev-4749e6bf45a31e2c-3dd38df2c41a-20260910_224916289/1",
-              "remote_launcher_log": "recorded/workspaces/dev/spot_spacing/spot-spacing-manifest-retrain-p100-defaultcpu-20260911-054759-1ae53013-1a5d6a/logs/runner.dev-4749e6bf45a31e2c-3dd38df2c41a-20260910_224916289.log",
-              "failure_evidence": [],
-              "compute_cost_estimate": {
-                "job_id": "job-95",
-                "job_id_raw": "job-96",
-                "scheduler_state": "COMPLETED",
-                "elapsed_seconds": 6426,
-                "gpu_allocation": {
-                  "p100": 1.0
-                },
-                "gpu_hours": 1.785,
-                "allocated_cpus": 1,
-                "cpu_core_hours": 1.785,
-                "billing_units_per_hour": 11.0,
-                "compute_units": 19.634999999999998,
-                "usd_by_tier": {
-                  "tier_1": 0.23562,
-                  "tier_2": 0.137445,
-                  "tier_3": 0.11781
-                },
-                "compute_units_if_active_jobs_reach_time_limit": 19.634999999999998,
-                "usd_if_time_limit_by_tier": {
-                  "tier_1": 0.23562,
-                  "tier_2": 0.137445,
-                  "tier_3": 0.11781
-                },
-                "is_accruing": false,
-                "start": "2026-09-10T23:09:22",
-                "end": "2026-09-11T00:56:28"
-              }
-            }
-          ],
-          "status": "completed",
-          "preferred_attempt": 0,
-          "remote_artifact_dir": "recorded/workspaces/dev/spot_spacing/spot-spacing-manifest-retrain-p100-defaultcpu-20260911-054759-1ae53013-1a5d6a/multirun/dev-4749e6bf45a31e2c-3dd38df2c41a-20260910_224916289/1/wandb/run-20260910_230940-f1bgka4u/files/artifacts/spot-spacing-manifest-retrain-s1024-p100-seed2-20260911-060934651-ea07e4ae0483",
-          "remote_run_dir": "recorded/workspaces/dev/spot_spacing/spot-spacing-manifest-retrain-p100-defaultcpu-20260911-054759-1ae53013-1a5d6a/multirun/dev-4749e6bf45a31e2c-3dd38df2c41a-20260910_224916289/1",
-          "training_global_reward": {
-            "value": 0.2304233107715845,
-            "status": "available",
-            "metric_key": "global_reward",
-            "aggregation": "Final recorded training update (1024), mean over environments; within each environment the trainer already averages over rollout timesteps. Duplicated global values across cell types are averaged, not summed.",
-            "units": "mean global reward per rollout timestep",
-            "recorded_global_total": 0.2304233107715845,
-            "last_100_updates_mean": 0.21807284796435852,
-            "final_update_environment_std": 0.07662399488834894,
-            "included_global_terms": [
-              "regular_spots"
-            ],
-            "weighted_term_values_final_update": {
-              "regular_spots": 0.2304233107715845
-            },
-            "excluded_shaping_terms": [],
-            "shaping_handling": "No separately removable or embedded shaping contribution identified in the configured global reward. Retain the complete global total, including movement, fate, crowding, and persistence penalties where configured.",
-            "source_metrics": "recorded/workspaces/dev/spot_spacing/spot-spacing-manifest-retrain-p100-defaultcpu-20260911-054759-1ae53013-1a5d6a/multirun/dev-4749e6bf45a31e2c-3dd38df2c41a-20260910_224916289/1/wandb/run-20260910_230940-f1bgka4u/files/artifacts/spot-spacing-manifest-retrain-s1024-p100-seed2-20260911-060934651-ea07e4ae0483/metrics/metrics_time_env.npz",
-            "source_sha256": "3f3c42a5ae3a9cd2ded74f0355b091af499ba0673524fe04f2a02c3ae42e0d80",
-            "evidence_file": "recorded/workspaces/survey-results-two-tf-conditions-20260911/reward_metrics_evidence.json"
-          },
-          "sensing_condition": "without_noise",
-          "compute_cost_estimate": {
-            "currency": "USD",
-            "selected_attempt": {
-              "job_id": "job-95",
-              "job_id_raw": "job-96",
-              "scheduler_state": "COMPLETED",
-              "elapsed_seconds": 6426,
-              "gpu_allocation": {
-                "p100": 1.0
-              },
-              "gpu_hours": 1.785,
-              "allocated_cpus": 1,
-              "cpu_core_hours": 1.785,
-              "billing_units_per_hour": 11.0,
-              "compute_units": 19.634999999999998,
-              "usd_by_tier": {
-                "tier_1": 0.23562,
-                "tier_2": 0.137445,
-                "tier_3": 0.11781
-              },
-              "compute_units_if_active_jobs_reach_time_limit": 19.634999999999998,
-              "usd_if_time_limit_by_tier": {
-                "tier_1": 0.23562,
-                "tier_2": 0.137445,
-                "tier_3": 0.11781
-              },
-              "is_accruing": false,
-              "start": "2026-09-10T23:09:22",
-              "end": "2026-09-11T00:56:28"
-            },
-            "all_recorded_attempts_compute_units": 19.634999999999998,
-            "all_recorded_attempts_usd_by_tier": {
-              "tier_1": 0.23562,
-              "tier_2": 0.137445,
-              "tier_3": 0.11781
-            },
-            "billing_basis": "Slurm AllocTRES billing × elapsed seconds / 3600; includes allocated GPU and CPU cores.",
-            "actual_charge_known": false
-          },
-          "sensing_noise_scope": "none",
-          "agent_condition": "original",
-          "superseded_reason": "Task 17 selected base is isolated-B spots with reversible A/B differentiation and fieldX; replaced by the matched P100 training."
-        }
-      ]
+        "source_metrics": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/submission/fetched/remote/workspaces/dev-20a1c0c46ca62efb/multirun/dev-20a1c0c46ca62efb-2330260c4a16-20261115_222206752/2/wandb/run-20261115_222644-rqyzi1f7/files/artifacts/spot-spacing-spots-base-so2-seed2-20261116-062639049-dc0fa43e5f11/metrics/metrics_time_env.npz",
+        "source_sha256": "725d9b1e75ca1c69a812de3fc751df0148a89b1893a73f7d4b30f85679a06429"
+      }
     },
     {
       "survey": "102",
@@ -12140,5 +10797,14 @@
       "preferred_attempt": 0,
       "canonical_reference": "recorded/experiments/positional_domains/canonical_variant.json"
     }
-  ]
+  ],
+  "directional_runs": {
+    "tasks": [
+      "009",
+      "014",
+      "017"
+    ],
+    "registry": "recorded/workspaces/symmetry-breaking-base-so2-p100-20261115/renders/render_registry.json",
+    "registry_sha256": "750433133096f6aa605b7df70197a2333776867ed5f4ee0a8ca5005744738ebe"
+  }
 }

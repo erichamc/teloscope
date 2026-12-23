@@ -1,28 +1,22 @@
 {
   "axis_selection": {
-    "manifest-retrain-s1024-p100-seed1": {
-      "run.yaml": "6110fd5ce4891dd9ce108598fb4d6c56947cf2880300c631b233a10122a72c15",
-      "configs/experiment.json": "951e96af435538c15df203c2e980e2643c26c49b3b695ae027b1162a3ec9cc85",
-      "configs/training.json": "a86d2516b993f7ee2509123e0af689d63094b0336bf585390737da2918af9b7b",
-      "metadata.json": "d34ef1db2db80a721b5cae0634b946f3153572f1019e278c2f72dfec096dac84"
-    },
-    "manifest-retrain-s1024-p100-seed2": {
-      "run.yaml": "e4d37ad158ba8e979bceb8241bcc2560c81903fdf321b76f4560b6c89ce9ef1d",
-      "configs/experiment.json": "951e96af435538c15df203c2e980e2643c26c49b3b695ae027b1162a3ec9cc85",
-      "configs/training.json": "4d240c00b5184037181701967ae3a24a529fb28a0a2586cb3b73bf0acc585535",
-      "metadata.json": "a7fc29f1103b67e3506d620daa8b4ced2e30cdc30355e19000e5a08a535de74d"
-    },
-    "seca-polarity-base-s1024-seed0": {
-      "run.yaml": "c23a7010ecb469e030fc3592889d1caf246c109a15cd635f61ba0e491f13dc92",
-      "configs/experiment.json": "951e96af435538c15df203c2e980e2643c26c49b3b695ae027b1162a3ec9cc85",
-      "configs/training.json": "63b2d26b26f181bb25e30bb597f427c4ce9c28e63446eb8960d4a0700757ce00",
-      "metadata.json": "36696bc4d225213f1906a418a3893e1d32b66e6c6ff1426eaab670244069834d"
-    },
     "seed0": {
-      "run.yaml": "07ee887342f97183e5c330a83599dd592b3d99d75d8d311ac08d3c7fe988e5ab",
+      "run.yaml": "6952b2f55474c069290c0c8f81ac9445c7cc5fcf94dd5d614ea99b30575f482c",
+      "metadata.json": "248f35d421aed951f89ac73cb2f2e08b005846f4e40b5bef3db46ef10d64e624",
       "configs/experiment.json": "43e3d0b3876d06b2f6eae291554e6cf37996abcf5743af4ff9dcffe780da105e",
-      "configs/training.json": "f83c1633315343d33bbd268e6ee187d8869f0db765823cb6f72212fa6d4b97b8",
-      "metadata.json": "248f35d421aed951f89ac73cb2f2e08b005846f4e40b5bef3db46ef10d64e624"
+      "configs/training.json": "f83c1633315343d33bbd268e6ee187d8869f0db765823cb6f72212fa6d4b97b8"
+    },
+    "seed1": {
+      "run.yaml": "ede6a6d3c7fc726004cb63f7e660296dd1b031a8a938111f92066cd7fc292422",
+      "metadata.json": "1d051e1d3f96f9101b55add1d367d858690759832e27b1d05ca72f58a771359c",
+      "configs/experiment.json": "43e3d0b3876d06b2f6eae291554e6cf37996abcf5743af4ff9dcffe780da105e",
+      "configs/training.json": "96468b6b9a6a0c42800eb2dfd0556d5140ca6bf2a62105e3cd9c20c092b8eed5"
+    },
+    "seed2": {
+      "run.yaml": "bb9ad8d84f07453ed0e939ab9ffeda517c43755ccce856277b110ce1297c3e1f",
+      "metadata.json": "bd341841b303cbd0fb41c7cebe0f0b9906a0d0a0afe122772c1cc134443f682e",
+      "configs/experiment.json": "43e3d0b3876d06b2f6eae291554e6cf37996abcf5743af4ff9dcffe780da105e",
+      "configs/training.json": "3ccfb85c32c668e550bf9f8fa8dea73a39431777b7f881423afa8166aa9b3665"
     }
   },
   "core_shell_assembly": {
@@ -146,29 +140,23 @@
     }
   },
   "organizer_election": {
-    "canonical-clean-tfoff-s1024-seed0": {
-      "run.yaml": "4017623e2121b605421cbe9e4b2c3d2c6bbead48484d1fc0937ff0c912603701",
-      "configs/experiment.json": "982af81d9f6a4f4d504fdcfb46cfe288697cd94dedd08bd3ce5c5aa5cbf9c47d",
-      "configs/training.json": "db262f8112e1dbebd414a13369d0632e1a044505e3e6873444b50ff089ec614f",
-      "metadata.json": "5d8dd5d1f79f857df9a50f620f8c20ba2959592c7fd5147412007f06fd27c3f6"
-    },
-    "canonical-clean-tfoff-s1024-seed1": {
-      "run.yaml": "5c510f34125dffcf36152e1b4616c8f521bb91567bf7ce3f150b51f66391b0ca",
-      "configs/experiment.json": "982af81d9f6a4f4d504fdcfb46cfe288697cd94dedd08bd3ce5c5aa5cbf9c47d",
-      "configs/training.json": "8570c51ac9735dff52192bbf1e0c17e32cf6d99a54736a203fc2992e6c38fc13",
-      "metadata.json": "ba0565334638fa2d3a4921595c7dc2b0f15c39cfbe64235a1fe8c33536bfe8dc"
-    },
-    "canonical-clean-tfoff-s1024-seed2": {
-      "run.yaml": "25e95d8a982ac3daf4b24d92d12f3590e1713334b1ba451d79d631d1458dee6d",
-      "configs/experiment.json": "982af81d9f6a4f4d504fdcfb46cfe288697cd94dedd08bd3ce5c5aa5cbf9c47d",
-      "configs/training.json": "6abc2ae737f440149184120e8b1e8a4cc38eacdfee7d76aa6e03b0cf02bb4ced",
-      "metadata.json": "29ebd3ad23e8703695e70809ba74494dce3fbb00e00f6f2cad387fb81c26acf4"
+    "seed0": {
+      "run.yaml": "9ea99fc6879338e1a28de1e7fbb050bfad90899fc065024315a476a0d943dc10",
+      "metadata.json": "33642520cb8d6a179e028831fec594f21c9a8dcf0d65d6e18f2e098ee3887462",
+      "configs/experiment.json": "a659fde49a90cc44aa2dfa4250d594ee6baef5f00d4cf78c5c07eaf422fbb219",
+      "configs/training.json": "8ea7e09db5b87ad5707c5bd4ce60caca204b9fc1289ccedaf7a088fed3f5e720"
     },
     "seed1": {
-      "run.yaml": "b1ce2b5860aec036ff56bbb874a0ec52f73669253ab4e53fe9de1a1208db9f89",
+      "run.yaml": "24dac229a45fea6c32ff316791041a7d7e006dd78857865dc7c16124ad5454dc",
+      "metadata.json": "ba090ffe65a88f727c3179b9b333293ca11ebadf45e31fda1b1fac7de0527edf",
       "configs/experiment.json": "a659fde49a90cc44aa2dfa4250d594ee6baef5f00d4cf78c5c07eaf422fbb219",
-      "configs/training.json": "51a09b54507c71bdf7d39fc17ad22fdcca68c6da8ac6d3a94fb19c036b99bb86",
-      "metadata.json": "ba090ffe65a88f727c3179b9b333293ca11ebadf45e31fda1b1fac7de0527edf"
+      "configs/training.json": "51a09b54507c71bdf7d39fc17ad22fdcca68c6da8ac6d3a94fb19c036b99bb86"
+    },
+    "seed2": {
+      "run.yaml": "667c808159f41a3dfd21f0277066da0ea584f8c627b6cc51d9de374064e8e293",
+      "metadata.json": "a5ea9d8c4394dc9e44197826612ce601fe3fc34231b907ec0d2aeb2176376a19",
+      "configs/experiment.json": "a659fde49a90cc44aa2dfa4250d594ee6baef5f00d4cf78c5c07eaf422fbb219",
+      "configs/training.json": "f56dc25783a1cf177d367c3b0dc4c33356aff8a2ac221b953c08c30f518e6dfb"
     }
   },
   "partner_sorting": {
@@ -2500,29 +2488,23 @@
     }
   },
   "spot_spacing": {
-    "isolated-b-base-tf0-s1024-seed0": {
-      "run.yaml": "9c4ca0fd407fb26d70c7a9d64b06eb490db72e80163d609735488097636500ee",
-      "configs/experiment.json": "cf2b6135781c846e6e2df588d12eb43a69629bd5f281b4a6cde03963e26aef68",
-      "configs/training.json": "1ed908d805d816e55e63897633026c9b8cf6be3cd542f2da0c5680b40300694e",
-      "metadata.json": "0b22b03e062c793cd51c80ce4588b17aba9d7653565a11944bf478497a71c3b9"
-    },
-    "isolated-b-base-tf0-s1024-seed1": {
-      "run.yaml": "a9800a0229f5c9d5526b9ac34040ce6e21938d8e83e78c83bc96ea3da12899cf",
-      "configs/experiment.json": "cf2b6135781c846e6e2df588d12eb43a69629bd5f281b4a6cde03963e26aef68",
-      "configs/training.json": "8c2593210ee6c3c32562460a880dce2c3f969893272849caac3f652966bb0ce8",
-      "metadata.json": "7377560995c9436f96774cd02787e638e9611df913d63e87087946958c561c2e"
-    },
-    "isolated-b-base-tf0-s1024-seed2": {
-      "run.yaml": "5f937d6b497063ac406061ea3963554d024f2f0ad03c523a4fdf148ed13534f6",
-      "configs/experiment.json": "cf2b6135781c846e6e2df588d12eb43a69629bd5f281b4a6cde03963e26aef68",
-      "configs/training.json": "582a4e8adccb6744996c390045b4ce3c7b1df8fe5d7a819cb61c4361c7a4456f",
-      "metadata.json": "280a91ff0de33d1ae44abf63e1d5d4ac1f844e3c9eac292adccc33a7c9d78a9c"
+    "seed0": {
+      "run.yaml": "facc36abcdf6ac4cc803c8af6ff8e6e827ebc73eacdf4623bfa3cccff2be954e",
+      "metadata.json": "87e3051090a08dc37f413978819379b48c4626e7f9bce23ba89dd9f467e48163",
+      "configs/experiment.json": "a8a28279d61d780451c61faaff578d722928af686b50a231f2411e3cbe8f9e32",
+      "configs/training.json": "f9be19946cb0c57343a527469abdba6f8b54e95652fe8c9a27170a7b8d05a7e1"
     },
     "seed1": {
-      "run.yaml": "362cc886623446edef344366c6c3929987c1b534d678d4a90ef86ee3a7d1f969",
+      "run.yaml": "f323af2dc5c0b20940b56f8f422524ad1b393b130af324f2462a4787a7dc8c93",
+      "metadata.json": "4765a2c0a776f1eca17f9d827ea7ceca8a07eb5b505635cc11ae9be2326f1cbe",
       "configs/experiment.json": "a8a28279d61d780451c61faaff578d722928af686b50a231f2411e3cbe8f9e32",
-      "configs/training.json": "bbb13a5f8617ab05a1ee1f4bc1903641f48d97b3a40ce91397080d93b3b0e534",
-      "metadata.json": "4765a2c0a776f1eca17f9d827ea7ceca8a07eb5b505635cc11ae9be2326f1cbe"
+      "configs/training.json": "bbb13a5f8617ab05a1ee1f4bc1903641f48d97b3a40ce91397080d93b3b0e534"
+    },
+    "seed2": {
+      "run.yaml": "ce9d3bd7c448180eddb334ce772d9a92130edc2e067aa79afb2b02123293d332",
+      "metadata.json": "56433311f7a0e5790309174792c07f03e38454fb056e681e9d2a963129eb52f8",
+      "configs/experiment.json": "a8a28279d61d780451c61faaff578d722928af686b50a231f2411e3cbe8f9e32",
+      "configs/training.json": "b22ea6c6fe6fc70b07a477dbc39b3b974850c40dc0dadf9ff4f3f1bdd8020759"
     }
   },
   "stem_proportioning": {

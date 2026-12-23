@@ -1,0 +1,26 @@
+task: axis_selection
+paper_name: Axis selection
+run: seed2
+source_run: axis-selection-axis-scalar-control-seed2-20261116-062522470-c54d2ef3df4e
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 2
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 326c5c5a80237f8b3c2e2d04225fa4cccf7bf8469368349780fdf686a5c3612f
+saved_json_sha256_before_export:
+  configs/experiment.json: 38e6207715d0f72cd915baf52d3eee290a93d2601789023840abe4571477428c
+  configs/training.json: 041702872e9e98b97835a684320266849b42dc0b6a29ac46c1455645b3121bd2
+  metadata.json: 89a1cc4a72fd96077a979c7d14df213ff1f8506d9bda639a36b7c1d609ab064a
+mechanism: {}
+commit_fields_removed_from_metadata:
+- provenance.framework_lock.record.repository
+- provenance.framework_lock.record.base_commit
+- provenance.framework_lock.record.head_commit
+- provenance.framework_lock.record.diff_digest
+training_identity:
+  framework_source_digest: sha256:6e739301d08e7acdfc2947db9a8e2e838f2a87b2097ad16f0e770fd61d24691c
+  package_digest: sha256:fadb27853e5e40bf09e621f3b46c0666faa508c439bd1ce03b045892c7ec3506
+  task_source_digest: sha256:05e41b214e1578233927f6ff32526cefa8ab5f44f833aa47ed896f5f08337ccb
+original_provider_digests:
+- sha256:3dfef1e2017824614cdfdcc4e537a7eba42ceea75d2171336fe32ff5d52595db

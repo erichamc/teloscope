@@ -1587,6 +1587,76 @@
     }
    }
   },
+  "009_4d90cc694059b2007901ec4f.npz": {
+   "task": "axis_selection",
+   "run": "seed1",
+   "source_run": "axis-selection-axis-scalar-control-seed1-20261116-062451587-4163ffb97659",
+   "seed": 0,
+   "steps": 192,
+   "npz_sha256": "b0a61c1ecfe455ac2e7c119cdad04dcad1eb743770b6b019656dc8b080e1752e",
+   "arrays_sha256": "74c48d5a10f21c089d0c920780793ac1487106dcfa0ac7b8782a278906823256",
+   "cache": "supplement_analyses/survey_trajectory_grid/cache/rollouts",
+   "record": {
+    "spec": {
+     "world_size": [
+      10,
+      10
+     ],
+     "dim": 2,
+     "field_names": [
+      "secA",
+      "secB",
+      "secC",
+      "secD"
+     ],
+     "agent_types": [
+      "A"
+     ],
+     "receptor_channels": {
+      "A": []
+     },
+     "surface_channels": {
+      "A": [
+       "surfA",
+       "surfB"
+      ]
+     },
+     "surface_production_channels": {
+      "A": [
+       "surfA",
+       "surfB"
+      ]
+     },
+     "body_radii": {
+      "A": 0.25
+     },
+     "interaction_radii": {
+      "A": 0.35
+     },
+     "contact_radii": {
+      "A": 0.35
+     },
+     "highlight_agent": null,
+     "dashboard_width": 360
+    },
+    "frame_count": 193,
+    "reset_frame": 0,
+    "seed": 0,
+    "steps": 192,
+    "cache_key": "4d90cc694059b2007901ec4f",
+    "identity": {
+     "files": {
+      "metadata.json": "8d6f3ac194053d0fb990dbae55d0ae83c88632716c8479a1b460f8b4a397895b",
+      "configs/experiment.json": "38e6207715d0f72cd915baf52d3eee290a93d2601789023840abe4571477428c",
+      "configs/training.json": "a329bad7407affc99bced5925256b554e2410b28ac76d46df0287706d536f510",
+      "params/A_params.npz": "88d14cfc22b7575225f4bef0b1543247f156de0077f550368ab3bc0c8c8129be"
+     },
+     "steps": 192,
+     "seed": 0,
+     "worker": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352"
+    }
+   }
+  },
   "009_874d7be46a41a8c014303eb4.npz": {
    "task": "axis_selection",
    "run": "seed0",
@@ -1650,76 +1720,6 @@
       "configs/experiment.json": "38e6207715d0f72cd915baf52d3eee290a93d2601789023840abe4571477428c",
       "configs/training.json": "5839edbc0df36f1caeb3fcbc28fe9e4a00e6a2c483a24f9c5f1f8808166dc6ce",
       "params/A_params.npz": "cc0fcf7edce0a9c2915df2dad1c497424df5510288a9d9d05e73a82378898d51"
-     },
-     "steps": 192,
-     "seed": 0,
-     "worker": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352"
-    }
-   }
-  },
-  "009_97a0c8d324457dfc353e2723.npz": {
-   "task": "axis_selection",
-   "run": "manifest-retrain-s1024-p100-seed2",
-   "source_run": "axis-selection-manifest-retrain-s1024-p100-seed2-20260911-060237093-aa013c7e984a",
-   "seed": 0,
-   "steps": 192,
-   "npz_sha256": "f6b9406dbfaa8a51589cf03d70bb90161a5ef95066e435d8fe037497a5beb3ee",
-   "arrays_sha256": "9c8116cd3af1e7ff2b0a7b23ddc9c174cd2b9a2b794c18c6e9eeeef9093d2666",
-   "cache": "supplement_analyses/survey_trajectory_grid/cache/rollouts",
-   "record": {
-    "spec": {
-     "world_size": [
-      10,
-      10
-     ],
-     "dim": 2,
-     "field_names": [
-      "secA",
-      "secB",
-      "secC",
-      "secD"
-     ],
-     "agent_types": [
-      "A"
-     ],
-     "receptor_channels": {
-      "A": []
-     },
-     "surface_channels": {
-      "A": [
-       "surfA",
-       "surfB"
-      ]
-     },
-     "surface_production_channels": {
-      "A": [
-       "surfA",
-       "surfB"
-      ]
-     },
-     "body_radii": {
-      "A": 0.25
-     },
-     "interaction_radii": {
-      "A": 0.35
-     },
-     "contact_radii": {
-      "A": 0.35
-     },
-     "highlight_agent": null,
-     "dashboard_width": 360
-    },
-    "frame_count": 193,
-    "reset_frame": 0,
-    "seed": 0,
-    "steps": 192,
-    "cache_key": "97a0c8d324457dfc353e2723",
-    "identity": {
-     "files": {
-      "metadata.json": "c174de8dd56d96a4e1abe17223efe996b24ee37f7f57107237ea52ddbefa2e60",
-      "configs/experiment.json": "bc339425b8d99a6b627dea237581821b90d1ab43a55301bad6fd441248f8ad77",
-      "configs/training.json": "927681025a59429fed845bcfe2ee84628d60d5ea28aedb9eb4574f435d7e97d0",
-      "params/A_params.npz": "326c5c5a80237f8b3c2e2d04225fa4cccf7bf8469368349780fdf686a5c3612f"
      },
      "steps": 192,
      "seed": 0,
@@ -1797,14 +1797,14 @@
     }
    }
   },
-  "009_e49d7ed2e94856843c2d1541.npz": {
+  "009_ea6260463da5d91b6e373776.npz": {
    "task": "axis_selection",
-   "run": "seca-polarity-base-s1024-seed0",
-   "source_run": "axis-selection-seca-polarity-base-s1024-seed0-20260818-042800829-e1e927daa117",
+   "run": "seed2",
+   "source_run": "axis-selection-axis-scalar-control-seed2-20261116-062522470-c54d2ef3df4e",
    "seed": 0,
    "steps": 192,
-   "npz_sha256": "d6177d5f2653e4e1015c1d2406085adae9d853cffa7ef895d82a0142979f35d7",
-   "arrays_sha256": "30890ac47b39b643684f1b76231a2b189813aaa4be54e8c9a38bec317a1f3ac6",
+   "npz_sha256": "f6b9406dbfaa8a51589cf03d70bb90161a5ef95066e435d8fe037497a5beb3ee",
+   "arrays_sha256": "9c8116cd3af1e7ff2b0a7b23ddc9c174cd2b9a2b794c18c6e9eeeef9093d2666",
    "cache": "supplement_analyses/survey_trajectory_grid/cache/rollouts",
    "record": {
     "spec": {
@@ -1853,13 +1853,13 @@
     "reset_frame": 0,
     "seed": 0,
     "steps": 192,
-    "cache_key": "e49d7ed2e94856843c2d1541",
+    "cache_key": "ea6260463da5d91b6e373776",
     "identity": {
      "files": {
-      "metadata.json": "5a188ad38549319ff50e455e7626e75fb1388cbb3de597f79a7a3382ff0a5b25",
-      "configs/experiment.json": "bc339425b8d99a6b627dea237581821b90d1ab43a55301bad6fd441248f8ad77",
-      "configs/training.json": "ac41284708fca083fda012fe8bf4b2c2c06aff9c56b29e75a9204f559df504fe",
-      "params/A_params.npz": "97bedbfb97fa49002c5988a12cc30646c64a55bc5aa8e2abb34871fc9812d1ac"
+      "metadata.json": "89a1cc4a72fd96077a979c7d14df213ff1f8506d9bda639a36b7c1d609ab064a",
+      "configs/experiment.json": "38e6207715d0f72cd915baf52d3eee290a93d2601789023840abe4571477428c",
+      "configs/training.json": "041702872e9e98b97835a684320266849b42dc0b6a29ac46c1455645b3121bd2",
+      "params/A_params.npz": "326c5c5a80237f8b3c2e2d04225fa4cccf7bf8469368349780fdf686a5c3612f"
      },
      "steps": 192,
      "seed": 0,
@@ -1933,160 +1933,6 @@
      },
      "steps": 192,
      "seed": 1,
-     "worker": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352"
-    }
-   }
-  },
-  "009_fa0b4ed4682526102ff48ef9.npz": {
-   "task": "axis_selection",
-   "run": "manifest-retrain-s1024-p100-seed1",
-   "source_run": "axis-selection-manifest-retrain-s1024-p100-seed1-20260911-060039239-123f6157616c",
-   "seed": 0,
-   "steps": 192,
-   "npz_sha256": "322419a1076c75e75087a52484faf5e2c2460b718cda0cdde8710711f138abe4",
-   "arrays_sha256": "e491e313dfeafe1b07810455c8cb352bb74c3714f9b698ba8be46a43116d6c61",
-   "cache": "supplement_analyses/survey_task_grid/cache/rollouts",
-   "record": {
-    "spec": {
-     "world_size": [
-      10,
-      10
-     ],
-     "dim": 2,
-     "field_names": [
-      "secA",
-      "secB",
-      "secC",
-      "secD"
-     ],
-     "agent_types": [
-      "A"
-     ],
-     "receptor_channels": {
-      "A": []
-     },
-     "surface_channels": {
-      "A": [
-       "surfA",
-       "surfB"
-      ]
-     },
-     "surface_production_channels": {
-      "A": [
-       "surfA",
-       "surfB"
-      ]
-     },
-     "body_radii": {
-      "A": 0.25
-     },
-     "interaction_radii": {
-      "A": 0.35
-     },
-     "contact_radii": {
-      "A": 0.35
-     },
-     "highlight_agent": null,
-     "dashboard_width": 360
-    },
-    "frame_count": 193,
-    "reset_frame": 0,
-    "seed": 0,
-    "steps": 192,
-    "cache_key": "fa0b4ed4682526102ff48ef9",
-    "identity": {
-     "files": {
-      "metadata.json": "4c73cbb38fa4f8c7ef9f3c68c0ac9967f0d8d9efbd46baa042c3b550bebff83f",
-      "configs/experiment.json": "bc339425b8d99a6b627dea237581821b90d1ab43a55301bad6fd441248f8ad77",
-      "configs/training.json": "b33ca6a23594461eb3db832187c69e955668ddcebb5dfe82ef86560d6ff60b90",
-      "params/A_params.npz": "0762f0b2e882aa2ff720584b6ebd1ab48439f4b419f4f9ccdf10a0bab8b163f0"
-     },
-     "steps": 192,
-     "seed": 0,
-     "worker": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352"
-    }
-   }
-  },
-  "014_3e46238cd1922e3ae3487bdc.npz": {
-   "task": "organizer_election",
-   "run": "canonical-clean-tfoff-s1024-seed2",
-   "source_run": "organizer-election-canonical-clean-tfoff-s1024-seed2-20260930-013257098-3d751ee288f2",
-   "seed": 0,
-   "steps": 192,
-   "npz_sha256": "2ad0773222decaaec1a926580c63804d25402618527d428077c8790e6b375ec0",
-   "arrays_sha256": "13f088b0f774f3af26ef69a029bdc5b7a74b1c2b38b2e96a429d7e17739c0552",
-   "cache": "supplement_analyses/survey_trajectory_grid/cache/rollouts",
-   "record": {
-    "spec": {
-     "world_size": [
-      10,
-      10
-     ],
-     "dim": 2,
-     "field_names": [
-      "secA",
-      "secB",
-      "secC",
-      "secD"
-     ],
-     "agent_types": [
-      "A",
-      "B"
-     ],
-     "receptor_channels": {
-      "A": [],
-      "B": []
-     },
-     "surface_channels": {
-      "A": [
-       "surfA",
-       "surfB"
-      ],
-      "B": [
-       "surfA",
-       "surfB"
-      ]
-     },
-     "surface_production_channels": {
-      "A": [
-       "surfA",
-       "surfB"
-      ],
-      "B": [
-       "surfA",
-       "surfB"
-      ]
-     },
-     "body_radii": {
-      "A": 0.25,
-      "B": 0.25
-     },
-     "interaction_radii": {
-      "A": 0.25,
-      "B": 0.25
-     },
-     "contact_radii": {
-      "A": 0.25,
-      "B": 0.25
-     },
-     "highlight_agent": null,
-     "dashboard_width": 360
-    },
-    "frame_count": 193,
-    "reset_frame": 0,
-    "seed": 0,
-    "steps": 192,
-    "cache_key": "3e46238cd1922e3ae3487bdc",
-    "identity": {
-     "files": {
-      "metadata.json": "d4484018ae02a3ac5642c8f9de62bc108578ec6836fce84d50ddc7616bc0b967",
-      "configs/experiment.json": "332a14798fbb084f2f4e5eb10cc400b0b7b569b793538563152ec0357905e144",
-      "configs/training.json": "1d37a693de956c553c5582b8d08cf6472b5bb0aa58f22966a7ea36bd01eeb6a7",
-      "params/A_params.npz": "ac622434b173e2573a3340d27134e0de953dae33aec7b10fdcc79a212bd66783",
-      "params/B_params.npz": "fdf33797b4de97c947aceae9a9c76fb3deb89819d35a50e6bbaa5f75b35e7cbb"
-     },
-     "steps": 192,
-     "seed": 0,
      "worker": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352"
     }
    }
@@ -2259,6 +2105,174 @@
     }
    }
   },
+  "014_9699bba9dd69798b91c2c0e8.npz": {
+   "task": "organizer_election",
+   "run": "seed0",
+   "source_run": "organizer-election-organizer-base-so2-seed0-20261116-062921977-d137685ba982",
+   "seed": 0,
+   "steps": 192,
+   "npz_sha256": "aa5278bcd28e55241d3875e7a96020bb41fbda21dffbbe7b45e2589d112c90f7",
+   "arrays_sha256": "d17efb3509d2e5150b726316c6db6faaa1b4fa61ac3b0d3ce513d29be064aa36",
+   "cache": "supplement_analyses/survey_trajectory_grid/cache/rollouts",
+   "record": {
+    "spec": {
+     "world_size": [
+      10,
+      10
+     ],
+     "dim": 2,
+     "field_names": [
+      "secA",
+      "secB",
+      "secC",
+      "secD"
+     ],
+     "agent_types": [
+      "A",
+      "B"
+     ],
+     "receptor_channels": {
+      "A": [],
+      "B": []
+     },
+     "surface_channels": {
+      "A": [
+       "surfA",
+       "surfB"
+      ],
+      "B": [
+       "surfA",
+       "surfB"
+      ]
+     },
+     "surface_production_channels": {
+      "A": [
+       "surfA",
+       "surfB"
+      ],
+      "B": [
+       "surfA",
+       "surfB"
+      ]
+     },
+     "body_radii": {
+      "A": 0.25,
+      "B": 0.25
+     },
+     "interaction_radii": {
+      "A": 0.25,
+      "B": 0.25
+     },
+     "contact_radii": {
+      "A": 0.25,
+      "B": 0.25
+     },
+     "highlight_agent": null,
+     "dashboard_width": 360
+    },
+    "frame_count": 193,
+    "reset_frame": 0,
+    "seed": 0,
+    "steps": 192,
+    "cache_key": "9699bba9dd69798b91c2c0e8",
+    "identity": {
+     "files": {
+      "metadata.json": "5193e314b3ac2988a4dfa902aaea23ccaccf3ae23760896a647c90240fda353e",
+      "configs/experiment.json": "47958e065492a2ad29794938c3842da6beba414e4035a4b46a1055806bb6d989",
+      "configs/training.json": "ea1d32188e872adaf40e71841363d08347390548175e08fa92e1b918b9f544f5",
+      "params/A_params.npz": "bf775b8fc1a5ce2307b20ffad5e01914d45f58ddb27958b82adc9125253e3aa3",
+      "params/B_params.npz": "edd616dca9e928a9863eef4bcbc9c41fe6d6d12c3c61cfe0828ce70d011f5c3a"
+     },
+     "steps": 192,
+     "seed": 0,
+     "worker": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352"
+    }
+   }
+  },
+  "014_c5683360a516fa8717aabe5c.npz": {
+   "task": "organizer_election",
+   "run": "seed2",
+   "source_run": "organizer-election-organizer-base-so2-seed2-20261116-062928049-c217c3b75d41",
+   "seed": 0,
+   "steps": 192,
+   "npz_sha256": "7087e4c33b6dbcd44df265d43cb0607d2dab12c52b9f3284f2f936fe5a760b78",
+   "arrays_sha256": "162a8aace384f9f82f4a8d703057cb447e4c2a1abc26dbb53241ad4db8c4585f",
+   "cache": "supplement_analyses/survey_trajectory_grid/cache/rollouts",
+   "record": {
+    "spec": {
+     "world_size": [
+      10,
+      10
+     ],
+     "dim": 2,
+     "field_names": [
+      "secA",
+      "secB",
+      "secC",
+      "secD"
+     ],
+     "agent_types": [
+      "A",
+      "B"
+     ],
+     "receptor_channels": {
+      "A": [],
+      "B": []
+     },
+     "surface_channels": {
+      "A": [
+       "surfA",
+       "surfB"
+      ],
+      "B": [
+       "surfA",
+       "surfB"
+      ]
+     },
+     "surface_production_channels": {
+      "A": [
+       "surfA",
+       "surfB"
+      ],
+      "B": [
+       "surfA",
+       "surfB"
+      ]
+     },
+     "body_radii": {
+      "A": 0.25,
+      "B": 0.25
+     },
+     "interaction_radii": {
+      "A": 0.25,
+      "B": 0.25
+     },
+     "contact_radii": {
+      "A": 0.25,
+      "B": 0.25
+     },
+     "highlight_agent": null,
+     "dashboard_width": 360
+    },
+    "frame_count": 193,
+    "reset_frame": 0,
+    "seed": 0,
+    "steps": 192,
+    "cache_key": "c5683360a516fa8717aabe5c",
+    "identity": {
+     "files": {
+      "metadata.json": "f3432b375e2445ae6d70f0ca4f682c4efd201857d9f064ce25016e67389168e5",
+      "configs/experiment.json": "47958e065492a2ad29794938c3842da6beba414e4035a4b46a1055806bb6d989",
+      "configs/training.json": "7ebac2e3a6044e2ef621e7823b24ba1a35adabbff5f0a3c2d60b1dc68230846d",
+      "params/A_params.npz": "49a8ab1930cbe1bc2c6ba95cdefceff0b4a20fba005b0263d318c3762976ffd8",
+      "params/B_params.npz": "468bdf5114477e50f186aaeafa4dcefc53c737833af3aacdc1a065f40ef1fa39"
+     },
+     "steps": 192,
+     "seed": 0,
+     "worker": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352"
+    }
+   }
+  },
   "014_c83a8756195c3366f8d10128.npz": {
    "task": "organizer_election",
    "run": "seed1",
@@ -2343,259 +2357,6 @@
     }
    }
   },
-  "014_ef3f09c94f02a7c003768468.npz": {
-   "task": "organizer_election",
-   "run": "canonical-clean-tfoff-s1024-seed1",
-   "source_run": "organizer-election-canonical-clean-tfoff-s1024-seed1-20260930-013257098-41b05f88bb91",
-   "seed": 0,
-   "steps": 192,
-   "npz_sha256": "e2e67d679f1f1bd9a5014164eacaa430dc02dad6c1d3f22ae91424250177c057",
-   "arrays_sha256": "ff3dd7c5be3fbf16072eaa7a3eacb44857cf1dd2e771d076962684f91dfa7e51",
-   "cache": "supplement_analyses/survey_trajectory_grid/cache/rollouts",
-   "record": {
-    "spec": {
-     "world_size": [
-      10,
-      10
-     ],
-     "dim": 2,
-     "field_names": [
-      "secA",
-      "secB",
-      "secC",
-      "secD"
-     ],
-     "agent_types": [
-      "A",
-      "B"
-     ],
-     "receptor_channels": {
-      "A": [],
-      "B": []
-     },
-     "surface_channels": {
-      "A": [
-       "surfA",
-       "surfB"
-      ],
-      "B": [
-       "surfA",
-       "surfB"
-      ]
-     },
-     "surface_production_channels": {
-      "A": [
-       "surfA",
-       "surfB"
-      ],
-      "B": [
-       "surfA",
-       "surfB"
-      ]
-     },
-     "body_radii": {
-      "A": 0.25,
-      "B": 0.25
-     },
-     "interaction_radii": {
-      "A": 0.25,
-      "B": 0.25
-     },
-     "contact_radii": {
-      "A": 0.25,
-      "B": 0.25
-     },
-     "highlight_agent": null,
-     "dashboard_width": 360
-    },
-    "frame_count": 193,
-    "reset_frame": 0,
-    "seed": 0,
-    "steps": 192,
-    "cache_key": "ef3f09c94f02a7c003768468",
-    "identity": {
-     "files": {
-      "metadata.json": "32cce6543579ca84f547ea1181357ae6dc0f64053734efdc86d6b67bbd25197b",
-      "configs/experiment.json": "332a14798fbb084f2f4e5eb10cc400b0b7b569b793538563152ec0357905e144",
-      "configs/training.json": "43c30a0855ba05f634f5ca6f428a86043c2dc7911413d5ea063ba69b44a17837",
-      "params/A_params.npz": "fbc2fdaa781574ac62903647e3ad094414a68cddbc4713c7aab6ac46b3720307",
-      "params/B_params.npz": "d3ac76c92d1b9f761f879ebbb650ff0aaf6e111ed37b5b2cd35eeadb5c93dfc1"
-     },
-     "steps": 192,
-     "seed": 0,
-     "worker": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352"
-    }
-   }
-  },
-  "014_f2ab906367263aa2cb2e2dca.npz": {
-   "task": "organizer_election",
-   "run": "canonical-clean-tfoff-s1024-seed0",
-   "source_run": "organizer-election-canonical-clean-tfoff-s1024-seed0-20260930-014532472-3597806670c5",
-   "seed": 0,
-   "steps": 192,
-   "npz_sha256": "03dc2afd0b7a342becaf7e0213c2a22bd5dd1a0c1099ff8bb1c9ecb673253e4e",
-   "arrays_sha256": "ece13f4697274aee5c335cb8b6dd6d9d2becf6754842211250555152c94df827",
-   "cache": "supplement_analyses/survey_trajectory_grid/cache/rollouts",
-   "record": {
-    "spec": {
-     "world_size": [
-      10,
-      10
-     ],
-     "dim": 2,
-     "field_names": [
-      "secA",
-      "secB",
-      "secC",
-      "secD"
-     ],
-     "agent_types": [
-      "A",
-      "B"
-     ],
-     "receptor_channels": {
-      "A": [],
-      "B": []
-     },
-     "surface_channels": {
-      "A": [
-       "surfA",
-       "surfB"
-      ],
-      "B": [
-       "surfA",
-       "surfB"
-      ]
-     },
-     "surface_production_channels": {
-      "A": [
-       "surfA",
-       "surfB"
-      ],
-      "B": [
-       "surfA",
-       "surfB"
-      ]
-     },
-     "body_radii": {
-      "A": 0.25,
-      "B": 0.25
-     },
-     "interaction_radii": {
-      "A": 0.25,
-      "B": 0.25
-     },
-     "contact_radii": {
-      "A": 0.25,
-      "B": 0.25
-     },
-     "highlight_agent": null,
-     "dashboard_width": 360
-    },
-    "frame_count": 193,
-    "reset_frame": 0,
-    "seed": 0,
-    "steps": 192,
-    "cache_key": "f2ab906367263aa2cb2e2dca",
-    "identity": {
-     "files": {
-      "metadata.json": "fccf8a07f5537cd44b257863d04adef02d426ac4e107b83afbbb91b982710de7",
-      "configs/experiment.json": "332a14798fbb084f2f4e5eb10cc400b0b7b569b793538563152ec0357905e144",
-      "configs/training.json": "5f03dbfcbe7ff7f24969737b5ae1fea06b396396b38b7c20d717b198e2ba2d1a",
-      "params/A_params.npz": "36ba19a7e6ad59836b82580b19dfef46630b3580f661329a77472f0b1e457e44",
-      "params/B_params.npz": "a550a7a6d13f70ae2bbbeb560e6148ce544451c5ced1f177999927d4681383ec"
-     },
-     "steps": 192,
-     "seed": 0,
-     "worker": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352"
-    }
-   }
-  },
-  "017_1bc478867744a9e9c62de659.npz": {
-   "task": "spot_spacing",
-   "run": "isolated-b-base-tf0-s1024-seed0",
-   "source_run": "spot-spacing-isolated-b-base-tf0-s1024-seed0-20260928-180610240-db6cccf9010c",
-   "seed": 0,
-   "steps": 256,
-   "npz_sha256": "874ca31e4af4e6e30e97570754183ffb4c860ede6d80c38aa13de3e3f45e2292",
-   "arrays_sha256": "cf8f9263fb310046a619eef012ad809ce0d57f8038f368c2a406485c09b1bdba",
-   "cache": "supplement_analyses/survey_trajectory_grid/cache/rollouts",
-   "record": {
-    "spec": {
-     "world_size": [
-      10,
-      10
-     ],
-     "dim": 2,
-     "field_names": [
-      "fieldX",
-      "secA",
-      "secB",
-      "secC",
-      "secD"
-     ],
-     "agent_types": [
-      "A",
-      "B"
-     ],
-     "receptor_channels": {
-      "A": [],
-      "B": []
-     },
-     "surface_channels": {
-      "A": [
-       "surfA",
-       "surfB"
-      ],
-      "B": [
-       "surfA",
-       "surfB"
-      ]
-     },
-     "surface_production_channels": {
-      "A": [
-       "surfA",
-       "surfB"
-      ],
-      "B": [
-       "surfA",
-       "surfB"
-      ]
-     },
-     "body_radii": {
-      "A": 0.27,
-      "B": 0.27
-     },
-     "interaction_radii": {
-      "A": 0.54,
-      "B": 0.54
-     },
-     "contact_radii": {
-      "A": 0.54,
-      "B": 0.54
-     },
-     "highlight_agent": null,
-     "dashboard_width": 360
-    },
-    "frame_count": 257,
-    "reset_frame": 0,
-    "seed": 0,
-    "steps": 256,
-    "cache_key": "1bc478867744a9e9c62de659",
-    "identity": {
-     "files": {
-      "metadata.json": "5dc1285f0bc0fd1ccce20f2eeba8abc0ffb80a3a81e520faaad4e34b04be4000",
-      "configs/experiment.json": "70288fd2f4eac6858485523ffa7127e3fa507c4ee6c8305273ae019b23b526be",
-      "configs/training.json": "688a062747565eb13bc94f4ddb0fdfb3eb3ffde1a0fa665a19f28e4e89504eee",
-      "params/A_params.npz": "fb0d01b825dcb49c7fded54fc6c6001ae50acc76b943181d3313a92ea7c9c558",
-      "params/B_params.npz": "a79bfc4f4ebdc55a73fd3d83a8d6a3ccebe92e37f540d56efb27454a91da498d"
-     },
-     "steps": 256,
-     "seed": 0,
-     "worker": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352"
-    }
-   }
-  },
   "017_1f0e14638e905e3232dff86e.npz": {
    "task": "spot_spacing",
    "run": "seed1",
@@ -2674,6 +2435,91 @@
       "configs/training.json": "7af09c7941a82ff215bd8efadd4d0f373520186589bbc22305aafd268154c3ab",
       "params/A_params.npz": "448f3f1e128ab7d6c1acfc6cdf6878bbba92e3cd906ab4b6b364c3d0e4b0bc99",
       "params/B_params.npz": "cc230848666b28acc98b7f3ea7efafd4c42dbe7838a2ff6750f3175ea239dee9"
+     },
+     "steps": 256,
+     "seed": 0,
+     "worker": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352"
+    }
+   }
+  },
+  "017_2a354f65010293742f71f342.npz": {
+   "task": "spot_spacing",
+   "run": "seed0",
+   "source_run": "spot-spacing-spots-base-so2-seed0-20261116-062606704-d5a45b152e0c",
+   "seed": 0,
+   "steps": 256,
+   "npz_sha256": "47568bd08fefd798c38b1f487fa247c6daeab842826d9d32d58582e33bc68705",
+   "arrays_sha256": "290bed0ca44eea491ef8661783a2fa2723024406f9c71aafa9c2dabf6b5acd0f",
+   "cache": "supplement_analyses/survey_trajectory_grid/cache/rollouts",
+   "record": {
+    "spec": {
+     "world_size": [
+      10,
+      10
+     ],
+     "dim": 2,
+     "field_names": [
+      "fieldX",
+      "secA",
+      "secB",
+      "secC",
+      "secD"
+     ],
+     "agent_types": [
+      "A",
+      "B"
+     ],
+     "receptor_channels": {
+      "A": [],
+      "B": []
+     },
+     "surface_channels": {
+      "A": [
+       "surfA",
+       "surfB"
+      ],
+      "B": [
+       "surfA",
+       "surfB"
+      ]
+     },
+     "surface_production_channels": {
+      "A": [
+       "surfA",
+       "surfB"
+      ],
+      "B": [
+       "surfA",
+       "surfB"
+      ]
+     },
+     "body_radii": {
+      "A": 0.27,
+      "B": 0.27
+     },
+     "interaction_radii": {
+      "A": 0.54,
+      "B": 0.54
+     },
+     "contact_radii": {
+      "A": 0.54,
+      "B": 0.54
+     },
+     "highlight_agent": null,
+     "dashboard_width": 360
+    },
+    "frame_count": 257,
+    "reset_frame": 0,
+    "seed": 0,
+    "steps": 256,
+    "cache_key": "2a354f65010293742f71f342",
+    "identity": {
+     "files": {
+      "metadata.json": "d99b2cc710b8b3fcf4fa5ef6e1b4a7fc66c7cece45f020e5f33e6dd5e8062ac8",
+      "configs/experiment.json": "ee96fa46e9816db6de665fe619bc325a96cc6fc1603a475098fffa75cfadad27",
+      "configs/training.json": "57db2d268025fa67c9ea5352091a59a78ffafbacebcfd0a92c3d210079ffd4ae",
+      "params/A_params.npz": "94b3443e30dd872247c8603d23709ca3841812f623d6a75bada301f6a575f785",
+      "params/B_params.npz": "7b219f79b8e749c7384f923f2e25f53b1d00dea350f9c6ee643f7e184a9056b6"
      },
      "steps": 256,
      "seed": 0,
@@ -2766,6 +2612,91 @@
     }
    }
   },
+  "017_92fd665567f1b56106c0b8bf.npz": {
+   "task": "spot_spacing",
+   "run": "seed2",
+   "source_run": "spot-spacing-spots-base-so2-seed2-20261116-062639049-dc0fa43e5f11",
+   "seed": 0,
+   "steps": 256,
+   "npz_sha256": "43d80b85bd3d71819cb14ec8c24bddf9764530fd493e2aa3518b5b1e64e51c6a",
+   "arrays_sha256": "9ea86a8b8b57c501af16e67d371168922b3ef3b5551b2a3f5822ffda0ebea2c1",
+   "cache": "supplement_analyses/survey_trajectory_grid/cache/rollouts",
+   "record": {
+    "spec": {
+     "world_size": [
+      10,
+      10
+     ],
+     "dim": 2,
+     "field_names": [
+      "fieldX",
+      "secA",
+      "secB",
+      "secC",
+      "secD"
+     ],
+     "agent_types": [
+      "A",
+      "B"
+     ],
+     "receptor_channels": {
+      "A": [],
+      "B": []
+     },
+     "surface_channels": {
+      "A": [
+       "surfA",
+       "surfB"
+      ],
+      "B": [
+       "surfA",
+       "surfB"
+      ]
+     },
+     "surface_production_channels": {
+      "A": [
+       "surfA",
+       "surfB"
+      ],
+      "B": [
+       "surfA",
+       "surfB"
+      ]
+     },
+     "body_radii": {
+      "A": 0.27,
+      "B": 0.27
+     },
+     "interaction_radii": {
+      "A": 0.54,
+      "B": 0.54
+     },
+     "contact_radii": {
+      "A": 0.54,
+      "B": 0.54
+     },
+     "highlight_agent": null,
+     "dashboard_width": 360
+    },
+    "frame_count": 257,
+    "reset_frame": 0,
+    "seed": 0,
+    "steps": 256,
+    "cache_key": "92fd665567f1b56106c0b8bf",
+    "identity": {
+     "files": {
+      "metadata.json": "f4cb384fc4c2027835d0b87185b0cc63b0c32b5cb6092018467028a0901f8aa9",
+      "configs/experiment.json": "ee96fa46e9816db6de665fe619bc325a96cc6fc1603a475098fffa75cfadad27",
+      "configs/training.json": "476adca50e445f4705488ae6bd7740cd57b7f440d49a3aac2948bd44b03a11da",
+      "params/A_params.npz": "cb9edb943dbc8bc0090431df7671ecf31b6e7d9ec644eee46b39ac8da3c38a01",
+      "params/B_params.npz": "0ccb4a278ae7484f852c42636531aa68078bfd2318ac2b86a5ebaed85aeb60d8"
+     },
+     "steps": 256,
+     "seed": 0,
+     "worker": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352"
+    }
+   }
+  },
   "017_938258ba4e646e75ccecbc9d.npz": {
    "task": "spot_spacing",
    "run": "seed1",
@@ -2847,176 +2778,6 @@
      },
      "steps": 256,
      "seed": 2,
-     "worker": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352"
-    }
-   }
-  },
-  "017_d53423bb69542569db787273.npz": {
-   "task": "spot_spacing",
-   "run": "isolated-b-base-tf0-s1024-seed2",
-   "source_run": "spot-spacing-isolated-b-base-tf0-s1024-seed2-20260928-180610169-f8bef62fbb33",
-   "seed": 0,
-   "steps": 256,
-   "npz_sha256": "bdf6cb577db565a7d8d4ca1591ce3e43794cb2c1048276affd2e754e740b6a00",
-   "arrays_sha256": "62868ecf6c8c80996087611f3f1d4b7c199baff8fdad43f9ec22c9c08be614d2",
-   "cache": "supplement_analyses/survey_trajectory_grid/cache/rollouts",
-   "record": {
-    "spec": {
-     "world_size": [
-      10,
-      10
-     ],
-     "dim": 2,
-     "field_names": [
-      "fieldX",
-      "secA",
-      "secB",
-      "secC",
-      "secD"
-     ],
-     "agent_types": [
-      "A",
-      "B"
-     ],
-     "receptor_channels": {
-      "A": [],
-      "B": []
-     },
-     "surface_channels": {
-      "A": [
-       "surfA",
-       "surfB"
-      ],
-      "B": [
-       "surfA",
-       "surfB"
-      ]
-     },
-     "surface_production_channels": {
-      "A": [
-       "surfA",
-       "surfB"
-      ],
-      "B": [
-       "surfA",
-       "surfB"
-      ]
-     },
-     "body_radii": {
-      "A": 0.27,
-      "B": 0.27
-     },
-     "interaction_radii": {
-      "A": 0.54,
-      "B": 0.54
-     },
-     "contact_radii": {
-      "A": 0.54,
-      "B": 0.54
-     },
-     "highlight_agent": null,
-     "dashboard_width": 360
-    },
-    "frame_count": 257,
-    "reset_frame": 0,
-    "seed": 0,
-    "steps": 256,
-    "cache_key": "d53423bb69542569db787273",
-    "identity": {
-     "files": {
-      "metadata.json": "95d1598438af6aa3a296e11eab4f6539081d7e9fcba25b54c33735d34fda337b",
-      "configs/experiment.json": "70288fd2f4eac6858485523ffa7127e3fa507c4ee6c8305273ae019b23b526be",
-      "configs/training.json": "4ebb8cc70f88060347140e50c068deb8bc6794ef2e267c6007ef886e65b85fe7",
-      "params/A_params.npz": "d5734b14ee559acc4864966258344cc37bd61e09d86f22a555e4cff8f30d6c59",
-      "params/B_params.npz": "3ee8355da9993f71060849160c23e20d5574c5cbe79eb12cb4ff92c8e600fd47"
-     },
-     "steps": 256,
-     "seed": 0,
-     "worker": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352"
-    }
-   }
-  },
-  "017_f187939329ac6e2aa24af2a8.npz": {
-   "task": "spot_spacing",
-   "run": "isolated-b-base-tf0-s1024-seed1",
-   "source_run": "spot-spacing-isolated-b-base-tf0-s1024-seed1-20260928-180610169-db52bb2132a8",
-   "seed": 0,
-   "steps": 256,
-   "npz_sha256": "28f63b95df4aae4deb823b3ee845daaed78ee02e1683a088eee5b2e9eb20509d",
-   "arrays_sha256": "baab92bee57657f6a5d4ba75787df617855da090aafefa7b3330240cea5ef43f",
-   "cache": "supplement_analyses/survey_task_grid/cache/rollouts",
-   "record": {
-    "spec": {
-     "world_size": [
-      10,
-      10
-     ],
-     "dim": 2,
-     "field_names": [
-      "fieldX",
-      "secA",
-      "secB",
-      "secC",
-      "secD"
-     ],
-     "agent_types": [
-      "A",
-      "B"
-     ],
-     "receptor_channels": {
-      "A": [],
-      "B": []
-     },
-     "surface_channels": {
-      "A": [
-       "surfA",
-       "surfB"
-      ],
-      "B": [
-       "surfA",
-       "surfB"
-      ]
-     },
-     "surface_production_channels": {
-      "A": [
-       "surfA",
-       "surfB"
-      ],
-      "B": [
-       "surfA",
-       "surfB"
-      ]
-     },
-     "body_radii": {
-      "A": 0.27,
-      "B": 0.27
-     },
-     "interaction_radii": {
-      "A": 0.54,
-      "B": 0.54
-     },
-     "contact_radii": {
-      "A": 0.54,
-      "B": 0.54
-     },
-     "highlight_agent": null,
-     "dashboard_width": 360
-    },
-    "frame_count": 257,
-    "reset_frame": 0,
-    "seed": 0,
-    "steps": 256,
-    "cache_key": "f187939329ac6e2aa24af2a8",
-    "identity": {
-     "files": {
-      "metadata.json": "333c924364fd8184f8443a03bbee2df4f93c6f1f04045a92dd24ea1e2d816893",
-      "configs/experiment.json": "70288fd2f4eac6858485523ffa7127e3fa507c4ee6c8305273ae019b23b526be",
-      "configs/training.json": "77a00143e55c41a735af14e8b5e504b4b3e9f4e26f7ab26daf7b12c745f7bdae",
-      "params/A_params.npz": "3a0dec4ada46f6fef700b28769c335b5aed1ab32bd3ab233d7cab45b4565d484",
-      "params/B_params.npz": "22c58049034d2c7c2de1838f8e7dc7a5608d8c63d54d40a2f3a20a3fc542d4a2"
-     },
-     "steps": 256,
-     "seed": 0,
      "worker": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352"
     }
    }

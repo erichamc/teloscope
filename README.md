@@ -101,7 +101,7 @@ By default, training saves policies under `runs/artifacts/` and leaves external 
 
 ## The paper's tasks
 
-The [task index](tasks/README.md) lists all 21 tasks and 424 trained runs. Each task folder holds the task description, its configuration and reward code, and the trained policies used in the paper. Where a mechanism was extracted, the run folder also holds the symbolic controller, the mathematical model and the record of its validation.
+The [task index](tasks/README.md) lists all 21 tasks and 421 trained runs. Each task folder holds the task description, its configuration and reward code, and the trained policies used in the paper. Where a mechanism was extracted, the run folder also holds the symbolic controller, the mathematical model and the record of its validation.
 
 | Group | Tasks | Figure |
 | --- | --- | --- |

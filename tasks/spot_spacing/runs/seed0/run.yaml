@@ -1,0 +1,27 @@
+task: spot_spacing
+paper_name: Spot spacing
+run: seed0
+source_run: spot-spacing-spots-base-so2-seed0-20261116-062606704-d5a45b152e0c
+used_in: 'S_survey_rollouts: one of the three training seeds'
+training_seed: 0
+updates: 1024
+artifact_version: '2.0'
+weights_sha256:
+  A_params.npz: 94b3443e30dd872247c8603d23709ca3841812f623d6a75bada301f6a575f785
+  B_params.npz: 7b219f79b8e749c7384f923f2e25f53b1d00dea350f9c6ee643f7e184a9056b6
+saved_json_sha256_before_export:
+  configs/experiment.json: ee96fa46e9816db6de665fe619bc325a96cc6fc1603a475098fffa75cfadad27
+  configs/training.json: 57db2d268025fa67c9ea5352091a59a78ffafbacebcfd0a92c3d210079ffd4ae
+  metadata.json: d99b2cc710b8b3fcf4fa5ef6e1b4a7fc66c7cece45f020e5f33e6dd5e8062ac8
+mechanism: {}
+commit_fields_removed_from_metadata:
+- provenance.framework_lock.record.repository
+- provenance.framework_lock.record.base_commit
+- provenance.framework_lock.record.head_commit
+- provenance.framework_lock.record.diff_digest
+training_identity:
+  framework_source_digest: sha256:6e739301d08e7acdfc2947db9a8e2e838f2a87b2097ad16f0e770fd61d24691c
+  package_digest: sha256:fadb27853e5e40bf09e621f3b46c0666faa508c439bd1ce03b045892c7ec3506
+  task_source_digest: sha256:dd22f5763d7cc9928f4997cbe21ce3f41c669f4d74eec0a4ab908b50c56ecce2
+original_provider_digests:
+- sha256:eaa999d532b4f7ea41a7324610c61242a6fbc9b67c48525f86e628e92b0237eb

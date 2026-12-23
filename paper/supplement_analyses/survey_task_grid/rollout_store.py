@@ -7,7 +7,7 @@
 
 """Read or replay the survey figures' saved trajectories.
 
-Run this module without arguments to populate all 98 numeric references. Pass
+Run this module without arguments to populate all 95 numeric references. Pass
 task directory names to limit it to those tasks. Every array is checked
 against the original names, dtypes, shapes and values before it is cached.
 The original worker is retained because its hash identifies each reference.

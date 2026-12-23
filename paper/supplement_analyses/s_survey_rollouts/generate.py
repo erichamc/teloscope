@@ -138,10 +138,6 @@ def family_page(tasks,family,ids,slug):
     for idx,case in enumerate(ids):
         top=44+PITCH*idx
         task=tasks[case]
-        control=task["pictured_batches"]
-        if control:
-            first,last=np.mean(control["first"]),np.mean(control["final"])
-            words(fig,258,top,f"Figure 4 variant, first to final batch score {first:.3f} to {last:.3f}")
         words(fig,5,top,task["label"],color=family["text_color"])
         art=panel_axes(fig,"A",top+16)
         curve(art,task)
