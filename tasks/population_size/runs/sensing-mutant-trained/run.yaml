@@ -13,8 +13,8 @@ saved_json_sha256_before_export:
   configs/training.json: 166f845126eedeab7feb23569b2aa902a25661140b2fb62ae2a60e3c9c0b3f0d
   metadata.json: 396a976e03319783edaa93597037f9992072a4f3277570ab8f708c55e00c2e6e
 mechanism: {}
-mechanism_note: "No standalone symbolic policy file was found for the biphasic proliferation fit of Fig. 2I\u2013J; it is\
-  \ produced inside experiments/population_size/archive/biomarl_scripts_experiments/run_summary.py."
+mechanism_note: The biphasic proliferation response of Fig. 2I-J was fit during the figure analysis. The fit has no separate
+  symbolic policy file.
 training_identity:
   framework_source_digest: null
   package_digest: null

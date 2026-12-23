@@ -23,7 +23,7 @@ pages/tools/sim.py and pages/analysis/study_scale_dependent_gradient.py.
         --conditions flat_B flat_C flat_BC old_B old_C flat_Bslope_to_D --seeds $(seq 67201 67212) --out <raw>
     python pages/analysis/model_scale_dependent_gradient.py
 
-with <raw> = analysis_outputs/survey_mechanism_pages/104/aligned in the BioMARL checkout.
+with <raw> = analysis_outputs/survey_mechanism_pages/104/aligned.
 """
 import numpy as np
 

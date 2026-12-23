@@ -20,7 +20,7 @@ mechanism:
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_stem_proportioning.py
     original_sha256: 1a3ef46cd879d3695b364719e4cd2809e2af80d57fcc6cbe6527b26531b8c213
   record.md:
-    sha256: 2f887051485a5871a1de57481e31ad0fdb2e5fa5092a652eb909a222407d7cbc
+    sha256: 8aa5c408e62a6539f424263ddc7d06f08cacbd8dbeb8cd636a901a29b7182dc1
     original_sha256: 3443bf7db1e45884c918239bf1812c9b2ea774f846ee409777928613da023875
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_stem_proportioning.md
   mathematics.md:

@@ -1,25 +1,42 @@
 # Traveling waves
 
-Target: moving bands of secA release from persistent 12-hour cell oscillations
-with a smooth spatial phase progression. This is not a fixed population split.
+*Signal dynamics*
 
-Derived from uptake-enabled Synchronized oscillation: 104 A cells, 10x10 domain, 64x64 field
-grid, no-flux field boundaries, passive repulsion, no learned motility or
-lifecycle actions. Learned production, degradation, secretion and uptake of
-secA–secD. No exogenous cue, clock, position or wave target is exposed to actors.
-The critic already records positions, used only to calculate reward.
+A sheet of cells learns to propagate waves of secA release across the tissue with a period of 12 h. No clock, cue or preferred direction is provided.
 
-Both individual and global rewards use quality .2, traveling wave .5 and temporal
-persistence .3, mixed through MAPPO wG=.5. Spatial Fourier power is tested at
-wavelengths 4/5/6/8 and 64 directions. The wave score is the largest positive
-P(k)-P(-k), rejecting equally counter-propagating standing waves. Each cell also
-gets neighbor phase-agreement credit after compensating for the chosen spatial
-phase gradient; this is gated by the population's propagation directionality.
-Temporal quality and persistence are inherited from Synchronized oscillation, measured from actual
-secretion efflux. Uptake clears extracellular material, not intracellular pools.
+## Task
 
-Training: fresh policy, 1024 updates, seed0, 64 environments, 192-hour horizon.
-Expected phase velocity is wavelength/12 = 0.33–0.67 world units/hour. Wavelength
-and angular bank discretization restrict rewards to approximately planar waves.
+**Initial state and perturbations.** 104 A cells form a fixed sheet, with 100 on a grid and four in its interior.
 
-See task_spec.md, configs/traveling_waves_runner.yaml, and analysis outputs.
+**Cells.** Cells sense the level and gradient of four secreted signals (secA–D), and the amount and direction of two surface ligands on the cells they touch. They control the release and uptake of each signal and the display of each surface ligand.
+
+**Reward.**
+
+$$R = 0.2\,Q + 0.5\,W + 0.3\,P$$
+
+$Q$ measures the quality of the 12 h cycle and $P$ persistence across cycles. For the global reward, $W$ is the power of waves traveling in one direction, so that standing waves score zero. For the individual reward, $W$ is the agreement of a cell with the phase of the selected wave.
+
+The [task specification](task_spec.md) gives the full definition and the reasoning behind it.
+
+## Configuration
+
+The published policies were trained with [`configs/traveling_waves_basic_environment.yaml`](configs/traveling_waves_basic_environment.yaml), selected by the name `teloscope/traveling_waves`.
+
+## Trained policies
+
+[seed1](runs/seed1) (training seed 1) is the policy analyzed in Fig. 4. Its [mathematical model](runs/seed1/mechanism/mathematics.md), [symbolic policy](runs/seed1/mechanism/symbolic_policy.py) and [validation record](runs/seed1/mechanism/record.md) describe the extracted mechanism. The other training seeds are [0](runs/traveling-waves-s1024-seed0) and [2](runs/manifest-retrain-s1024-p100-seed2).
+
+The following commands, run from the repository root, render a movie of the analyzed policy and train it again from its saved settings.
+
+```sh
+uv run --locked biomarl-animate tasks/traveling_waves/runs/seed1 --output traveling_waves.mp4
+uv run --locked python scripts/retrain.py tasks/traveling_waves/runs/seed1
+```
+
+The second command repeats the full training and needs a GPU. Add `run.steps=1 compute.device=cpu compute.num_envs=2` for a short test on a CPU. To train on this task with other settings, begin with
+
+```sh
+uv run --locked biomarl-train experiment=teloscope/traveling_waves run.steps=1 \
+  training.use_two_stream_rewards=true training.global_credit_mode=agent_life_gae \
+  training.agent_global_critic_input_profile=compact_state
+```

@@ -2,7 +2,7 @@
 
 **A cell at the end of the bud needs two things.** It must survive long enough to divide, and living cells behind it must keep a path to the base. Both depend on which neighbors supply a short-range signal. The learned cells also sense a second signal that spreads ten times farther. Comparing the directions of the two gradients lets cells with similar amounts of support have very different chances of surviving. This spatial choice matters even when we restore the expected number of deaths to its ordinary value every hour. The outer population can then renew itself while neighboring stalk cells remain available to carry it.
 
-The [executable equations](extension-policy.md) specify one reconstruction. The interactive guide and paired replays show cells growing from a flat sheet. All results in this account are for the simulated two-signal policy used in the requested movie. Native cell mechanics, cell-cycle times, reward, capacity and field kinetics are shared across controllers.
+The [executable equations](extension-policy.md) specify one reconstruction. All results in this account are for the simulated two-signal policy used in the requested movie. Native cell mechanics, cell-cycle times, reward, capacity and field kinetics are shared across controllers.
 
 ## How the sheet picks a site
 

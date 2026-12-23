@@ -10,6 +10,7 @@ package:
   - teloscope.synchronized-oscillation
   hydra_choices:
   - teloscope/synchronized_oscillation
+  - teloscope/synchronized_oscillation_paper
 framework:
   distribution: biomarl
   requires: '>=0.5,<0.6'

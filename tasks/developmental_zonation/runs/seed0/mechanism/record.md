@@ -1,6 +1,6 @@
 # Developmental zonation: the symbolic policy aligned with the trained policy
 
-The policy is [aligned_developmental_zonation.py](../../../../../paper/supplement_analyses/survey_mechanisms/refinements/aligned_developmental_zonation.py). It replaces the guide policy of the group "lineage" (`feedback/lineage.py` of the mechanism-browser guide, which extends `clean-developmental_zonation/work/candidate.py`) for Developmental zonation. The aim was a rule that works the way the trained (neural) policy works. No constant was set against the task score.
+The policy is [aligned_developmental_zonation.py](../../../../../paper/supplement_analyses/survey_mechanisms/refinements/aligned_developmental_zonation.py). It replaces an earlier symbolic rule for Developmental zonation. The aim was a rule that works the way the trained (neural) policy works. No constant was set against the task score.
 
 ## What changed and why
 
@@ -21,7 +21,7 @@ Every other part of the rule is unchanged: the release table of base cells, basa
 
 ## How the constants were set
 
-All fits use the recorded native inputs of one world (`inputs/clean-developmental_zonation/references`), evaluated with the neural policy (mean of 8 sampled actions per state).
+All fits use the recorded native inputs of one world, evaluated with the neural policy (mean of 8 sampled actions per state).
 
 - Basal stems: the 990 recorded states with sensed D below 9, the period in which stems divide. D, B, the slope of B and contact (both surface readings together) were each exchanged among states with probability one half, four times over, so that the four inputs vary independently and every other input keeps its recorded value. Division: binomial likelihood. Fate: least squares on the far-fate share. The same forms fitted to the unshuffled states give (6.9, 3.1, 1.13) for division and (−2.4, 0.82, −0.36, −0.68) for fate.
 - Mobile stems: all 1,309 recorded states, shuffled the same way. Division: binomial likelihood. A threshold linear in D, 1.7 + 0.9 D, fits nearly as well (R² 0.81 against 0.83) but understates division at low D and at high D. Daughter shares: mean weighted by the division probability on recorded states. Death: fit to the response against D (panel K of the task page).
@@ -122,12 +122,6 @@ Endpoints of the overview page on the survey worlds (neural, previous, revised):
 - Neural mobile stems shift their daughters toward self-renewal as D rises (0.30 at D = 0, 0.60 at D = 12) and slow down where B is low (0.10 at B = 0, 0.22 above B = 12). The cuts on their division act about twice as strongly in the rule.
 - Hiding contact from basal division adds 13 cells to the neural tissue and 5 to the rule.
 
-## Reproduce
+## Evidence included here
 
-```sh
-cd paper/supplement_analyses/survey_mechanisms
-python pages/tools/score.py developmental_zonation --policy refinements/aligned_developmental_zonation.py --out ../../../../biomarl/analysis_outputs/survey_mechanism_pages/developmental_zonation/aligned/score
-python pages/tools/sim.py developmental_zonation --study pages/analysis/study_developmental_zonation.py --policy refinements/aligned_developmental_zonation.py --probe --out ../../../../biomarl/analysis_outputs/survey_mechanism_pages/developmental_zonation
-```
-
-The task page docstring (`pages/task_developmental_zonation.py`) lists the replays behind the page data. Raw output of this study is under `analysis_outputs/survey_mechanism_pages/developmental_zonation/aligned/` (previous rule: `previous/`, `previous_probe/`, `score_previous/`. Development worlds: `dev/`).
+The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../../../../../paper/supplement_analyses/survey_mechanisms/refined_replays.json) (entry 101). The measurements shown on the task page are in [101.json](../../../../../paper/supplement_analyses/survey_mechanisms/pages/data/101.json) and [101_worlds.csv](../../../../../paper/supplement_analyses/survey_mechanisms/pages/data/101_worlds.csv), and [task_developmental_zonation.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/task_developmental_zonation.py) draws the page from them. The probes and interventions are defined in [study_developmental_zonation.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/study_developmental_zonation.py). The hourly replays and the program that ran them are not included ([what is included](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/README.md#what-is-included)).

@@ -1,5 +1,7 @@
 # Stem proportioning
 
+This specification describes the default configuration, `teloscope/stem_proportioning`. The published policies were trained with `teloscope/stem_proportioning_paper`, and the [README](README.md) describes the differences.
+
 ## Biological question
 
 Can a small, variable number of stem cells use a local signaling interface to
@@ -96,15 +98,10 @@ transient crossing. Evaluation must include each founder count 1--5 and
 translated/reflected founder configurations. Aggregate reward alone is not a
 scientific success criterion.
 
-This update supplies an executable dev baseline and mechanical validation. It
-does not claim that training has learned the phenotype, and it does not create
-a canonical rerun guarantee.
+## Training
 
-## Training parent
-
-The dev P100 runner inherits Scale-invariant morphogen's current MAPPO envelope: global-only
+The runner uses the MAPPO settings of Scale-invariant morphogen: global-only
 environmental credit through `agent_life_gae`, compact global critic input,
 `gamma=0.9`, `lambda=0.95`, fixed `wG=1`, horizon 256, 64 environments,
 minibatch 8192, and 1,024 updates. Entropy decays from 0.002 to zero and the
-learning rate decays from `5e-4` to `5e-6`. No training or HPC launch is part
-of this configuration update.
+learning rate decays from `5e-4` to `5e-6`.

@@ -56,6 +56,8 @@ Flattening D replaces its level by the current live-cell mean and zeros its grad
 
 Random reassignment preserves the number of positive death commands at the current state. Later population trajectories can diverge. Two neural and 23 symbolic worlds survived random reassignment to hour 256. Geometry includes zeros after extinction where the task measurement returns zero. The registered policy, simulator and reward are fixed throughout. This is an assessment of one trained checkpoint and its reconstruction. The autonomous benchmark, compact controller and measured event-to-shape link are verified. Full recovery dynamics and directional causal fidelity remain incomplete. A blind independent implementation was not tested.
 
-## Reproduction
+## Replay settings
 
-The preceding law is available as the pulse arm of replay.py. The 85201–85232 cohort used 32 matched worlds per condition. Original world-level statistics · [Current maintenance study](rod.md)
+The settings below record how the measurements were made. The replay program and the hourly replays are not included in this repository ([what is included](../pages/analysis/README.md#what-is-included)).
+
+The preceding law is available as the pulse arm of replay.py. The 85201–85232 cohort used 32 matched worlds per condition. [Current maintenance study](rod.md)

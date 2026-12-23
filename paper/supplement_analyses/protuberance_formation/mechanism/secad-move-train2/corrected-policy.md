@@ -2,7 +2,7 @@
 
 The [current executable policy and its validation](bud-policy.md) supersede this first correction. This page retains the frozen equations and original 64-start test.
 
-The growing tip can remain attached only while the cells behind it survive, divide and keep contact. Those cells receive survival support over a short distance. Two tissues can therefore make the same amount of protective signal and deliver different amounts to the cells keeping a stalk attached. The corrected symbolic policy lets each sender adjust its own production and release using the *spatial arrangement* of two signals. The bud, its tip and its stalk are never identified for the cells. [Executable controller](corrected_policy.py) · Illustrated guide · Paired replays
+The growing tip can remain attached only while the cells behind it survive, divide and keep contact. Those cells receive survival support over a short distance. Two tissues can therefore make the same amount of protective signal and deliver different amounts to the cells keeping a stalk attached. The corrected symbolic policy lets each sender adjust its own production and release using the *spatial arrangement* of two signals. The bud, its tip and its stalk are never identified for the cells. [Executable controller](corrected_policy.py)
 
 ## From one sender to a stalk
 
@@ -66,7 +66,7 @@ The inherited death law also overestimated mean hourly risk on 4,237 attached, e
 
 ## Run the policy
 
-Use the archived interpreter identified in the [reproduction instructions](README.md#reproducing-the-analysis). From this mechanism directory, a native simulation of the corrected equations is available through the normal replay command.
+Use the archived interpreter identified in the [reproduction instructions](README.md#commands-used-for-the-analysis). From this mechanism directory, a native simulation of the corrected equations is available through the normal replay command.
 
 ```sh
 python replay.py --actor projected --seeds 2600 2601 2602 --full --out /tmp/corrected-buds

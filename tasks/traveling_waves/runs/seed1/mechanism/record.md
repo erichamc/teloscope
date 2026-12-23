@@ -19,7 +19,7 @@ With $g=0.556\,\partial_yD-0.831\,\partial_xD$, $h=(A-5)/6.5$ and $\sigma$ the l
 | Pace at reduced supply | Tissue, cause partly identified | At 60% supply the neural period (9.9 h) lengthens by 1.3 h [1.1, 1.4] when the D slope is hidden from D loading, store loss, export and uptake, by 1.3 h [1.0, 1.6] when A is held there, and by 0.2 h when C is held | Left: no single response carries it |
 | Score 80% of neural | Tissue | Unchanged by the revision | Left |
 
-Neural cuts are 12 matched worlds (67201 to 67212), paired mean and 95% Student interval. They are defined in [study_traveling_waves.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/study_traveling_waves.py) (`flat_A_at_PR`, `flat_A_at_Dall`, `floor_A_at_R`, `flat_D_at_Dall`, `cut_Dg_Dup`, `zero_uD`) and their replays are under `analysis_outputs/survey_mechanism_pages/traveling_waves/aligned/`.
+Neural cuts are 12 matched worlds (67201 to 67212), paired mean and 95% Student interval. They are defined in [study_traveling_waves.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/study_traveling_waves.py) (`flat_A_at_PR`, `flat_A_at_Dall`, `floor_A_at_R`, `flat_D_at_Dall`, `cut_Dg_Dup`, `zero_uD`).
 
 ## Alignment before and after
 
@@ -89,16 +89,6 @@ Each was run on one or two development worlds (79301, 79302) and in the reduced 
 - Graded D export with the earlier gates and D loading or uptake that follows the slope: wavelength 5.5 to 6.5, scores 0.26 to 0.40. Rejected.
 - No candidate without the C threshold shortened the period at reduced supply.
 
-## Reproduce
+## Evidence included here
 
-```sh
-cd paper/supplement_analyses/survey_mechanisms
-py=../../../../biomarl/.venv/bin/python; raw=../../../../biomarl/analysis_outputs/survey_mechanism_pages/traveling_waves/aligned
-$py pages/tools/score.py traveling_waves --arm neural --start 79301 --worlds 12 --out $raw/dev/neural
-$py pages/tools/score.py traveling_waves --policy refinements/wave.py --start 79301 --worlds 12 --out $raw/dev/previous
-$py pages/tools/score.py traveling_waves --policy refinements/aligned_traveling_waves.py --start 79301 --worlds 12 --out $raw/dev/revised
-$py pages/tools/score.py traveling_waves --policy refinements/aligned_traveling_waves.py --out $raw/score
-$py pages/tools/score.py traveling_waves --arm neural --out $raw/score
-```
-
-The page data are rebuilt with the commands in the docstring of [task_traveling_waves.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/task_traveling_waves.py).
+The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../../../../../paper/supplement_analyses/survey_mechanisms/refined_replays.json) (entry 108). The measurements shown on the task page are in [108.json](../../../../../paper/supplement_analyses/survey_mechanisms/pages/data/108.json) and [108_worlds.csv](../../../../../paper/supplement_analyses/survey_mechanisms/pages/data/108_worlds.csv), and [task_traveling_waves.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/task_traveling_waves.py) draws the page from them. The probes and interventions are defined in [study_traveling_waves.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/study_traveling_waves.py). The hourly replays and the program that ran them are not included ([what is included](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/README.md#what-is-included)).

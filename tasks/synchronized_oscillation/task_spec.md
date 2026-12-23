@@ -1,20 +1,18 @@
 # Synchronized oscillation
 
+This specification describes the default configuration, `teloscope/synchronized_oscillation`. The published policies were trained with `teloscope/synchronized_oscillation_paper`, and the [README](README.md) describes the differences.
+
 ## Objective and decisions
 
 A fixed sheet of type A cells should learn synchronized secA secretion with a
 12-hour period, a freely chosen common phase, and participation by every cell.
-The user selected actual per-cell secretion as the scored signal and requested
+The scored signal is actual per-cell secretion, evaluated by
 an `episode_reward_fn`. No prescribed oscillator, external clock, target phase,
 or actor-visible time is supplied. Shared reset conditions make this a base
 oscillation-generation assay; recovery from independently randomized phases is
 not part of this baseline.
 
 Use the common survey configuration.
-Scale-dependent gradient supplies the executable configuration/package shell. A previous oscillation task is
-a visualization-only placeholder with an absent polar oscillator facade, so it
-is not a validated reward or dynamics prior. No successful oscillator prior
-was found in the canonical manifest.
 
 ## Geometry and mechanisms
 
@@ -85,8 +83,7 @@ periods can receive partial reward.
 Common MAPPO envelope: 1024 updates, seed 0, 64 parallel environments, horizon
 192 hours (16 target cycles), actor 32 x 32, critics 128 x 128, compact
 agent-life global GAE, wG=1, gamma/global gamma=0.9, fp32, minibatch 16384,
-four epochs, reference learning-rate/entropy schedules. V100 is deployment
-metadata. One normal-QoS job with a 240-minute limit is the initial launch.
+four epochs, reference learning-rate/entropy schedules.
 
 Run `analysis/analyze_synchronized_oscillation_environment.py` for zero-control sheet geometry,
 passive relaxation after a diagnostic compression, transport scales and
@@ -96,5 +93,5 @@ reward and transition execution, boundary masks, and one bounded MAPPO update
 with the actual episode hook (48-hour horizon, two environments, one epoch, minibatch 4992).
 These checks establish execution readiness, not learned synchronization.
 
-User-selected computational settings: 104 cells, horizon 192, minibatch 16384.
+Computational settings: 104 cells, horizon 192, minibatch 16384.
 At 64 environments this is 1,277,952 agent samples and 78 minibatches/epoch.

@@ -22,7 +22,7 @@ replays made with pages/tools/sim.py and pages/analysis/study_immune_surveillanc
         --seeds $(seq 67201 67212) --out <raw>
     python pages/analysis/model_immune_surveillance.py
 
-with <raw> = analysis_outputs/survey_mechanism_pages/123/aligned in the BioMARL checkout. The symbolic policy is
+with <raw> = analysis_outputs/survey_mechanism_pages/123/aligned. The symbolic policy is
 refinements/aligned_immune_surveillance.py (pass --policy refinements/aligned_immune_surveillance.py until it is registered in refined_replays.json).
 """
 import numpy as np

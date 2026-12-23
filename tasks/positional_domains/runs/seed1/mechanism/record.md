@@ -1,6 +1,6 @@
 # Positional domains: the rule revised to follow the trained policy
 
-The task page of Fig. S_survey_mechanisms tested each interaction of the registered rule, [domains.py](../../../../../paper/supplement_analyses/survey_mechanisms/refinements/domains.py), on the trained policy (canonical concentration checkpoint, training seed 1). Two clauses of the rule were not how the trained policy works. [aligned_positional_domains.py](../../../../../paper/supplement_analyses/survey_mechanisms/refinements/aligned_positional_domains.py) changes those two and nothing else. The recruitment term, the slope gate on B, the set levels and the uptake rate are as in domains.py. Earlier attempts on this task are in [domains.md](../../../../../paper/supplement_analyses/survey_mechanisms/refinements/domains.md).
+The task page of Fig. S_survey_mechanisms tested each interaction of the earlier rule, [domains.py](../../../../../paper/supplement_analyses/survey_mechanisms/refinements/domains.py), on the trained policy (canonical concentration checkpoint, training seed 1). Two clauses of the rule were not how the trained policy works. [aligned_positional_domains.py](../../../../../paper/supplement_analyses/survey_mechanisms/refinements/aligned_positional_domains.py) changes those two and nothing else. The recruitment term, the slope gate on B, the set levels and the uptake rate are as in domains.py. Earlier attempts on this task are in [domains.md](../../../../../paper/supplement_analyses/survey_mechanisms/refinements/domains.md).
 
 ## What changed and why
 
@@ -58,7 +58,7 @@ The revision brings the cue cuts, the uptake cuts and the C release into line an
 
 ## Scores
 
-Mean hourly global reward over 256 h, scored with [aligned_positional_domains_replay.py](../../../../../paper/supplement_analyses/survey_mechanisms/refinements/aligned_positional_domains_replay.py), which imports the checkpoint, the measurements and the interventions of the registered replay. Endpoints as in domain_evidence.py. Intervals are 95% Student intervals of the paired differences across worlds.
+Mean hourly global reward over 256 h, scored with [aligned_positional_domains_replay.py](../../../../../paper/supplement_analyses/survey_mechanisms/refinements/aligned_positional_domains_replay.py), which imports the checkpoint, the measurements and the interventions of the earlier replay. Intervals are 95% Student intervals of the paired differences across worlds.
 
 | Worlds | Trained | domains.py | aligned_positional_domains.py | Revised − trained | Revised − previous |
 |---|---:|---:|---:|---:|---:|
@@ -90,47 +90,6 @@ All on development worlds 79301 to 79304 unless stated. The trained policy loses
 - A thin C band survives in the trained tissue and not under the rule.
 - The recruitment constants (1/6, 0.1, 4) come from the development of domains.py on tissues with the slope hidden.
 
-## Reproduction
+## Evidence included here
 
-`<runtime>` is the interpreter named in the canonical selection record. Raw output is under `analysis_outputs/survey_mechanism_pages/positional_domains/aligned/` in the BioMARL checkout.
-
-```sh
-<runtime> refinements/aligned_positional_domains_replay.py --arm symbolic --policy refinements/aligned_positional_domains.py --start 67201 --worlds 24 --out <raw>/aligned/score
-<runtime> refinements/aligned_positional_domains_replay.py --arm symbolic --policy refinements/aligned_positional_domains.py --start 79301 --worlds 12 --out <raw>/aligned/dev/revised
-<runtime> refinements/aligned_positional_domains_replay.py --arm symbolic --policy refinements/domains.py --start 79301 --worlds 12 --out <raw>/aligned/dev/previous
-<runtime> refinements/aligned_positional_domains_replay.py --arm neural --start 79301 --worlds 12 --out <raw>/aligned/dev/neural
-python pages/analysis/align_positional_domains.py
-```
-
-Run the replay with `PYTHONPATH= PYTHONSAFEPATH=1 JAX_PLATFORMS=cpu`. The page data are regenerated with the commands in [pages/task_positional_domains.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/task_positional_domains.py). `align_positional_domains.py` reads the previous rule's probes and cut worlds from `<raw>/aligned/previous_probe` and `<raw>/aligned/previous_raw`, which were written with `--policy refinements/domains.py`.
-
-## Registration
-
-`pages/tools/score.py` and the `aligned_` branch of `refined_replays.py` do not cover this task. To register the rule:
-
-1. Set `LAWS["020"] = ("aligned_positional_domains.py", "correct")` in `refined_replays.py`, and in its `case == "020"` branch call `refinements/aligned_positional_domains_replay.py --arm symbolic --policy refinements/aligned_positional_domains.py --start 67201 --worlds 24 --out <dir>` with the runtime interpreter in place of `domain_concentration_replay.py`.
-2. Write the record `refined_replays.json["020"]` from that output, with the keys `domain_evidence.publish()` writes: `policy` = `aligned_positional_domains.py`, `sha256` of the file (3046587af89002719ebc8c4935304a90862168f2dda8441a75ae18bd7be410b1 when scored), `checkpoint`, `worlds` = the rows of `<dir>/symbolic-native.csv` (seed, score and the two endpoint columns, which carry the names used by `domain_evidence.py`), `example` = `{seed: 67201, metric: "correct", hourly: correct of symbolic-native-67201.npz}`, `cohort_hourly` = `correct` of the 24 files. The scored copy is `analysis_outputs/survey_mechanism_pages/positional_domains/aligned/score/`.
-3. `pages/tools/sim.py` then loads the rule by default (it checks `policy` and `sha256`).
-4. `domain_evidence.publish()` copies `domains.py` into the guide's `canonical/020` folder and assembles `current_figures/data_020.json` from replays of `domains.py` (survey worlds, the 95101 to 95116 interventions, the chemistry and right-band runs). Those published records still describe the previous rule. `aligned_positional_domains_replay.py` reruns the survey worlds and the interventions of `domain_concentration_replay.py` (`--conditions native late_A late_B late_C late_C_slope dilute erase`) for the revised rule. It does not rerun the `--chemistry` and `domain_right_band.py` records.
-5. The film strip of the symbolic row must be re-rendered. `pages/analysis/model_positional_domains.py` no longer reads the film strip archive: it takes the C field of world 67201 from the page's own replay.
-
-## Main Figure 4B
-
-The small drawing (`domains_rule` in `mechanism_grid.py`) should show only what both the revised rule and the trained policy show.
-
-- Keep: the three cells at high, mid and low D, the D tokens, the black arrows from each cell to its ligand with the verb "Secrete", and the three ligand pools.
-- Remove: the three colored arrows that loop from each pool back to its cell's secretion. The trained policy does not raise the release of A with sensed A, and neither policy gates the release of C by C.
-- Add: for each cell one black arrow pointing into the cell with the verb "Take up others", and the cell's own ligand raising that uptake (colored arrowhead on the shaft). Both policies show it (page panels G and H).
-- Correct: "Rising C" now ends on the secretion of B. In both policies the C slope lowers the uptake of B. Draw it as a flat bar in the C color ending on the uptake arrow of the B cell.
-- Caption (39 characters): "Early D picks a ligand. Uptake keeps it".
-- The drawing then omits that every cell also releases C, that release runs toward a set level, and the recruitment of C cells by incoming A, which a C slope opposes.
-
-## Rows for the figure README
-
-Policy table ("What each cell rule shows"): `| Positional domains | [aligned_positional_domains.py](../../../../../paper/supplement_analyses/survey_mechanisms/refinements/aligned_positional_domains.py) | In the first hour, while the medium is empty, the level of the D cue selects a cell's ligand: A at high D, B at intermediate D and C at low D. From then on the ligand that is highest around a cell is spared and the two others are taken up, so each band's ligand holds its own band. B competes only where C rises toward the right band. The drawing omits that every cell also releases C, that release runs toward a set level, and recruitment of C cells by incoming A, which a resolved C slope opposes. |`
-
-Numbered interactions: `| 12 | Positional domains | (1) In the empty medium of the first hour the level of the D cue picks a cell's ligand: A at high D, B at intermediate D, C at low D. (2) From then on the ligand that leads around a cell is its ligand. The cell makes A or B only where it leads. (3) Every cell makes C. (4) A cell takes up the two ligands that do not lead around it, so C stays only where it leads. (5) Where C rises toward the right band a cell stops taking up B, so B can lead only there. (6) A that reaches a C cell recruits it to A, and a C slope opposes this. |`
-
-What each reduced model predicts (model / symbolic / neural): `| 12 | Positional domains | One-dimensional reaction, diffusion and uptake | Boundaries 3.26, 4.51 / 3.26, 4.67 / 3.31, 4.64. C takes the tissue below an uptake factor of 0.06 to 0.1 / 0.03 to 0.1 / 0.03 to 0.1. With the slope hidden the A front moves at 0.013 / 0.015 / 0.019 per h and the C band is half lost after hour 255 in 15 of 24 runs / at 168 h / at 163 h | Releases A in the left and middle bands alike, has no set level for C, and responds in grades |`
-
-Departures table: `| Positional domains | In the first hour the cue level selects the ligand. The leading ligand is spared from uptake. Every cell releases C | The neural policy releases A in the left and middle bands alike and keeps releasing it when A is hidden. Its C release has no set level (C reaches 3 to 4 without uptake, the rule 1). With A hidden it keeps the B band, which the rule loses. A thin C band survives in the neural tissue only |`
+The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../../../../../paper/supplement_analyses/survey_mechanisms/refined_replays.json) (entry 020). The measurements shown on the task page are in [020.json](../../../../../paper/supplement_analyses/survey_mechanisms/pages/data/020.json) and [020_worlds.csv](../../../../../paper/supplement_analyses/survey_mechanisms/pages/data/020_worlds.csv), and [task_positional_domains.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/task_positional_domains.py) draws the page from them. The probes and interventions are defined in [study_positional_domains.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/study_positional_domains.py). The hourly replays and the program that ran them are not included ([what is included](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/README.md#what-is-included)).

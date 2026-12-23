@@ -31,7 +31,7 @@ Steering along each arena axis (panels H, N and their notes), with the study fil
         --conditions uptake_no_Dy chem_no_y --seeds $(seq 67201 67212) --out <raw>/aligned
     python pages/analysis/model_noisy_migration.py axis
 
-with <raw> = analysis_outputs/survey_mechanism_pages/109 in the BioMARL checkout.
+with <raw> = analysis_outputs/survey_mechanism_pages/109.
 """
 from matplotlib.lines import Line2D
 import numpy as np

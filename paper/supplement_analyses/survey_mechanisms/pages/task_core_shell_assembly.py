@@ -24,7 +24,7 @@ pages/tools/sim.py and pages/analysis/study_core_shell_assembly.py. Every cut st
         S_holdB5.7 S_holdC1.33 S_holdD2.95 S_meanB S_meanBgrad S_meanB+S_meanBgrad S_meanA S_meanAgrad
     python pages/analysis/model_core_shell_assembly.py
 
-with <raw> = analysis_outputs/survey_mechanism_pages/004 in the BioMARL checkout. The symbolic arm is the
+with <raw> = analysis_outputs/survey_mechanism_pages/004. The symbolic arm is the
 policy registered for the task in refined_replays.json (pass --policy refinements/aligned_core_shell_assembly.py until it is
 registered). Run each sim.py command in a few batches of about a dozen conditions.
 """

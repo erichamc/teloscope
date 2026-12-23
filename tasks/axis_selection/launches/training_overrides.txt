@@ -1,5 +1,6 @@
-# Production Caltech HPC L40S profile; packaging only, no launch is performed.
-experiment=teloscope/axis_selection
+# Training settings of the published runs, for a Slurm cluster with one GPU per run.
+# Change the GPU request (gres), and set logging=wandb to log to Weights & Biases.
+experiment=teloscope/axis_selection_paper
 policy=generic
 policy.params.rate_cap=1.0
 +policy.params.production_cap=1.0
@@ -35,10 +36,10 @@ training.learning_rate_schedule.steps=1024
 training.policy_compute_dtype=fp32
 compute=slurm
 compute.profile=gpu
-compute.profiles.gpu.slurm.additional_parameters.gres=gpu:nvidia_l40s:1
+compute.profiles.gpu.slurm.additional_parameters.gres=gpu:1
 compute.num_envs=64
-logging=wandb
-run.name=axis-selection-seca-polarity-base-s1024-seed0
+logging=off
+run.name=axis-selection-paper-seed0
 run.steps=1024
 run.seed=0
 run.seeds=null

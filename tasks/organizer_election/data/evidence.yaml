@@ -1,6 +1,0 @@
-schema_version: 1
-task: teloscope.organizer_election
-records:
-  predecessor_persistence_replay: {kind: completed-run-policy-replay, path: analysis/outputs/persistence_policy_replay.json}
-  assessments: {kind: review-and-assessment-evidence, path: assessments}
-  launches: {kind: operational-launch-records, path: launches}

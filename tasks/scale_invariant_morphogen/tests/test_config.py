@@ -153,4 +153,5 @@ def test_capsule_capabilities_are_covered_by_framework_lock():
     assert set(manifest.required_capabilities) <= set(lock.capabilities)
     assert manifest.hydra_choices == (
         "teloscope/scale_invariant_morphogen",
+        "teloscope/scale_invariant_morphogen_paper",
     )

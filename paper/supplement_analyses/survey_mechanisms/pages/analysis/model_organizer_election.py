@@ -40,7 +40,7 @@ from scipy import fft
 from scipy.special import expit
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("BIOMARL_CHECKOUT", HERE.parents[5] / "biomarl"))   # the BioMARL checkout, which holds the raw output
+ROOT = Path(os.environ.get("BIOMARL_CHECKOUT", HERE.parents[5] / "biomarl"))   # folder of the hourly replays (not included)
 RAW = ROOT / "analysis_outputs/survey_mechanism_pages/014"
 SEEDS = range(67201, 67225)
 SIDE, GRID = 10., 64

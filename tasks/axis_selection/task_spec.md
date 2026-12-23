@@ -122,16 +122,12 @@ axis wandering, fragmentation, or orientation locked to a world/lattice axis.
 Across held-out resets, selected doubled-angle orientations must not show
 significant x/y or sixfold lattice bias.
 
-## Training and launch package
+## Training
 
 The production profile uses generic MAPPO with agent-life GAE, global-only
 credit (`wG=1`), gamma `0.9`, lambda `0.95`, horizon `192`, 64 environments,
 minibatch size `8192`, one seed, and 1024 updates. Entropy decays linearly from
 `0.002` to zero; learning rate decays from `5e-4` to `5e-6`; policy/value
-hidden widths are `[64,64]` and `[128,128]`. The packaged compute profile is a
-Caltech Slurm L40S GPU request.
-
-Launch readiness requires source/packaged semantic equivalence, config and
-provider tests, environment analysis, bounded local smoke/diagnostic training,
-task/workspace/manifest validation, full plausibility review, and an immutable
-variant with a typed launch request. Preparation must not submit the request.
+hidden widths are `[64,64]` and `[128,128]`. The compute profile in
+`launches/training_overrides.txt` requests one GPU and must be adapted to the
+cluster on which it is used.

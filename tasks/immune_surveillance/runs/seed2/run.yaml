@@ -18,7 +18,7 @@ mechanism:
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_immune_surveillance.py
     original_sha256: ff0e59745e41d4479cc37237c669261001ac6316058cb6939ff8858059419b76
   record.md:
-    sha256: f8e7c82542802dd4125cbee40c2121f2f148ababfac729017864e5706caec090
+    sha256: 2b7205998c3199e401f88bfb9f02ba2dc74648d130db9a4e826fad47ff077335
     original_sha256: 0b5918d80ec0c76e7b1cf519b740d544c3c55ecaf174f44952414a24efdba736
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_immune_surveillance.md
   mathematics.md:

@@ -29,7 +29,7 @@ The symbolic policy is refinements/aligned_traveling_waves.py (record in refinem
         --arm symbolic --conditions native cut_Dg_P cut_Dg_R --seeds $(seq 67201 67212) --out <raw>/aligned/graded_D
     python pages/analysis/model_traveling_waves.py
 
-with <raw> = analysis_outputs/survey_mechanism_pages/108 in the BioMARL checkout. Replays of the symbolic policy
+with <raw> = analysis_outputs/survey_mechanism_pages/108. Replays of the symbolic policy
 go to <raw>/aligned, so that replays of the earlier rule (refinements/wave.py) in <raw> stay as they were.
 """
 from matplotlib.colors import LinearSegmentedColormap

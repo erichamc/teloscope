@@ -18,7 +18,7 @@ mechanism:
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_scale_invariant_morphogen.py
     original_sha256: ec010408ae9200b315f5c554a1ef6969e4610cb7196f8147ebb7b10a2cab2fff
   record.md:
-    sha256: 00a0a7c5fda722c47b2e2293766f0fc0ff0dee9fb4cd3548888cf2a5cf3794ca
+    sha256: fb77383be97d98c8ed2f7d5b32aa0b809e6b49059f46b8def1b9ac553b9844d4
     original_sha256: ce48bf68a9d5074323542d7cb51ba0a7fa3bde55cc8a8b9dc2ee8ecc80658a44
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_scale_invariant_morphogen.md
   mathematics.md:

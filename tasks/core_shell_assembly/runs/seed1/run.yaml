@@ -19,7 +19,7 @@ mechanism:
     original_sha256: ec984b0a1007cd7a668e09465ab0d3cb4ce99a1b128ff88b4283b18f476f54ec
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_core_shell_assembly.py
   record.md:
-    sha256: 2a8aae0099956e5ab48c774f54babd767810d7b8e4f2833ff95debdb075f82cf
+    sha256: dbad9821d843f13eeb28eec4a468415d42efcc7967328ae52a5ee6d5cd4e0548
     original_sha256: f7c6de9c46eb5e376f41cccac002f353c89a955ac0e6f52ec068edcaf7ecf3d6
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_core_shell_assembly.md
   mathematics.md:

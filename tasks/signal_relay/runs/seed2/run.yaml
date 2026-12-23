@@ -18,7 +18,7 @@ mechanism:
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_signal_relay.py
     original_sha256: 4397f8119ef205fbabaec4bb07d3687c28601de1ff9abf6f34d3538968662572
   record.md:
-    sha256: 8ba1132031e1eab7945ba451fdf5f7301ea8d64d1cfe845f4e707c9642cbf01a
+    sha256: 31e14cef7db9ce7ac06bd45587e0a70872a30146ca526058c3cb9b5498118eb2
     original_sha256: e89c4fa110855cd4b879d1607d26cf87037c8a4e8415b899c051a7c329ad0b26
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_signal_relay.md
   mathematics.md:

@@ -1,5 +1,7 @@
 # Signal relay
 
+This specification describes the default configuration, `teloscope/signal_relay`. The published policies were trained with `teloscope/signal_relay_paper`, and the [README](README.md) describes the differences.
+
 Cells in a sheet learn to transmit a sequence of fieldX pulses from the left border to the right border. The rightmost cells should reproduce that sequence through secA secretion. The objective rewards fidelity and speed. A fixed-delay comparison is described below.
 
 ## Design and sensitive components
@@ -15,7 +17,7 @@ position; verify passive movement preserves ten-cell border membership.
 Cue schedule and target stay inaccessible to actors beyond local fieldX.
 
 Actual secretion is reconstructed with the existing biochemical integrator
-and pre-action intracellular state, as in the earlier signaling task. Target secretion is
+and pre-action intracellular state. Target secretion is
 0.5 simulator amount/hour during pulses and zero otherwise. Average squared
 normalized error across output cells, balance on/off durations equally, and
 use fidelity F=1-4*balanced_MSE. Thus exact replay scores 1; the best constant
@@ -30,22 +32,20 @@ Validate/reset-only full 192-step trajectories; no crossing episode boundaries.
 Retain numeric rate caps 1 and no production constraint, movement, births,
 death, differentiation, mutations or extra noise. Passive forces remain.
 Longer credit settings gamma/global gamma .99, lambda .98; 1024 updates,
-64 environments, horizon192, minibatch16384, one seed/task. H200 placement is
-separate deployment metadata, normal QoS 240 minutes as in recent sheet jobs.
+64 environments, horizon192, minibatch16384.
 No prescribed excitable kinetics; successful output alone does not prove an
-excitable rather than diffusive strategy, which requires later assessment.
+excitable rather than diffusive strategy, which requires further analysis.
 
 
 ## Mechanical validation and scale
 
-Ten task tests passed across the paired capsules, including installed provider
+The task tests cover installed provider
 and Hydra discovery, manifest inputs, source/package/runner equivalence,
 1,000 unique six-pulse schedules, JIT objective controls, the full 192-step
-cue-observation trace, actual efflux reconstruction, and one real MAPPO update
-per task. Individual rewards stayed unchanged at zero; episode hook replacement
+cue-observation trace, actual efflux reconstruction, and one real MAPPO update. Individual rewards stayed unchanged at zero; episode hook replacement
 is idempotent and rejects shifted/cross-boundary rollouts.
 
-The 104-cell sheet retains the requested prior geometry: nominal disk area
+The 104-cell sheet has nominal disk area
 fraction .8168, grid spacing .15625, and maximum passive displacement .3354.
 Ten cells remain on each border for the entire episode. Native sampling maps
 position component 0 to field spatial axis 0; the cue stripe follows that
@@ -54,9 +54,7 @@ diffusion coefficients are in grid units: sqrt(D/decay) is .316, 1, 1, 3.162
 voxels for secA/B/C/D. These retain the sheet signaling repertoire; they do
 not establish trained relay or excitability.
 
-Analysis: run `analysis/analyze_signal_relay_environment.py` using the
-BioMARL uv environment with this task package installed. Results are retained
-in `analysis/outputs/environment.json`. Perfect replay scores 1 before the
+Perfect replay scores 1 before the
 fast-task delay cost; constant half-amplitude and half-participating exact
 replay score 0, silence/full constant output -1, and random output about -.3.
 The fixed delay has no penalty for its required 36 h.

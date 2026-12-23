@@ -25,7 +25,7 @@ pages/tools/sim.py and pages/analysis/study_developmental_zonation.py.
         --conditions native --seeds 67201 --out <raw>/film
     python pages/analysis/model_developmental_zonation.py
 
-with <raw> = analysis_outputs/survey_mechanism_pages/101 in the BioMARL checkout. The symbolic policy is
+with <raw> = analysis_outputs/survey_mechanism_pages/101. The symbolic policy is
 refinements/aligned_developmental_zonation.py (refinements/aligned_developmental_zonation.md records how it was aligned with the trained policy).
 """
 import numpy as np

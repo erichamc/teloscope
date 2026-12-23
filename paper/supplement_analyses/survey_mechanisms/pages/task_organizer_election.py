@@ -25,7 +25,7 @@ with pages/tools/sim.py and pages/analysis/study_organizer_election.py.
     python pages/tools/sim.py 014 --study pages/analysis/study_organizer_election.py --probe --out <raw>
     python pages/analysis/model_organizer_election.py
 
-with <raw> = analysis_outputs/survey_mechanism_pages/014 in the BioMARL checkout.
+with <raw> = analysis_outputs/survey_mechanism_pages/014.
 """
 import numpy as np
 

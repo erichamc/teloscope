@@ -22,7 +22,7 @@ the rejected candidates can be replayed:
         --policy pages/analysis/align_noisy_migration.py --arm symbolic --conditions native ... --out <raw>/dev/graded
     ALIGN109=graded python pages/tools/score.py 109 --policy pages/analysis/align_noisy_migration.py --out <raw>/score
 
-with <raw> = analysis_outputs/survey_mechanism_pages/109/aligned in the BioMARL checkout. ALIGN109 names the
+with <raw> = analysis_outputs/survey_mechanism_pages/109/aligned. ALIGN109 names the
 candidate: graded (default), graded_k27 or d_refit.
 
 Observation columns and packed actions as in study_noisy_migration.py. Velocity is (y, x) and gradients are (x, y).

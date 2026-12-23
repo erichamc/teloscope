@@ -18,7 +18,7 @@ mechanism:
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_synchronized_oscillation.py
     original_sha256: 05a663c9d009542c919eddfc112103c7091fcef6ba990fb16eff611b017ce545
   record.md:
-    sha256: ca1a8e51094b70e24addb5ef43f941cce83786a9700e1e44361076599fc787fd
+    sha256: c73e25fe85883d16a3ae5bdf232df8f6612a522e5c686078eb1d5b5f4b0010f8
     original_sha256: ba7a66175e57dfd26ea37442b6a87abf6a0c8d3b86e7be7d0889f065792463dc
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_synchronized_oscillation.md
   mathematics.md:

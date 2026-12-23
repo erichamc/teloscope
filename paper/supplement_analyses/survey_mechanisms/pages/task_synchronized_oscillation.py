@@ -23,7 +23,7 @@ pages/analysis/run_105.py. Phase recovery over time (last panel): audit resoluti
     python pages/analysis/run_105.py --seeds $(seq 33321 33332) --wall --out <raw>
     python pages/analysis/model_synchronized_oscillation.py
 
-with <raw> = analysis_outputs/survey_mechanism_pages/105 in the BioMARL checkout.
+with <raw> = analysis_outputs/survey_mechanism_pages/105.
 """
 import numpy as np
 

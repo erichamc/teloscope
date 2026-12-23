@@ -1,6 +1,6 @@
 # Signal relay: revision of the symbolic rule toward the trained policy
 
-Policy: [aligned_signal_relay.py](aligned_signal_relay.py). Previous rule: the guide policy `relay` in `feedback/clocks.py` (group "clocks"). Page: [task_signal_relay.py](../pages/task_signal_relay.py), section [110.md](../math/signal_relay.md). Raw output: `analysis_outputs/survey_mechanism_pages/signal_relay/aligned/`.
+Policy: [aligned_signal_relay.py](aligned_signal_relay.py). Page: [task_signal_relay.py](../pages/task_signal_relay.py), section [signal_relay.md](../math/signal_relay.md).
 
 ## What changed and why
 
@@ -88,3 +88,7 @@ The revised rule scores above the trained policy because it releases less betwee
 - The trained front is 14% faster per row (2.13 h against 2.48 h). The trained gate is steeper with other inputs held (0.83 at a slope of −0.06, rule 0.63), and an open trained cell lowers the decay of its store.
 - With the rows ahead silenced the trained pulse lasts 40 h, against 26 h for the rule and 28 h for the trained policy with other inputs held.
 - The trained policy secretes and reads three other ligands, which start weak release and fronts in the far rows without a cue.
+
+## Evidence included here
+
+The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../refined_replays.json) (entry 110). The measurements shown on the task page are in [110.json](../pages/data/110.json) and [110_worlds.csv](../pages/data/110_worlds.csv), and [task_signal_relay.py](../pages/task_signal_relay.py) draws the page from them. The probes and interventions are defined in [study_signal_relay.py](../pages/analysis/study_signal_relay.py). The hourly replays and the program that ran them are not included ([what is included](../pages/analysis/README.md#what-is-included)).

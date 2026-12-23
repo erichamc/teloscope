@@ -1,6 +1,6 @@
 # Population control: C added to the death decision
 
-The revised symbolic policy is [aligned_population_control.py](aligned_population_control.py). It differs from the previous rule (the guide policy `feedback/quorum.py` with the lifecycle heads of `feedback/lineage.py`) in one term. The short-lived signal C now adds to D in the death decision:
+The revised symbolic policy is [aligned_population_control.py](aligned_population_control.py). It differs from the previous rule in one term. The short-lived signal C now adds to D in the death decision:
 
     death = sigmoid[(D + 2.0 (C − 0.16) − θ)/0.16]
 
@@ -92,10 +92,6 @@ All on the 12 development worlds. Neural values first.
 - **Death gains from the probes.** A fit of the gains on A and contact and of the offset, with the C term, gives θ = 3.16 + 0.65 A + 0.32 B − 1.91 H/(0.40 + H) + Q with 1.73 D per C. It fits the neural commands better, but hiding A at death then adds 0.89 deaths per hour (neural 0.50, previous rule 0.37).
 - **A larger gain on C** (2.4, from daughters and added cells alone). Programmed deaths in the first 64 h rose to 8.8 per world (neural 6.1).
 
-## Reproduce
+## Evidence included here
 
-    python pages/tools/score.py population_control --arm neural --start 79301 --worlds 12 --out <dir>
-    python pages/tools/score.py population_control --policy refinements/aligned_population_control.py --start 79301 --worlds 12 --out <dir>
-    python pages/tools/score.py population_control --policy refinements/aligned_population_control.py --out analysis_outputs/survey_mechanism_pages/population_control/aligned/score
-
-Page replays and probes: the commands in the docstring of `pages/task_population_control.py`, with `--policy refinements/aligned_population_control.py` until the policy is registered. The neural replays in `032/aligned` are those of `032` (same seeds), plus the cut `hide_C_death`. Survey scores of the neural policy and of the previous rule are in `032/aligned/score/neural.csv` and `032/aligned/score/previous/symbolic.csv`.
+The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../refined_replays.json) (entry 032). The measurements shown on the task page are in [032.json](../pages/data/032.json) and [032_worlds.csv](../pages/data/032_worlds.csv), and [task_population_control.py](../pages/task_population_control.py) draws the page from them. The probes and interventions are defined in [study_population_control.py](../pages/analysis/study_population_control.py). The hourly replays and the program that ran them are not included ([what is included](../pages/analysis/README.md#what-is-included)).

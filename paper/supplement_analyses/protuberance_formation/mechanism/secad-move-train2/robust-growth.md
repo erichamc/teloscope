@@ -1,6 +1,6 @@
 # What makes an attached bud grow reliably?
 
-The cells must solve two different spatial problems. **To start a bud, one part of the sheet must advance farther than the sheet around it.** Cells move toward a short-range signal made nearby and away from a second signal that reaches much farther. Division sometimes puts more layers behind one patch. A thick patch can then push its leading cells outward while attraction recruits followers. **To keep the bud, a living path must connect the advancing tip to its base.** Local secretion influences which way those cells move and which survive to divide again. The placement of this support matters even when the tissue as a whole has ample signal and cells. Changing heading, secretion sites or death locations separately tests each link in that account. [Executable local policy](cell_policy.py) · Illustrated guide
+The cells must solve two different spatial problems. **To start a bud, one part of the sheet must advance farther than the sheet around it.** Cells move toward a short-range signal made nearby and away from a second signal that reaches much farther. Division sometimes puts more layers behind one patch. A thick patch can then push its leading cells outward while attraction recruits followers. **To keep the bud, a living path must connect the advancing tip to its base.** Local secretion influences which way those cells move and which survive to divide again. The placement of this support matters even when the tissue as a whole has ample signal and cells. Changing heading, secretion sites or death locations separately tests each link in that account. [Executable local policy](cell_policy.py)
 
 ## Forming a bud requires advance relative to the sheet
 
@@ -113,9 +113,9 @@ The exact relative-contrast filter and basal export component have a narrower in
 
 A local chemical instability can explain where a new peak appears. For instance, in a Meinhardt-style branching model, Guo and colleagues showed how widening a growing stalk permits transverse splitting of an activator peak. In the present discrete tissue, collective growth has a further condition: a path of living cells must stay attached while cells move, die and divide. That condition can fail with plentiful cells and the ordinary total supply of signal. Measuring tip height *relative to the sheet*, localizing the fate changes, and testing the connectivity of the path are ways to distinguish these failures experimentally. The present results apply to one trained simulated tissue. They do not establish a missing universal feedback in reaction–diffusion models or a molecular mechanism in a particular organism. [Guo et al., 2014](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0102718) · [Separate stochastic field model and its limits](feedback_meinhardt.md)
 
-## Reproduce the relative-contrast policy
+## Commands used for the relative-contrast policy
 
-Run the following from this mechanism directory, with the contact-movement workspace’s archived replay interpreter. The public actor named `contrast` selects this study’s `cell_policy.py`. The name `corrected` selects the preceding model in `bud_policy.py` and `reference` uses the trained checkpoint. Run both from any common set of reset seeds.
+The comparison was made in the archived environment of the checkpoint. The environment and the scripts in `evidence/ordinary-robustness` are not included in this repository. The public actor named `contrast` selects this study’s `cell_policy.py`. The name `corrected` selects the preceding model in `bud_policy.py` and `reference` uses the trained checkpoint. Run both from any common set of reset seeds.
 
 ```sh
 python replay.py --actor contrast --seeds 3 31400 31401 --full --out /tmp/bud-symbolic

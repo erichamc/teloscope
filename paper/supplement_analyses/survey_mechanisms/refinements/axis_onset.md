@@ -52,9 +52,11 @@ The corrected rule followed the imposed first A bias in 41/48 worlds and pointed
 
 **Assessment.** The frozen onset, early curve, mean late contrast, score, signed-bias and D blockade/rescue criteria passed. The local mechanism is compact, the conditional field model accounts for the early directional field, and the physical shuffle and two deletions support the proposed amplification process. The precise neural transfer law remains unresolved. Late contrast averages mask differences in pole shape and failure. The corrected pole was less nearly dipolar and the paired score change against the preceding rule was −.050 (95% interval −.144 to +.045). Independent implementation from the specification remains unverified.
 
-## Reproduction
+## Replay settings
 
-The development families used resets starting at 81001. The fresh cohort used 81101–81148 throughout, one registered checkpoint and a full native 192-hour episode per reset and condition. The previous rule is available as arm `induction`. Its historical output folders use its original label `refined`. The axis replay now selects the corrected law for `refined`. To reproduce the figure and table from the BioMARL checkout:
+The development families used resets starting at 81001. The fresh cohort used 81101–81148 throughout, one registered checkpoint and a full native 192-hour episode per reset and condition. The previous rule is available as arm `induction`. Its historical output folders use its original label `refined`. The axis replay now selects the corrected law for `refined`.
+
+The settings below record how the measurements were made. The replay program and the hourly replays are not included in this repository ([what is included](../pages/analysis/README.md#what-is-included)).
 
 ```sh
 study=paper/supplement_analyses/survey_mechanisms/refinements
@@ -67,4 +69,4 @@ done
 PYTHONPATH=. .venv/bin/python "$study/axis_onset_analysis.py" "$raw"
 ```
 
-The analysis checks each ledger against the full hourly native reward and expected reset IDs. It checks that redistribution preserved the first hour’s per-cell A release and contrast. Replay runner · [Development alternatives](onset_development.py) · Raw histories
+The analysis checks each ledger against the full hourly native reward and expected reset IDs. It checks that redistribution preserved the first hour’s per-cell A release and contrast. [Development alternatives](onset_development.py)

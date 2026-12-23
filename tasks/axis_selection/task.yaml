@@ -7,7 +7,7 @@ package:
   distribution: teloscope-axis-selection
   import_package: teloscope_axis_selection
   providers: [teloscope.axis-selection]
-  hydra_choices: [teloscope/axis_selection]
+  hydra_choices: [teloscope/axis_selection, teloscope/axis_selection_paper]
 framework:
   distribution: biomarl
   requires: ">=0.5,<0.6"

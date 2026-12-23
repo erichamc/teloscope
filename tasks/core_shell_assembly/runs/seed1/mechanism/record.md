@@ -1,6 +1,6 @@
-# Core–shell assembly: the guide rule revised toward the trained policy
+# Core–shell assembly: the earlier rule revised toward the trained policy
 
-Policy: [aligned_core_shell_assembly.py](../../../../../paper/supplement_analyses/survey_mechanisms/refinements/aligned_core_shell_assembly.py). Previous rule: the guide policy of group `other_models` (`feedback/other_models.py`, `_shell`, on the base rule `clean-core_shell_assembly/work/candidate.py`). Page: [task_core_shell_assembly.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/task_core_shell_assembly.py). Mathematical section: [004.md](../../../../../paper/supplement_analyses/survey_mechanisms/math/core_shell_assembly.md). Raw output: `analysis_outputs/survey_mechanism_pages/core_shell_assembly/aligned/`.
+Policy: [aligned_core_shell_assembly.py](../../../../../paper/supplement_analyses/survey_mechanisms/refinements/aligned_core_shell_assembly.py). Page: [task_core_shell_assembly.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/task_core_shell_assembly.py). Mathematical section: [core_shell_assembly.md](../../../../../paper/supplement_analyses/survey_mechanisms/math/core_shell_assembly.md).
 
 ## What changed and why
 
@@ -10,11 +10,11 @@ Policy: [aligned_core_shell_assembly.py](../../../../../paper/supplement_analyse
 | A slope | $-0.035\,\mathbf g/(1+\lvert\mathbf g\rvert)$, $\mathbf g$ the part of $\nabla A$ along the ring | $-0.015\,\nabla A$ | The neural shell moves down A outward as well as along the ring (gain at the recorded states −0.015 outward, −0.019 along the ring; least squares over slopes of −4 to 4: −0.016 and −0.017), nearly linearly. Hiding the A slope shrinks the neural ring from 1.91 to 1.75. The previous rule had no outward response |
 | Gain on the C slope (shell) | 0.16 | 0.145 | Follows from the change above. The A slope now gives $0.015\times1.21$ per hour of outward push at the ring, where the C slope is 1.25 (slopes sensed by shell cells in the previous symbolic tissue), so the C gain is lowered by $0.015\times1.21/1.25$. Computed once, before the rule was run. Without it the ring moves out to 2.02 and the score falls by 0.050 [0.039, 0.062] |
 
-The gain 0.015 is the neural policy's outward gain at the recorded states (central difference of ±0.5, `pages/analysis/align_core_shell_assembly.py`). It is below 0.019, the gain at which a cell that moves down the A it leaves behind would propel itself. The quarter-turn terms, the travel biases, the D response, the core rule and the release rates are unchanged.
+The gain 0.015 is the neural policy's outward gain at the recorded states (central difference of ±0.5). It is below 0.019, the gain at which a cell that moves down the A it leaves behind would propel itself. The quarter-turn terms, the travel biases, the D response, the core rule and the release rates are unchanged.
 
 ## Alignment
 
-Responses: root-mean-square difference between the symbolic and neural mean responses over the probed range, divided by the range of the neural response (2,000 recorded states, the probes of `study_core_shell_assembly.py`).
+Responses: root-mean-square difference between the symbolic and neural mean responses over the probed range, divided by the range of the neural response (2,000 recorded states).
 
 | Response | Previous rule | Revised rule |
 | --- | ---: | ---: |
@@ -84,3 +84,7 @@ Six development worlds (79301 to 79306). Neural 0.403, previous rule 0.385.
 - Neural shell cells release C (0.27 per hour). Closing that release changes nothing in the neural tissue (radius 1.89, late score −0.01), so it was not added.
 - Above the set point the rule's drift is too weak to remove the shell (travel 1.04 at A = 5 against 9.43).
 - Hiding the A slope thins the neural ring and not the symbolic ring.
+
+## Evidence included here
+
+The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../../../../../paper/supplement_analyses/survey_mechanisms/refined_replays.json) (entry 004). The measurements shown on the task page are in [004.json](../../../../../paper/supplement_analyses/survey_mechanisms/pages/data/004.json) and [004_worlds.csv](../../../../../paper/supplement_analyses/survey_mechanisms/pages/data/004_worlds.csv), and [task_core_shell_assembly.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/task_core_shell_assembly.py) draws the page from them. The hourly replays and the program that ran them are not included ([what is included](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/README.md#what-is-included)).

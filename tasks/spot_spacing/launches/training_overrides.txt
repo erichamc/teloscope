@@ -1,5 +1,6 @@
-# Caltech P100 normal-queue profile; packaging only, no launch is performed.
-experiment=teloscope/spot_spacing
+# Training settings of the published runs, for a Slurm cluster with one GPU per run.
+# Change the GPU request (gres), and set logging=wandb to log to Weights & Biases.
+experiment=teloscope/spot_spacing_paper
 policy=generic
 policy.params.rate_cap=1.0
 +policy.params.production_cap=1.0
@@ -18,7 +19,7 @@ training.lam=0.95
 training.wG=1.0
 training.wG_schedule.enabled=false
 training.horizon=256
-training.minibatch_size=65536
+training.minibatch_size=32768
 training.epochs=4
 training.global_critic_hidden=[128,128]
 training.agent_global_critic_hidden=[128,128]
@@ -37,12 +38,11 @@ training.learning_rate_schedule.steps=1024
 training.policy_compute_dtype=fp32
 compute=slurm
 compute.profile=gpu
-compute.profiles.gpu.slurm.qos=null
 compute.profiles.gpu.slurm.time=04:00:00
-compute.profiles.gpu.slurm.additional_parameters.gres=gpu:p100:1
+compute.profiles.gpu.slurm.additional_parameters.gres=gpu:1
 compute.num_envs=64
-logging=wandb
-run.name=spot-spacing-checkerboard-v3-h32-p100-s1024-seed0
+logging=off
+run.name=spot-spacing-paper-seed0
 run.steps=1024
 run.seed=0
 run.seeds=null

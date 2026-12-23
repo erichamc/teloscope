@@ -1,9 +1,11 @@
 # Core–shell assembly
 
+This specification was written before training and was then revised. The sections titled “Revision” at the end replace the earlier statements that they name. The [README](README.md) describes the task as used in the paper.
+
 ## 1. Identity and survey provenance
 
 - **Task ID:** `teloscope.core_shell_assembly`
-- **Canonical capsule:**
+- **Task folder:**
   `tasks/core_shell_assembly`
 - **Packaged Hydra choice:**
   `experiment=teloscope/core_shell_assembly`
@@ -15,8 +17,7 @@
   cohesion and typed-contact sorting patterns; a two-group comparison instead asks for two
   adjacent wall-to-wall compartments. Neither establishes nested radial order.
 
-The survey program explicitly waives task-config's per-task confirmation gate.
-This specification records the autonomous baseline, alternatives, and remaining
+This specification records the baseline, alternatives, and remaining
 uncertainty. The phenotype is motivated by classical tissue envelopment and
 Hydra reaggregation, but does not prescribe differential adhesion: Foty and
 Steinberg (2005, https://doi.org/10.1016/j.ydbio.2004.11.012) established an
@@ -277,7 +278,7 @@ hard success gates must not be weakened to match the proxy.
 
 ## 9. Analysis, baselines, and learning configuration
 
-`analysis/analyze_core_shell_assembly_environment.py` must emit reset packing/overlap,
+An analysis of the environment before training must report reset packing/overlap,
 contact degree by lineage, motion-to-radius ratios, marker/noise ranges,
 component statistics, reward constructions, all hard metrics, and the complete
 adversarial ordering. It samples at least 10,000 analytic resets and confirms
@@ -305,10 +306,8 @@ claim.
 
 ## 10. Validation, causal tests, provenance, and remaining uncertainty
 
-Required capsule artifacts are `task.yaml`, `framework.lock.json`, immutable
-`data/manifest.yaml`, mutable `data/evidence.yaml`, source and packaged configs,
-task provider/package, analysis script/output, tests, run registry/evidence,
-task-evaluator critique, and `assessments/task_config_report.md`. Preserve exact
+The task package contains `task.yaml`, `framework.lock.json`,
+`data/manifest.yaml`, source and packaged configs, the reward provider and tests. Preserve exact
 framework, task, provider, config, seed, and checkpoint provenance. The stable
 Hydra choice and source config must compose equivalently.
 
@@ -344,9 +343,9 @@ The disk-agent abstraction cannot represent apicobasal epithelial polarity or
 true tissue tension; success would demonstrate active radial self-assembly, not
 prove a molecular or mechanical model of Hydra morphogenesis.
 
-## Binding 2026-08-14 interface amendment
+## Revision: interface
 
-This section is binding and supersedes every earlier actor-input, molecule-name, and outer-step statement in this specification.
+This section replaces every earlier actor-input, molecule-name, and outer-step statement in this specification.
 
 - Explicit observation features in the `self:*` namespace are absent. This removes entries such as direct self velocity while leaving BioMARL's ordinary TF/receptor biochemical policy inputs unchanged. The rule is about configured observation features, not the native TF/receptor input path.
 - Numbered actor-input lists above are reindexed after deleting their `self:*` entries. Historical tokens rendered as `removed_direct_self_*` are audit markers, not executable features. Centralized evaluator-only ledgers remain unchanged.
@@ -356,12 +355,12 @@ This section is binding and supersedes every earlier actor-input, molecule-name,
   Descriptive words such as relay, guard, marker, identity, or cue may explain a hypothesis in prose, but are not executable ligand identifiers.
 - The outer environment/decision step is exactly `1.0 hour`. Faster numerical integration, if required, must occur as explicit internal substeps rather than a faster actor timestep. The earlier profile used `1 minute`. Reinterpreting or rescaling its rates at a one-hour decision interval is a residual calibration uncertainty; a faster outer step is not retained without new stability evidence.
 
-## Binding 2026-08-14 spatial-scale amendment
+## Revision: spatial-scale
 
 This section supersedes every earlier world, grid, cell-radius, placement,
 movement-distance, diffusion-distance, contact-reach, wound/event-size, and
 spatial threshold stated above. It does not change task intent, actor authority,
-reward semantics, lifecycle, or the binding interface amendment.
+reward semantics, lifecycle, or the interface revision.
 
 - Geometry class: `contact_tissue`.
 - Reference world: `6 x 6` physical units; field grid: `12 x 12`.
@@ -392,22 +391,22 @@ The compact 2-D Teloscope reference (`2.5 x 2.5`, `10 x 10`, radius `0.25`)
 is the scale anchor. The task may deviate from its world size only for the
 rationale above; a blanket `24 x 24` survey default is no longer valid.
 
-## Binding 2026-08-14 field-grid resolution amendment
+## Revision: field-grid resolution
 
 This section supersedes every earlier `world.grid` value and every earlier
 grid-index diffusion or spatial-noise-kernel coefficient, including the grid
-listed in the binding spatial-scale amendment. It does not change world size,
+listed in the spatial-scale revision. It does not change world size,
 cell size, reset geometry, literal body contact, actor authority, reward,
 lifecycle, molecule identity, or the one-hour outer step.
 
 - Largest positive point-source calibration radius: `0.25`
   from `A, B`. The target voxel length
   is one third of that radius: `0.08333333333`.
-- Binding world/grid: `6 x 6` physical units on
+- World/grid: `6 x 6` physical units on
   `72 x 72` cells. Realized voxel length is
   `0.0833333 x 0.0833333`; maximum relative error from the
   target is `0.0000%`.
-- The closest integer grid count is binding. Exact source localization takes
+- The closest integer grid count applies. Exact source localization takes
   precedence over accelerator-multiple rounding when those differ.
 - The pinned BioMARL field Laplacian is written in grid-index units and has no
   explicit `dx^-2`. Each nonzero diffusion coefficient is therefore multiplied
@@ -424,9 +423,9 @@ lifecycle, molecule identity, or the one-hour outer step.
   task-specific calibration before scientific training; this numerical
   uncertainty must not be hidden by reverting to a coarser grid.
 
-## User-directed 2026-08-17 learnable signaling and runner amendment
+## Revision: learnable signaling and runner
 
-This binding amendment supersedes earlier statements that surface markers are
+This revision replaces earlier statements that surface markers are
 mutated, pinned, static, or absent from policy action space, and earlier limits
 on the number of secreted channels.
 

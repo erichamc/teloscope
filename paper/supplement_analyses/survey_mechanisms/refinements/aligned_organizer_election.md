@@ -74,7 +74,7 @@ The revised tissue matches the neural one for the first 96 hours and then falls 
 
 ## Scores
 
-Native task score from score.py. Differences are paired by world, with 95% Student intervals. The candidate was frozen before the survey worlds were scored.
+Native task score. Differences are paired by world, with 95% Student intervals. The candidate was frozen before the survey worlds were scored.
 
 | Worlds | Neural | Previous rule | Revised rule | Revised − neural | Revised − previous |
 |---|---:|---:|---:|---:|---:|
@@ -89,15 +89,6 @@ Native task score from score.py. Differences are paired by world, with 95% Stude
 
 The two cohorts disagree in size: the deficit against the previous rule is 0.19 on the development worlds and 0.06 on the survey worlds. Twenty-four further worlds (79313 to 79336), run for diagnosis with the constants before rounding, gave 0.566 neural, 0.556 previous and 0.495 revised. Across cohorts the revised rule scores about 0.08 below the previous rule. The loss buys a rule whose incumbent protection, claim rate, D profile and responses to cuts are those of the trained policy.
 
-## Reproduction
+## Evidence included here
 
-```sh
-cd paper/supplement_analyses/survey_mechanisms
-python=../../../../biomarl/.venv/bin/python
-raw=../../../../biomarl/analysis_outputs/survey_mechanism_pages/organizer_election
-$python pages/tools/score.py organizer_election --policy refinements/aligned_organizer_election.py --out $raw/aligned/score
-$python pages/tools/sim.py organizer_election --study pages/analysis/study_organizer_election.py --policy refinements/aligned_organizer_election.py --probe --out $raw
-$python pages/analysis/model_organizer_election.py
-```
-
-Raw outputs, the previous rule's replays and probes, and the development runs are under `analysis_outputs/survey_mechanism_pages/organizer_election/aligned/`.
+The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../refined_replays.json) (entry 014). The measurements shown on the task page are in [014.json](../pages/data/014.json) and [014_worlds.csv](../pages/data/014_worlds.csv), and [task_organizer_election.py](../pages/task_organizer_election.py) draws the page from them. The probes and interventions are defined in [study_organizer_election.py](../pages/analysis/study_organizer_election.py). The hourly replays and the program that ran them are not included ([what is included](../pages/analysis/README.md#what-is-included)).

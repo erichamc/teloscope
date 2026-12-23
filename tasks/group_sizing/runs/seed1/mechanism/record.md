@@ -1,6 +1,6 @@
 # Group sizing: the symbolic rule aligned with the trained policy's motor
 
-Policy: [aligned_group_sizing.py](../../../../../paper/supplement_analyses/survey_mechanisms/refinements/aligned_group_sizing.py). Previous rule: `finite_groups` in the guide's `feedback/motion.py`. Probes and cuts: [study_group_sizing.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/study_group_sizing.py). Reduced model and page data: [model_group_sizing.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/model_group_sizing.py). Raw output: `analysis_outputs/survey_mechanism_pages/group_sizing/` (revised rule and neural policy), `…/002/aligned/previous/` (previous rule), `…/002/aligned/dev*/` (development worlds), `…/002/aligned/score*/` (survey worlds).
+Policy: [aligned_group_sizing.py](../../../../../paper/supplement_analyses/survey_mechanisms/refinements/aligned_group_sizing.py). Probes and cuts: [study_group_sizing.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/study_group_sizing.py). Reduced model and page data: [model_group_sizing.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/model_group_sizing.py).
 
 ## What changed
 
@@ -89,3 +89,7 @@ On the development worlds the endpoints are 7.0, 2.3 and 3.8%, 5.73, 6.04 and 5.
 - Sensed A lowers the trained policy's release of C and D (C release 0.37 to 0.15 for A from 0 to 3). Holding the A level read by release adds 0.30 [0.00, 0.60] cells, so it was not added.
 - The trained policy's climb peaks near C = 0.6 and A = 1.2 and is lower on both sides. The rule's brake is monotonic. Its A response levels off above a gradient of 2, where the rule's continues to rise.
 - The tissue: the revised rule's inner neighborhood is 0.22 cells smaller than the trained policy's, and its outer neighborhood 0.4 cells larger. Neither policy reaches the target of six within 1.67.
+
+## Evidence included here
+
+The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../../../../../paper/supplement_analyses/survey_mechanisms/refined_replays.json) (entry 002). The measurements shown on the task page are in [002.json](../../../../../paper/supplement_analyses/survey_mechanisms/pages/data/002.json) and [002_worlds.csv](../../../../../paper/supplement_analyses/survey_mechanisms/pages/data/002_worlds.csv), and [task_group_sizing.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/task_group_sizing.py) draws the page from them. The probes and interventions are defined in [study_group_sizing.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/study_group_sizing.py). The hourly replays and the program that ran them are not included ([what is included](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/README.md#what-is-included)).

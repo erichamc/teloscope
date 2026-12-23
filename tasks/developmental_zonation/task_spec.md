@@ -104,5 +104,5 @@ terminal targets and maintaining or restoring them through learned A/B death,
 without relying on actor-visible coordinates or global counts. The spatial
 count trajectory—not aggregate reward alone—must support the claim.
 
-This task addition supplies a runnable dev baseline and mechanical validation;
-it does not claim learned success.
+This specification was written before training. The [README](README.md) links the
+trained policies and the analysis of their mechanism.

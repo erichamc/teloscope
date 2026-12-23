@@ -38,7 +38,7 @@ from scipy.optimize import brentq
 from scipy.special import expit
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("BIOMARL_CHECKOUT", HERE.parents[5] / "biomarl"))   # the BioMARL checkout, which holds the raw output
+ROOT = Path(os.environ.get("BIOMARL_CHECKOUT", HERE.parents[5] / "biomarl"))   # folder of the hourly replays (not included)
 RAW = ROOT / "analysis_outputs/survey_mechanism_pages/009"
 FOLDER = {"neural": RAW, "symbolic": RAW/"aligned"}          # symbolic replays of refinements/aligned_axis_selection.py
 SEEDS = range(81101, 81125)

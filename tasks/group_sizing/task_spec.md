@@ -1,9 +1,11 @@
 # Group sizing
 
+This specification was written before training and was then revised. The sections titled “Revision” at the end replace the earlier statements that they name. The [README](README.md) describes the task as used in the paper.
+
 ## 1. Identity and survey provenance
 
 - **Task ID:** `teloscope.group_sizing`
-- **Canonical capsule:** `tasks/group_sizing`
+- **Task folder:** `tasks/group_sizing`
 - **Packaged Hydra choice:**
   `experiment=teloscope/group_sizing`
 - **Survey challenge:** a dispersed population could collapse into one giant
@@ -12,11 +14,10 @@
   distribution of viable finite group sizes without global population count.
 - **Closest priors:** `homotypic_aggregation` for active cohesion and
   `paired_aggregation` for local/global MAPPO credit. Neither prior controls
-  group size or establishes this numbered task.
+  group size.
 
-The user explicitly waived per-task confirmation for the survey. The baseline
-below is the autonomously selected simplest formulation that preserves group-
-size control as the discovery problem.
+The baseline below is the simplest formulation that preserves group-size control
+as the discovery problem.
 
 ## 2. Biological question and discovery claim
 
@@ -195,8 +196,7 @@ torus-edge groups, and annular shells.
 
 ## 9. Analysis, baselines, and training package
 
-Retain `analysis/analyze_group_sizing_environment.py` and machine-readable output
-covering count/density distributions, initial contacts, signal reach/washout,
+An analysis of the environment before training covers count/density distributions, initial contacts, signal reach/washout,
 motion, pulse placement and clamps, reward constructions, and absence of a
 production constraint.
 
@@ -218,11 +218,10 @@ section 3; 32 updates do not establish a solved task.
 
 ## 10. Validation and causal tests
 
-The capsule requires task metadata, framework lock, immutable/evidence data
-manifests, source and packaged configs, a task-owned reward provider, parameter
+The task package requires task metadata, framework lock, data
+manifest, source and packaged configs, a task-owned reward provider, parameter
 validation, periodic/alive-mask/JIT tests, source-versus-Hydra equivalence,
-config and runtime smoke, one 32-update validation, a focused task-evaluator
-critique, and `assessments/task_config_report.md`.
+config and runtime smoke, and one 32-update validation.
 
 Provider tests must prove permutation invariance, periodic geometry, zero/one-
 cell safety, equality of global and living-cell mean individual reward,
@@ -237,9 +236,9 @@ supports reliable group fission within 256 steps. Analysis should first tune
 signal reach and motion; it must not resolve difficulty by exposing total count,
 assigning group centers, or enabling passive adhesion.
 
-## Binding 2026-08-14 interface amendment
+## Revision: interface
 
-This section is binding and supersedes every earlier actor-input, molecule-name, and outer-step statement in this specification.
+This section replaces every earlier actor-input, molecule-name, and outer-step statement in this specification.
 
 - Explicit observation features in the `self:*` namespace are absent. This removes entries such as direct self velocity while leaving BioMARL's ordinary TF/receptor biochemical policy inputs unchanged. The rule is about configured observation features, not the native TF/receptor input path.
 - Numbered actor-input lists above are reindexed after deleting their `self:*` entries. Historical tokens rendered as `removed_direct_self_*` are audit markers, not executable features. Centralized evaluator-only ledgers remain unchanged.
@@ -249,12 +248,12 @@ This section is binding and supersedes every earlier actor-input, molecule-name,
   Descriptive words such as relay, guard, marker, identity, or cue may explain a hypothesis in prose, but are not executable ligand identifiers.
 - The outer environment/decision step is exactly `1.0 hour`. Faster numerical integration, if required, must occur as explicit internal substeps rather than a faster actor timestep. The previous render profile already used a one-hour outer step.
 
-## Binding 2026-08-14 spatial-scale amendment
+## Revision: spatial-scale
 
 This section supersedes every earlier world, grid, cell-radius, placement,
 movement-distance, diffusion-distance, contact-reach, wound/event-size, and
 spatial threshold stated above. It does not change task intent, actor authority,
-reward semantics, lifecycle, or the binding interface amendment.
+reward semantics, lifecycle, or the interface revision.
 
 - Geometry class: `dispersed`.
 - Reference world: `10 x 10` physical units; field grid: `20 x 20`.
@@ -285,22 +284,22 @@ The compact 2-D Teloscope reference (`2.5 x 2.5`, `10 x 10`, radius `0.25`)
 is the scale anchor. The task may deviate from its world size only for the
 rationale above; a blanket `24 x 24` survey default is no longer valid.
 
-## Binding 2026-08-14 field-grid resolution amendment
+## Revision: field-grid resolution
 
 This section supersedes every earlier `world.grid` value and every earlier
 grid-index diffusion or spatial-noise-kernel coefficient, including the grid
-listed in the binding spatial-scale amendment. It does not change world size,
+listed in the spatial-scale revision. It does not change world size,
 cell size, reset geometry, literal body contact, actor authority, reward,
 lifecycle, molecule identity, or the one-hour outer step.
 
 - Largest positive point-source calibration radius: `0.25`
   from `A`. The target voxel length
   is one third of that radius: `0.08333333333`.
-- Binding world/grid: `10 x 10` physical units on
+- World/grid: `10 x 10` physical units on
   `120 x 120` cells. Realized voxel length is
   `0.0833333 x 0.0833333`; maximum relative error from the
   target is `0.0000%`.
-- The closest integer grid count is binding. Exact source localization takes
+- The closest integer grid count applies. Exact source localization takes
   precedence over accelerator-multiple rounding when those differ.
 - The pinned BioMARL field Laplacian is written in grid-index units and has no
   explicit `dx^-2`. Each nonzero diffusion coefficient is therefore multiplied
@@ -317,25 +316,25 @@ lifecycle, molecule identity, or the one-hour outer step.
   task-specific calibration before scientific training; this numerical
   uncertainty must not be hidden by reverting to a coarser grid.
 
-## User-directed 2026-08-17 64-grid amendment
+## Revision: 64-grid
 
-This amendment supersedes the binding `120 x 120` grid above for the executable
+This revision replaces the `120 x 120` grid above for the executable
 baseline while retaining the `10 x 10` physical world and all task semantics.
 
 - Executable field grid: `64 x 64`; voxel length: `10 / 64 = 0.15625`.
 - The pinned solver's grid-index diffusion coefficient is transformed from
   `1.2499999992` by `(64 / 120)^2`, yielding `0.3555555553`. This preserves the
-  pre-amendment physical diffusion scale rather than silently changing signal
+  previous physical diffusion scale rather than silently changing signal
   reach.
 - Reward radii, cell radius, movement scale, decay, clocks, action authority,
-  and population distribution are unchanged by this grid-only amendment.
-- This explicit user choice relaxes the earlier one-third-cell-radius source
+  and population distribution are unchanged by this grid-only revision.
+- This choice relaxes the earlier one-third-cell-radius source
   localization target. Point-source amplitude and raw gradient magnitude must
   be recalibrated before scientific training.
 
-## User-directed 2026-08-17 hard-boundary and invariant-field amendment
+## Revision: hard-boundary and invariant-field
 
-This amendment supersedes the periodic boundary, legacy grid-index diffusion
+This revision replaces the periodic boundary, legacy grid-index diffusion
 semantics, and solver choices above.
 
 - Framework implementation: BioMARL interprets configured
@@ -354,10 +353,10 @@ semantics, and solver choices above.
   world; opposing edges are not adjacent. The target size, scale-corrected
   reward radii, smoothing, and group-size interpretation are unchanged.
 
-## User-directed 2026-08-17 wrapped-spectral follow-up
+## Revision: wrapped-spectral follow-up
 
-This follow-up supersedes only the hard-boundary and Neumann selections in the
-immediately preceding amendment.
+This revision replaces only the hard-boundary and Neumann selections in the
+immediately preceding revision.
 
 - Cell/world boundary: `wrap`.
 - Field solver: `spectral_wrap`.
@@ -366,9 +365,9 @@ immediately preceding amendment.
 - The `64 x 64` grid, physical diffusion coefficient
   `0.0086805555`, and all other reward/environment choices remain unchanged.
 
-## User-directed 2026-08-17 learnable signaling and runner amendment
+## Revision: learnable signaling and runner
 
-This binding amendment supersedes earlier statements that surface markers are
+This revision replaces earlier statements that surface markers are
 mutated, pinned, static, or absent from policy action space, and earlier limits
 on the number of secreted channels.
 

@@ -19,11 +19,11 @@ mechanism:
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_scale_dependent_gradient.py
     original_sha256: d17bd07795f50794d47c3f5a349bfe19d4106b134d0dec4a282db0b28a18bf53
   record.md:
-    sha256: 7c5ea56fafc4012aca73f904b2f8b556f85877eefa61f52fbd59b2287b4aa36f
+    sha256: 116afb7be74982977fa4f5c094def9f1b7e9828eee332eaede13794f35b1faf9
     original_sha256: f76534d3d45a2cdfa4b4de01979577c7d578c43ba48b375cb7e203d3fb88eb7d
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_scale_dependent_gradient.md
   mathematics.md:
-    sha256: 292162e244a616b9678282910d21cfa5ec40302fb46de28cb1dd636e104fa569
+    sha256: 63453f00e3485852ab171020e11ce754746ca10fd621dcd6012eb3332d648f47
     original_sha256: a3309a9027c5b13e3c47a77a61ef5c35f616fd8beaa428d556529364ae633cd7
     adapted_from: paper/supplement_analyses/survey_mechanisms/math/scale_dependent_gradient.md
 training_identity:

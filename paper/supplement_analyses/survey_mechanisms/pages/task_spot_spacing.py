@@ -28,7 +28,7 @@ run once per arm, the neural arm into <raw> and the symbolic arm into <raw>/alig
         --conditions native --seeds $(seq 67213 67224) --out <folder>
     python pages/analysis/model_spot_spacing.py
 
-with <raw> = analysis_outputs/survey_mechanism_pages/017 in the BioMARL checkout.
+with <raw> = analysis_outputs/survey_mechanism_pages/017.
 """
 import numpy as np
 

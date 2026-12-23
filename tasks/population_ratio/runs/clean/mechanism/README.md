@@ -30,13 +30,13 @@ The original 512 h training task with fresh random initial counts and scheduled 
 
 ## Reproduction
 
-Run model.py with NumPy to regenerate tuning.npz. The arrays qA_fold, support, final_fraction and mean_final_fraction contain the five multipliers, 32×32 nearest-integer occupancy histograms indexed by A then B count, terminal fraction indexed by starting A then B, and its average over starts. Run validate.py with the BioMARL project Python and JAX_PLATFORMS=cpu to reproduce the paired native tests. It reconstructs the archived distribution in private scratch, checks its runtime digest and calls the original replay validator. contract.md records the confirmation criteria. Source and training archives contain individual hourly counts, fields, rewards, focal identities, seeds and source gains. Independent reconstruction has not been tested.
+Run model.py with NumPy to regenerate tuning.npz. The arrays qA_fold, support, final_fraction and mean_final_fraction contain the five multipliers, 32×32 nearest-integer occupancy histograms indexed by A then B count, terminal fraction indexed by starting A then B, and its average over starts. The paired native tests were run with validate.py in the archived environment of the checkpoint, which is not included. contract.md records the confirmation criteria. Independent reconstruction has not been tested.
 
 ### Evidence files
 
-- The training registry identifies the clean seed-14 weights and framework. Archived native clamp records provide calibration and an independent check of reporter scaling.
+- Archived native clamp records provide calibration and an independent check of reporter scaling.
 - Archived unperturbed and reciprocal-depletion episodes and input-clamp interventions discriminate composition control from fixed-size regulation.
-- [Executable reduction](../../../../../paper/supplement_analyses/fig3_seed14_no_endocytosis/clean_model/model.py), [native validation](../../../../../paper/supplement_analyses/fig3_seed14_no_endocytosis/clean_model/validate.py), [learned source sweep](../../../../../paper/supplement_analyses/fig3_seed14_no_endocytosis/clean_model/source_learned.npz), analogue source sweep, learned training episodes, analogue training episodes, [confirmation contract](contract.md).
+- [Executable reduction](../../../../../paper/supplement_analyses/fig3_seed14_no_endocytosis/clean_model/model.py), [native validation](../../../../../paper/supplement_analyses/fig3_seed14_no_endocytosis/clean_model/validate.py), [learned source sweep](../../../../../paper/supplement_analyses/fig3_seed14_no_endocytosis/clean_model/source_learned.npz), [confirmation contract](contract.md).
 
 ### Founder-knockout challenge
 

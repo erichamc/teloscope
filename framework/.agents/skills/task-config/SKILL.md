@@ -84,7 +84,7 @@ Default to the simplest environment that could plausibly address the user's stat
 - Optional existing artifacts:
   - `EXISTING_CONFIG`: prior YAML under `<TASK_ROOT>/configs/` or another task capsule.
   - `EXISTING_REPORT`: prior report markdown in the task folder.
-  - `CANONICAL_REFERENCE`: artifact or config from `paper/canonical_runs.md` or a prior task family.
+  - `CANONICAL_REFERENCE`: a published run in `tasks/<task>/runs/` or the configuration of a related task.
 
 If `TASK_SPEC` is only a path, read it first and restate the key objective and success criteria before continuing.
 
@@ -154,7 +154,7 @@ Required decision axes:
 When a knob is unclear, propose the simplest plausible default first and state what biological interpretation changes if the user chooses an alternative.
 
 ## Canonical Prior Selection
-- Before designing from scratch, inspect the adjacent Teloscope catalog's `paper/canonical_runs.md`, related `experiments/<task>/configs/`, latest `assessments/`, and retained `history/`. Treat history as evidence, not guaranteed current entrypoints.
+- Before designing from scratch, inspect the [task index](../../../../tasks/README.md), the README, `task_spec.md` and `configs/` of related tasks in `tasks/`, and the saved settings of their published runs in `tasks/<task>/runs/`. The task index names the configuration that was used in the paper.
 - Choose the closest successful task family or state that no close prior exists.
 - Inherit trainability-sensitive patterns from canonical artifacts when compatible with the new task:
   - reset structure

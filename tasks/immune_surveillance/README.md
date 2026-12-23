@@ -1,39 +1,40 @@
 # Immune surveillance
 
-## Current canonical reference
+*Immunity*
 
-Selected provisionally on 2026-09-29: **autonomous A with spontaneous proliferation probability 0.01 and constitutive ligA**.
-The [selected checkpoint](runs/seed2) includes saved configurations and a mechanism record.
+Mobile surveillance cells learn to find and eliminate rare, proliferating C cells while sparing the host tissue.
 
-A is untrainable, starts at its capacity of 100 on a 10×10 grid, and has a
-16-hour minimum division time with no spontaneous death. S is absent. Only B
-trains. A constitutively produces ligA with fixed production and decay rates of
-1.0; B observes its contact sum and x/y directions. This reference uses wrapped boundaries, the spectral solver, and
-γ=λ=0.95. Its A population reward target is 100; global reward weights are 1
-for population control and 2 for C elimination fraction. B retains individual
-C-death credit and a movement penalty; the A division penalty is absent.
+## Task
 
-## Original task baseline
+**Initial state and perturbations.** 100 host cells (A) occupy a lattice and 10 to 16 surveillance cells (B) are placed at random. 1 to 3 C cells enter once, at 48 to 72 h. A and C divide stochastically.
 
-The description below documents the original baseline. Use the canonical
-reference above for the currently selected variant.
+**Cells.** Only B learns. B cells sense the level and gradient of four secreted signals (secA–D), and the amount and direction of the surface ligands on the cells they touch, which include ligA on host cells and surfC on C cells. They control the release of each signal, the display of three surface ligands, division, death and their own movement. One of these ligands, ligK, can kill either an A or a C cell on contact.
 
-A learns population homeostasis near 64 cells while mobile B learns to patrol
-and express ligK. Untrainable pathogens C grow autonomously and arrive in
-repeated random population pulses. A and C have identical ligK susceptibility,
-so immune activity can also kill tissue.
+**Reward.**
 
-- [Environment](configs/immune_surveillance_basic_environment.yaml)
-- [Runner](configs/immune_surveillance_runner.yaml)
-- [Task specification](task_spec.md)
+$$R_g = 2\left(1-\frac{N_C}{256}\right) + e^{-|N_A-100|/8}, \qquad R_i = D_i - 0.01\,v_i^2$$
 
-C has radius .1, capacity 256 and zero cells at reset. Its birth probability
-is .1 per eligible cell per hour, with a one-hour division timer. Every 32–48
-steps, a size pulse adds 0–3 cells at uniform random positions, subject to
-capacity. C constitutively expresses the local contact marker `surfC`.
-B learns movement, ligK production, proliferation and death; B pairs exert
-no forces, while contact sensing and killing remain active.
+$N_A$ and $N_C$ are the numbers of living host and C cells, $D_i$ counts the deaths of C cells beside a B cell, and $v_i$ is its active speed.
 
-The global reward each step is `exp(-abs(N_A-64)/8) + 1-N_C/256`.
-Both terms have weight 1. The runner follows the earlier surveillance task's actor, critic,
-discounts and training envelope. Creating this task does not launch training.
+The [task specification](task_spec.md) records the design of the default configuration, which differs from the published task as described below.
+
+## Configuration
+
+The published policies were trained with [`configs/immune_surveillance_paper.yaml`](configs/immune_surveillance_paper.yaml), selected by the name `teloscope/immune_surveillance_paper`. The default configuration, `teloscope/immune_surveillance`, is an earlier version in which host cells also learn, the target is 64 host cells and C cells enter repeatedly.
+
+## Trained policies
+
+[seed2](runs/seed2) (training seed 2) is the policy analyzed in Fig. 4. Its [mathematical model](runs/seed2/mechanism/mathematics.md), [symbolic policy](runs/seed2/mechanism/symbolic_policy.py) and [validation record](runs/seed2/mechanism/record.md) describe the extracted mechanism. The other training seeds are [0](runs/survey-base-tfoff-s1024-seed0) and [1](runs/survey-base-tfoff-s1024-seed1).
+
+The following commands, run from the repository root, render a movie of the analyzed policy and train it again from its saved settings.
+
+```sh
+uv run --locked biomarl-animate tasks/immune_surveillance/runs/seed2 --output immune_surveillance.mp4
+uv run --locked python scripts/retrain.py tasks/immune_surveillance/runs/seed2
+```
+
+The second command repeats the full training and needs a GPU. Add `run.steps=1 compute.device=cpu compute.num_envs=2` for a short test on a CPU. To train on this task with other settings, begin with
+
+```sh
+uv run --locked biomarl-train experiment=teloscope/immune_surveillance_paper run.steps=1
+```

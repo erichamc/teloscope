@@ -100,7 +100,7 @@ def test_rolling_masks_and_temporal_persistence(positions):
 
 def test_config_equivalence_and_authority(runtime):
     loaded,run,env=runtime
-    packaged=ROOT/'src/teloscope_traveling_waves/conf/teloscope/traveling_waves.yaml'
+    packaged=ROOT/'src/teloscope_traveling_waves/conf/experiment/teloscope/traveling_waves.yaml'
     assert yaml.safe_load(packaged.read_text())==yaml.safe_load((ROOT/'configs/traveling_waves_basic_environment.yaml').read_text())
     assert run.training.wG==.5 and run.training.horizon==192 and run.run.steps==1024
     assert env.type_static['A'].N==104 and sum(env.type_static['A'].action_dims.values())==20

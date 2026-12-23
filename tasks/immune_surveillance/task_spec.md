@@ -1,13 +1,14 @@
 # Immune surveillance
 
+This specification describes the default configuration, `teloscope/immune_surveillance`. The published policies were trained with `teloscope/immune_surveillance_paper`, and the [README](README.md) describes the differences.
+
 ## Objective and decisions
 
 Learn joint tissue population control and immune surveillance during recurrent
 pathogen immigration. A should stay near 64 cells; B should suppress C while
 limiting collateral loss of A. Recognition, patrolling, signaling and ligK
 control are learned. The pathogen carries a constitutive local contact marker.
-The user confirmed the capacity, marker and B lifecycle choices on 2026-09-27,
-and explicitly required identical susceptibility configurations for A and C.
+A and C have identical susceptibility configurations.
 
 ## Environment and mechanisms
 
@@ -84,7 +85,7 @@ The denominator is C capacity, independent of current A/B counts and initial
 C count. Total reward ranges from approximately zero to 2; one fewer C raises
 the pathogen term by 1/256. No new reward provider is required.
 
-the earlier surveillance task supplies the future run envelope: MAPPO, 1,024 updates, 64
+Training uses MAPPO, 1,024 updates, 64
 environments, horizon 256, minibatch 8,192, actor [64,64], value [128,128],
 two reward streams, agent_life_gae and compact_state agent-global critic,
 wG=1, gamma/global_return_gamma=.99, lambda .95, FP32. Entropy decays linearly

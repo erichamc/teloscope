@@ -1,5 +1,6 @@
-# Caltech H200 debug profile; packaging only, no launch is performed.
-experiment=teloscope/positional_domains_three_zone_flag_simple_persistent
+# Training settings of the published runs, for a Slurm cluster with one GPU per run.
+# Change the GPU request (gres), and set logging=wandb to log to Weights & Biases.
+experiment=teloscope/positional_domains_paper
 policy=generic
 policy.params.rate_cap=1.0
 +policy.params.production_cap=1.0
@@ -41,12 +42,11 @@ training.learning_rate_schedule.steps=1024
 training.policy_compute_dtype=fp32
 compute=slurm
 compute.profile=gpu
-compute.profiles.gpu.slurm.qos=debug
-compute.profiles.gpu.slurm.time=00:30:00
-compute.profiles.gpu.slurm.additional_parameters.gres=gpu:h200:1
+compute.profiles.gpu.slurm.time=04:00:00
+compute.profiles.gpu.slurm.additional_parameters.gres=gpu:1
 compute.num_envs=64
-logging=wandb
-run.name=positional-domains-three-zone-flag-v4-h200-debug-s1024-seed0
+logging=off
+run.name=positional-domains-paper-seed0
 run.steps=1024
 run.seed=0
 run.seeds=null

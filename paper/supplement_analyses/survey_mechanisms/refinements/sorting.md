@@ -51,7 +51,9 @@ For a compact group with fixed members, summing displacements cancels pairwise i
 
 **Assessment.** The frozen score, separation, purity, packing and connectivity criteria passed. The ordinary trajectory, selective removals and matched perturbations support a compact functional account of recruitment and merger. The four-hour center forecast captured approach direction more accurately than displacement magnitude. The revised ordinary tissue still over-segregated and its early centroid speed averaged .070 versus .038 neural. The short-range deletion and preferred-gradient deletion both exposed excessive reliance on those signals. The static gain also understates mature B's residual steering in the concentration challenge. Independent reconstruction is unverified.
 
-## Reproduction
+## Replay settings
+
+The settings below record how the measurements were made. The replay program and the hourly replays are not included in this repository ([what is included](../pages/analysis/README.md#what-is-included)).
 
 The development series starts at reset 82201. Confirmation uses exactly 82301–82348, with 16 fixed cells per population on the ten-unit torus. Purity and global pair distance are the native survey endpoints over post-step hours 129–256. Graph and nearest-neighbor measurements use observations at hours 128–255. The hour-48 graph is defined before the next action. The measurement script checks the native reward ledger, fixed identities, identical pre-intervention paths, and actual erasure of the delayed signal. The per-type CSV repeats whole-world outcomes on its A and B rows. Average within each seed before computing paired intervals.
 
@@ -66,4 +68,4 @@ done
 .venv/bin/python "$study/sorting_measures.py" "$raw" --previous-arm previous_sorting
 ```
 
-[Original-world replay builder](../refined_replays.py) · Validation plan
+[Original-world replay builder](../refined_replays.py)

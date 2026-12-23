@@ -16,7 +16,7 @@ saved_json_sha256_before_export:
   metadata.json: 492091895f84ca5c7d1cb066be0f5c13785d358183aa72329d6683ad75910f4b
 mechanism:
   README.md:
-    sha256: 8a145f92e648717cd8c5a794ff65a23b4d6f12dcb50e3a06173c2b612a08f64e
+    sha256: 56b524080c150cb5cf4a2897fc18162fb075735de5243b1d8b425787664f0d13
     original_sha256: dc0b927694a5ac894e0e1761276bf1bbae7863eff91ea9120df8497095f0043b
     adapted_from: paper/supplement_analyses/fig3_seed14_no_endocytosis/clean_model/README.md
   contract.md:

@@ -107,7 +107,7 @@ def inputs():
             rollout = store.rollout(r.get("rollout_cache", GRID/"cache/rollouts") / Path(r["frame_provenance"]["rollout"]).name)
             if store.rollout_sha256(rollout) != r["rollout_provenance"]["npz_sha256"]:
                 raise ValueError(f"Rollout hash differs for {key}")
-            provenance.update(reset_rollout=str(rollout), rollout_sha256=store.rollout_sha256(rollout))
+            provenance.update(reset_rollout=rollout.relative_to(store.REPO).as_posix(), rollout_sha256=store.rollout_sha256(rollout))
             with np.load(rollout) as archive:
                 for name in c["types"]:
                     alive = archive[f"populations/{name}/alive"][0].astype(bool)

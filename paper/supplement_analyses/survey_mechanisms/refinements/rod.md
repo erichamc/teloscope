@@ -66,6 +66,8 @@ Across matched worlds the mean absolute error fell by 12.1 cells at the trough (
 
 On the separate 24-world manuscript survey cohort, neural and final symbolic mean axis ratios were 1.84 and 1.42 over the last 128 hours. Page 1 reports that cohort. Page 15 shows the fresh maintenance cohort. Survey PDF · [Earlier pulse study](rod_pulse.md)
 
-## Reproduction
+## Replay settings
+
+The settings below record how the measurements were made. The replay program and the hourly replays are not included in this repository ([what is included](../pages/analysis/README.md#what-is-included)).
 
 Use replay.py for case 102 with start 85501, 32 worlds and a common raw output directory. Use the maintenance arm for the controller studied here. Run network and maintenance on every condition in [rod_results.py](rod_results.py), and pulse on native. Use --cells for network and maintenance native. Also run maintenance on pulse_death and pulse_birth to replace a single fate decision. The [gradient probes](rod_probes.py) specify the late interventions. Run rod_results.py with the raw directory to generate the world-level measurements and figure inputs. Rebuild the survey records and PDF according to the [figure instructions](../README.md).

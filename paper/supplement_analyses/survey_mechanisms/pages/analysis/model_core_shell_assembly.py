@@ -39,7 +39,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("BIOMARL_CHECKOUT", HERE.parents[5] / "biomarl"))   # the BioMARL checkout, which holds the raw output
+ROOT = Path(os.environ.get("BIOMARL_CHECKOUT", HERE.parents[5] / "biomarl"))   # folder of the hourly replays (not included)
 RAW = ROOT / "analysis_outputs/survey_mechanism_pages/004"
 REVISED = RAW / "aligned/page"
 GAIN_D, GAIN_C, GAIN_A = .18, .145, .015                                       # shell gains on the D, C and A slopes

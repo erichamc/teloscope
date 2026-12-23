@@ -7,7 +7,7 @@ package:
   distribution: teloscope-population-size
   import_package: teloscope_population_size
   providers: []
-  hydra_choices: []
+  hydra_choices: [teloscope/population_size]
 framework:
   distribution: biomarl
   requires: '>=0.5,<0.6'
@@ -21,9 +21,7 @@ framework:
 data_manifest: data/manifest.yaml
 execution:
   inputs: []
-  evidence:
-  - archive
-  - history
+  evidence: []
 paths:
   configs: configs
   analysis: analysis

@@ -1,0 +1,170 @@
+# Task configuration of the trained policy in runs/seed0, as analyzed in the paper.
+schema_version: 2
+time:
+  step_duration: 1.0
+  step_unit: hour
+biophysics:
+  constraints: []
+  machinery:
+    production:
+      enabled: false
+      sharpness: 4.0
+      interference_strength: 0.0
+    secretion:
+      enabled: false
+      sharpness: 4.0
+    endocytosis:
+      enabled: false
+      sharpness: 4.0
+  adhesion_pad: 0.1
+  k_repulsion: 0.3
+  k_adhesion: 0.0
+  surface_mechanics:
+    enabled: false
+    molecules: []
+    adhesion_scale: 1.0
+    repulsion_scale: 1.0
+world:
+  dim: 2
+  size:
+  - 10
+  - 10
+  boundary: wrap
+  grid:
+  - 64
+  - 64
+  fields:
+    secA:
+      diffusion: 0.02
+      decay: 0.2
+      init: zero
+    secB:
+      diffusion: 0.02
+      decay: 0.02
+      init: zero
+    secC:
+      diffusion: 0.2
+      decay: 0.2
+      init: zero
+    secD:
+      diffusion: 0.2
+      decay: 0.02
+      init: zero
+  field_solver:
+    method: spectral_wrap
+  symmetry: all
+types:
+  A:
+    name: A
+    max_agents: 37
+    trainable: true
+    min_initial: 37
+    max_initial: 37
+    initial_placement:
+      mode: annulus
+      center:
+      - 5.0
+      - 5.0
+      radius_min: 0.0
+      radius_max: 1.47
+      spacing: hex
+    physics:
+      stationary: false
+      vmax: 0.0
+      drag: 0.05
+      cell_radius: 0.25
+    biochem:
+      surface:
+      - surfA
+      - surfB
+      secreted:
+      - secA
+      - secB
+      - secC
+      - secD
+      receptors: []
+      tf_dim: 2
+      tf_init_mode: orthogonal_by_type
+      tf_update_alpha: 0.0
+    contact:
+      radius: 0.6
+      neighbor_limit: 37
+      reducers:
+      - sum
+    observables:
+      features:
+      - contact:surfA:sum
+      - contact:surfB:sum
+      - field:secA:mean
+      - field:secB:mean
+      - field:secC:mean
+      - field:secD:mean
+      directional_encoding: so2
+    actions:
+      velocity: false
+      locomotion_mode: velocity
+      surface_prod_channels:
+      - surfA
+      - surfB
+      surface_decay_channels:
+      - surfA
+      - surfB
+      secreted_prod_channels:
+      - secA
+      - secB
+      - secC
+      - secD
+      secreted_decay_channels:
+      - secA
+      - secB
+      - secC
+      - secD
+      secreted_release_channels:
+      - secA
+      - secB
+      - secC
+      - secD
+      field_endocytosis_channels: []
+      receptor_prod_channels: []
+      receptor_decay_channels: []
+      proliferation:
+        enabled: false
+        min_division_time: 0.0
+        min_division_time_unit: hour
+      death:
+        enabled: false
+        min_death_time: 0.0
+        min_death_time_unit: hour
+      differentiate: false
+      differentiate_targets: []
+      stem: false
+      clip_rates: 1.0
+    susceptibility: {}
+    perturbations:
+      death_prob: 0.0
+      proliferation_prob: 0.0
+rewards:
+  terms:
+    seca_polarity_global:
+      kind: teloscope.axis-selection.seca_polarity_score
+      params:
+        type_name: A
+        field_name: secA
+        ridge: 0.04
+        axis_epsilon: 0.0001
+        profile_steepness: 1.25
+        pole_start: 0.7
+        pole_width: 0.18
+        contrast_scale: 0.2
+        purity_floor: 0.02
+      weight: 1.0
+      scope: global
+      types:
+      - A
+  burn_in_steps: 16
+  providers:
+  - teloscope.axis-selection
+exogenous:
+  functions: []
+  surface_density:
+    enabled: false

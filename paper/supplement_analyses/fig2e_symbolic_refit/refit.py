@@ -29,7 +29,6 @@ PROJECT = HERE.parents[2]
 BIOMARL = Path(plotting.__file__).resolve().parents[2]
 RUN = BIOMARL / "wandb/run-20260414_095345-3c3qu818"
 OUT = BIOMARL / "plots/figure2/time_hours"
-sys.path.insert(0, str(PROJECT / "experiments/population_size/archive/biomarl_scripts_experiments"))
 
 SCALES = (1, 5, 10, 14, 18)
 # Match the five color swatches already placed in the Illustrator key.

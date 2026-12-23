@@ -2,7 +2,7 @@
 
 Cells move up the gradient of the recruitant their own type secretes. When several neighbors come into contact, their surface markers reduce the receiving cell’s response to that gradient. This lets ordinary overlap forces hold cells farther apart. A constitutive basal heading and avoidance of a short-range soluble cue still move the groups. The contact rule reproduces the neural change in local packing. Its response to doubling contact predicts the wrong direction for merger of established groups.
 
-[Executable rule](sorting_contact.py) · Neural evidence for the interaction · [Prior rule and source-selective tests](sorting.md) · Survey PDF, pages 1, 4 and 6
+[Executable rule](sorting_contact.py) · [Prior rule and source-selective tests](sorting.md)
 
 ## The change to the controller
 
@@ -52,7 +52,7 @@ The divergence was visible soon after intervention. Across eligible group pairs,
 
 The compact controller met the frozen task-score and local-spacing criteria. The 64-world intact scores were .644 neural, .649 previous and .652 revised. The revised-minus-neural paired difference was +.0075 [−.0123, +.0272]. Late mean distance across all like-type pairs was 1.236 neural, 1.202 previous and 1.227 revised. On the separate 24 original survey worlds, the updated score was .640 versus .643 neural and .662 previous. Local packing, the mathematical sign prediction and the causal spacing response passed. The merger response failed the directional test. The model also retained excess neighbor purity (99.7% versus 98.1% neural on the fresh intact worlds). Independent reconstruction from this specification is unverified.
 
-From the BioMARL root, the following commands recreate the held-out comparison with the registered checkpoint runtime. The survey directory's replay builder recreates its separate 24-world cohort.
+The settings below record how the measurements were made. The replay program and the hourly replays are not included in this repository ([what is included](../pages/analysis/README.md#what-is-included)).
 
 ```sh
 study=paper/supplement_analyses/survey_mechanisms/refinements

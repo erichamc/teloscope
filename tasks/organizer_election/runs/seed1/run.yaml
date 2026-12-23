@@ -19,7 +19,7 @@ mechanism:
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_organizer_election.py
     original_sha256: 78e061183845a869029b3dfee62681df905cf49c553f8de988e4086c55292710
   record.md:
-    sha256: 285c652d5e5ac346641645dc1027424388592da6e0ccb77a80ee22869f68bf55
+    sha256: 01a1240daf83da801ce4c1488b9f00edbda0ba94b0a8b0e5f96b320668593756
     original_sha256: b0c11fe5856f8238e1fae06938c16b94b5120ca6d72c04201c40d2efe9966c13
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_organizer_election.md
   mathematics.md:

@@ -16,13 +16,19 @@ The public task copy can differ from the launch capsule after renaming and remov
 
 ## Train Organizer election
 
-From the repository root, use the selected run to choose the historical code. This starts a fresh one-update training run. Its reward uses the archived position history.
+From the repository root, use the selected run to choose the historical code. The following command starts a fresh one-update training run on the published task. Its reward uses the archived position history.
 
 ```sh
 uv run --locked biomarl-runtime train tasks/organizer_election/runs/seed1 \
-  experiment_file=tasks/organizer_election/configs/organizer_election_basic_environment.yaml \
+  experiment_file=tasks/organizer_election/configs/organizer_election_paper.yaml \
   logging=off run.steps=1 training.use_two_stream_rewards=true \
   training.global_credit_mode=agent_life_gae training.agent_global_critic_input_profile=compact_state training.horizon=192
+```
+
+To repeat a published training run with all of its saved settings, use `scripts/retrain.py`. It selects the archived version in the same way.
+
+```sh
+uv run --locked python scripts/retrain.py tasks/organizer_election/runs/seed1
 ```
 
 ## Analyze or animate a run
@@ -42,4 +48,6 @@ The last command runs your own script, passing its arguments unchanged. Run only
 
 The paper has [95 numerical references](../paper/supplement_analyses/survey_task_grid/replays.json) from 52 runs. Replaying compares array names, shapes, dtypes and values against the stored hashes. This is a narrower test than reproducing training or every behavior of every policy.
 
-The separate `teloscope-historical-frameworks.zip` contains the other 14 framework snapshots and an index covering all 19 known source digests. Five are already here, including one (`42a1130ce9df`) that no run in this checkout uses. These historical sources preserve their original messages and deployment defaults. Use the current checkout’s commands for local work.
+## Framework versions used for training
+
+[teloscope-historical-frameworks.zip](teloscope-historical-frameworks.zip) holds the source of 14 further framework versions, with which 377 of the runs were trained. Its `index.json` covers all 19 recorded versions, including the five in [frameworks/](frameworks), and lists the runs trained with each. The archive is a record of the training code. The commands above do not use it.

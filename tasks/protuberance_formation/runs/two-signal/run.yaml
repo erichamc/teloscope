@@ -15,7 +15,7 @@ saved_json_sha256_before_export:
   metadata.json: 52e189803347697bb436adf7bdce4646d066be7283f5b6627d0b2c8eff06e057
 mechanism:
   README.md:
-    sha256: eb923f54ae991d4a7bec9280ebf9e843f953117103629487fb98008a0bce5b15
+    sha256: 6f11406c437d97f201af60634210e67df4c46131b21b39a43111b4b1646a58aa
     original_sha256: eb8990bb6484c237a15938c040efee67e892cb818b3a8857ddd01cf6f07d9768
     adapted_from: paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/README.md
   extension-policy.md:
@@ -30,8 +30,8 @@ mechanism:
     sha256: 0451c618762f6440a161955ca5bffd2dd1148515ac655e75d71b8441f2e10f54
     copy_of: paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/extension_coefficients.json
     original_sha256: ca7049b40a9f3d500a5d68255209e4bdc27e47b00a6834629dfb63056570c376
-mechanism_note: The analysis folder holds several symbolic policies (extension_policy.py, cell_policy.py, corrected_policy.py).
-  The high-extension controller is exported; confirm it is the one the paper reports.
+mechanism_note: Fig. 3 reports the trained policy. The symbolic policy here is the high-extension controller (extension_policy.py),
+  which reproduces sustained growth of the protuberance. The analysis folder in paper/ also holds the earlier symbolic policies.
 training_identity:
   framework_source_digest: sha256:cfcf1689d47566cf3cfbc0db5310ee197fa47f529845f0f6d8620c81389a3938
   package_digest: sha256:8039db4df4950d90a284d0b9cd5a7b08c19e605aa7f23051bd8a1e03d2135aa8

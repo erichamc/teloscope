@@ -1,0 +1,115 @@
+# Task configuration of the trained policy in runs/naive, as analyzed in the paper.
+schema_version: 2
+biophysics:
+  constraints:
+  - category: production
+    scope: global
+    type: null
+    unit: molecule/hour
+    value: 10000000.0
+rewards:
+  burn_in_steps: 50
+  terms:
+    proliferation:
+      scope: global
+      target:
+        A: 12
+      weight: 0.0
+    variable_population_size:
+      field: target
+      scope: global
+time:
+  step_duration: 1.0
+  step_unit: hour
+types:
+  A:
+    actions:
+      death:
+        enabled: true
+        min_death_time: 0.0
+        min_death_time_unit: hour
+      field_endocytosis_channels: []
+      proliferation:
+        enabled: true
+        min_division_time: 16.0
+        min_division_time_unit: hour
+      receptor_decay_channels:
+      - rec1
+      receptor_prod_channels:
+      - rec1
+      secreted_decay_channels:
+      - secA
+      secreted_prod_channels:
+      - secA
+      secreted_release_channels:
+      - secA
+      surface_decay_channels: []
+      surface_prod_channels: []
+      velocity: false
+    biochem:
+      receptors:
+      - rec1
+      secreted:
+      - secA
+      surface: []
+      tf_dim: 4
+    contact:
+      neighbor_limit: 32
+      radius: 25.0
+      reducers:
+      - mean
+      - count
+    max_agents: 24
+    max_initial: 18
+    min_initial: 6
+    name: A
+    observables:
+      features:
+      - field:secA:mean
+      - field:target:mean
+    perturbations:
+      death_prob: 0.0005
+      mutations:
+        receptors:
+          channels:
+          - rec1
+          mode: knockout
+          per_agent_prob: 0.0
+          per_step_prob: 1.0
+          timing: initialized
+      proliferation_prob: 0.0005
+      spontaneous_births:
+        count: 1
+        probability: 0.0
+      transient_population_pulse:
+        clamp_after:
+          max_alive: 24
+          min_alive: 1
+        delta:
+          max: 10
+          min: -10
+        enabled: true
+        interval_steps:
+          max: 200
+          min: 200
+    physics:
+      drag: 0.05
+      stationary: true
+      vmax: 8.0
+    static_actions:
+      random_move_scale: 0.3
+      receptor_decay:
+        rec1: 1.0
+      receptor_prod:
+        rec1: 1.0
+world:
+  dim: 0
+  fields:
+    secA:
+      decay: 3.0
+      diffusion: 0.2
+      init: proportional
+    target:
+      init_integer: true
+      init_max: 16.0
+      init_min: 4.0

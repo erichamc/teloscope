@@ -22,8 +22,7 @@ Training: fresh policy, 1024 updates, seed0, 64 environments, 192-hour horizon.
 Expected phase velocity is wavelength/12 = 0.33–0.67 world units/hour. Wavelength
 and angular bank discretization restrict rewards to approximately planar waves.
 
-See task_spec.md, configs/traveling_waves_runner.yaml, and analysis outputs.
-
+Training settings are in `configs/traveling_waves_runner.yaml`.
 
 ## Success and interpretation
 

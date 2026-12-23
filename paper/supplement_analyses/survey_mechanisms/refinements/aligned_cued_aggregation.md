@@ -1,6 +1,6 @@
 # Cued aggregation: symbolic policy aligned with the trained policy
 
-Policy: [aligned_cued_aggregation.py](aligned_cued_aggregation.py). Previous rule: the guide policy `cued` in `feedback/motion.py` of the experiments checkout. Page: [task_cued_aggregation.py](../pages/task_cued_aggregation.py). Mathematical section: [001.md](../math/cued_aggregation.md). Raw output: `analysis_outputs/survey_mechanism_pages/cued_aggregation/` (revised rule and trained policy), `001/aligned/previous/` (previous rule), `001/aligned/dev*/` (development worlds), `001/aligned/score*/` (scores).
+Policy: [aligned_cued_aggregation.py](aligned_cued_aggregation.py). Page: [task_cued_aggregation.py](../pages/task_cued_aggregation.py). Mathematical section: [cued_aggregation.md](../math/cued_aggregation.md).
 
 ## The revised rule
 
@@ -93,7 +93,7 @@ Tried and not adopted: a C release that rises with the cue (holding the trained 
 
 ## Scores
 
-Native task score from `pages/tools/score.py`. Differences are paired by world, with 95% Student intervals.
+Native task score from the survey worlds. Differences are paired by world, with 95% Student intervals.
 
 | Worlds | Trained | Previous rule | Revised rule | Revised − trained | Revised − previous |
 |---|---:|---:|---:|---:|---:|
@@ -112,3 +112,7 @@ The rule was chosen on the development worlds. One constant was corrected after 
 - At low cue the trained cell climbs C gradients steeper than about 1.2, and it fails to scatter when the C gradient at the motor is quadrupled. The rule scatters.
 - Scattering at a quarter of the native motor speed takes 12.2 h in the trained tissue and 17.9 h under the rule. The trained motor also reads ligands A and B (hiding both slows its scattering from 3.8 to 5.6 h). That response was not resolved.
 - In groups the trained sensitivity to C depends less on local C than the rule's (response to a gradient of 0.1 on high-cue states at their own cue: 0.014 at $c=0$ and 0.010 at $c=2$, against 0.029 and 0.015).
+
+## Evidence included here
+
+The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../refined_replays.json) (entry 001). The measurements shown on the task page are in [001.json](../pages/data/001.json) and [001_worlds.csv](../pages/data/001_worlds.csv), and [task_cued_aggregation.py](../pages/task_cued_aggregation.py) draws the page from them. The probes and interventions are defined in [study_cued_aggregation.py](../pages/analysis/study_cued_aggregation.py). The hourly replays and the program that ran them are not included ([what is included](../pages/analysis/README.md#what-is-included)).

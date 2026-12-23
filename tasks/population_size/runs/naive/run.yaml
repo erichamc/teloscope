@@ -14,7 +14,7 @@ saved_json_sha256_before_export:
   metadata.json: 5dec15a801162eff94d4cbbe5a81356ebf3f75d716b4827e8f2026b436a237ed
 mechanism:
   README.md:
-    sha256: 722f73de44dd9206e41b84503a65af6d11cfdd978891ce22eea96acb3e223738
+    sha256: bbbd68798f4d1572d43e59161a3d9b0b788a595e59728849747824a53466e751
     sha256_before_links_were_rewritten: 1705e3a96e6a747aa0d565c9aa6eddc76805420dd7760df911c291376cb28929
     original_sha256: 482bbd0b33bdc0f81b527120ea95daa720f8a6b2b2d789ed2e24d870806d313a
     adapted_from: paper/supplement_analyses/fig2e_symbolic_refit/README.md
@@ -22,7 +22,7 @@ mechanism:
     sha256: 61d87c4f3333aa9f6fb7da099ac7d4fa7533257361ef95e8063574232fc9cbff
     copy_of: paper/supplement_analyses/fig2e_symbolic_refit/fit.json
   symbolic_fit.py:
-    sha256: 7f21eb36375b81001609ae65145c555fb462efa65839bdcf0a0a39070ce79700
+    sha256: 60c3c3ad5fd1e6deeb56b79e6c7efb4028e05b8281390daeea7965efbc910700
     copy_of: paper/supplement_analyses/fig2e_symbolic_refit/refit.py
     original_sha256: 7acd87575c9eac546e7fbad6444afacf77708782cb6d0dff1a9c2d5fc5bb6e61
 training_identity:

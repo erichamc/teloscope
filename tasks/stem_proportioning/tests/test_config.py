@@ -263,4 +263,5 @@ def test_runner_and_task_manifest_capture_dev_parent():
     assert manifest.maturity == "executable"
     assert manifest.hydra_choices == (
         "teloscope/stem_proportioning",
+        "teloscope/stem_proportioning_paper",
     )

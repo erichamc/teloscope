@@ -11,7 +11,7 @@ The symbolic policy is the revised relay rule, refinements/aligned_signal_relay.
 
 Data: pages/data/110.json and 110_worlds.csv, written by pages/analysis/model_signal_relay.py from replays made with
 pages/tools/sim.py and pages/analysis/study_signal_relay.py. The neural arm goes to <raw>, the symbolic arm and the
-probe to <raw>/aligned, with <raw> = analysis_outputs/survey_mechanism_pages/110 in the BioMARL checkout.
+probe to <raw>/aligned, with <raw> = analysis_outputs/survey_mechanism_pages/110.
 
     python pages/tools/sim.py 110 --study pages/analysis/study_signal_relay.py --probe --out <raw>/aligned
     python pages/tools/sim.py 110 --study pages/analysis/study_signal_relay.py --arm neural \

@@ -88,14 +88,6 @@ Overview endpoints on the survey's 24 worlds (final 128 h): equivalent patch rad
 - The neural patch does not dip during growth (smallest mean radius 1.19, rule 1.09), and its refill after a washout is faster in the first hour.
 - Before take-off the neural feedback is steeper than the rule's early branch.
 
-## Reproduce
+## Evidence included here
 
-```sh
-cd paper/supplement_analyses/survey_mechanisms
-PY=../../../../biomarl/.venv/bin/python; RAW=../../../../biomarl/analysis_outputs/survey_mechanism_pages/scale_invariant_morphogen
-$PY pages/tools/score.py scale_invariant_morphogen --policy refinements/aligned_scale_invariant_morphogen.py --start 79301 --worlds 12 --out $RAW/aligned/score_dev/revised
-$PY pages/tools/score.py scale_invariant_morphogen --policy refinements/aligned_scale_invariant_morphogen.py --out $RAW/aligned/score
-$PY pages/tools/sim.py scale_invariant_morphogen --study pages/analysis/study_scale_invariant_morphogen.py --policy refinements/aligned_scale_invariant_morphogen.py --probe --out $RAW/aligned
-```
-
-The page docstring of `pages/task_scale_invariant_morphogen.py` lists the replays behind the page data.
+The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../../../../../paper/supplement_analyses/survey_mechanisms/refined_replays.json) (entry 023). The measurements shown on the task page are in [023.json](../../../../../paper/supplement_analyses/survey_mechanisms/pages/data/023.json) and [023_worlds.csv](../../../../../paper/supplement_analyses/survey_mechanisms/pages/data/023_worlds.csv), and [task_scale_invariant_morphogen.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/task_scale_invariant_morphogen.py) draws the page from them. The probes and interventions are defined in [study_scale_invariant_morphogen.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/study_scale_invariant_morphogen.py). The hourly replays and the program that ran them are not included ([what is included](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/README.md#what-is-included)).

@@ -1,9 +1,11 @@
 # Cued aggregation
 
+This specification was written before training and was then revised. The sections titled “Revision” at the end replace the earlier statements that they name. The [README](README.md) describes the task as used in the paper.
+
 ## 1. Identity and survey provenance
 
 - **Task ID:** `teloscope.cued_aggregation`
-- **Canonical capsule:** `tasks/cued_aggregation`
+- **Task folder:** `tasks/cued_aggregation`
 - **Packaged Hydra choice:**
   `experiment=teloscope/cued_aggregation`
 - **Survey source:** Cued aggregation in BioMARL's framework-feasible multicellularity
@@ -15,12 +17,9 @@
   little premature aggregation.
 - **Closest priors:** `homotypic_aggregation` for active aggregation and local/
   global credit; `paired_aggregation` for successful two-stream MAPPO credit;
-  `aggregate_to_stationary` only for field-scale precedent. None is reused as
-  this numbered task.
+  `aggregate_to_stationary` only for field-scale precedent.
 
-The task-config confirmation checkpoint is explicitly waived for this survey
-program by the user. This specification therefore records autonomous scientific
-choices and their alternatives rather than waiting for per-task approval.
+This specification records the scientific choices and their alternatives.
 
 ## 2. Biological question and discovery claim
 
@@ -241,8 +240,7 @@ more cohesive local geometry than a barely connected graph.
 
 ## 9. Analysis and baselines
 
-The task must retain `analysis/analyze_cued_aggregation_environment.py` and machine-
-readable outputs covering reset counts/density, contact opportunities, motion,
+An analysis of the environment before training must cover reset counts/density, contact opportunities, motion,
 relay spread/saturation/washout, cue-segment coverage, marker invariance, and
 the adversarial reward table.
 
@@ -261,19 +259,16 @@ result, not a success requirement.
 
 ## 10. Validation and causal tests
 
-The canonical capsule must include:
+The task package must include:
 
-- task metadata, framework lock, immutable data manifest, evidence manifest,
-  and synthetic/no-external-data declaration;
+- task metadata, framework lock and data manifest;
 - task-owned reward provider and parameter validation;
 - provider tests for periodicity, alive masking, zero/one-cell safety, cue
   endpoints, boundedness, global/individual equality, and JIT execution;
 - source-config versus packaged-Hydra semantic equivalence;
 - reset/step, configuration, and JIT smoke tests;
 - one 32-update short MAPPO validation with finite rewards, active relevant
-  heads, no PPO numerical failure, and no obvious fixed-action collapse;
-- a focused task-evaluator critique and
-  `assessments/task_config_report.md`.
+  heads, no PPO numerical failure, and no obvious fixed-action collapse.
 
 The 32-update learning gate is deliberately diagnostic rather than a claim of
 scientific solution: the phenotype EMA over the last eight updates should
@@ -289,9 +284,9 @@ full 24-square world is learnable within short horizons; this is resolved by
 the required field and heuristic analyses rather than by adding a target or
 passive adhesion.
 
-## Binding 2026-08-14 interface amendment
+## Revision: interface
 
-This section is binding and supersedes every earlier actor-input, molecule-name, and outer-step statement in this specification.
+This section replaces every earlier actor-input, molecule-name, and outer-step statement in this specification.
 
 - Explicit observation features in the `self:*` namespace are absent. This removes entries such as direct self velocity while leaving BioMARL's ordinary TF/receptor biochemical policy inputs unchanged. The rule is about configured observation features, not the native TF/receptor input path.
 - Numbered actor-input lists above are reindexed after deleting their `self:*` entries. Historical tokens rendered as `removed_direct_self_*` are audit markers, not executable features. Centralized evaluator-only ledgers remain unchanged.
@@ -301,12 +296,12 @@ This section is binding and supersedes every earlier actor-input, molecule-name,
   Descriptive words such as relay, guard, marker, identity, or cue may explain a hypothesis in prose, but are not executable ligand identifiers.
 - The outer environment/decision step is exactly `1.0 hour`. Faster numerical integration, if required, must occur as explicit internal substeps rather than a faster actor timestep. The earlier profile used `1 minute`. Reinterpreting or rescaling its rates at a one-hour decision interval is a residual calibration uncertainty; a faster outer step is not retained without new stability evidence.
 
-## Binding 2026-08-14 spatial-scale amendment
+## Revision: spatial-scale
 
 This section supersedes every earlier world, grid, cell-radius, placement,
 movement-distance, diffusion-distance, contact-reach, wound/event-size, and
 spatial threshold stated above. It does not change task intent, actor authority,
-reward semantics, lifecycle, or the binding interface amendment.
+reward semantics, lifecycle, or the interface revision.
 
 - Geometry class: `dispersed`.
 - Reference world: `10 x 10` physical units; field grid: `20 x 20`.
@@ -337,22 +332,22 @@ The compact 2-D Teloscope reference (`2.5 x 2.5`, `10 x 10`, radius `0.25`)
 is the scale anchor. The task may deviate from its world size only for the
 rationale above; a blanket `24 x 24` survey default is no longer valid.
 
-## Binding 2026-08-14 field-grid resolution amendment
+## Revision: field-grid resolution
 
 This section supersedes every earlier `world.grid` value and every earlier
 grid-index diffusion or spatial-noise-kernel coefficient, including the grid
-listed in the binding spatial-scale amendment. It does not change world size,
+listed in the spatial-scale revision. It does not change world size,
 cell size, reset geometry, literal body contact, actor authority, reward,
 lifecycle, molecule identity, or the one-hour outer step.
 
 - Largest positive point-source calibration radius: `0.25`
   from `A`. The target voxel length
   is one third of that radius: `0.08333333333`.
-- Binding world/grid: `10 x 10` physical units on
+- World/grid: `10 x 10` physical units on
   `120 x 120` cells. Realized voxel length is
   `0.0833333 x 0.0833333`; maximum relative error from the
   target is `0.0000%`.
-- The closest integer grid count is binding. Exact source localization takes
+- The closest integer grid count applies. Exact source localization takes
   precedence over accelerator-multiple rounding when those differ.
 - The pinned BioMARL field Laplacian is written in grid-index units and has no
   explicit `dx^-2`. Each nonzero diffusion coefficient is therefore multiplied
@@ -369,9 +364,9 @@ lifecycle, molecule identity, or the one-hour outer step.
   task-specific calibration before scientific training; this numerical
   uncertainty must not be hidden by reverting to a coarser grid.
 
-## User-directed 2026-08-17 learnable signaling and runner amendment
+## Revision: learnable signaling and runner
 
-This binding amendment supersedes earlier statements that surface markers are
+This revision replaces earlier statements that surface markers are
 mutated, pinned, static, or absent from policy action space, and earlier limits
 on the number of secreted channels.
 

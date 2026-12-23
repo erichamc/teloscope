@@ -88,17 +88,6 @@ Other variants tried:
 - **A lower D window.** Its height in the neural policy is 1.6 times the response at high D, against 2.6 in the rule. With the neural height a variant formed a pole in 5 of 12 development worlds.
 - **Soluble B** was not added. In the neural policy it restrains release, and C does this in the rule.
 
-## Reproduction
+## Evidence included here
 
-From `paper/supplement_analyses/survey_mechanisms`, with `raw=../../../../biomarl/analysis_outputs/survey_mechanism_pages/axis_selection`:
-
-```sh
-python pages/tools/score.py axis_selection --arm neural --start 79301 --worlds 12 --out $raw/aligned/dev_neural
-python pages/tools/score.py axis_selection --policy refinements/axis_onset.py --start 79301 --worlds 12 --out $raw/aligned/dev_previous
-python pages/tools/score.py axis_selection --policy refinements/aligned_axis_selection.py --start 79301 --worlds 12 --out $raw/aligned/dev_revised
-python pages/tools/score.py axis_selection --arm neural --out $raw/aligned/score
-python pages/tools/score.py axis_selection --policy refinements/axis_onset.py --out $raw/aligned/score_previous
-python pages/tools/score.py axis_selection --policy refinements/aligned_axis_selection.py --out $raw/aligned/score
-```
-
-The probes and cuts are those of the task page ([commands](../../../../../paper/supplement_analyses/survey_mechanisms/pages/task_axis_selection.py)). Replays of the onset rule under the new cuts are in `$raw/aligned/previous`, and the head-specific cuts of the neural policy in `$raw/aligned/cuts`.
+The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../../../../../paper/supplement_analyses/survey_mechanisms/refined_replays.json) (entry 009). The measurements shown on the task page are in [009.json](../../../../../paper/supplement_analyses/survey_mechanisms/pages/data/009.json) and [009_worlds.csv](../../../../../paper/supplement_analyses/survey_mechanisms/pages/data/009_worlds.csv), and [task_axis_selection.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/task_axis_selection.py) draws the page from them. The hourly replays and the program that ran them are not included ([what is included](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/README.md#what-is-included)).

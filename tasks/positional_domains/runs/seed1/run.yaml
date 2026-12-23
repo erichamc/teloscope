@@ -18,7 +18,7 @@ mechanism:
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_positional_domains.py
     original_sha256: 3046587af89002719ebc8c4935304a90862168f2dda8441a75ae18bd7be410b1
   record.md:
-    sha256: db3f26e7a8eab8cf68ee9636015fb654f49f965e5e12e0fd6b6846a9c9532362
+    sha256: 1d8d5bdecf344d7f0b4abe87314e97c84beb802b847e61a05b95f035e82411f7
     original_sha256: 83ef49f814ea80301fab6a7b5aeed26f054215288699fb21fd1cef309cbdea62
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_positional_domains.md
   mathematics.md:

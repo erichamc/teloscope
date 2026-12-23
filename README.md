@@ -90,7 +90,7 @@ This takes about 11 minutes on a 14-core Apple M4 Pro laptop. The command printe
 
 ### Train and simulate a task from the paper
 
-Every task in the paper can be selected by name. The following commands train the Cued aggregation task for one update, and then render a movie of one of the paper's trained policies.
+The tasks in the paper can be selected by name, except for Organizer election, which runs in [an archived version](runtimes/README.md#train-organizer-election). The following commands train the Cued aggregation task for one update, and then render a movie of one of the paper's trained policies.
 
 ```sh
 uv run --locked biomarl-train experiment=teloscope/cued_aggregation run.steps=1
@@ -127,19 +127,30 @@ The [task index](tasks/README.md) lists all 21 tasks and 421 trained runs. Each 
 
 ## Train other tasks
 
-A registered experiment can be selected by name. To use a YAML file directly, run
+Any published policy can be trained again from its saved settings. The following command restores the task, network, learning algorithm and seed of a run. It uses the current framework for 381 of the runs, and [an archived version](runtimes/README.md) for the 40 runs that need one.
 
 ```sh
-uv run --locked biomarl-train experiment_file=tasks/population_size/configs/population_size_0d_renewal_rerun.yaml logging=off run.steps=1
+uv run --locked python scripts/retrain.py tasks/axis_selection/runs/seed0
 ```
 
-Organizer election needs [its archived version](runtimes/README.md#train-organizer-election). Synchronized oscillation, Traveling waves and Signal relay need the following overrides for a CPU smoke test. Add `training.horizon=192` for Signal relay.
+This repeats the full training and needs a GPU. Add `run.steps=1 compute.device=cpu compute.num_envs=2` for a short test on a CPU. The new policy is written to `runs/retrain/`.
+
+To train a task with other settings, select it by name or give its YAML file.
+
+```sh
+uv run --locked biomarl-train experiment=teloscope/axis_selection_paper run.steps=1
+uv run --locked biomarl-train experiment_file=tasks/axis_selection/configs/axis_selection_paper.yaml logging=off run.steps=1
+```
+
+For some tasks the plain name selects a later or earlier version than the one in the paper, and the name ending in `_paper` selects the published version. The [task index](tasks/README.md#train-a-task) lists the name to use for each task. A name selects only the task. The network and learning algorithm take their default values unless they are set on the command line.
+
+Synchronized oscillation, Traveling waves and Signal relay need the following settings when they are selected by name. Signal relay also needs `training.horizon=96` for the published version, or `training.horizon=192` for the default version.
 
 ```sh
 training.use_two_stream_rewards=true training.global_credit_mode=agent_life_gae training.agent_global_critic_input_profile=compact_state
 ```
 
-The saved experiment and training JSON in a run describe the paper's settings. A single update only tests that training starts. Hardware-specific runner profiles were not validated on an NVIDIA GPU for this release. The [compute guide](docs/compute.md) describes how to set up a separate GPU environment or a Slurm job.
+A single update only tests that training starts. Hardware-specific runner profiles were not validated on an NVIDIA GPU for this release. The [compute guide](docs/compute.md) describes how to set up a separate GPU environment or a Slurm job.
 
 ## Reproducing the figures
 
@@ -150,20 +161,20 @@ uv sync --locked --group paper
 uv run --locked --group paper python paper/build.py
 ```
 
-Building the figures does not retrain policies. Simulations are stochastic, so the build separately checks 98 saved survey trajectories against their original arrays.
+Building the figures does not retrain policies. Simulations are stochastic, so the build separately checks 95 saved survey trajectories against their original arrays.
 
 ## Check or extend the repository
 
 Use the root workspace and lockfile. The framework's own lock is retained for standalone snapshots. The framework reference identifies which commands run inside its folder.
 
 ```sh
-uv run --locked pytest -q tests/test_onboarding.py
+uv run --locked pytest -q tests
 uv run --locked python scripts/check_release.py
 uv run --locked python scripts/test_tasks.py
 (cd framework && uv run --locked --all-packages pytest tests -n 4)
 ```
 
-The release check loads every policy. The full training stress test is available by setting `BIOMARL_FULL_TRAIN_TEST=1` when running `framework/tests/test_train.py`.
+The tests confirm that each published configuration equals the one its run was trained with. The release check loads every policy. The full training stress test is available by setting `BIOMARL_FULL_TRAIN_TEST=1` when running `framework/tests/test_train.py`.
 
 Teloscope is intended to grow. Each validated task makes the next one easier to specify and explain, because agents draw on prior tasks as examples. To add a task, put its package beside the others and add it to the workspace members in [pyproject.toml](pyproject.toml). Update the workspace lock with `uv lock`. For a task using the current framework, generate and validate a portable framework lock with
 

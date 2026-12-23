@@ -7,7 +7,7 @@ package:
   distribution: teloscope-population-ratio
   import_package: teloscope_population_ratio
   providers: []
-  hydra_choices: []
+  hydra_choices: [teloscope/population_ratio]
 framework:
   distribution: biomarl
   requires: '>=0.5,<0.6'
@@ -22,9 +22,7 @@ data_manifest: data/manifest.yaml
 execution:
   inputs:
   - configs
-  evidence:
-  - archive
-  - history
+  evidence: []
 paths:
   configs: configs
   analysis: analysis

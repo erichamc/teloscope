@@ -1,13 +1,4 @@
 schema_version: 1
 task: teloscope.cued_aggregation
 records:
-  environment_analysis:
-    kind: pre-training-environment-analysis
-    path: analysis/outputs/environment_analysis.json
-  assessments:
-    kind: review-and-assessment-evidence
-    path: assessments
-  launches:
-    kind: operational-launch-records
-    path: launches
-
+  launches: {kind: operational-launch-records, path: launches}

@@ -8,7 +8,7 @@
 """Alignment of the previous rule (refinements/domains.py) and the revised rule (refinements/aligned_positional_domains.py)
 with the trained policy of the positional domains: responses, closed-loop cuts, tissue quantities and scores.
 
-Reads, under analysis_outputs/survey_mechanism_pages/020 in the BioMARL checkout:
+Reads, under analysis_outputs/survey_mechanism_pages/020:
 
     probe.npz                          probes of the trained policy and the revised rule (study_positional_domains.probe)
     aligned/previous_probe/probe.npz   the same probes with --policy refinements/domains.py

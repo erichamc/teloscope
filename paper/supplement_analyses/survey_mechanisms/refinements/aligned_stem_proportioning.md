@@ -1,12 +1,12 @@
 # Stem proportioning: a fast inhibitor aligns the rule with the trained policy
 
-Policy: [aligned_stem_proportioning.py](aligned_stem_proportioning.py). It replaces the guide rule `_stems` in `feedback/lineage.py` (group "lineage") for Stem proportioning.
+Policy: [aligned_stem_proportioning.py](aligned_stem_proportioning.py). It replaces an earlier rule for Stem proportioning.
 
 ## What was wrong
 
-The task page found every interaction of the guide rule in the trained policy, and one difference in the tissue with no identified cause: after the loss of half its terminal cells the neural tissue regained half of the loss in 39 h and the symbolic tissue in 65 h. The cause is an input that the guide rule did not have.
+The task page found every interaction of the earlier rule in the trained policy, and one difference in the tissue with no identified cause: after the loss of half its terminal cells the neural tissue regained half of the loss in 39 h and the symbolic tissue in 65 h. The cause is an input that the earlier rule did not have.
 
-- The neural division command reads ligand C. C diffuses like D (0.2 length² per hour) and is cleared ten times faster than B and D (0.2 against 0.02 per hour), so it is local (range 1) and follows its sources within about 3 h. Every neural cell releases it (0.16 to 0.31 per hour). The guide rule released no C and read none.
+- The neural division command reads ligand C. C diffuses like D (0.2 length² per hour) and is cleared ten times faster than B and D (0.2 against 0.02 per hour), so it is local (range 1) and follows its sources within about 3 h. Every neural cell releases it (0.16 to 0.31 per hour). The earlier rule released no C and read none.
 - Open loop, on 18,000 recorded stem states of 12 native worlds: the division logit of mature stems falls by 2.3 per unit of C and by 2.4 per unit of D. C at mature stems is 1.9 (standard deviation 0.6).
 - Closed loop, 12 worlds: hiding C from the division command raises the neural tissue from 95 to 127 terminal cells. Stopping C release by all cells raises it to 127.
 - After the loss of half the terminal cells, C at neural stems falls from 2.10 to 1.38 within 16 h, when D has fallen from 12.9 to 11.4 and B from 39.7 to 35.8. Holding the C read by division at 2 from the hour of the loss lengthens the half-recovery time of the neural tissue from 39 to 59 h.
@@ -14,19 +14,19 @@ The task page found every interaction of the guide rule in the trained policy, a
 
 ## What changed
 
-| | Guide rule | Aligned rule | Source of the constants |
+| | Earlier rule | Aligned rule | Source of the constants |
 |---|---|---|---|
 | Division probability | σ[(2.35 + 0.235 B − D)/(0.50 + 0.006 B)] | σ[(4.4 + 0.235 B − D − 0.9 C)/(0.28 + 0.007 B)] | Least-squares fit to the neural division probability on 72,000 recorded stem states with B, C and D each replaced by the value of another recorded state (fit 4.38, 0.92, 0.275, 0.007, with 0.235 held at the bath value; free, it fits 0.233) |
-| Supply of C | none | synthesis, degradation, export interpolated in D like B and D: stem (0.53, 0.42, 0.58) to (0.47, 0.50, 0.56), fate 1 (0.50, 0.55, 0.42) to (0.40, 0.52, 0.36), fate 2 (0.53, 0.50, 0.54) to (0.48, 0.45, 0.49) | Mean native commands in hours 0–63 and 256–511 of the 12 recorded worlds, the statistic the guide rule uses for B and D |
+| Supply of C | none | synthesis, degradation, export interpolated in D like B and D: stem (0.53, 0.42, 0.58) to (0.47, 0.50, 0.56), fate 1 (0.50, 0.55, 0.42) to (0.40, 0.52, 0.36), fate 2 (0.53, 0.50, 0.54) to (0.48, 0.45, 0.49) | Mean native commands in hours 0–63 and 256–511 of the 12 recorded worlds, the statistic the earlier rule uses for B and D |
 | Renewal, fate choice, supply of B and D | unchanged | unchanged | |
 
-At the C of mature tissue (1.95) the new threshold is D = 2.6 + 0.235 B, against 2.35 + 0.235 B. The guide rule's width was measured across stems in a bath and included their spread in C. No constant was tuned against a tissue quantity or the score.
+At the C of mature tissue (1.95) the new threshold is D = 2.6 + 0.235 B, against 2.35 + 0.235 B. The earlier rule's width was measured across stems in a bath and included their spread in C. No constant was tuned against a tissue quantity or the score.
 
 ## Alignment before and after
 
 Responses: root-mean-square difference between the symbolic and neural mean responses over the probed range, divided by the range of the neural response (`pages/analysis/study_stem_proportioning.py`, probe).
 
-| Response | Guide rule | Aligned rule |
+| Response | Earlier rule | Aligned rule |
 |---|---:|---:|
 | Division against B, mature stems | 0.020 | 0.013 |
 | Division against D, mature stems | 0.047 | 0.019 |
@@ -38,9 +38,9 @@ Responses: root-mean-square difference between the symbolic and neural mean resp
 | Supply of C against D, terminal cells | 3.66 (no supply) | 0.144 |
 | Supply of D against D, terminal cells | 0.134 | 0.134 |
 
-Cuts and tissue quantities: 12 matched worlds (seeds 67201 to 67212), mean terminal cells over hours 384 to 511 unless stated. The guide rule ignores C, so cuts of C leave it at its native value.
+Cuts and tissue quantities: 12 matched worlds (seeds 67201 to 67212), mean terminal cells over hours 384 to 511 unless stated. The earlier rule ignores C, so cuts of C leave it at its native value.
 
-| Cut or quantity | Neural | Guide rule | Aligned rule |
+| Cut or quantity | Neural | Earlier rule | Aligned rule |
 |---|---:|---:|---:|
 | Native | 95.2 | 92.4 | 91.9 |
 | Division reads no B | 21.3 | 14.9 | 17.1 |
@@ -71,20 +71,20 @@ The targeted departures improve: the response to C, the cuts of C, and the recov
 
 Native task score, mean and 95% Student interval across worlds. Development worlds are seeds 79301 to 79303 and 79305 to 79313 (12 worlds): the replay of world 79304 did not finish (more than ten minutes under the neural policy, against seconds for every other world), so it was replaced by 79313. The candidate was frozen before the survey worlds were scored.
 
-| Worlds | Neural | Guide rule | Aligned rule | Aligned − neural | Aligned − guide |
+| Worlds | Neural | Earlier rule | Aligned rule | Aligned − neural | Aligned − earlier |
 |---|---:|---:|---:|---:|---:|
 | Development (12) | 0.503 [0.442, 0.565] | 0.450 [0.401, 0.500] | 0.481 [0.441, 0.521] | −0.022 [−0.081, 0.037] | +0.031 [−0.012, 0.074] |
 | Survey (24, seeds 67201 to 67224) | 0.558 [0.527, 0.588] | 0.517 [0.491, 0.543] | 0.538 [0.512, 0.563] | −0.020 [−0.052, 0.013] | +0.021 [−0.007, 0.048] |
 
 Overview endpoints on the survey worlds (final 256 h):
 
-| Endpoint | Neural | Guide rule | Aligned rule |
+| Endpoint | Neural | Earlier rule | Aligned rule |
 |---|---:|---:|---:|
 | Total differentiated cells | 95.5 | 96.7 | 94.8 |
 | Absolute fate imbalance (cells) | 6.8 | 6.5 | 6.9 |
 | Absolute deviation from 96 differentiated cells | 3.2 | 6.1 | 4.7 |
 
-The deviation from 96 cells falls by 1.4 [0.5, 2.3] relative to the guide rule and stays 1.5 [0.9, 2.1] above the neural tissue.
+The deviation from 96 cells falls by 1.4 [0.5, 2.3] relative to the earlier rule and stays 1.5 [0.9, 2.1] above the neural tissue.
 
 ## Departures that remain
 
@@ -92,4 +92,6 @@ The deviation from 96 cells falls by 1.4 [0.5, 2.3] relative to the guide rule a
 - Supply in the neural policy rises with sensed B, for every ligand and cell type. The rule has no such term, and holds fewer cells when B is scarce (35 against 57 cells without B from terminal cells).
 - Renewal in the neural policy depends on B and C as well as on D, and keeps a floor near 0.15 in founding stems at high D. On natural states the rule's curve is within 0.01 of the neural mean in founding and in mature stems, so it was left as it is.
 
-Raw output: `analysis_outputs/survey_mechanism_pages/stem_proportioning/aligned/` (replays of every page condition for both policies, `dev/` and `score/`).
+## Evidence included here
+
+The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../refined_replays.json) (entry 025). The measurements shown on the task page are in [025.json](../pages/data/025.json) and [025_worlds.csv](../pages/data/025_worlds.csv), and [task_stem_proportioning.py](../pages/task_stem_proportioning.py) draws the page from them. The probes and interventions are defined in [study_stem_proportioning.py](../pages/analysis/study_stem_proportioning.py). The hourly replays and the program that ran them are not included ([what is included](../pages/analysis/README.md#what-is-included)).

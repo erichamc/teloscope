@@ -1,12 +1,12 @@
 # Synchronized oscillation: a pulse rule aligned with the trained policy
 
-The symbolic policy of Synchronized oscillation was revised so that its responses match those of the trained (neural) policy. The aim was alignment of the mechanism, not a higher score. Policy: [aligned_synchronized_oscillation.py](../../../../../paper/supplement_analyses/survey_mechanisms/refinements/aligned_synchronized_oscillation.py). Constants: [aligned_synchronized_oscillation_fit.py](../../../../../paper/supplement_analyses/survey_mechanisms/refinements/aligned_synchronized_oscillation_fit.py). Page, study, driver, model and text: [task_synchronized_oscillation.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/task_synchronized_oscillation.py), [study_synchronized_oscillation.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/study_synchronized_oscillation.py), [run_105.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/run_105.py), model_synchronized_oscillation.py, [105.md](../../../../../paper/supplement_analyses/survey_mechanisms/math/synchronized_oscillation.md).
+The symbolic policy of Synchronized oscillation was revised so that its responses match those of the trained (neural) policy. The aim was alignment of the mechanism, not a higher score. Policy: [aligned_synchronized_oscillation.py](../../../../../paper/supplement_analyses/survey_mechanisms/refinements/aligned_synchronized_oscillation.py). Constants: [aligned_synchronized_oscillation_fit.py](../../../../../paper/supplement_analyses/survey_mechanisms/refinements/aligned_synchronized_oscillation_fit.py). Page, study, driver, model and text: [task_synchronized_oscillation.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/task_synchronized_oscillation.py), [study_synchronized_oscillation.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/study_synchronized_oscillation.py), [run_105.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/run_105.py), [synchronized_oscillation.md](../../../../../paper/supplement_analyses/survey_mechanisms/math/synchronized_oscillation.md).
 
 ## The rule
 
 A cell reads the local levels of A and D. σ is the logistic function and ξ a standard normal draw per cell-hour.
 
-| Action | Previous rule (`pulse` in the guide's `feedback/clocks.py`) | Revised rule |
+| Action | Previous rule | Revised rule |
 | --- | --- | --- |
 | A synthesis | σ[40(1.42 − D) + 3.4ξ] | unchanged |
 | D synthesis | 0.35 σ[4(A − 3)] | 0.75 σ[0.9(A − 6.6) − 4.6(D − 1.42)] |
@@ -76,7 +76,7 @@ Cuts and tissue quantities, means over development worlds 79301 to 79312. Pulse 
 | Period at 0.05 of the uptake (h) | 14.17 | 16.29 | 14.15 |
 | Period at 0.25 of the uptake (h) | 12.56 | 12.53 | 12.68 |
 
-Phase transplants (`run_105.py`, worlds 33321 to 33332, halves set 4 h apart). The driver reproduces the guide's archived values on its four worlds (neural 1.59 and 4.14 h, previous rule 1.27 and 3.51 h).
+Phase transplants (`run_105.py`, worlds 33321 to 33332, halves set 4 h apart). The driver reproduces the archived values on its four worlds (neural 1.59 and 4.14 h, previous rule 1.27 and 3.51 h).
 
 | Lag between halves (h) | Neural | Previous | Revised |
 | --- | ---: | ---: | ---: |
@@ -86,7 +86,7 @@ Phase transplants (`run_105.py`, worlds 33321 to 33332, halves set 4 h apart). T
 
 ## Scores
 
-`pages/tools/score.py`. The candidate was frozen on the development worlds and scored once on the survey worlds. Differences are paired by world, with 95% Student intervals.
+Native task score. The candidate was frozen on the development worlds and scored once on the survey worlds. Differences are paired by world, with 95% Student intervals.
 
 | | Neural | Previous | Revised | Revised − neural | Revised − previous |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -103,3 +103,7 @@ The survey worlds agree with the development worlds. The revised sheet scores ab
 - Without uptake the rule's period is 15.5 h against 17.3 h. The previous rule erred by more in the other direction (20.7 h).
 - Pulse size with D hidden from A synthesis: 0.07 against 0.12, unchanged.
 - Responses left out because the rhythm does not need them: D lowers D release and raises D uptake, A release dips near A = 2 at high D, and A raises the switch level of A synthesis. The last shifts the neural period by 1.4 h when cut and could not be added in a simple form without harm (see the candidates).
+
+## Evidence included here
+
+The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../../../../../paper/supplement_analyses/survey_mechanisms/refined_replays.json) (entry 105). The measurements shown on the task page are in [105.json](../../../../../paper/supplement_analyses/survey_mechanisms/pages/data/105.json) and [105_worlds.csv](../../../../../paper/supplement_analyses/survey_mechanisms/pages/data/105_worlds.csv), and [task_synchronized_oscillation.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/task_synchronized_oscillation.py) draws the page from them. The probes and interventions are defined in [study_synchronized_oscillation.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/study_synchronized_oscillation.py). The hourly replays and the program that ran them are not included ([what is included](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/README.md#what-is-included)).

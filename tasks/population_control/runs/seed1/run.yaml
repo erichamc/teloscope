@@ -19,11 +19,11 @@ mechanism:
     original_sha256: 101d0dae641c34e86d348c2ceb2bd3587ddf85a22f846588a736df66e8504e5e
     note: Packaged the same rate coefficients directly in the released policy.
   record.md:
-    sha256: 80aae1db80942855511995706ea183415461c7799ed5de4f5fa75f4370125483
+    sha256: c3b867c3424074f8b4bd636cc6fe7cc818a71925a4810979ebbfa761a7d02a26
     original_sha256: fd3668d24588966013f12830b24ddfd8269e813555e41f958a9230454725c95a
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_population_control.md
   mathematics.md:
-    sha256: 80d4b61a4dd3b1ef9e31f2d2e929cc9f417e7e67ec94726390fa8aacc5faec77
+    sha256: e9a765e0e80469026a5caae9b6678c059769b807b0ad5b073b2740e3974b4001
     copy_of: paper/supplement_analyses/survey_mechanisms/math/population_control.md
     original_sha256: 5d6fbd2378820c36e6c14f0b55b58cd59317c6d2d2be796eae91d5eac47a9fe4
 training_identity:

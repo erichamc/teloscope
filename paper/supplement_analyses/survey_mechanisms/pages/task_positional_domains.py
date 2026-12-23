@@ -23,7 +23,7 @@ symbolic policy is refinements/aligned_positional_domains.py (record: refinement
         mask_block_A --seeds $(seq 67201 67212) --out <raw>/light
     python pages/analysis/model_positional_domains.py
 
-with <raw> = analysis_outputs/survey_mechanism_pages/020 in the BioMARL checkout. The first three commands
+with <raw> = analysis_outputs/survey_mechanism_pages/020. The first three commands
 record per-cell inputs for the open-loop probes. PAGE_020_LIGHT leaves those records out of the 12-world runs.
 pages/analysis/align_positional_domains.py compares the previous and the revised rule with the trained policy.
 """

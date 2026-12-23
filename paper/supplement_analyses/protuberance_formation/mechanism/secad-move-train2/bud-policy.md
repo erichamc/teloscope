@@ -2,7 +2,7 @@
 
 This report documents the preceding absolute-slope model (`bud_policy.py`). The [current standalone rule and necessity experiments](robust-growth.md) test relative broad-field contrast on a separate confirmation cohort.
 
-A bud is vulnerable to local losses. As it extends, the cells keeping it attached must live long enough to divide, and they must stay close enough to supply one another. The revised symbolic cell uses the **direction of the broad signal to decide whether to release the short signal it holds**. In a mature tissue, a cell that senses little short signal can keep supplying a neighbor if the broad signal rises toward nearby tissue. At the same short reading, a flat broad signal can cause the cell to retain its stock. Because short signal travels only a short distance, release by a distant cell cannot fully replace the missing neighbor. This changes who survives long enough to become a sender in the next generation. [Executable cell rules](bud_policy.py) · Illustrated guide · Recorded interventions
+A bud is vulnerable to local losses. As it extends, the cells keeping it attached must live long enough to divide, and they must stay close enough to supply one another. The revised symbolic cell uses the **direction of the broad signal to decide whether to release the short signal it holds**. In a mature tissue, a cell that senses little short signal can keep supplying a neighbor if the broad signal rises toward nearby tissue. At the same short reading, a flat broad signal can cause the cell to retain its stock. Because short signal travels only a short distance, release by a distant cell cannot fully replace the missing neighbor. This changes who survives long enough to become a sender in the next generation. [Executable cell rules](bud_policy.py)
 
 ## A cell’s decisions during an hour
 
@@ -123,7 +123,7 @@ The original movie start provides a separate check on the normal replay entry po
 
 ## Reproduce the experiments
 
-Use the archived interpreter described in the [reproduction instructions](README.md#reproducing-the-analysis). From this mechanism directory, the ordinary symbolic replay and the paired tests run as follows.
+Use the archived interpreter described in the [reproduction instructions](README.md#commands-used-for-the-analysis). From this mechanism directory, the ordinary symbolic replay and the paired tests run as follows.
 
 ```sh
 python replay.py --actor corrected --seeds 3 2800 2801 --full --out /tmp/bud-replays

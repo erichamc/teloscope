@@ -22,7 +22,7 @@ mechanism:
     original_sha256: 9959277e246fb7e574e3fb2fba6a51d693b740dd30ff6ac225430cb4e28dc867
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_developmental_zonation.py
   record.md:
-    sha256: 421aaabfa8de83c47207ca23e3c4535d48f6778361bdaf5f7d6ca70421558247
+    sha256: 575d4b616387ec7dadc7aaa2b00b9b62b935b2546b25b01d76346787ac53da9d
     original_sha256: 475126fd7ae46e3054254ef07f49748d9936fda1e98e7600966404024e4272da
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_developmental_zonation.md
   mathematics.md:

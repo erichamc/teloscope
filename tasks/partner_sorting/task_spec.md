@@ -1,9 +1,11 @@
 # Partner sorting
 
+This specification was written before training and was then revised. The sections titled “Revision” at the end replace the earlier statements that they name. The [README](README.md) describes the task as used in the paper.
+
 ## 1. Identity and survey provenance
 
 - **Task ID:** `teloscope.partner_sorting`
-- **Canonical capsule:** `tasks/partner_sorting`
+- **Task folder:** `tasks/partner_sorting`
 - **Packaged Hydra choice:**
   `experiment=teloscope/partner_sorting`
 - **Survey challenge:** two intermingled identity classes begin at random
@@ -24,7 +26,7 @@ cohesive pure collective per class?
 The learned principle may resemble differential attraction, contact-mediated
 repulsion, selective braking, boundary escape, or another local motility rule.
 The environment supplies stable identity cues because identity classes are the
-premise of this task; unlike a related task, it does not ask cells to infer kin
+premise of this task; it does not ask cells to infer kin
 without an identity bit. The reward scores spatial organization and does not
 reward tag expression, force, velocity direction, or a molecular strategy.
 
@@ -76,7 +78,7 @@ lifecycle actions, and reward on tags are disallowed. Excluded-volume
 repulsion is type-blind and only prevents interpenetration.
 
 This interface intentionally tests local sorting rather than identity
-inference. Tag imitation and kin authentication are reserved for a related task.
+inference. Tag imitation and kin authentication are outside its scope.
 
 ## 5. Environment and scale
 
@@ -190,8 +192,7 @@ periodic-edge assemblies, thin stripes, and numerical empty-class safety.
 
 ## 9. Analysis, baselines, and training package
 
-Retain `analysis/analyze_partner_sorting_environment.py` and machine-readable output
-covering reset count/ratio/density, contact availability, tag initialization,
+An analysis of the environment before training covers reset count/ratio/density, contact availability, tag initialization,
 motion and periodic geometry, and adversarial reward constructions.
 
 Required baselines are zero velocity, random velocity, coherent drift, fixed
@@ -208,10 +209,9 @@ a learnability diagnostic, not the scientific success claim.
 
 ## 10. Validation and causal tests
 
-The completed capsule requires task metadata/lock/manifests, source and
+The task package requires task metadata/lock/manifests, source and
 packaged configs, the namespaced provider, config and JIT smoke, provider tests,
-source-versus-Hydra semantic equivalence, one 32-update run, focused task-
-evaluator critique, and `assessments/task_config_report.md`.
+source-versus-Hydra semantic equivalence, and one 32-update run.
 
 Provider tests must cover periodicity, type permutation, within-type agent
 permutation, living masks, empty/single-class safety, aligned global mean,
@@ -231,9 +231,9 @@ state from the densest resets in 256 steps. The principled response is to tune
 placement density, velocity, or horizon from analysis, not to add passive
 adhesion or weaken the no-interface success condition.
 
-## Binding 2026-08-14 interface amendment
+## Revision: interface
 
-This section is binding and supersedes every earlier actor-input, molecule-name, and outer-step statement in this specification.
+This section replaces every earlier actor-input, molecule-name, and outer-step statement in this specification.
 
 - Explicit observation features in the `self:*` namespace are absent. This removes entries such as direct self velocity while leaving BioMARL's ordinary TF/receptor biochemical policy inputs unchanged. The rule is about configured observation features, not the native TF/receptor input path.
 - Numbered actor-input lists above are reindexed after deleting their `self:*` entries. Historical tokens rendered as `removed_direct_self_*` are audit markers, not executable features. Centralized evaluator-only ledgers remain unchanged.
@@ -243,12 +243,12 @@ This section is binding and supersedes every earlier actor-input, molecule-name,
   Descriptive words such as relay, guard, marker, identity, or cue may explain a hypothesis in prose, but are not executable ligand identifiers.
 - The outer environment/decision step is exactly `1.0 hour`. Faster numerical integration, if required, must occur as explicit internal substeps rather than a faster actor timestep. The previous render profile already used a one-hour outer step.
 
-## Binding 2026-08-14 spatial-scale amendment
+## Revision: spatial-scale
 
 This section supersedes every earlier world, grid, cell-radius, placement,
 movement-distance, diffusion-distance, contact-reach, wound/event-size, and
 spatial threshold stated above. It does not change task intent, actor authority,
-reward semantics, lifecycle, or the binding interface amendment.
+reward semantics, lifecycle, or the interface revision.
 
 - Geometry class: `component_contact`.
 - Reference world: `8 x 8` physical units; field grid: `16 x 16`.
@@ -279,22 +279,22 @@ The compact 2-D Teloscope reference (`2.5 x 2.5`, `10 x 10`, radius `0.25`)
 is the scale anchor. The task may deviate from its world size only for the
 rationale above; a blanket `24 x 24` survey default is no longer valid.
 
-## Binding 2026-08-14 field-grid resolution amendment
+## Revision: field-grid resolution
 
 This section supersedes every earlier `world.grid` value and every earlier
 grid-index diffusion or spatial-noise-kernel coefficient, including the grid
-listed in the binding spatial-scale amendment. It does not change world size,
+listed in the spatial-scale revision. It does not change world size,
 cell size, reset geometry, literal body contact, actor authority, reward,
 lifecycle, molecule identity, or the one-hour outer step.
 
 - Largest positive point-source calibration radius: `0.25`
   from `A, B`. The target voxel length
   is one third of that radius: `0.08333333333`.
-- Binding world/grid: `8 x 8` physical units on
+- World/grid: `8 x 8` physical units on
   `96 x 96` cells. Realized voxel length is
   `0.0833333 x 0.0833333`; maximum relative error from the
   target is `0.0000%`.
-- The closest integer grid count is binding. Exact source localization takes
+- The closest integer grid count applies. Exact source localization takes
   precedence over accelerator-multiple rounding when those differ.
 - The pinned BioMARL field Laplacian is written in grid-index units and has no
   explicit `dx^-2`. Each nonzero diffusion coefficient is therefore multiplied
@@ -311,9 +311,9 @@ lifecycle, molecule identity, or the one-hour outer step.
   task-specific calibration before scientific training; this numerical
   uncertainty must not be hidden by reverting to a coarser grid.
 
-## User-directed 2026-08-17 learnable signaling and runner amendment
+## Revision: learnable signaling and runner
 
-This binding amendment supersedes earlier statements that surface markers are
+This revision replaces earlier statements that surface markers are
 mutated, pinned, static, or absent from policy action space, and earlier limits
 on the number of secreted channels.
 

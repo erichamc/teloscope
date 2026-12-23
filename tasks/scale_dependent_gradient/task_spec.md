@@ -1,10 +1,9 @@
 # Scale-dependent gradient
 
-The user confirmed a fixed concentration profile versus relative tissue
+The target is a fixed concentration profile versus relative tissue
 position, with physical slope becoming shallower as the tissue grows.
-Use the common survey configuration
-and Developmental zonation's stromal boundary geometry. This is a dev baseline:
-`workflow_level: dev`, `rerun_guarantee: none`, scientific review not requested.
+The task uses the common survey configuration
+and Developmental zonation's stromal boundary geometry.
 
 Ten stationary, nondividing and immortal S cells lie at longitudinal x=0.5,
 with transverse centers 0.5, 1.5, ..., 9.5. Between five and ten A founders
@@ -55,9 +54,8 @@ Training uses the common 1024-update seed-0 MAPPO envelope: 64 environments,
 horizon 256, actor 32x32, critics 128x128, global-only weight 1, agent-life GAE,
 gamma and global_return_gamma 0.9, minibatch 8192, four epochs, centered value
 normalization, and the documented entropy/LR schedules and fp32 precision.
-Horizon 256 covers several growth generations plus maintenance. One H200 with
-60-minute normal QoS is deployment metadata. The short local MAPPO check is
-execution validation, not a training screen or success assessment.
+Horizon 256 covers several growth generations plus maintenance. The short local MAPPO check
+establishes that training runs and does not establish success.
 
 The standard secA diffusion length sqrt(D/decay)=0.316 is shorter than a cell
 diameter. Thus the broad profile must be established collectively; S-only
@@ -66,5 +64,5 @@ longer-lived or broader communication. The 1-to-0 endpoints and error width
 0.2 are explicit baseline defaults, not experimentally measured concentrations.
 
 Validation: run the focused pytest suite and
-`analysis/analyze_scale_dependent_gradient_environment.py`; retained outputs record actual
+`analysis/analyze_scale_dependent_gradient_environment.py`; its output records actual
 growth, field scales, baseline reward calibration, and numerical checks.

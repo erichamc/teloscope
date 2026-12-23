@@ -36,7 +36,7 @@ Use the built-in global smooth population-count objective
 `exp(-abs(N_A - 64) / 8)`, weight 1.0, with no burn-in. This objective pays only
 the realized population phenotype and is symmetric above and below target.
 
-Inherit Scale-invariant morphogen's seed-0 P100 MAPPO training envelope: 1,024 updates,
+Training uses the MAPPO settings of Scale-invariant morphogen: 1,024 updates,
 64 environments, 256-step horizon, agent-life GAE global credit, compact-state
 global critic, gamma 0.9, lambda 0.95, 8,192 minibatch size, fp32 policy
 compute, and the same entropy and learning-rate schedules.
@@ -45,5 +45,5 @@ compute, and the same entropy and learning-rate schedules.
 
 A learned policy should approach 64 from every reset count, recover toward 64
 after positive and negative pulses, replace stochastic losses, and avoid
-extinction or sustained capacity saturation. Training completion alone is not
-an assessment of biological success; assessment is a separate explicit phase.
+extinction or sustained capacity saturation. Training completion alone does not
+establish biological success.

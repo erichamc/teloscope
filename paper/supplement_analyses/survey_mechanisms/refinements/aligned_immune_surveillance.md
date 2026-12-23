@@ -1,6 +1,6 @@
 # Immune surveillance: sentinel rule aligned with the neural policy
 
-Policy: [aligned_immune_surveillance.py](aligned_immune_surveillance.py). It replaces the guide policy (`other_models._patrol` on the base `candidate.py`) as the symbolic policy of Immune surveillance. The aim was a rule that responds as the neural policy responds, not a higher score. Every changed constant comes from an open-loop probe of the neural policy on recorded sentinel states ([study_immune_surveillance.py](../pages/analysis/study_immune_surveillance.py)).
+Policy: [aligned_immune_surveillance.py](aligned_immune_surveillance.py). It replaces an earlier rule as the symbolic policy of Immune surveillance. The aim was a rule that responds as the neural policy responds, not a higher score. Every changed constant comes from an open-loop probe of the neural policy on recorded sentinel states ([study_immune_surveillance.py](../pages/analysis/study_immune_surveillance.py)).
 
 ## The rule
 
@@ -93,7 +93,7 @@ The revised rule matches the patrol (effector, spacing, search) and the decay af
 
 ## Scores
 
-Native task score (maximum 3) and the endpoints of the overview page, from `pages/tools/score.py`.
+Native task score (maximum 3) and the endpoints of the overview page.
 
 | Worlds | Neural | Previous | Revised | Revised − neural | Revised − previous |
 |---|---:|---:|---:|---:|---:|
@@ -126,16 +126,6 @@ All on development worlds 79301 to 79324.
 4. Neural production dips to 0.02 at weak target contact and saturates near 0.85. The rule is flat below the threshold and linear above it.
 5. Without arming, and with headings exchanged on patrol, the rule loses more healthy cells than the neural policy.
 
-## Reproduce
+## Evidence included here
 
-```sh
-cd paper/supplement_analyses/survey_mechanisms
-P=refinements/aligned_immune_surveillance.py; R=../../../../biomarl/analysis_outputs/survey_mechanism_pages/immune_surveillance/aligned
-python pages/tools/score.py immune_surveillance --policy $P --out $R/score
-python pages/tools/score.py immune_surveillance --arm neural --out $R/score_neural
-python pages/tools/sim.py immune_surveillance --study pages/analysis/study_immune_surveillance.py --probe --policy $P --out $R
-python pages/tools/sim.py immune_surveillance --study pages/analysis/study_immune_surveillance.py --arm neural symbolic --policy $P --conditions native ... --out $R
-python pages/analysis/model_immune_surveillance.py
-```
-
-The condition lists are in the docstring of [task_immune_surveillance.py](../pages/task_immune_surveillance.py). `$R/previous/probe.npz` and `$R/score_previous` hold the same probe and score for the previous rule, made with the guide policy (no `--policy`) before this rule was registered. The executable code of `aligned_immune_surveillance.py` is the frozen candidate (file hash at scoring 8a271d81…, docstring edited since).
+The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../refined_replays.json) (entry 123). The measurements shown on the task page are in [123.json](../pages/data/123.json) and [123_worlds.csv](../pages/data/123_worlds.csv), and [task_immune_surveillance.py](../pages/task_immune_surveillance.py) draws the page from them. The probes and interventions are defined in [study_immune_surveillance.py](../pages/analysis/study_immune_surveillance.py). The hourly replays and the program that ran them are not included ([what is included](../pages/analysis/README.md#what-is-included)).

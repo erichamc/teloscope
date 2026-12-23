@@ -7,7 +7,7 @@ package:
   distribution: teloscope-protuberance-formation
   import_package: teloscope_protuberance_formation
   providers: [teloscope.protuberance-formation]
-  hydra_choices: [teloscope/protuberance_formation]
+  hydra_choices: [teloscope/protuberance_formation, teloscope/protuberance_formation_paper]
 framework:
   distribution: biomarl
   requires: ">=0.5,<0.6"

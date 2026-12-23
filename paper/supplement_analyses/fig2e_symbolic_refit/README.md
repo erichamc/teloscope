@@ -4,7 +4,7 @@ The replacement PDF and PNG show the first of eight simulated cultures for each 
 
 ## Fit and assay
 
-The generator loads the canonical naive April checkpoint `run-20260414_095345-3c3qu818` and fixes the target input at 12. It evaluates the saved actor directly at 641 cytokine concentrations from 0 to 64, sampled densely up to 4. An independent reset and the 640 intervening concentrations supply the held-out responses. These checks apply to the target-12 slice.
+The generator loads the naive policy ([run 3c3qu818](../../../tasks/population_size/runs/naive)) and fixes the target input at 12. It evaluates the saved actor directly at 641 cytokine concentrations from 0 to 64, sampled densely up to 4. An independent reset and the 640 intervening concentrations supply the held-out responses. These checks apply to the target-12 slice.
 
 Each action head is fit separately by least squares. BIC selects a constant, one Hill term, or the sum of two Hill terms. In [fit.json](fit.json), each list starts with the intercept and then contains triples of gain, midpoint, and slope. A term equals gain times sigmoid(slope times log(cytokine / midpoint)), with a numerical floor at zero input. The native symbolic adapter bounds lifecycle probabilities to [0, 1]. For the k sweep, every fitted proliferation and death midpoint is multiplied by k. The secretion and receptor parameters retain their fitted values.
 
@@ -24,4 +24,4 @@ Held-out RMSE in probability units was 0.00363 for proliferation and 0.00632 for
 
 Means cover the final 32 hours over eight cultures. The refit and direct neural control both recover at high k after the pulse. The exact cause of the archived fit’s persistent low counts has not been isolated.
 
-Run [refit.py](refit.py) with the BioMARL project interpreter. [replays.npz](replays.npz) stores all 350 hourly counts for both policies as scale × culture × time arrays and holds the checkpoint responses on the validation grid.
+[refit.py](refit.py) records the fit and the simulations. It uses the program of the original simulations, which is not included. [replays.npz](replays.npz) stores all 350 hourly counts for both policies as scale × culture × time arrays and holds the checkpoint responses on the validation grid.

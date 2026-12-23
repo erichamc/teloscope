@@ -1,5 +1,7 @@
 # Scale-invariant morphogen
 
+This specification describes the default configuration, `teloscope/scale_invariant_morphogen`. The published policies were trained with `teloscope/scale_invariant_morphogen_paper`, and the [README](README.md) describes the differences.
+
 ## Biological question
 
 Can one homogeneous local cell policy maintain a fixed-size signaling domain while the surrounding tissue grows? The assay begins with one cell at the center of a two-dimensional field. Every living cell undergoes an environment-imposed division attempt with probability `0.1` per step until the population reaches 64. The policy cannot regulate proliferation, death, or movement. Its task is to maintain a compact central secA-expression spot containing seven cells despite the changing population size and contact graph.
@@ -19,7 +21,7 @@ A deterministic evaluation episode uses the same 256-step horizon and birth proc
 - the living population has reached the 64-cell capacity; and
 - all positions, fields, observations, actions, and rewards remain finite.
 
-Promotion requires at least 80% success over 30 fixed evaluation seeds. The hard evaluator remains authoritative; training reward alone is not scientific success.
+Success requires at least 80% success over 30 fixed evaluation seeds. The hard evaluator remains authoritative; training reward alone is not scientific success.
 
 ## Environment and mechanisms
 
@@ -57,7 +59,7 @@ The attainable target makes all currently living cells the desired expressers be
 
 ## Training parent
 
-The P100 runner uses MAPPO, two-stream plumbing with a global-only environmental term, `global_credit_mode: agent_life_gae`, compact global critic input, `gamma=0.9`, `lambda=0.95`, fixed `wG=1.0`, horizon 256, 64 environments, minibatch 8192, seed 0, and 1,024 updates. Entropy decays linearly from `0.002` to zero; learning rate decays from `5e-4` to `5e-6`.
+The runner uses MAPPO, two-stream plumbing with a global-only environmental term, `global_credit_mode: agent_life_gae`, compact global critic input, `gamma=0.9`, `lambda=0.95`, fixed `wG=1.0`, horizon 256, 64 environments, minibatch 8192, seed 0, and 1,024 updates. Entropy decays linearly from `0.002` to zero; learning rate decays from `5e-4` to `5e-6`.
 
 ## Interpretation and limits
 

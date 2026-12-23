@@ -19,7 +19,7 @@ mechanism:
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_partner_sorting.py
     original_sha256: cdee55d815c4ab91a8dc2588955ae63a5d61ffc967eaec6f44443eaa38097ff2
   record.md:
-    sha256: b848c6dd4b0b416343b43e0dd9cccce52000b8327c2df64ff696db9effcb5b9c
+    sha256: 77dd68e636af35927566da188cbf75a1248e9e44738e99d3256a17cb95b77460
     original_sha256: d918ab62a75c58ffc0cef9b23dbfc05aaa73920297e0840dc243740cbe3579e7
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_partner_sorting.md
   mathematics.md:

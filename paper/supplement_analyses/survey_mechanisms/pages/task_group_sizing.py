@@ -38,7 +38,7 @@ pages/tools/sim.py and pages/analysis/study_group_sizing.py.
         pair_N6_d3 pair_N8_d1.6 pair_N8_d2 pair_N8_d2.5 pair_N8_d3 --seeds $(seq 67201 67206) --steps 112 --out <raw>
     python pages/analysis/model_group_sizing.py
 
-with <raw> = analysis_outputs/survey_mechanism_pages/002 in the BioMARL checkout.
+with <raw> = analysis_outputs/survey_mechanism_pages/002.
 """
 import numpy as np
 

@@ -113,7 +113,7 @@ def test_production_runner_profile_composes_and_validates() -> None:
     assert result.policy.params["value_hidden"] == [128, 128]
     assert result.compute.slurm is not None
     assert result.compute.slurm.partition == "gpu"
-    assert result.compute.slurm.additional_parameters["gres"] == "gpu:nvidia_l40s:1"
+    assert result.compute.slurm.additional_parameters["gres"] == "gpu:1"
     assert result.compute.num_envs == 64
     assert result.run.steps == 1024
     assert result.run.seed == 0

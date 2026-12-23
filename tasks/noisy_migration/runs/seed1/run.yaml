@@ -22,14 +22,14 @@ mechanism:
     copy_of: null
     original_sha256: 019026f22676e24ce7c67eaaf8a6190d0e2bc7b539f30a2ba1995a042f971c5e
   record.md:
-    sha256: 1fb1755013c5ba45b7975d00a117b8bf1663bc36f60ab5f47ce9d350b15fb062
+    sha256: 5b81c66848cbe1a48b8802bb677bf24466b3d412a053bad3a22046671eba6f27
     original_sha256: 7e9a9a4e650933361c1f1b8bf100c1949fec4ce3b6d461c0bcbf11fe55ecfe95
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_noisy_migration.md
   mathematics.md:
     sha256: 590d3cef3e7523449e21a05e8dddc64b6a8286cd7ddc862c036c4a700bb0b4c8
     copy_of: paper/supplement_analyses/survey_mechanisms/math/noisy_migration.md
     original_sha256: 7966d1109c9bcf6f3e6ba05d21b51838b934de7d0a12333cb0b051136cef501c
-mechanism_note: Noisy migration keeps its guide policy (feedback/guidance.py with the constants in guidance.json). The digest
+mechanism_note: Noisy migration keeps the symbolic policy from before the revision of the other tasks. The digest
   in matched_comparisons.csv is a fingerprint of policy and parameters, not a file hash.
 training_identity:
   framework_source_digest: sha256:b8769af0a1db8159091c5f9dfd16c102e5dddb06d773862b411a2857384e5cf6

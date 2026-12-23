@@ -20,7 +20,7 @@ refinements/aligned_partner_sorting.py (study record refinements/aligned_partner
         hide_A_at_mauve hide_C_at_mauve --seeds $(seq 67201 67224) --out <raw>
     python pages/analysis/model_partner_sorting.py
 
-with <raw> = analysis_outputs/survey_mechanism_pages/003/aligned in the BioMARL checkout.
+with <raw> = analysis_outputs/survey_mechanism_pages/003/aligned.
 """
 import numpy as np
 

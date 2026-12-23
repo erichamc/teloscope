@@ -1,38 +1,40 @@
 # Spot spacing
 
-## Canonical survey-registry base — 2026-09-28
+*Symmetry breaking*
 
-**The isolated-B spots variant is the canonical Spot spacing version in the survey results registry.** The explicit selection is recorded in registry_base.json, with the exact sealed parent. It starts with 127 A cells and zero B cells, enables reversible A ↔ B transdifferentiation, supplies a fixed directional `fieldX` ramp, and uses `isolated_b_spots_v1`.
+A sheet of identical cells learns to maintain many isolated B cells, each surrounded only by A cells.
 
-The 512-update seed-0 rendered reference identifies the desired base. New registry trainings use 1024 updates on P100 GPUs across seven conditions and seeds 0–2; see the training workspace. Historical concentration-based YAML, reports, and scores below are retained for provenance and do not select the registry base. This selection is a dev variant; it does not promote or rewrite the default task YAML.
+## Task
 
-## Historical task description
+**Initial state and perturbations.** 127 A cells occupy a central hexagonal patch. A fixed external gradient, fieldX, spans the tissue.
 
-Independent fixed-population BioMARL capsule for learning a periodic sparse
-pattern whose on-state is realized secA secretion. See `task_spec.md` for the
-survey background and `assessments/task_config_report.md` for the executable
-baseline decisions that supersede incompatible growth/TF clauses.
+**Cells.** Both types learn, and cells can switch between A and B. They sense the level of fieldX, the level and gradient of four secreted signals (secA–D), and the amount and direction of the surface ligands on the cells they touch. Each type displays its own surface ligand at a fixed level. Cells control the release and uptake of each signal and the switch of fate. They do not move.
 
-The default `teloscope/spot_spacing` choice uses the
-semantic-v4 dense concentration objective and 127-cell fixed
-footprint. It supplies a time-invariant exogenous `fieldX` ramp plus the scalar
-`field:fieldX:mean` observation. The reward multiplies bounded occupancy,
-neighbor-exclusion, low-cell coverage, and high/low binarity qualities, then
-subtracts the strongest constant-field score and penalizes changes in the
-observed realized secA high/low pattern. It has no shaping stages, acquisition
-gate, or curriculum. The matched
-`teloscope/spot_spacing_no_fieldx` choice removes only that
-field, observation, and exogenous function.
+**Reward.**
 
-The `configs/spot_spacing_coarse_persistent.yaml` choice keeps the baseline macroscopic
-footprint while using a complete-shell 127-cell tissue and the versioned `_v3`
-reward with recoverable episode-level secA pattern persistence.
+$$R_g = \frac{n_\mathrm{spot} - 0.05\,n_\mathrm{lost}}{127}$$
 
-The replacement `configs/spot_spacing_simple_persistent.yaml`
-choice keeps the same 127-cell footprint and uses the semantic-v4 objective:
-current regular-spot quality multiplied by a smooth penalty for the fraction of
-cells whose secA on/off state changed since the previous frame. It has no
-acquisition threshold, stored target snapshot, or persistence state machine.
+A spot is a B cell that has at least one neighbor and only A neighbors. $n_\mathrm{lost}$ counts the spots whose B cell switches fate in the step.
 
-### Results update — 2026-09-28
-18/21 selected runs completed and verified; all three mobile TF0 seeds remain active. The isolated-B parent is explicitly canonical for the survey registry. See current results and verified rows.
+The [task specification](task_spec.md) gives the full definition and the reasoning behind it.
+
+## Configuration
+
+The published policies were trained with [`configs/spot_spacing_paper.yaml`](configs/spot_spacing_paper.yaml), selected by the name `teloscope/spot_spacing_paper`. The default configuration, `teloscope/spot_spacing`, is an earlier version in which a fixed population of A cells learns a sparse pattern of secA concentration, without switching fate. `teloscope/spot_spacing_no_fieldx` removes its external gradient, and `teloscope/spot_spacing_coarse_persistent` and `teloscope/spot_spacing_simple_persistent` change how the persistence of the pattern is scored. None of these versions was used for the published policies.
+
+## Trained policies
+
+[seed1](runs/seed1) (training seed 1) is the policy analyzed in Fig. 4. Its [mathematical model](runs/seed1/mechanism/mathematics.md), [symbolic policy](runs/seed1/mechanism/symbolic_policy.py) and [validation record](runs/seed1/mechanism/record.md) describe the extracted mechanism. The other training seeds are [0](runs/seed0) and [2](runs/seed2).
+
+The following commands, run from the repository root, render a movie of the analyzed policy and train it again from its saved settings.
+
+```sh
+uv run --locked biomarl-animate tasks/spot_spacing/runs/seed1 --output spot_spacing.mp4
+uv run --locked python scripts/retrain.py tasks/spot_spacing/runs/seed1
+```
+
+The second command repeats the full training and needs a GPU. Add `run.steps=1 compute.device=cpu compute.num_envs=2` for a short test on a CPU. To train on this task with other settings, begin with
+
+```sh
+uv run --locked biomarl-train experiment=teloscope/spot_spacing_paper run.steps=1
+```

@@ -22,7 +22,7 @@ import numpy as np
 from scipy.optimize import least_squares
 from scipy.special import expit
 
-ROOT = Path(os.environ.get("BIOMARL_CHECKOUT", Path(__file__).resolve().parents[5] / "biomarl"))   # the BioMARL checkout
+ROOT = Path(os.environ.get("BIOMARL_CHECKOUT", Path(__file__).resolve().parents[5] / "biomarl"))   # folder of the hourly replays (not included)
 PROBE = ROOT / "analysis_outputs/survey_mechanism_pages/105/probe.npz"
 SWITCH = 1.42
 FORMS = {   # name: (action head, closed form, start, lower bounds, upper bounds, values used in the rule)

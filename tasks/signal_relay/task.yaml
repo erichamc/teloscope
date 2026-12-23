@@ -10,6 +10,7 @@ package:
   - teloscope.signal-relay
   hydra_choices:
   - teloscope/signal_relay
+  - teloscope/signal_relay_paper
 framework:
   distribution: biomarl
   requires: '>=0.5,<0.6'

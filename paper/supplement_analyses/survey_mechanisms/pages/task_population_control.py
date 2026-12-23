@@ -23,7 +23,7 @@ probes made with pages/tools/sim.py and pages/analysis/study_population_control.
     python pages/tools/sim.py 032 --study pages/analysis/study_population_control.py --probe --out <raw>
     python pages/analysis/model_population_control.py
 
-with <raw> = analysis_outputs/survey_mechanism_pages/032/aligned in the BioMARL checkout. The probe reads the native
+with <raw> = analysis_outputs/survey_mechanism_pages/032/aligned. The probe reads the native
 neural replays, so run it after them.
 """
 import numpy as np

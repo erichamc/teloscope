@@ -26,7 +26,7 @@ The symbolic policy is refinements/aligned_stem_proportioning.py.
         --seeds $(seq 67213 67224) --out <raw>
     python pages/analysis/model_stem_proportioning.py
 
-with <raw> = analysis_outputs/survey_mechanism_pages/025/aligned in the BioMARL checkout. The task's two
+with <raw> = analysis_outputs/survey_mechanism_pages/025/aligned. The task's two
 terminal cell types are named A and B in its configuration. The page calls them fate 1 and fate 2, because
 letters name ligands in the drawings.
 """

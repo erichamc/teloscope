@@ -42,7 +42,7 @@ from scipy.stats import t as student
 
 HERE = Path(__file__).resolve().parent
 FIGURE = HERE.parents[1]
-ROOT = Path(os.environ.get("BIOMARL_CHECKOUT", HERE.parents[5] / "biomarl"))   # the BioMARL checkout, which holds the raw output
+ROOT = Path(os.environ.get("BIOMARL_CHECKOUT", HERE.parents[5] / "biomarl"))   # folder of the hourly replays (not included)
 RAW = ROOT / "analysis_outputs/survey_mechanism_pages/003/aligned"
 SEEDS = range(67201, 67225)
 SHEET, GRID = 10., 64

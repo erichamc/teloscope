@@ -1,20 +1,33 @@
 # Protuberance formation
 
-The starter configuration and the paper’s trained policies use different growth objectives. Choose the one that matches what you want to reproduce.
+*Spatial morphogenesis*
 
-| Goal | Where to start |
-| --- | --- |
-| Train the original rod-growth task | [Starter environment](configs/protuberance_formation_basic_environment.yaml) and [task specification](task_spec.md) |
-| Reproduce the paper’s protuberance study | [Two-signal checkpoint](runs/two-signal), its [saved experiment](runs/two-signal/configs/experiment.json) and [mechanism](runs/two-signal/mechanism/README.md) |
+A layer of cells on a stationary basement learns to grow a single long, narrow protuberance.
 
-In the starter task, cells begin in a central disk and grow into a single connected rod. The reward measures elongation, span, connectivity and growth. The Hydra choice `experiment=teloscope/protuberance_formation` selects this starter.
+## Task
 
-Figure 3 and the growth supplement study a protrusion that grows from a sheet attached to a stationary base. All 112 [saved runs](runs) use the anchored protrusion objective (`anchored_protrusion_v4`). Their saved configurations specify the boundary conditions, cell types and signaling rules for each experiment. Use those configurations when interpreting a checkpoint.
+**Initial state.** 20 A cells and 20 basement cells begin in adjacent, equally spaced rows. The A population can grow to 128 cells.
 
-To watch the two-signal policy, run this command from the repository root.
+**Cells.** Both types learn. Cells sense the level and gradient of two ligands, one with a short range and one with a long range. A cells control the production and release of both ligands, division, death, the production and decay of a homophilic surface ligand, and their velocity while in contact with other cells. An A cell can divide at most once in 21 h. Basement cells control the production and release of both ligands. They do not move, divide or die. A cells adhere to the basement through a pair of heterophilic surface ligands held at a fixed level.
+
+**Reward.** The reward is shared by all cells. It combines a term for growth with a score for the best bud, which rewards length, narrowness and attachment to the basement. The objective is `anchored_protrusion_v4` in [the reward code](src/teloscope_protuberance_formation/rewards.py).
+
+## Configuration
+
+The policy in Fig. 3 was trained with [`configs/protuberance_formation_paper.yaml`](configs/protuberance_formation_paper.yaml), selected by the name `teloscope/protuberance_formation_paper`. The other published policies vary the signals, adhesion, motility and mutation of the cells, and each run folder holds its own configuration.
+
+The default configuration, `teloscope/protuberance_formation`, is an earlier task in which cells begin in a central disk and grow into one connected rod. The [task specification](task_spec.md) describes this earlier task. It was not used for the published policies.
+
+## Trained policies
+
+[two-signal](runs/two-signal) is the policy analyzed in Fig. 3. Its [mechanism](runs/two-signal/mechanism/README.md) is described with a symbolic policy. The other 111 [runs](runs) supply the comparisons in Fig. 3 and the supplement.
+
+The following commands, run from the repository root, render a movie of the analyzed policy, train it again from its saved settings, and begin training on this task with other settings.
 
 ```sh
-uv run --locked biomarl-animate tasks/protuberance_formation/runs/two-signal --backend cpu --output protuberance.mp4
+uv run --locked biomarl-animate tasks/protuberance_formation/runs/two-signal --output protuberance.mp4
+uv run --locked python scripts/retrain.py tasks/protuberance_formation/runs/two-signal
+uv run --locked biomarl-train experiment=teloscope/protuberance_formation_paper run.steps=1
 ```
 
-See the [figure guide](../../paper/figures_manifest.md) to rebuild Figure 3 or the supplement.
+The second command repeats the full training and needs a GPU. Add `run.steps=1 compute.device=cpu compute.num_envs=2` for a short test on a CPU.

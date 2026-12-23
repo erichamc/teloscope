@@ -3,8 +3,8 @@
 ## Intent and success
 
 Study whether cells can use local biochemical communication and uptake to
-guide population migration toward an unreliable source. The user selected
-population approach and local gradient sensing; no cohesion reward is added.
+guide population migration toward an unreliable source. The reward scores
+population approach; no cohesion reward is added.
 Learned signaling means policy-controlled production, decay, release and
 endocytosis, not a hard-coded relay rule.
 
@@ -86,8 +86,7 @@ biochemical action cap is 1. All A biochemical action maps remain unpinned.
 
 ## Scale justification and departures
 
-The user-specified survey reference takes precedence over the task-config
-skill's generic 24 by 24 small-world default. The voxel width is .15625, so a
+The world size and grid follow the common survey configuration. The voxel width is .15625, so a
 cell diameter spans 3.2 voxels. Nominal disc occupancy is 65.3% and initial
 density 3.33 cells per square world unit. Positions are independent random
 samples, so overlaps are allowed and repulsion resolves them; this is not a
@@ -107,10 +106,9 @@ fraction was 100% for clean gradient following, approximately 21% for noisy
 gradient following, 8.6% for random movement, and 0.8% with no active movement.
 A privileged oracle reached 100% under noise, verifying physical accessibility.
 These diagnostics informed retaining the proposed scales, not a claim of
-learnability or trained success. Re-run the analysis CLI to regenerate detailed
+learnability or trained success. Run
+`analysis/analyze_noisy_migration_environment.py` to regenerate detailed
 JSON, including the source-config SHA-256 and per-seed results.
 
-The user explicitly selected gamma .99 after initial submission; both discount
-streams use .99. This is an intentional departure from the common .9 default.
-The initial .9 submission is superseded; the authoritative run is the g099
-variant recorded in deployment registries.
+Both discount streams use gamma .99, an intentional departure from the common .9
+default.

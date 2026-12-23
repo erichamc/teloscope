@@ -430,6 +430,44 @@ The last column says which framework a run replays under: `framework/` is that f
 | [Immune surveillance](immune_surveillance) | Immunity | [survey-base-tfoff-s1024-seed0](immune_surveillance/runs/survey-base-tfoff-s1024-seed0) | 0 | S_survey_rollouts: one of the three training seeds | 0 | `framework/` |
 | [Immune surveillance](immune_surveillance) | Immunity | [survey-base-tfoff-s1024-seed1](immune_surveillance/runs/survey-base-tfoff-s1024-seed1) | 1 | S_survey_rollouts: one of the three training seeds | 0 | `framework/` |
 
+## Train a task
+
+The following names select the version of each task that was trained for the paper. Where a name ends in `_paper`, the plain task name selects a different version, which is described in the README of the task.
+
+| Task | Name of the published version |
+| --- | --- |
+| [Population size control](population_size) | `teloscope/population_size` |
+| [Cell-type ratio control](population_ratio) | `teloscope/population_ratio` |
+| [Protuberance formation](protuberance_formation) | `teloscope/protuberance_formation_paper` |
+| [Cued aggregation](cued_aggregation) | `teloscope/cued_aggregation` |
+| [Group sizing](group_sizing) | `teloscope/group_sizing` |
+| [Partner sorting](partner_sorting) | `teloscope/partner_sorting` |
+| [Core–shell assembly](core_shell_assembly) | `teloscope/core_shell_assembly` |
+| [Noisy migration](noisy_migration) | `teloscope/noisy_migration` |
+| [Axis selection](axis_selection) | `teloscope/axis_selection_paper` |
+| [Organizer election](organizer_election) | None. Use [its archived version](../runtimes/README.md#train-organizer-election) |
+| [Spot spacing](spot_spacing) | `teloscope/spot_spacing_paper` |
+| [Positional domains](positional_domains) | `teloscope/positional_domains_paper` |
+| [Scale-invariant morphogen](scale_invariant_morphogen) | `teloscope/scale_invariant_morphogen_paper` |
+| [Scale-dependent gradient](scale_dependent_gradient) | `teloscope/scale_dependent_gradient` |
+| [Stem proportioning](stem_proportioning) | `teloscope/stem_proportioning_paper` |
+| [Population control](population_control) | `teloscope/population_control` |
+| [Developmental zonation](developmental_zonation) | `teloscope/developmental_zonation` |
+| [Synchronized oscillation](synchronized_oscillation) | `teloscope/synchronized_oscillation_paper` |
+| [Traveling waves](traveling_waves) | `teloscope/traveling_waves` |
+| [Signal relay](signal_relay) | `teloscope/signal_relay_paper` |
+| [Immune surveillance](immune_surveillance) | `teloscope/immune_surveillance_paper` |
+
+```sh
+uv run --locked biomarl-train experiment=teloscope/cued_aggregation run.steps=1
+```
+
+A name selects the task and not the training settings. To repeat a published training run with its saved settings, give the run to `scripts/retrain.py`.
+
+```sh
+uv run --locked python scripts/retrain.py tasks/cued_aggregation/runs/seed2
+```
+
 ## Tests
 
 From the repository root run `uv run --locked python scripts/test_tasks.py`. Each of the 19 survey test directories runs in its own process. The two population tasks use the framework and paper checks. The Synchronized oscillation tests use the resolved discovery configuration saved next to the tests.

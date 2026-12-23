@@ -18,7 +18,7 @@ mechanism:
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_axis_selection.py
     original_sha256: 6562500e2634e33d55d53543f12b76ad9bfa01bdc6b6ca09f35d44fb1a72a785
   record.md:
-    sha256: 78da2b388399c82fb718f57f716ebc3244477499da1220bf6cd7fb3914f88eee
+    sha256: edf5a0f846c876a9a6b1efb83bf0c998135db310162cd5e51e1987659a3c58b3
     original_sha256: 6d43acad4393f95a2371983d399898817ac9dd179bf46b99699387eae72e8e68
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_axis_selection.md
   mathematics.md:

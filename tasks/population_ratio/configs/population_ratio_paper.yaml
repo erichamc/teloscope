@@ -1,0 +1,277 @@
+# Task configuration of the trained policy in runs/clean, as analyzed in the paper.
+schema_version: 2
+time:
+  step_duration: 1.0
+  step_unit: hour
+biophysics:
+  constraints:
+  - scope: global
+    type: null
+    category: production
+    value: 10000000.0
+    unit: molecule/hour
+world:
+  dim: 0
+  fields:
+    secA:
+      diffusion: 0.2
+      decay: 1.0
+      init: zero
+    secB:
+      diffusion: 0.2
+      decay: 1.0
+      init: zero
+    secC:
+      diffusion: 0.2
+      decay: 1.0
+      init: zero
+types:
+  SC:
+    name: SC
+    max_agents: 3
+    trainable: true
+    min_initial: 0
+    max_initial: 0
+    physics:
+      stationary: true
+      vmax: 8.0
+      drag: 0.05
+    biochem:
+      surface: []
+      secreted:
+      - secA
+      - secB
+      receptors:
+      - recA
+      - recB
+      tf_dim: 6
+    contact:
+      radius: 25.0
+      neighbor_limit: 67
+      reducers:
+      - mean
+      - count
+    observables:
+      features:
+      - field:secA:mean
+      - field:secB:mean
+    actions:
+      velocity: false
+      surface_prod_channels: []
+      surface_decay_channels: []
+      secreted_prod_channels:
+      - secA
+      - secB
+      secreted_decay_channels:
+      - secA
+      - secB
+      secreted_release_channels:
+      - secA
+      - secB
+      field_endocytosis_channels: []
+      receptor_prod_channels:
+      - recA
+      - recB
+      receptor_decay_channels:
+      - recA
+      - recB
+      proliferation:
+        enabled: true
+        min_division_time: 22.0
+        min_division_time_unit: hour
+      death:
+        enabled: true
+        min_death_time: 0.0
+        min_death_time_unit: hour
+      differentiate: true
+      differentiate_targets:
+      - A
+      - B
+      stem: true
+    perturbations:
+      transient_population_pulse:
+        enabled: false
+        delta:
+          min: -2
+          max: 2
+        interval_steps:
+          min: 48
+          max: 80
+        clamp_after:
+          min_alive: 0
+          max_alive: 3
+  A:
+    name: A
+    max_agents: 32
+    trainable: true
+    min_initial: 2
+    max_initial: 28
+    physics:
+      stationary: true
+      vmax: 8.0
+      drag: 0.05
+    biochem:
+      surface: []
+      secreted:
+      - secA
+      receptors:
+      - recA
+      - recB
+      tf_dim: 6
+    contact:
+      radius: 25.0
+      neighbor_limit: 67
+      reducers:
+      - mean
+      - count
+    observables:
+      features:
+      - field:secA:mean
+      - field:secB:mean
+    actions:
+      velocity: false
+      surface_prod_channels: []
+      surface_decay_channels: []
+      secreted_prod_channels:
+      - secA
+      secreted_decay_channels:
+      - secA
+      secreted_release_channels:
+      - secA
+      field_endocytosis_channels: []
+      receptor_prod_channels:
+      - recA
+      - recB
+      receptor_decay_channels:
+      - recA
+      - recB
+      proliferation:
+        enabled: true
+        min_division_time: 22.0
+        min_division_time_unit: hour
+      death:
+        enabled: true
+        min_death_time: 0.0
+        min_death_time_unit: hour
+      differentiate: false
+      differentiate_targets: []
+      stem: false
+    perturbations:
+      transient_population_pulse:
+        enabled: true
+        delta:
+          min: -16
+          max: 16
+        interval_steps:
+          min: 192
+          max: 320
+        clamp_after:
+          min_alive: 0
+          max_alive: 32
+    static_actions:
+      secreted_prod:
+        secA: 1.0
+      secreted_decay:
+        secA: 1.0
+  B:
+    name: B
+    max_agents: 32
+    trainable: true
+    min_initial: 2
+    max_initial: 28
+    physics:
+      stationary: true
+      vmax: 8.0
+      drag: 0.05
+    biochem:
+      surface: []
+      secreted:
+      - secB
+      receptors:
+      - recA
+      - recB
+      tf_dim: 6
+    contact:
+      radius: 25.0
+      neighbor_limit: 67
+      reducers:
+      - mean
+      - count
+    observables:
+      features:
+      - field:secA:mean
+      - field:secB:mean
+    actions:
+      velocity: false
+      surface_prod_channels: []
+      surface_decay_channels: []
+      secreted_prod_channels:
+      - secB
+      secreted_decay_channels:
+      - secB
+      secreted_release_channels:
+      - secB
+      field_endocytosis_channels: []
+      receptor_prod_channels:
+      - recA
+      - recB
+      receptor_decay_channels:
+      - recA
+      - recB
+      proliferation:
+        enabled: true
+        min_division_time: 22.0
+        min_division_time_unit: hour
+      death:
+        enabled: true
+        min_death_time: 0.0
+        min_death_time_unit: hour
+      differentiate: false
+      differentiate_targets: []
+      stem: false
+    perturbations:
+      transient_population_pulse:
+        enabled: true
+        delta:
+          min: -16
+          max: 16
+        interval_steps:
+          min: 192
+          max: 320
+        clamp_after:
+          min_alive: 0
+          max_alive: 32
+    static_actions:
+      secreted_prod:
+        secB: 1.0
+      secreted_decay:
+        secB: 1.0
+rewards:
+  terms:
+    boundary:
+      scope: global
+      boundary_condition: either
+      types:
+      - A
+      - B
+    count_ratio:
+      weight: 1.0
+      scope: global
+      numerator_types:
+      - A
+      denominator_types:
+      - A
+      - B
+      target: 0.5
+      permissivity: 0.12
+    proliferation:
+      weight: 0.0
+      scope: global
+      source_types:
+      - A
+      - B
+      types:
+      - A
+      target: 32
+      permissivity: 4.0
+  burn_in_steps: 0

@@ -40,7 +40,7 @@ from scipy.optimize import brentq
 from scipy.special import i0, i1, j0, j1, k0, k1
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("BIOMARL_CHECKOUT", HERE.parents[5] / "biomarl"))   # the BioMARL checkout, which holds the raw output
+ROOT = Path(os.environ.get("BIOMARL_CHECKOUT", HERE.parents[5] / "biomarl"))   # folder of the hourly replays (not included)
 RAW = ROOT / "analysis_outputs/survey_mechanism_pages/023"
 FOLDER = {"neural": RAW, "symbolic": RAW / "aligned"}       # replays of the trained policy and of the revised rule
 SEEDS = range(67201, 67213)

@@ -1,7 +1,5 @@
 # How a single anchored protrusion emerges in the two-field policy
 
-Explore the interactive mechanism guide. Its replay seed selector links the cell-neighborhood and tissue views for movie seed 3 and all 32 held-out seeds (512–543). The learned and symbolic runs are paired by reset seed. A local rescue is also available for the original movie and the 24 eligible held-out learned runs.
-
 This analysis follows the growing A cells and stationary Base cells in the
 specified movie.
 The [render record](../../../../../paper/supplement_analyses/protuberance_formation/movies/two-signal/best-rollouts/secad-move-train2-replay3.json)
@@ -25,7 +23,7 @@ concentration from increased release to decreased release. A patch keeps growing
 when its protected cells divide and recruit neighbors faster than its margins
 lose them. Two prominent sites in the movie have different fates as turnover continues.
 
-The [high-extension controller](../../../../../paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/extension_policy.py) reproduces sustained and six-unit growth on 384 fresh starts. The [cellular mechanism and causal tests](../../../../../paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/angular-mechanism.md) explain how short-signal allocation and angle-dependent survival preserve both the outer cell population and its path to the base. See the illustrated guide, paired replays, and the [executable specification](extension-policy.md).
+The [high-extension controller](../../../../../paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/extension_policy.py) reproduces sustained and six-unit growth on 384 fresh starts. The [cellular mechanism and causal tests](../../../../../paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/angular-mechanism.md) explain how short-signal allocation and angle-dependent survival preserve both the outer cell population and its path to the base. See the [executable specification](extension-policy.md).
 
 The [earlier relative-contrast policy](../../../../../paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/cell_policy.py) runs both cell types. Its [account of formation, persistence and necessity](../../../../../paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/robust-growth.md) includes fixed-speed, fixed-signal-total and matched-death tests in the learned and symbolic tissues. Play the 64 paired confirmation seeds.
 
@@ -48,7 +46,7 @@ The replay player displays synchronized intact and altered tissues, the status o
 
 The common-cue and source-exchange experiments test whether these equations explain a tissue’s dependence on secretion. Withholding the broad cue from the secretion response lowered immediate release in both policies, but cost 40.9 percentage points of tall growth in the learned tissue and 0.2 in the symbolic tissue. Transplanting the learned short-signal source into an otherwise symbolic tissue transferred a 15.6-point loss on independent starts. Subsequent amount, allocation and movement experiments explain why the learned tissue lost so much more height. Restoring the ordinary total with altered cellular shares recovered little growth. Changing the movement response reduced the cost of losing the cue. The timing experiment shows the learned cue is needed for reliable attainment and prolonged occupancy at height. The [alternative source](../../../../../paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/feedback_source_mixture.py) extends the original synthesis and release law. Its [predeclared tests](../../../../../paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/feedback_source_mixture_contract.md) and [results](../../../../../paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/feedback_source_mixture_results.md) document which local responses it recovers and where its growing tissue still differs from the checkpoint. The ordinary controller in [policy.py](../../../../../paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/policy.py) is the published reconstruction. The releasable amount is calculated from the intracellular store in every local secretion assay.
 
-In the archived replay environment, run `python illustrated_rollouts.py symbolic` and `python illustrated_rollouts.py reference` for the two original controllers, and `python feedback_source_mixture_tests.py local` and `python feedback_source_mixture_tests.py rollouts` for the new source. The matched-cue scripts `feedback_source_matched_context.py` and `feedback_source_matched_frames.py` reproduce the common-cue comparison. `evidence/illustrated-feedback/source_transplant.py`, `evidence/illustrated-feedback/source_channels.py`, `evidence/illustrated-feedback/source_head_necessity.py`, `feedback_source_phase_context.py` and `feedback_gate_factorial.py` reproduce the whole-source swap, separate store and release swaps, selective cue withdrawal from the fixed learned source, intervention timing and four term combinations. Run `illustrated_growth_figures.py` in the BioMARL plotting interpreter with the archived survey task’s `src` directory on `PYTHONPATH` to regenerate the paired cohort figure and all player statistics. Open the local HTML file with its evidence and illustrations directories alongside it. The [cell steering](../../../../../paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/feedback_steer_response.py), [survival](../../../../../paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/feedback_survival_response.py), [secretion](../../../../../paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/feedback_source_curves.py) and [fixed-strip](../../../../../paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/feedback_meinhardt_neighborhood.py) scripts reproduce the other response measurements. The diagrams and curves link to their vector PDFs in the study.
+The measurements were made in the archived replay environment, with `python illustrated_rollouts.py symbolic` and `python illustrated_rollouts.py reference` for the two original controllers, and `python feedback_source_mixture_tests.py local` and `python feedback_source_mixture_tests.py rollouts` for the new source. The matched-cue scripts `feedback_source_matched_context.py` and `feedback_source_matched_frames.py` reproduce the common-cue comparison. `evidence/illustrated-feedback/source_transplant.py`, `evidence/illustrated-feedback/source_channels.py`, `evidence/illustrated-feedback/source_head_necessity.py`, `feedback_source_phase_context.py` and `feedback_gate_factorial.py` reproduce the whole-source swap, separate store and release swaps, selective cue withdrawal from the fixed learned source, intervention timing and four term combinations. The scripts in `evidence/illustrated-feedback` are not included. The [cell steering](../../../../../paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/feedback_steer_response.py), [survival](../../../../../paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/feedback_survival_response.py), [secretion](../../../../../paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/feedback_source_curves.py) and [fixed-strip](../../../../../paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/feedback_meinhardt_neighborhood.py) scripts reproduce the other response measurements.
 
 !Recorded positions in the winning and losing sectors, the predicted motor reversal, and a local death-block experiment
 
@@ -448,8 +446,7 @@ concentration lowered division requests from 80.7 to 76.2 and raised deaths
 from 3.39 to 9.36 per 100 live cell-hours. Doubling only the long-signal
 concentration instead gave 79.1 requests and 15.10 deaths. These are
 matched-state tests with the original cell, other inputs and random draws
-held fixed. The guide exposes all six sensory comparisons and their four
-time windows. The cells receive no phase label.
+held fixed. The cells receive no phase label.
 
 | Native learned tissue (32 seeds) | Division requests | Daughters | Deaths | Mean secD level |
 |---|---:|---:|---:|---:|
@@ -509,10 +506,12 @@ constraint in a living tissue would require its own evidence.
 
 Paired one-hour counts · Founder counts per seed
 
-## Reproducing the analysis
+## Commands used for the analysis
 
-From this directory in the archived task's replay-compatible Python environment,
-run the following commands (the brace range uses zsh or bash). The symbolic
+The following commands record how the measurements were made (the brace range uses
+zsh or bash). They were run in the archived environment of the checkpoint. The
+environment and the measurements written to `evidence/` are only partly included in
+this repository, so the full sequence cannot be repeated from it. The symbolic
 actor uses the archived physical configuration and has no trained weights.
 A full replay saves cell IDs, positions, observations, actions, velocities,
 secretion and parentage. The confirmation scripts store smaller per-seed
@@ -530,7 +529,6 @@ do
 done
 python statistics_report.py --evidence evidence/final
 python field_response.py
-python build_guide_replays.py
 for actor in reference symbolic
 do
     python shape_test.py "$actor" --seeds 3 {768..799} --out "evidence/shape/$actor.json"
@@ -546,10 +544,8 @@ python export_card_lineage.py
 python build_card_illustrations.py
 python phase_fates.py
 python founder_fates.py
-python build_fate_section.py
 ```
 
 The [checkpoint manifest](../../../../../paper/supplement_analyses/protuberance_formation/movies/two-signal/best-rollouts/secad-move-train2.json)
-locates the original training artifact. The task environment used here is
-`workspaces/protuberance-formation-protrusion-contact-movement/protuberance_formation/.biomarl-workspace/environments/env-2e790e0c2b433bbf3cfd`
-under the experiments repository. Vector figure · Movie trajectories and sector interventions
+identifies the original training artifact, which is published as
+[two-signal](..).

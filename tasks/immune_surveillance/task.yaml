@@ -9,6 +9,7 @@ package:
   providers: []
   hydra_choices:
   - teloscope/immune_surveillance
+  - teloscope/immune_surveillance_paper
 framework:
   distribution: biomarl
   requires: '>=0.5,<0.6'

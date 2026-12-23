@@ -91,9 +91,9 @@ The symbolic tissue showed a smaller late cost. Across all starts, withholding t
 
 On seeds 2048–2079, adding the explicit broad term with short reinforcement absent cost 8.3 points of tall time (2.4 to 13.7). The exploratory interaction was +7.0 points (0.3 to 13.7). We prespecified and repeated both contrasts on 2176–2207. Effects were −5.2 points (−12.3 to +2.0) and +7.4 points (−4.8 to +19.2), respectively. The proposed height interaction failed its independent confirmation. Population responded more consistently. With short reinforcement absent, adding the broad term raised final count from 80.1 to 107.2. Short reinforcement reduced the magnitude of this population effect by 21.0 cells (10.5 to 31.2). The larger final population did not consistently coincide with more time at height. Factorial predictions · Paired outcomes
 
-## Reproduction
+## Commands used
 
-Use the checkpoint’s archived replay interpreter from this directory for the two measurements, and the BioMARL plotting environment for the figure.
+The measurements were made in the archived environment of the checkpoint. The environment and the scripts in `evidence/illustrated-feedback` are not included in this repository.
 
 ```sh
 python feedback_source_mixture_tests.py local
@@ -109,7 +109,7 @@ python evidence/illustrated-feedback/source_mass.py
 python evidence/illustrated-feedback/source_mass_budget.py
 python feedback_source_phase_context.py
 python feedback_gate_factorial.py
-# In the BioMARL plotting environment
+# Figures
 python feedback_source_gate_figure.py
 python feedback_source_phase_figure.py
 python feedback_source_late_fork_figure.py

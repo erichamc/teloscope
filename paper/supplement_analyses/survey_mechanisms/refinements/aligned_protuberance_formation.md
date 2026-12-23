@@ -109,17 +109,9 @@ The death decision of the neural policy is close to all or none: among recorded 
 - The source rule builds steeper A gradients inside the colony than the neural sources do, so the tissue grows faster (above).
 - Tissue: a deeper trough, fewer late cells and more fragments than the neural tissue (above).
 
-## Reproduction
+## Evidence included here
 
-```sh
-cd paper/supplement_analyses/survey_mechanisms
-P=../../../../biomarl/.venv/bin/python; RAW=../../../../biomarl/analysis_outputs/survey_mechanism_pages/protuberance_formation
-$P pages/tools/sim.py protuberance_formation --study pages/analysis/fit_protuberance_formation.py --probe --out $RAW/aligned/fit      # the five constants
-$P pages/tools/score.py protuberance_formation --policy refinements/aligned_protuberance_formation.py --start 79301 --worlds 12 --out $RAW/aligned/dev/final
-$P pages/tools/score.py protuberance_formation --policy refinements/aligned_protuberance_formation.py --out $RAW/aligned/score        # survey worlds
-```
-
-The fit reads the neural replays in `$RAW` and the replays of the previous rule in `$RAW/aligned/previous_rule` (the symbolic arm of the page commands run with `--policy refinements/rod_gradient.py`). The page commands are in the docstring of [task_protuberance_formation.py](../pages/task_protuberance_formation.py). Until the policy is registered in `refined_replays.json`, pass `--policy refinements/aligned_protuberance_formation.py` to them.
+The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../refined_replays.json) (entry 102). The measurements shown on the task page are in [102.json](../pages/data/102.json) and [102_worlds.csv](../pages/data/102_worlds.csv), and [task_protuberance_formation.py](../pages/task_protuberance_formation.py) draws the page from them. The probes and interventions are defined in [study_protuberance_formation.py](../pages/analysis/study_protuberance_formation.py). The hourly replays and the program that ran them are not included ([what is included](../pages/analysis/README.md#what-is-included)).
 
 ## Reader test
 

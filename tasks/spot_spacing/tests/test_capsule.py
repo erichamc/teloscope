@@ -171,7 +171,7 @@ def test_reset_step_reward_and_compact_runner_profile():
     assert result.policy.params["policy_hidden"] == [32, 32] and result.policy.params["value_hidden"] == [128, 128]
     assert result.training.agent_global_critic_hidden == [128, 128]
     assert result.training.horizon == 256 and result.training.wG == 1.0
-    assert result.training.minibatch_size == 65536
+    assert result.training.minibatch_size == 32768
     assert result.compute.num_envs == 64 and result.run.steps == 1024 and result.run.seed == 0
 
 

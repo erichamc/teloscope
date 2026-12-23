@@ -97,17 +97,6 @@ The revised rule sorts the types and loses 0.03 to 0.04 of score. The survey wor
 - The neural release of attractant falls during the episode, and each type releases about 0.1 per hour of the other type's attractant.
 - Neural type B cells turn weakly from C (0.23 of the attraction). Hiding C from their movement changes the score by +0.015 [−0.003, 0.033], so the rule omits it.
 
-## Reproduction
+## Evidence included here
 
-From `paper/supplement_analyses/survey_mechanisms`, with the project interpreter. Add `--policy refinements/aligned_partner_sorting.py` until the policy is registered in `refined_replays.json`.
-
-```sh
-raw=../../../../biomarl/analysis_outputs/survey_mechanism_pages/partner_sorting/aligned
-python pages/tools/score.py partner_sorting --arm neural --start 79301 --worlds 12 --out $raw/dev/neural
-python pages/tools/score.py partner_sorting --start 79301 --worlds 12 --out $raw/dev/score_final
-python pages/tools/score.py partner_sorting --out $raw/score
-python pages/tools/sim.py partner_sorting --study pages/analysis/study_partner_sorting.py --probe --out $raw
-python pages/analysis/model_partner_sorting.py
-```
-
-The last command prints both alignment tables. The previous rule's probe and replays are read from `$raw/previous` and from the parent folder of `$raw`.
+The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../../../../../paper/supplement_analyses/survey_mechanisms/refined_replays.json) (entry 003). The measurements shown on the task page are in [003.json](../../../../../paper/supplement_analyses/survey_mechanisms/pages/data/003.json) and [003_worlds.csv](../../../../../paper/supplement_analyses/survey_mechanisms/pages/data/003_worlds.csv), and [task_partner_sorting.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/task_partner_sorting.py) draws the page from them. The probes and interventions are defined in [study_partner_sorting.py](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/study_partner_sorting.py). The hourly replays and the program that ran them are not included ([what is included](../../../../../paper/supplement_analyses/survey_mechanisms/pages/analysis/README.md#what-is-included)).

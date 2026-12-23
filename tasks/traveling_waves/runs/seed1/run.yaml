@@ -18,7 +18,7 @@ mechanism:
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_traveling_waves.py
     original_sha256: 76024408031c3a0ddcacd48277e7b568426d82895ff7d1429d319dac34388160
   record.md:
-    sha256: 2f6e4bb0d9020695ee8a37b6dc14328fad2f346c0fc60f22434fbd3816c18ab2
+    sha256: cb6b40db49aa3b0c38d4b4c0a5f673d3491ae718637ef15db0720934b33b0ac1
     original_sha256: 8fcdfaa0e1a58629656e37ce3675cd57cade5330d058bdc2e4c82fda1bb2aeb5
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_traveling_waves.md
   mathematics.md:

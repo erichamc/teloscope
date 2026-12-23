@@ -28,7 +28,7 @@ symbolic policy is refinements/aligned_axis_selection.py.
     done
     python pages/analysis/model_axis_selection.py
 
-with <raw> = analysis_outputs/survey_mechanism_pages/009 in the BioMARL checkout and <out> = <raw> for the
+with <raw> = analysis_outputs/survey_mechanism_pages/009 and <out> = <raw> for the
 neural arm, <raw>/aligned for the symbolic arm. The probe reads the neural states of the archived replays
 analysis_outputs/survey_mechanism_refinements/onset_confirmation (worlds 81125-81148) and the symbolic
 states written by the first command.

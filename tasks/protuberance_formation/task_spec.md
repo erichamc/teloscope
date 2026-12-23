@@ -1,10 +1,11 @@
 # Protuberance formation
 
+This specification describes the default configuration, `teloscope/protuberance_formation`. The published policies were trained with `teloscope/protuberance_formation_paper`, and the [README](README.md) describes the differences.
+
 Start 16 type-A cells uniformly in area in the radius-1 disc centered at (5,5).
 Their descendants must form one connected rod with aspect ratio at least 5 and
 physical extent at least 90% of the centered world chord along its own principal
-axis. Orientation is an explicit default assumption after presenting the choice
-to the user. Require at least 24 cells for full growth credit; no exact population
+axis. Any orientation is accepted. Require at least 24 cells for full growth credit; no exact population
 target is imposed. Assess the phenotype directly, not just aggregate return.
 
 Cells learn surface production/decay, secreted production/decay/release,
@@ -51,7 +52,6 @@ global counts, reward geometry, targets, or slot identity.
 Run each for 1,024 MAPPO updates, seed 0, 64 environments, horizon 256, actor
 [64,64], critics [128,128], FP32, minibatch 8192, four epochs, gamma 0.9,
 agent-life GAE, wG=1, and the reference linear learning-rate/entropy schedules.
-Request one H200 per variant, normal GPU queue, four-hour limit.
 
 ## Scale and limitations
 

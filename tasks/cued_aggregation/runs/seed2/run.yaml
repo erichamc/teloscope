@@ -18,7 +18,7 @@ mechanism:
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_cued_aggregation.py
     original_sha256: 22f14310ba3088e05d6361c3dd2970bc232d7fc453af3f85701bc1d688cd31da
   record.md:
-    sha256: 45a261fa736adb7eb27cd06490bbafeda6427b5f284a82e5e8b6ef5aea3a6896
+    sha256: 9dae4dd6f6fabda53648a2ee9805d9a82bb70fc034e7dd762365a09a32a9aeb3
     original_sha256: 68874fbff24c6d138753225b3b9d9f75112b25e28e7d0e848124d1daa81fb5e5
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_cued_aggregation.md
   mathematics.md:

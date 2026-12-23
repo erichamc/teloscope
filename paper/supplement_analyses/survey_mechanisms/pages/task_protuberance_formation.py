@@ -29,7 +29,7 @@ resolution/102/per_seed.csv).
         --conditions late_sham_death late_shuffleLevelA_death late_shuffleA_death --seeds $(seq 67201 67224) --out <raw>
     python pages/analysis/model_protuberance_formation.py
 
-with <raw> = analysis_outputs/survey_mechanism_pages/102 in the BioMARL checkout.
+with <raw> = analysis_outputs/survey_mechanism_pages/102.
 """
 import numpy as np
 import pandas as pd
