@@ -275,6 +275,7 @@ runner_summary.json
 !paper/**/screen/*.csv
 !paper/**/pages/data/*.csv
 !paper/**/world_measurements.csv
+!website/tools/howto_training.csv
 /paper/**/cache/
 /paper/**/film_frames/
 /paper/**/*.svg

@@ -1,0 +1,583 @@
+{
+  "cued_aggregation": {
+    "label": "Cued aggregation",
+    "family": "Mobile assembly",
+    "goal": "Gather when an environmental cue is high and disperse when it is low. The cue is the same everywhere and takes a new level every 48 to 80 h, so cells must switch repeatedly between the two states. The reward depended on how many neighbors each cell had at the current cue level.",
+    "senses": [
+      "level of the cue",
+      "level and gradient of ligands secA, secB, secC and secD",
+      "amount and direction of surface ligands surfA and surfB on the cells they touch"
+    ],
+    "acts": [
+      "secrete ligands secA, secB, secC and secD",
+      "display surface ligands surfA and surfB",
+      "move"
+    ],
+    "mechanism": "Every cell secretes secC and secD. When the cue is high, cells climb the secC gradient and gather, and when it is low they move down the gradients of both ligands and scatter. All cells also drift steadily in the same direction, which brings lone cells within reach of a group.",
+    "natural": {
+      "text": "Attraction to one secreted signal and repulsion from another are established principles of aggregation and dispersal, studied in models of slime mold aggregation and in Dictyostelium.",
+      "refs": [
+        {
+          "label": "Keller and Segel, 1970",
+          "url": "https://doi.org/10.1016/0022-5193(70)90092-5"
+        },
+        {
+          "label": "Phillips and Gomer, 2012",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3390837/"
+        }
+      ]
+    },
+    "perturbed": null,
+    "folder": "https://github.com/erichamc/teloscope/tree/main/tasks/cued_aggregation",
+    "supplement": "https://github.com/erichamc/teloscope/blob/main/paper/submission/supplementary_information.pdf",
+    "command": "uv run --locked biomarl-animate tasks/cued_aggregation/runs/seed2 --output cued_aggregation.mp4"
+  },
+  "group_sizing": {
+    "label": "Group sizing",
+    "family": "Mobile assembly",
+    "goal": "Assemble separate groups of six cells. No cell can observe the size of its group directly. The reward was highest when a cell had five close neighbors and no other cells nearby.",
+    "senses": [
+      "level and gradient of ligands secA, secB, secC and secD",
+      "amount and direction of surface ligands surfA and surfB on the cells they touch"
+    ],
+    "acts": [
+      "secrete ligands secA, secB, secC and secD",
+      "display surface ligands surfA and surfB",
+      "move"
+    ],
+    "mechanism": "Cells secrete attractants and climb their gradients. In a crowd, where secC and secD are high, each cell releases less of both, so the pull of a group grows more slowly than the group. This restrains recruitment without stopping it, and groups often grow past six.",
+    "natural": {
+      "text": "In Dictyostelium, a secreted counting factor regulates the size of groups.",
+      "refs": [
+        {
+          "label": "Brock and Gomer, 1999",
+          "url": "https://doi.org/10.1101/gad.13.15.1960"
+        },
+        {
+          "label": "Roisin-Bouffay et al., 2000",
+          "url": "https://doi.org/10.1016/S1097-2765(05)00082-1"
+        }
+      ]
+    },
+    "perturbed": "Training included one sudden gain or loss of up to six cells.",
+    "folder": "https://github.com/erichamc/teloscope/tree/main/tasks/group_sizing",
+    "supplement": "https://github.com/erichamc/teloscope/blob/main/paper/submission/supplementary_information.pdf",
+    "command": "uv run --locked biomarl-animate tasks/group_sizing/runs/seed1 --output group_sizing.mp4"
+  },
+  "partner_sorting": {
+    "label": "Partner sorting",
+    "family": "Mobile assembly",
+    "goal": "Separate two mixed cell types into compact groups of their own type. The reward was highest when cells were close to their own type and away from the other.",
+    "senses": [
+      "level and gradient of ligands secA, secB, secC and secD",
+      "amount and direction of surface ligands surfA, surfB and surfC on the cells they touch"
+    ],
+    "acts": [
+      "secrete ligands secA, secB, secC and secD",
+      "display surface ligands surfA, surfB and surfC",
+      "move"
+    ],
+    "mechanism": "Each type climbs its own attractant, mainly secC for the orange cells and secD for the blue cells, so like cells gather. Orange cells also move away from secD, which keeps the two groups apart. Contact with neighbors weakens all steering, so a packed group presses inward less.",
+    "natural": {
+      "text": "Models of cell movement show that two populations can sort when each responds differently to chemical signals (differential chemotaxis).",
+      "refs": [
+        {
+          "label": "Painter, 2009",
+          "url": "https://doi.org/10.1007/s11538-009-9396-8"
+        }
+      ]
+    },
+    "perturbed": null,
+    "folder": "https://github.com/erichamc/teloscope/tree/main/tasks/partner_sorting",
+    "supplement": "https://github.com/erichamc/teloscope/blob/main/paper/submission/supplementary_information.pdf",
+    "command": "uv run --locked biomarl-animate tasks/partner_sorting/runs/seed2 --output partner_sorting.mp4"
+  },
+  "core_shell_assembly": {
+    "label": "Core–shell assembly",
+    "family": "Mobile assembly",
+    "goal": "Arrange two mixed cell types into a compact core (orange) enclosed by a shell (blue). The reward combined several measures, including the order of the two types from the center outward and how evenly the shell covered the core.",
+    "senses": [
+      "level and gradient of ligands secA, secB, secC and secD",
+      "amount and direction of surface ligands surfA, surfB and surfC on the cells they touch"
+    ],
+    "acts": [
+      "secrete ligands secA, secB, secC and secD",
+      "display surface ligands surfA, surfB and surfC",
+      "move"
+    ],
+    "mechanism": "Core cells climb the gradients of secC and secD and gather. All cells secrete secD, which spreads across the tissue and draws shell cells toward the core. Shell cells also move down the gradient of short-range secA, which holds them off the core. Each shell cell reads the level of secA around it, most of it its own, and stays with the core when that level is in the usual range and drifts away when it is not.",
+    "natural": {
+      "text": "Core–shell order is classically explained by differential adhesion between cell types, in models and in experiments.",
+      "refs": [
+        {
+          "label": "Armstrong et al., 2006",
+          "url": "https://doi.org/10.1016/j.jtbi.2006.05.030"
+        },
+        {
+          "label": "Foty and Steinberg, 2005",
+          "url": "https://doi.org/10.1016/j.ydbio.2004.11.012"
+        }
+      ],
+      "here": "The circuit learned here relies on secreted ligands."
+    },
+    "perturbed": null,
+    "folder": "https://github.com/erichamc/teloscope/tree/main/tasks/core_shell_assembly",
+    "supplement": "https://github.com/erichamc/teloscope/blob/main/paper/submission/supplementary_information.pdf",
+    "command": "uv run --locked biomarl-animate tasks/core_shell_assembly/runs/seed1 --output core_shell_assembly.mp4"
+  },
+  "noisy_migration": {
+    "label": "Noisy migration",
+    "family": "Mobile assembly",
+    "goal": "Migrate to a distant cell that emits ligand secA. Every reading of secA is noisy, so its gradient gives cells almost no direction. The reward was the closeness of the cells to the emitter. Cooperation was not rewarded.",
+    "senses": [
+      "level and gradient of ligands secA, secB, secC and secD",
+      "amount and direction of surface ligands surfA and surfB on the cells they touch"
+    ],
+    "acts": [
+      "secrete ligands secB, secC and secD",
+      "take up ligands secA, secB, secC and secD",
+      "display surface ligands surfA and surfB",
+      "move"
+    ],
+    "mechanism": "Cells convert the noisy cue into a reliable secondary signal. Every cell secretes secB and secD, and cells that detect little secA take them up again. Both ligands therefore remain highest on the side of the group nearest the emitter, and the group climbs a gradient that it makes itself.",
+    "natural": {
+      "text": "Cells can relay an external signal through a secreted attractant, as described for bacterial chemotaxis and for neutrophils.",
+      "refs": [
+        {
+          "label": "Long et al., 2017",
+          "url": "https://doi.org/10.1038/s41598-017-13183-9"
+        },
+        {
+          "label": "Afonso et al., 2012",
+          "url": "https://doi.org/10.1016/j.devcel.2012.02.003"
+        }
+      ]
+    },
+    "perturbed": "The secA signal carried random noise during training, as it does here.",
+    "folder": "https://github.com/erichamc/teloscope/tree/main/tasks/noisy_migration",
+    "supplement": "https://github.com/erichamc/teloscope/blob/main/paper/submission/supplementary_information.pdf",
+    "command": "uv run --locked biomarl-animate tasks/noisy_migration/runs/seed1 --output noisy_migration.mp4"
+  },
+  "axis_selection": {
+    "label": "Axis selection",
+    "family": "Symmetry breaking",
+    "goal": "Break the symmetry of a disk of identical, stationary cells so that extracellular secA is high on one side and low on the other. No side is marked at the start. The reward was the strength and purity of a single axis.",
+    "senses": [
+      "level of ligands secA, secB, secC and secD",
+      "amount of surface ligands surfA and surfB on the cells they touch"
+    ],
+    "acts": [
+      "secrete ligands secA, secB, secC and secD",
+      "display surface ligands surfA and surfB"
+    ],
+    "mechanism": "Cells that sense secA release more of it, together with secC, which spreads across the disk and restrains release everywhere. Cells that are not releasing display a surface ligand that keeps their neighbors from releasing, so inactive cells join into one domain. One pole of secA emerges within hours. It usually weakens after the first day, and about a third of simulations end without a lasting pole.",
+    "natural": {
+      "text": "Local activation with broader inhibition is a classic principle of pattern formation.",
+      "refs": [
+        {
+          "label": "Gierer and Meinhardt, 1972",
+          "url": "https://doi.org/10.1007/BF00289234"
+        }
+      ]
+    },
+    "perturbed": null,
+    "folder": "https://github.com/erichamc/teloscope/tree/main/tasks/axis_selection",
+    "supplement": "https://github.com/erichamc/teloscope/blob/main/paper/submission/supplementary_information.pdf",
+    "command": "uv run --locked biomarl-animate tasks/axis_selection/runs/seed0 --output axis_selection.mp4"
+  },
+  "organizer_election": {
+    "label": "Organizer election",
+    "family": "Symmetry breaking",
+    "goal": "Elect a single organizer (blue) in each of two rings of identical cells, and keep it. A ring lost reward whenever its organizer was replaced.",
+    "senses": [
+      "level and gradient of ligands secA, secB, secC and secD",
+      "amount and direction of surface ligands surfA and surfB on the cells they touch"
+    ],
+    "acts": [
+      "secrete ligands secA, secB, secC and secD",
+      "take up ligands secA, secB, secC and secD",
+      "display surface ligands surfA and surfB",
+      "switch between non-organizer and organizer"
+    ],
+    "mechanism": "Any cell can become an organizer, and organizers secrete secD. A new organizer beside an established one senses a steep secD gradient and usually reverts. The neighbors of an established organizer keep more surface ligand, which holds it in place.",
+    "natural": {
+      "text": "Local organizer activity with broader inhibition is a classic principle of pattern formation and has been studied in Hydra aggregates.",
+      "refs": [
+        {
+          "label": "Gierer and Meinhardt, 1972",
+          "url": "https://doi.org/10.1007/BF00289234"
+        },
+        {
+          "label": "Technau et al., 2000",
+          "url": "https://doi.org/10.1073/pnas.97.22.12127"
+        }
+      ]
+    },
+    "perturbed": null,
+    "folder": "https://github.com/erichamc/teloscope/tree/main/tasks/organizer_election",
+    "supplement": "https://github.com/erichamc/teloscope/blob/main/paper/submission/supplementary_information.pdf",
+    "command": "uv run --locked biomarl-animate tasks/organizer_election/runs/seed1 --output organizer_election.mp4"
+  },
+  "spot_spacing": {
+    "label": "Spot spacing",
+    "family": "Symmetry breaking",
+    "goal": "Form as many isolated spots (blue) as possible in a sheet of cells, with no two spots touching. The reward was the number of isolated spots, with a small penalty when a spot was lost.",
+    "senses": [
+      "level of a fixed external gradient (fieldX)",
+      "level and gradient of ligands secA, secB, secC and secD",
+      "amount and direction of surface ligands surfA and surfB on the cells they touch"
+    ],
+    "acts": [
+      "secrete ligands secA, secB, secC and secD",
+      "take up ligands secA, secB, secC and secD",
+      "switch between non-spot and spot"
+    ],
+    "mechanism": "Too many cells become spots in the first hours, and touching spots then resolve their conflicts. Each fate displays its own surface ligand, which accumulates with time, so of two touching spots the newer one senses more spot ligand and reverts. Contact with non-spot neighbors stabilizes isolated spots.",
+    "natural": {
+      "text": "Contact-mediated lateral inhibition spaces cell fates, as in models of Delta–Notch signaling.",
+      "refs": [
+        {
+          "label": "Collier et al., 1996",
+          "url": "https://doi.org/10.1006/jtbi.1996.0233"
+        }
+      ]
+    },
+    "perturbed": null,
+    "folder": "https://github.com/erichamc/teloscope/tree/main/tasks/spot_spacing",
+    "supplement": "https://github.com/erichamc/teloscope/blob/main/paper/submission/supplementary_information.pdf",
+    "command": "uv run --locked biomarl-animate tasks/spot_spacing/runs/seed1 --output spot_spacing.mp4"
+  },
+  "positional_domains": {
+    "label": "Positional domains",
+    "family": "Positional patterning",
+    "goal": "Hold three bands of extracellular ligand across a sheet: secA (red), secB (blue) and secC (green). A gradient of secD marks position for the first 64 h only. The reward compared the ligand levels at each cell with those of its band.",
+    "senses": [
+      "level and gradient of ligands secA, secB, secC and secD",
+      "amount and direction of surface ligands surfA and surfB on the cells they touch"
+    ],
+    "acts": [
+      "secrete ligands secA, secB and secC",
+      "take up ligands secA, secB and secC",
+      "display surface ligands surfA and surfB"
+    ],
+    "mechanism": "The secD cue sets the pattern in the first hour. After that, each cell spares the ligand that leads around it and takes up the others, so the band keeps its lead. The memory of the pattern is held in the extracellular ligands and outlasts the cue.",
+    "natural": {
+      "text": "Cells can take their regional identity from a signal that reports position, a principle known as positional information.",
+      "refs": [
+        {
+          "label": "Wolpert, 1969",
+          "url": "https://doi.org/10.1016/S0022-5193(69)80016-0"
+        }
+      ]
+    },
+    "perturbed": null,
+    "folder": "https://github.com/erichamc/teloscope/tree/main/tasks/positional_domains",
+    "supplement": "https://github.com/erichamc/teloscope/blob/main/paper/submission/supplementary_information.pdf",
+    "command": "uv run --locked biomarl-animate tasks/positional_domains/runs/seed1 --output positional_domains.mp4"
+  },
+  "scale_invariant_morphogen": {
+    "label": "Scale-invariant morphogen",
+    "family": "Positional patterning",
+    "goal": "Keep a central domain of ligand secA at a fixed size while the colony grows from a few cells to 128. The reward compared secA with a level of 1 inside a central disk and 0 outside it.",
+    "senses": [
+      "level and gradient of ligands secA, secB, secC and secD",
+      "amount and direction of surface ligands surfA and surfB on the cells they touch"
+    ],
+    "acts": [
+      "secrete ligands secA, secB, secC and secD",
+      "display surface ligands surfA and surfB"
+    ],
+    "mechanism": "All cells secrete secB and secD. secB promotes secA secretion, and secD and steep gradients of either ligand oppose it. The gradients vanish at the center of the colony and steepen toward its edge, so only central cells secrete much secA. Cells also secrete less secA where it is already high, which holds its level.",
+    "natural": {
+      "text": "In gastruloids, loss of a secreted inhibitor at the edge of the colony locates a signaling domain.",
+      "refs": [
+        {
+          "label": "Etoc et al., 2016",
+          "url": "https://doi.org/10.1016/j.devcel.2016.09.016"
+        }
+      ]
+    },
+    "perturbed": "Cell division was imposed at random during training and was not controlled by the policy.",
+    "folder": "https://github.com/erichamc/teloscope/tree/main/tasks/scale_invariant_morphogen",
+    "supplement": "https://github.com/erichamc/teloscope/blob/main/paper/submission/supplementary_information.pdf",
+    "command": "uv run --locked biomarl-animate tasks/scale_invariant_morphogen/runs/seed1 --output scale_invariant_morphogen.mp4"
+  },
+  "scale_dependent_gradient": {
+    "label": "Scale-dependent gradient",
+    "family": "Positional patterning",
+    "goal": "Maintain a gradient of ligand secA that falls evenly from the source cells (blue) to the far edge of a growing sheet, whatever its length. The reward compared secA with a straight line.",
+    "senses": [
+      "level and gradient of ligands secA, secB, secC and secD",
+      "amount and direction of surface ligands surfA and surfB on the cells they touch"
+    ],
+    "acts": [
+      "secrete ligands secA, secB, secC and secD",
+      "display surface ligands surfA and surfB"
+    ],
+    "mechanism": "secA reaches less than one cell spacing, so the source cells cannot supply the gradient alone. The growing cells make long-range secD, which is highest near the wall behind the source, and each cell releases more secA where secD is high. secA also lowers its own release, which keeps the profile close to its target.",
+    "natural": {
+      "text": "Feedback adjusts the profile of a morphogen as tissue grows, as described for the Drosophila wing disc.",
+      "refs": [
+        {
+          "label": "Ben-Zvi and Barkai, 2010",
+          "url": "https://doi.org/10.1073/pnas.0912734107"
+        },
+        {
+          "label": "Ben-Zvi et al., 2011",
+          "url": "https://doi.org/10.1016/j.cub.2011.07.015"
+        }
+      ]
+    },
+    "perturbed": "Cell division was imposed at random during training and was not controlled by the policy.",
+    "folder": "https://github.com/erichamc/teloscope/tree/main/tasks/scale_dependent_gradient",
+    "supplement": "https://github.com/erichamc/teloscope/blob/main/paper/submission/supplementary_information.pdf",
+    "command": "uv run --locked biomarl-animate tasks/scale_dependent_gradient/runs/seed2 --output scale_dependent_gradient.mp4"
+  },
+  "immune_surveillance": {
+    "label": "Immune surveillance",
+    "family": "Immunity",
+    "goal": "Eliminate dividing pathogens (magenta) while sparing healthy tissue cells (orange). Only the sentinels (blue) learn. The reward was low pathogen numbers and intact tissue, with credit to sentinels beside a pathogen that died.",
+    "senses": [
+      "level and gradient of ligands secA, secB, secC and secD",
+      "amount and direction of surface ligands on the cells they touch: surfA, surfB and killing ligand ligK on sentinels, ligA on healthy cells and surfC on pathogens"
+    ],
+    "acts": [
+      "secrete ligands secA, secB, secC and secD",
+      "display surface ligands surfA and surfB and killing ligand ligK",
+      "divide",
+      "die",
+      "move"
+    ],
+    "mechanism": "Sentinels patrol the tissue and repel one another with secreted ligands, which spreads them out and speeds detection. On contact with a pathogen they pursue it, and once pathogen contact outweighs contact with healthy cells they raise the killing ligand and divide. Contact with healthy cells suppresses the killing ligand, which would otherwise kill healthy cells as well.",
+    "natural": {
+      "text": "Target engagement recruits searching immune cells, as in swarms of cytotoxic T cells and neutrophils.",
+      "refs": [
+        {
+          "label": "Galeano Niño et al., 2020",
+          "url": "https://doi.org/10.7554/eLife.56554"
+        },
+        {
+          "label": "Lämmermann et al., 2013",
+          "url": "https://doi.org/10.1038/nature12175"
+        }
+      ],
+      "here": "The sentinels here pursue pathogens that they touch, and recruitment of other sentinels was not shown."
+    },
+    "perturbed": "Pathogens entered at a random time, and pathogens and healthy cells divided at random during training.",
+    "folder": "https://github.com/erichamc/teloscope/tree/main/tasks/immune_surveillance",
+    "supplement": "https://github.com/erichamc/teloscope/blob/main/paper/submission/supplementary_information.pdf",
+    "command": "uv run --locked biomarl-animate tasks/immune_surveillance/runs/seed2 --output immune_surveillance.mp4"
+  },
+  "stem_proportioning": {
+    "label": "Stem proportioning",
+    "family": "Fate and homeostasis",
+    "goal": "Build and maintain equal numbers of two differentiated cell types (orange and blue) from a few stem cells (green), while differentiated cells are lost at random. The reward was highest at 48 cells of each type.",
+    "senses": [
+      "level and gradient of ligands secA, secB, secC and secD",
+      "amount and direction of surface ligands surfA and surfB on the cells they touch"
+    ],
+    "acts": [
+      "secrete ligands secA, secB, secC and secD",
+      "display surface ligands surfA and surfB",
+      "divide (stem cells)",
+      "choose the type of each daughter cell (stem cells)",
+      "die (stem cells)"
+    ],
+    "mechanism": "Three secreted ligands are the main controls on stem cell division. Short-range secB promotes it, and long-range secD accumulates as the tissue grows and stops it. secC also restrains division but is cleared rapidly, so stem cells respond quickly when cells are lost. The two cell types arise with about equal probability and no signal corrects their balance, so an imbalance fades only as cells are replaced.",
+    "natural": {
+      "text": "Feedback from the size of a lineage can control the self-renewal of stem cells. In early mammalian development, such feedback is coupled to the choice of cell fate.",
+      "refs": [
+        {
+          "label": "Lander et al., 2009",
+          "url": "https://doi.org/10.1371/journal.pbio.1000015"
+        },
+        {
+          "label": "Saiz et al., 2020",
+          "url": "https://doi.org/10.7554/eLife.56079"
+        }
+      ]
+    },
+    "perturbed": "Differentiated cells died at random during training.",
+    "folder": "https://github.com/erichamc/teloscope/tree/main/tasks/stem_proportioning",
+    "supplement": "https://github.com/erichamc/teloscope/blob/main/paper/submission/supplementary_information.pdf",
+    "command": "uv run --locked biomarl-animate tasks/stem_proportioning/runs/seed0 --output stem_proportioning.mp4"
+  },
+  "population_control": {
+    "label": "Population control",
+    "family": "Fate and homeostasis",
+    "goal": "Hold a population at 64 cells after repeated gains and losses. The reward depended only on the number of living cells.",
+    "senses": [
+      "level and gradient of ligands secA, secB, secC and secD",
+      "amount and direction of surface ligands surfA and surfB on the cells they touch"
+    ],
+    "acts": [
+      "secrete ligands secA, secB, secC and secD",
+      "display surface ligands surfA and surfB",
+      "divide",
+      "die"
+    ],
+    "mechanism": "Every cell secretes secC and secD, so both ligands rise with the number of cells. Together they stop division, and at higher levels they trigger death. Cells that have accumulated their own secA and secB tolerate more secD, so deaths fall mainly on newcomers when cells are added.",
+    "natural": {
+      "text": "In a synthetic bacterial circuit, a quorum signal sets the rate of cell death and so controls population density.",
+      "refs": [
+        {
+          "label": "You et al., 2004",
+          "url": "https://doi.org/10.1038/nature02491"
+        }
+      ]
+    },
+    "perturbed": "Training included sudden gains and losses of up to 24 cells and random cell death.",
+    "folder": "https://github.com/erichamc/teloscope/tree/main/tasks/population_control",
+    "supplement": "https://github.com/erichamc/teloscope/blob/main/paper/submission/supplementary_information.pdf",
+    "command": "uv run --locked biomarl-animate tasks/population_control/runs/seed1 --output population_control.mp4"
+  },
+  "developmental_zonation": {
+    "label": "Developmental zonation",
+    "family": "Fate and homeostasis",
+    "goal": "Build a tissue with three zones that differ in their proportions of two differentiated cell types (violet near the base, yellow far from it), starting from a few stem cells beside a row of base cells. The reward compared the number and mix of cells in each zone with a target, with penalties for remaining stem cells and for crowding.",
+    "senses": [
+      "level and gradient of ligands secA, secB, secC and secD",
+      "amount and direction of surface ligands surfA and surfB on the cells they touch"
+    ],
+    "acts": [
+      "secrete ligands secA, secB, secC and secD",
+      "display surface ligands surfA and surfB",
+      "divide (stem cells)",
+      "choose the type of each daughter cell (stem cells)",
+      "die (mobile stem cells and differentiated cells)",
+      "move (mobile stem cells)"
+    ],
+    "mechanism": "secD acts as a timer. It accumulates with the differentiated cells, turns the daughters of later divisions to the far fate and finally ends division. Growth meanwhile carries the stem cells (blue) away from the base, so the order of birth becomes an order in space. Mobile stem cells (green) leave the tissue and fill its far end.",
+    "natural": {
+      "text": "Spatial feedback from descendants organizes the lineages of a layered tissue.",
+      "refs": [
+        {
+          "label": "Chou et al., 2010",
+          "url": "https://doi.org/10.1016/j.bpj.2010.09.034"
+        }
+      ]
+    },
+    "perturbed": null,
+    "folder": "https://github.com/erichamc/teloscope/tree/main/tasks/developmental_zonation",
+    "supplement": "https://github.com/erichamc/teloscope/blob/main/paper/submission/supplementary_information.pdf",
+    "command": "uv run --locked biomarl-animate tasks/developmental_zonation/runs/seed0 --output developmental_zonation.mp4"
+  },
+  "synchronized_oscillation": {
+    "label": "Synchronized oscillation",
+    "family": "Signal dynamics",
+    "goal": "Release ligand secA in phase across a sheet of cells about every 12 h. No clock or timing cue is provided. The reward combined the quality of the 12 h cycle with agreement between cells.",
+    "senses": [
+      "level and gradient of ligands secA, secB, secC and secD",
+      "amount and direction of surface ligands surfA and surfB on the cells they touch"
+    ],
+    "acts": [
+      "secrete ligands secA, secB, secC and secD",
+      "take up ligands secA, secB, secC and secD",
+      "display surface ligands surfA and surfB"
+    ],
+    "mechanism": "Two ligands of different range form an oscillator. A pulse of short-range secA is followed by release of long-range secD, which switches secA synthesis off. Once secA falls, cells take up secD and the next pulse begins. Because every cell senses nearly the same secD, the whole sheet releases secA together.",
+    "natural": {
+      "text": "A shared chemical signal synchronizes genetic oscillators in a synthetic bacterial population.",
+      "refs": [
+        {
+          "label": "Danino et al., 2010",
+          "url": "https://doi.org/10.1038/nature08753"
+        }
+      ]
+    },
+    "perturbed": null,
+    "folder": "https://github.com/erichamc/teloscope/tree/main/tasks/synchronized_oscillation",
+    "supplement": "https://github.com/erichamc/teloscope/blob/main/paper/submission/supplementary_information.pdf",
+    "command": "uv run --locked biomarl-animate tasks/synchronized_oscillation/runs/seed1 --output synchronized_oscillation.mp4"
+  },
+  "traveling_waves": {
+    "label": "Traveling waves",
+    "family": "Signal dynamics",
+    "goal": "Send waves of ligand secA release across a sheet of cells, with a crest about every 12 h. No clock, cue or preferred direction is provided. The reward was highest for waves that travel in one direction.",
+    "senses": [
+      "level and gradient of ligands secA, secB, secC and secD",
+      "amount and direction of surface ligands surfA and surfB on the cells they touch"
+    ],
+    "acts": [
+      "secrete ligands secA, secB, secC and secD",
+      "take up ligands secA, secB, secC and secD",
+      "display surface ligands surfA and surfB"
+    ],
+    "mechanism": "Each pulse of secA leaves longer-range secD behind it. Cells ahead of the crest sense the resulting secD gradient, which raises both the synthesis and the release of secA and fires the next pulse. Cells read this gradient along one fixed axis, so the waves travel one way.",
+    "natural": {
+      "text": "Coupled oscillators whose frequency varies across a tissue generate waves in models of vertebrate segmentation.",
+      "refs": [
+        {
+          "label": "Morelli et al., 2009",
+          "url": "https://doi.org/10.2976/1.3027088"
+        }
+      ],
+      "here": "In the circuit learned here, each wave is instead driven by the ligand that the previous one leaves behind."
+    },
+    "perturbed": null,
+    "folder": "https://github.com/erichamc/teloscope/tree/main/tasks/traveling_waves",
+    "supplement": "https://github.com/erichamc/teloscope/blob/main/paper/submission/supplementary_information.pdf",
+    "command": "uv run --locked biomarl-animate tasks/traveling_waves/runs/seed1 --output traveling_waves.mp4"
+  },
+  "signal_relay": {
+    "label": "Signal relay",
+    "family": "Signal dynamics",
+    "goal": "Relay pulses of an external cue (violet) from one edge of a sheet to the opposite edge. Only the first row senses the cue. The reward favored secA release that followed the cue with a short delay, both in each cell and at the far edge.",
+    "senses": [
+      "level of the external cue (fieldX)",
+      "level and gradient of ligands secA, secB, secC and secD",
+      "amount and direction of surface ligands surfA and surfB on the cells they touch"
+    ],
+    "acts": [
+      "secrete ligands secA, secB, secC and secD",
+      "display surface ligands surfA and surfB"
+    ],
+    "mechanism": "A front of secA release passes from row to row. A cell releases secA when it senses clearly more secA behind it than ahead, and stops once the next row has fired. The duration of each pulse therefore depends little on the length of the cue. Some fronts start without a cue.",
+    "natural": {
+      "text": "Cells that release a signal when they sense it can carry it across a population, as in cyclic AMP signaling in Dictyostelium.",
+      "refs": [
+        {
+          "label": "Dieterle et al., 2020",
+          "url": "https://doi.org/10.7554/eLife.61771"
+        },
+        {
+          "label": "Shaffer, 1975",
+          "url": "https://doi.org/10.1038/255549a0"
+        }
+      ]
+    },
+    "perturbed": null,
+    "folder": "https://github.com/erichamc/teloscope/tree/main/tasks/signal_relay",
+    "supplement": "https://github.com/erichamc/teloscope/blob/main/paper/submission/supplementary_information.pdf",
+    "command": "uv run --locked biomarl-animate tasks/signal_relay/runs/seed2 --output signal_relay.mp4"
+  },
+  "protuberance_formation": {
+    "label": "Protuberance formation",
+    "family": "Protuberance formation",
+    "goal": "Grow a single long, narrow protuberance from a flat layer of cells on a stationary base. The reward combined growth with the length, narrowness and attachment of the best bud.",
+    "senses": [
+      "level and gradient of ligands secA and secD"
+    ],
+    "acts": [
+      "secrete ligands secA and secD",
+      "display adhesive surface ligand adhA (growing cells)",
+      "divide (growing cells)",
+      "die (growing cells)",
+      "move while in contact with other cells (growing cells)"
+    ],
+    "mechanism": "Cells are attracted to short-range secA and repelled by long-range secD. Small buds are drawn back into the sheet, and larger ones are pushed away from it and extend. Death prunes isolated cells and the flanks of the protuberance and spares the cells that link it to the base. Cells tell linking from edge positions by the level and gradient of secA. In some simulations the protuberance stays short, and in some a second one forms.",
+    "natural": {
+      "text": "Short-range attraction and long-range repulsion are reminiscent of the Gierer–Meinhardt model of pattern formation.",
+      "refs": [
+        {
+          "label": "Gierer and Meinhardt, 1972",
+          "url": "https://doi.org/10.1007/BF00289234"
+        }
+      ]
+    },
+    "perturbed": null,
+    "folder": "https://github.com/erichamc/teloscope/tree/main/tasks/protuberance_formation",
+    "supplement": "https://github.com/erichamc/teloscope/blob/main/paper/submission/supplementary_information.pdf",
+    "command": "uv run --locked biomarl-animate tasks/protuberance_formation/runs/two-signal --output protuberance_formation.mp4"
+  }
+}

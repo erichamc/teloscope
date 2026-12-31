@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use Teloscope</title>
+<meta name="description" content="One survey task of Teloscope, population control, from a plain-language description to a trained policy and a tested mechanism.">
+<link rel="canonical" href="https://erichamc.github.io/teloscope/howto.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to use Teloscope">
+<meta property="og:description" content="One survey task of Teloscope, population control, from a plain-language description to a trained policy and a tested mechanism.">
+<meta property="og:url" content="https://erichamc.github.io/teloscope/howto.html">
+<meta property="og:image" content="https://erichamc.github.io/teloscope/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cells of twelve survey tasks, each performing its task under trained policies">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="howto.css">
+<link rel="modulepreload" href="live.js">
+<link rel="modulepreload" href="engine/view.js">
+<link rel="modulepreload" href="engine/sim.js">
+<link rel="modulepreload" href="engine/draw.js">
+<noscript><style>.live, .share.link { display: none !important; }</style></noscript>
+</head>
+<body>
+<a class="skip" href="#describe">Skip to the first step</a>
+<header class="masthead">
+<p class="back"><a href="./">De novo discovery of multicellular circuits</a></p>
+<h1>How to use Teloscope</h1>
+<p class="lead">Teloscope identifies circuits for specified tasks by multi-agent reinforcement learning, starting from random policies, and formalizes them as interpretable mathematical models using language-model agents. This page follows one survey task, population control, through each step. The requests are illustrative.</p>
+<nav class="buttons" aria-label="Paper and code">
+<a class="button main" href="./">Paper and survey</a>
+<a class="button" href="https://github.com/erichamc/teloscope">Code</a>
+</nav>
+<nav class="social" aria-label="Share and star">
+<a class="share" href="https://x.com/intent/post?text=How+to+use+Teloscope&amp;url=https%3A%2F%2Ferichamc.github.io%2Fteloscope%2Fhowto.html" target="_blank" rel="noopener" aria-label="Share on X" title="Share on X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.63 7.59H.47l8.6-9.83L0 1.15h7.59l5.24 6.94ZM17.61 20.64h2.04L6.49 3.24H4.3Z"/></svg></a>
+<a class="share" href="https://bsky.app/intent/compose?text=How+to+use+Teloscope+https%3A%2F%2Ferichamc.github.io%2Fteloscope%2Fhowto.html" target="_blank" rel="noopener" aria-label="Share on Bluesky" title="Share on Bluesky"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 10.8C10.91 8.69 7.95 4.75 5.2 2.8 2.57.94 1.56 1.27.9 1.57.14 1.91 0 3.08 0 3.77c0 .69.38 5.65.62 6.48.82 2.73 3.72 3.66 6.39 3.36-3.91.58-7.39 2-2.83 7.08 5.01 5.19 6.87-1.11 7.82-4.31.95 3.2 2.05 9.27 7.73 4.31 4.27-4.31 1.17-6.5-2.74-7.08 2.67.3 5.57-.63 6.39-3.36.24-.83.62-5.79.62-6.48 0-.69-.14-1.86-.9-2.2-.66-.3-1.67-.62-4.3 1.24C16.05 4.75 13.09 8.69 12 10.8Z"/></svg></a>
+<a class="share" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ferichamc.github.io%2Fteloscope%2Fhowto.html" target="_blank" rel="noopener" aria-label="Share on LinkedIn" title="Share on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5.6 8.6H1.7V22h3.9ZM3.65 2a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6ZM22.3 14.3c0-3.8-2-6-5.2-6-1.9 0-3.1 1-3.7 2V8.6H9.6V22h3.9v-7c0-1.8.9-2.9 2.4-2.9s2.5 1 2.5 2.9v7h3.9Z"/></svg></a>
+<button class="share link" type="button" data-link="https://erichamc.github.io/teloscope/howto.html" aria-label="Copy the link to this page" title="Copy link"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10 14a4.6 4.6 0 0 0 6.5 0l4-4A4.6 4.6 0 0 0 14 3.5l-1.6 1.6M14 10a4.6 4.6 0 0 0-6.5 0l-4 4A4.6 4.6 0 0 0 10 20.5l1.6-1.6"/></svg></button>
+<a class="button star" href="https://github.com/erichamc/teloscope" aria-label="Star on GitHub" title="Star on GitHub"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.6l1.95 4.05 4.45.6-3.25 3.1.8 4.4L8 11.6l-3.95 2.15.8-4.4L1.6 6.25l4.45-.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+</nav>
+</header>
+<main>
+<div class="paper">
+<nav class="contents" aria-label="Steps">
+<ol>
+<li><a href="#describe">Describe the task</a></li>
+<li><a href="#file">Review the task file</a></li>
+<li><a href="#random">Simulate a random policy</a></li>
+<li><a href="#train">Train</a></li>
+<li><a href="#reward">Follow the reward</a></li>
+<li><a href="#trained">Simulate the trained policy</a></li>
+<li><a href="#extract">Extract the mechanism</a></li>
+<li><a href="#test">Test the mechanism</a></li>
+<li><a href="#next">Pose a task of your own</a></li>
+</ol>
+</nav>
+<article>
+
+<section class="step" id="describe">
+<h2><span class="n">1</span> Describe the task</h2>
+<p>A multicellular task is specified by its “rules,” i.e. a definition of the goals, environment dynamics, and cell constraints. Tasks can be drafted from a plain-language description.</p>
+<div class="exchange">
+<div class="said you"><p class="who">You</p>
+<p>Set up a task in which a colony maintains a target cell population count within a spatial region.</p>
+<dl class="parts">
+<dt>Goal</dt><dd>A colony that starts from 1 to 48 cells grows to 64 cells and holds that number.</dd>
+<dt>Environment</dt><dd>A two-dimensional world of 10 × 10 units whose edges wrap around. One step is one hour, and a simulation lasts 256 hours.</dd>
+<dt>Ligands</dt><dd>Four secreted ligands that differ in diffusion and decay: secA (0.02, 0.20), secB (0.02, 0.02), secC (0.20, 0.20) and secD (0.20, 0.02). Two surface ligands, surfA and surfB.</dd>
+<dt>Cells sense</dt><dd>The level and gradient of each secreted ligand, and the amount and direction of each surface ligand on the cells they touch.</dd>
+<dt>Cells can</dt><dd>Produce, degrade and release each secreted ligand, display each surface ligand, divide (at least 21 hours apart) and die. They do not move. One cell type, at most 128 cells.</dd>
+<dt>Perturbations</dt><dd>Every 64 to 96 hours, up to 24 cells are added or removed. Each cell also dies at random with probability 0.005 per hour.</dd>
+<dt>Reward</dt><dd>One global reward, exp(−|<i>N</i> − 64|/8) for <i>N</i> living cells. No reward to individual cells.</dd>
+<dt>Start from</dt><dd>The configuration of Scale-invariant morphogen, which has the same world, ligands and training settings.</dd>
+</dl>
+</div>
+<div class="said agent"><p class="who">Agent</p>
+<p>Should cells divide at a fixed basal rate, so that only death is learned?</p>
+</div>
+<div class="said you"><p class="who">You</p>
+<p>No. Division and death should both be learned.</p>
+</div>
+</div>
+<p class="aside">The <a href="https://github.com/erichamc/teloscope/blob/main/framework/.agents/skills/task-config/SKILL.md">task-config</a> skill translates a plain-language description of a biological task and its intended reward into reward terms, an environment configuration and tests.</p>
+</section>
+
+<section class="step" id="file">
+<h2><span class="n">2</span> Review the task file</h2>
+<p>Tasks are specified as configuration files. Each part of the description becomes a few lines.</p>
+<figure class="file">
+<figcaption><a href="https://github.com/erichamc/teloscope/blob/main/tasks/population_control/configs/population_control_basic_environment.yaml">population_control_basic_environment.yaml</a></figcaption>
+<dl class="parts">
+<dt>Environment</dt><dd><pre>time: {step_duration: 1.0, step_unit: hour}
+world:
+  size: [10, 10]
+  boundary: wrap</pre></dd>
+<dt>Ligands</dt><dd><pre>fields:
+  secA: {diffusion: 0.02, decay: 0.20, init: zero}
+  secB: {diffusion: 0.02, decay: 0.02, init: zero}
+  secC: {diffusion: 0.20, decay: 0.20, init: zero}
+  secD: {diffusion: 0.20, decay: 0.02, init: zero}</pre></dd>
+<dt>Cells</dt><dd><pre>max_agents: 128
+min_initial: 1
+max_initial: 48</pre></dd>
+<dt>Cells sense</dt><dd><pre>features:
+  - contact:surfA:sum
+  - contactdir:surfA:x
+  - contactdir:surfA:y
+  ⋮
+  - field:secD:mean
+  - grad:secD:x
+  - grad:secD:y</pre></dd>
+<dt>Cells can</dt><dd><pre>velocity: false
+surface_prod_channels: [surfA, surfB]
+secreted_prod_channels: [secA, secB, secC, secD]
+secreted_decay_channels: [secA, secB, secC, secD]
+secreted_release_channels: [secA, secB, secC, secD]
+proliferation:
+  {enabled: true, min_division_time: 21.0, min_division_time_unit: hour}
+death: {enabled: true, min_death_time: 0.0, min_death_time_unit: hour}</pre></dd>
+<dt>Perturbations</dt><dd><pre>death_prob: 0.005
+transient_population_pulse:
+  enabled: true
+  delta: {min: -24, max: 24}
+  interval_steps: {min: 64, max: 96}</pre></dd>
+<dt>Reward</dt><dd><pre>scope: global
+weight: 1.0
+target: {A: 64}
+permissivity: {A: 8.0}</pre></dd>
+</dl>
+</figure>
+<p>One command checks the file and prints the task in words.</p>
+<pre>uv run <span>--locked</span> biomarl-example check tasks/population_control/configs/population_control_basic_environment.yaml</pre>
+<pre class="output">⋮
+World:   2-D, 10 x 10 units, edges wrap around; one step is 1 hour
+⋮
+Cell types:
+  A: starts with 1 to 48 cells (room for 128); learns its behavior
+⋮
+    disturbance: every 64 to 96 steps the number of cells changes by -24 to 24
+Reward (what training tries to raise):
+  proliferation: weight 1, scored for whole group
+      closeness of the number of living cells to a fixed target</pre>
+</section>
+
+<section class="step" id="random">
+<h2><span class="n">3</span> Simulate a random policy</h2>
+<p>Neural network weights are first randomly initialized. With random weights, the colony does not hold its number.</p>
+<div class="beside">
+<figure class="live" data-task="population_control" data-pack="howto/untrained.json" data-still data-count><a class="picture" href="./#population_control" aria-label="Population control, random policy" style="--aspect: 1"></a><p class="live-under"></p><figcaption><b>Random policy.</b> The same task before training. Every start is a new simulation.</figcaption></figure>
+</div>
+<pre>uv run <span>--locked</span> biomarl-animate tasks/population_control/runs/seed1 <span>--random-policy</span> <span>--output</span> untrained.mp4</pre>
+</section>
+
+<section class="step" id="train">
+<h2><span class="n">4</span> Train</h2>
+<p>The weights are then iteratively updated based on the reward signals from batches of simulations. A short run on a CPU tests that training starts.</p>
+<pre>uv run <span>--locked</span> biomarl-train experiment=teloscope/population_control logging=off run.steps=2 compute.device=cpu compute.num_envs=2</pre>
+<p>The policy in the paper was trained for 1,024 updates of 64 parallel simulations on a single GPU (NVIDIA P100), in about an hour. This command repeats that training from its saved settings.</p>
+<pre>uv run <span>--locked</span> python scripts/retrain.py tasks/population_control/runs/seed1</pre>
+<p>On a cluster, an agent prepares and submits the jobs.</p>
+<p class="ask">“Set up my Slurm cluster and train population control there with three seeds.”</p>
+<p class="aside">The <a href="https://github.com/erichamc/teloscope/blob/main/framework/.agents/skills/hpc-launcher/SKILL.md">hpc-launcher</a> and <a href="https://github.com/erichamc/teloscope/blob/main/framework/.agents/skills/hpc-poller/SKILL.md">hpc-poller</a> skills submit and follow the jobs. The <a href="https://github.com/erichamc/teloscope/blob/main/docs/compute.md">compute guide</a> describes a local GPU, a remote GPU and a Slurm job.</p>
+</section>
+
+<section class="step" id="reward">
+<h2><span class="n">5</span> Follow the reward</h2>
+<p>When successful, the algorithm converges on a set of neural network weights that lead to high reward.</p>
+<figure class="curve">
+<svg viewBox="0 0 640 250" role="img" aria-label="Global reward against training update, from 0.00 at update 1 to 0.62 at update 1,024">
+<path class="band" d="M48.6 211.4l2.2-31.1 2.2-60.2 2.3 4.2 2.2-25.1 2.3-20 2.2-4.4 2.3 3.2 2.2-9.8 2.2-2.4 2.3 3.9 2.2 6.8 2.3-9.5 2.2-5 2.3 3.9 2.2-4.2 2.2-5.5 2.3 2.4 2.2-2.4 2.3-1.1 2.2 10.2 2.2-12.4 2.3 5.4 2.2-4.7 2.3-5 2.2 3.2 2.3-1.8 2.2-1.8 2.2-0.5 2.3-2.2 2.2-2.3 2.3-0.3 2.2-2.9 2.3 0.7 2.2 3.8 2.2-3.3 2.3 0.8 2.2-2.1 2.3-0.2 2.2 5.6 2.2-4.8 2.3 3.6 2.2-2.3 2.3 9.6 2.2-11.4 2.3-4.3 2.2-5.2 2.2 12.6 2.3-5.7 2.2-8.3 2.3 13 2.2-5.6 2.3-4.7 2.2 2.7 2.2-2.7 2.3 3.8 2.2 5.6 2.3-12.1 2.2 8.8 2.2-1.4 2.3 2.8 2.2-2.9 2.3 3 2.2-3.7 2.3-4.1 2.2 0 2.2-8 2.3 3.8 2.2 4 2.3-4.3 2.2 9.7 2.3-6.3 2.2-5.9 2.2 1.5 2.3 2.4 2.2 4 2.3-4 2.2 5.7 2.3-3.6 2.2-10.7 2.2 2 2.3 5.1 2.2-1 2.3 8.2 2.2-9.5 2.2 1.5 2.3-0.4 2.2-1 2.3 9 2.2-6.5 2.3 1 2.2-0.7 2.2 1.6 2.3 3.3 2.2-7.7 2.3 4 2.2-0.9 2.3 5.6 2.2-4.4 2.2-0.9 2.3-2.9 2.2 0.9 2.3 4.7 2.2-3.2 2.2 5.1 2.3 1.1 2.2-7.6 2.3 3.4 2.2 1.4 2.3-5.4 2.2 3.8 2.2-2.3 2.3-1.5 2.2 1.2 2.3 0.8 2.2-2.1 2.3-4 2.2 2.1 2.2 4.8 2.3 4.3 2.2-6.1 2.3-3.8 2.2 3.8 2.2 1.9 2.3 4 2.2-6.4 2.3 5.8 2.2-9.2 2.3 2 2.2 1.6 2.2 6.9 2.3-3.6 2.2 0.2 2.3 3.9 2.2-9.2 2.3 3.9 2.2-0.5 2.2 1.8 2.3-4.6 2.2 2.7 2.3-7.4 2.2 11.8 2.3-5 2.2-5.5 2.2 4.3 2.3 2.8 2.2-5.8 2.3-1.7 2.2 1.7 2.2-1.9 2.3 2.2 2.2-1 2.3 5.1 2.2-3.4 2.3-1.3 2.2 0.2 2.2 2.4 2.3-1.1 2.2-1.4 2.3 6.3 2.2-6.5 2.3 1.6 2.2 3.2 2.2-6.9 2.3 3 2.2 8.7 2.3-9.5 2.2 6.1 2.2-5.4 2.3 1.1 2.2-0.8 2.3-1.3 2.2 0.6 2.3 4.8 2.2-6.2 2.2-2.5 2.3 4 2.2 8.1 2.3-10.8 2.2 2.3 2.3 4.9 2.2 1.8 2.2-5.5 2.3 3.6 2.2-1.2 2.3 1 2.2 4.8 2.2-4.4 2.3-0.9 2.2-1.5 2.3-1.7 2.2 3.4 2.3-0.3 2.2-2.3 2.2 0 2.3-6.4 2.2 5.8 2.3 0.3 2.2 3.4 2.3-7.9 2.2 7.5 2.2-3.5 2.3-0.4 2.2-0.2 2.3-2.2 2.2-1.6 2.3 3.1 2.2 3.5 2.2-9.5 2.3 17.2 2.2-12.4 2.3 4.5 2.2-0.7 2.2-3.9 2.3 1.7 2.2-1.3 2.3 3.1 2.2-1.5 2.3-1.5 2.2 8.8 2.2-11.2 2.3 3 2.2 1.8 2.3-1.3 2.2 0.5 2.3 0.1 2.2 0.1 2.2 4.8 2.3-2 2.2-6.2 2.3-3.1 2.2 5.8 2.2-2 2.3-5.1 2.2 9.7 2.3-6.3 2.2-0.8 2.3 1 2.2 4.1 2.2 1.3 2.3-1.4 2.2 5.4 2.3-1.8 2.2-3.8 2.3-2.1 2.2 4.5 2.2-0.4 2.3 1.4 2.2-3.4 2.3-1 2.2 4.4 2.2-2.1 2.3-2.3 2.2-5 2.3 5.3 2.2-3.1 1.7 3.5 0 32.6-1.7-6-2.2 20.9-2.3 15-2.2-27.8-2.3 0.8-2.2 6-2.2-11.9-2.3-3.6-2.2 7.1-2.3-1.7-2.2 12.2-2.2-4.3-2.3-8.8-2.2 5.6-2.3 2.7-2.2 4-2.3-0.7-2.2 0.3-2.2-5.9-2.3 1-2.2-9.2-2.3 8-2.2-13.4-2.3 6.4-2.2 5.2-2.2 0.9-2.3-2-2.2 11.8-2.3-11.2-2.2 7.5-2.2 2.2-2.3-3.8-2.2 1.5-2.3-6.6-2.2-6.9-2.3 13.2-2.2 1.8-2.2 0.6-2.3-15-2.2 11.3-2.3-11.1-2.2 18.6-2.3 1.5-2.2-19.9-2.2 34.5-2.3-37.6-2.2 21.4-2.3-17.2-2.2 14.8-2.2-10.9-2.3-2.6-2.2-0.2-2.3 17.7-2.2-13.4-2.3 5-2.2-8.8-2.2 0.9-2.3 8.2-2.2-9.5-2.3 4.9-2.2-9.3-2.3 11.5-2.2 11.2-2.2-11.1-2.3 1.1-2.2-3.7-2.3-5.8-2.2 11-2.3 5.7-2.2-3.3-2.2 7.6-2.3-6.6-2.2 0.7-2.3-5.2-2.2 4.3-2.2 0.8-2.3-8.3-2.2 4-2.3 8.5-2.2-16.2-2.3 1.1-2.2 4-2.2-0.4-2.3-1.8-2.2-5-2.3 10.9-2.2-2.3-2.3-3.2-2.2 2.4-2.2-1.5-2.3 7.2-2.2-11.6-2.3 9-2.2-7.4-2.2 2.1-2.3 0.4-2.2 6-2.3-3.8-2.2 9.8-2.3-14.6-2.2 3.9-2.2-6.7-2.3-1.7-2.2 10.3-2.3-0.2-2.2-6.2-2.3-9.6-2.2 14-2.2-4.8-2.3 4.9-2.2 7.3-2.3 0-2.2 6-2.2-16.6-2.3 20-2.2-10.6-2.3-0.4-2.2 4.1-2.3-13.3-2.2 4.9-2.2 5-2.3-13.7-2.2 18.8-2.3-19.1-2.2 17.8-2.3-0.8-2.2-12-2.2 17-2.3 2.8-2.2-14.9-2.3-6.5-2.2 10.9-2.3-2.2-2.2-1-2.2-13.8-2.3 17.1-2.2 0.3-2.3-4.6-2.2 4.8-2.2-3.9-2.3-3.1-2.2 1.5-2.3-0.7-2.2-11.1-2.3 9.5-2.2-1.4-2.2-9.6-2.3 24.7-2.2 3.9-2.3-10.2-2.2-4.9-2.3 11.1-2.2-16.2-2.2 13.1-2.3-13.7-2.2-5.2-2.3 2.8-2.2 15.4-2.2-4.1-2.3-3.4-2.2-0.2-2.3 2.1-2.2 8.1-2.3-10.7-2.2-6.9-2.2 9.1-2.3-11-2.2 16.7-2.3-12.9-2.2 9.4-2.3-5.3-2.2-5.4-2.2 18.2-2.3-5.7-2.2-5.6-2.3-4.6-2.2 11.9-2.2-8.9-2.3 8-2.2-1.3-2.3 4.4-2.2 0-2.3-7.1-2.2-1.2-2.2 2.1-2.3-7.5-2.2 3-2.3 8-2.2-7.2-2.3-1.5-2.2 5.6-2.2 7.3-2.3 0.3-2.2-1.7-2.3-1.1-2.2 4.3-2.3-9.2-2.2 13.2-2.2-8.8-2.3 13.1-2.2-11.2-2.3-2.4-2.2-3.2-2.2 6.2-2.3-0.3-2.2 13.6-2.3-8.5-2.2-5.2-2.3-0.2-2.2 6.1-2.2-5.5-2.3-3.8-2.2 2.3-2.3 0.7-2.2 11-2.3-7.5-2.2-6.8-2.2 5.6-2.3 2.4-2.2 2.4-2.3-5.9-2.2 0.3-2.2 10.4-2.3-15.3-2.2 4.8-2.3 8.8-2.2 0.7-2.3-5.6-2.2 3.3-2.2-0.5-2.3 8.5-2.2-4.2-2.3-7.4-2.2 19.5-2.3-7.5-2.2 14.8-2.2-20-2.3 9.6-2.2 3.5-2.3 7.1-2.2 4.9-2.2-9.1-2.3-2.3-2.2 7.9-2.3 5.2-2.2-16.1-2.3 8.5-2.2-0.7-2.2 15.1-2.3-2-2.2 8.6-2.3 18.7-2.2 47.9-2.3-29.2-2.2 49.2-2.2 0.9z"/>
+<path class="line" d="M48.6 211.5l2.2-25.7 2.2-42.2 2.3 8.2 2.2-29.6 2.3-15 2.2-8.2 2.3 1.2 2.2-11.7 2.2 3.4 2.3-6.9 2.2 11.8 2.3-7 2.2-6.5 2.3 4.7 2.2 0.6 2.2-8.6 2.3 0.8 2.2-1.8 2.3-7.4 2.2 15.2 2.2-13.8 2.3 6.9 2.2-7.7 2.3-3.1 2.2 5.3 2.3-3.8 2.2-2.8 2.2-3 2.3 7.7 2.2-6.2 2.3-5.7 2.2-2.9 2.3 12.6 2.2-3.5 2.2-8.6 2.3 5.6 2.2-2.8 2.3 1 2.2-1.3 2.2 5 2.3 2.3 2.2-9 2.3 9.3 2.2-6.4 2.3-5.3 2.2-0.3 2.2 6.2 2.3-7.3 2.2 2.5 2.3 12 2.2-5.2 2.3-7.7 2.2-3.6 2.2 2 2.3 4 2.2 6.7 2.3-12.8 2.2 11.3 2.2-10.4 2.3 7 2.2-3.1 2.3-0.2 2.2 2.6 2.3-1 2.2-5.8 2.2-7.4 2.3 4.1 2.2 5.9 2.3-8.8 2.2 4.9 2.3-1.9 2.2 2.3 2.2 2.8 2.3-6.1 2.2 8.7 2.3-5.8 2.2 0.9 2.3 0.4 2.2-3 2.2-5.1 2.3 4.5 2.2 8.1 2.3 2.6 2.2-10.1 2.2-0.8 2.3 3 2.2-9.2 2.3 11.7 2.2-6.6 2.3 4 2.2-2.3 2.2 0.5 2.3 5.3 2.2-9.9 2.3 5.4 2.2-2.4 2.3 3.4 2.2 6.6 2.2-13.7 2.3 0.1 2.2 0.3 2.3 11.6 2.2-8.7 2.2 10.2 2.3-7.5 2.2-0.7 2.3 8.3 2.2-4.4 2.3-9.4 2.2 1.8 2.2 0.8 2.3-6 2.2 7.2 2.3 1.4 2.2-1.1 2.3-1.7 2.2 7.7 2.2-2.9 2.3 1 2.2 0.5 2.3-11.8 2.2 10.7 2.2-4.5 2.3 3.7 2.2-0.5 2.3-0.6 2.2 6 2.3-3.3 2.2-7.3 2.2 8.8 2.3-2.3 2.2-5.8 2.3 14.7 2.2-17.9 2.3 8.1 2.2 1.6 2.2-6.9 2.3 6.3 2.2-0.5 2.3-2.8 2.2 9.3 2.3-11.3 2.2 3.5 2.2-1.1 2.3 2.5 2.2-6.8 2.3-6.4 2.2 7 2.2-1.8 2.3-0.2 2.2-0.5 2.3 3.2 2.2-4.1 2.3 2.5 2.2 3.1 2.2-1.5 2.3 4.5 2.2-4.3 2.3 2.2 2.2-4.4 2.3-0.5 2.2-0.1 2.2 3.8 2.3-5 2.2 9.1 2.3-4.7 2.2 1.7 2.2-0.1 2.3-3.4 2.2 4.2 2.3-7.3 2.2 1.4 2.3 3.6 2.2 3.4 2.2-8.6 2.3 3.5 2.2 11.1 2.3-14.2 2.2 1.7 2.3 7.6 2.2-0.8 2.2 0.3 2.3 1.7 2.2-1.3 2.3 5.5 2.2-3.2 2.2-1.9 2.3-0.2 2.2-10 2.3 2.2 2.2 5.3 2.3 0.8 2.2-1.6 2.2-6.2 2.3-5.9 2.2 11.7 2.3-5.6 2.2 2.4 2.3-4.7 2.2 2.1 2.2 9.6 2.3-7.2 2.2 6.2 2.3-9.6 2.2 2.3 2.3-0.1 2.2 4.5 2.2-10.5 2.3 16.3 2.2-17.1 2.3 23.8 2.2-19 2.2 11.8 2.3-7.5 2.2-4.7 2.3 8.1 2.2-7.3 2.3 5.6 2.2 4.9 2.2-8.8 2.3-1.4 2.2 1.1 2.3 4.5 2.2 1.8 2.3 3.8 2.2-3 2.2-6.1 2.3-0.1 2.2-4.1 2.3-4.9 2.2 10 2.2-2.1 2.3-8.4 2.2 8.2 2.3-8.5 2.2 6.7 2.3 7.2 2.2 0.9 2.2-3.3 2.3 0.7 2.2 2 2.3-6.5 2.2-0.8 2.3 6.8 2.2-0.7 2.2-5.5 2.3 2.8 2.2-5 2.3 2.1 2.2 6.7 2.2-3.7 2.3-0.2 2.2 4.3 2.3-2.5 2.2-7.7 1.7 4.2"/>
+<path class="axis" d="M48 8V212H622M48 212v4M191.5 212v4M335 212v4M478.5 212v4M622 212v4M48 212.0h-4M48 157.6h-4M48 103.2h-4M48 48.8h-4"/>
+<text x="48" y="216" dy="1.1em" text-anchor="middle">0</text>
+<text x="191.5" y="216" dy="1.1em" text-anchor="middle">256</text>
+<text x="335" y="216" dy="1.1em" text-anchor="middle">512</text>
+<text x="478.5" y="216" dy="1.1em" text-anchor="middle">768</text>
+<text x="622" y="216" dy="1.1em" text-anchor="middle">1,024</text>
+<text x="41" y="212.0" dy=".35em" text-anchor="end">0</text>
+<text x="41" y="157.6" dy=".35em" text-anchor="end">0.2</text>
+<text x="41" y="103.2" dy=".35em" text-anchor="end">0.4</text>
+<text x="41" y="48.8" dy=".35em" text-anchor="end">0.6</text>
+<text x="335" y="216" dy="2.6em" text-anchor="middle">Training update</text>
+<text transform="translate(41 110) rotate(-90)" dy="-2.3em" text-anchor="middle">Global reward</text>
+<text class="note" x="622" y="86.1" dy="1.5em" text-anchor="end">Middle half of the simulations</text>
+</svg>
+<figcaption>Mean reward collected in simulations across training updates for a single training run of population control (seed 0). Band, the middle half of the 64 parallel simulations.</figcaption>
+</figure>
+<p>Three training seeds ended at 0.62, 0.62 and 0.61. The steps below use seed 1.</p>
+</section>
+
+<section class="step" id="trained">
+<h2><span class="n">6</span> Simulate the trained policy</h2>
+<p>Fully trained policies are simulated with multiple different random initializations. The colony grows to about 64 cells and returns there after cells are added or removed.</p>
+<div class="beside">
+<figure class="live" data-task="population_control" data-count><a class="picture" href="./#population_control" aria-label="Population control, trained policy: open the larger view" style="--aspect: 1"></a><p class="live-under"></p><figcaption><b>Trained policy.</b> Open <a href="./#population_control">the larger view</a> to remove cells or knock out the sensing of a ligand.</figcaption></figure>
+</div>
+<pre>uv run <span>--locked</span> biomarl-animate tasks/population_control/runs/seed1 <span>--output</span> population_control.mp4</pre>
+</section>
+
+<section class="step" id="extract">
+<h2><span class="n">7</span> Extract the mechanism</h2>
+<p>Language-model agents sample simulated trajectories for cells and their neighbors, infer contextual response functions, and integrate them into a symbolic control policy that approximates the learned behavior.</p>
+<p class="ask">“Extract the mechanism of tasks/population_control/runs/seed1.”</p>
+<figure class="drawing"><div class="wide" tabindex="0" role="region" aria-label="Cell rule of population control"><img src="mechanisms/population_control/B.webp" alt="Drawing of the cell rule of population control." width="1062" height="262" loading="lazy" decoding="async"></div><figcaption>The cell rule of the symbolic policy. Ligands A to D are secA to secD.</figcaption></figure>
+<p>Every cell secretes secC and secD, so both ligands rise with the number of cells. Together they stop division, and at higher levels they trigger death. Cells that have accumulated their own secA and secB tolerate more secD, so deaths fall mainly on newcomers when cells are added.</p>
+<p class="equation"><span>division&ensp;<i>b</i> = σ[(2.75 − <i>S</i>)/0.19],</span> <span><i>S</i> = <i>D</i> − 0.215 <i>B</i> + 3.93 <i>C</i></span></p>
+<p class="equation"><span>death&ensp;<i>h</i> = σ[(<i>Z</i> − <i>θ</i>)/0.16],</span> <span><i>Z</i> = <i>D</i> + 2.0 (<i>C</i> − 0.16)</span></p>
+<p class="aside">σ is the logistic function. <i>A</i> and <i>B</i> at the cell raise the threshold <i>θ</i>. The <a href="https://github.com/erichamc/teloscope/blob/main/framework/skills/mechanism-explainer/SKILL.md">mechanism-explainer</a> skill writes the <a href="https://github.com/erichamc/teloscope/blob/main/tasks/population_control/runs/seed1/mechanism/mathematics.md">mathematical model</a>, the <a href="https://github.com/erichamc/teloscope/blob/main/tasks/population_control/runs/seed1/mechanism/symbolic_policy.py">symbolic policy</a> and the <a href="https://github.com/erichamc/teloscope/blob/main/tasks/population_control/runs/seed1/mechanism/record.md">validation record</a>, and <a href="https://github.com/erichamc/teloscope/blob/main/framework/skills/mechanism-grader/SKILL.md">mechanism-grader</a> assesses them.</p>
+</section>
+
+<section class="step" id="test">
+<h2><span class="n">8</span> Test the mechanism</h2>
+<p>The equations are tested by running them in the simulator in place of the policy. In the second half of a simulation the colony holds 63.7 cells on average with the neural policy and 63.9 with the symbolic policy, and the cell rule predicts 64.1.</p>
+<div class="evidence">
+<figure><img src="mechanisms/population_control/C.webp" alt="Panel C: D stops division." width="156" height="202" loading="lazy" decoding="async"><figcaption>Response of single cells</figcaption></figure>
+<figure><img src="mechanisms/population_control/I.webp" alt="Panel I: Without D release the colony fills up." width="176" height="204" loading="lazy" decoding="async"><figcaption>Intervention in colonies</figcaption></figure>
+<figure><img src="mechanisms/population_control/P.webp" alt="Panel P: Census against D supply." width="176" height="213" loading="lazy" decoding="async"><figcaption>Prediction of the cell rule</figcaption></figure>
+</div>
+<p class="aside">Panels C, I and P of the mechanism on the <a href="./#population_control">task page</a>. Blue, neural policy. Purple, symbolic policy. Dotted, a reduced model derived from the cell rule with no fitted parameter. The task page shows all of the evidence and the mathematical treatment.</p>
+<p>The mechanism predicts that a colony overgrows when its cells cannot sense secD. In the browser, with the sensing of secD knocked out in every cell, the colony grows toward the limit of 128 cells.</p>
+<div class="beside pair">
+<figure class="live" data-task="population_control" data-count><a class="picture" href="./#population_control" aria-label="Population control, trained policy: open the larger view" style="--aspect: 1"></a><p class="live-under"></p><figcaption><b>Trained policy.</b> Unperturbed.</figcaption></figure>
+<figure class="live" data-task="population_control" data-blind="secD" data-count><a class="picture" href="./#population_control" aria-label="Population control, sensing of secD knocked out: open the larger view" style="--aspect: 1"></a><p class="live-under"></p><figcaption><b>No cell senses secD.</b> The same policy.</figcaption></figure>
+</div>
+</section>
+
+<section class="step" id="next">
+<h2><span class="n">9</span> Pose a task of your own</h2>
+<p>A good score shows that a policy performs the task. It does not show how. An extracted mechanism is the simplest supported account that was found, and is a hypothesis about natural systems.</p>
+<dl class="requests">
+<div><dt>Start from a biological question</dt><dd>“Help me turn my own question into a task.”</dd></div>
+<div><dt>Vary a task of the paper</dt><dd>“Change one constraint, train again and compare.”</dd></div>
+<div><dt>See how the paper did a step</dt><dd>“Take me through one circuit in the paper, from the task to the equations.”</dd></div>
+</dl>
+<p class="aside">See also the <a href="https://github.com/erichamc/teloscope/blob/main/docs/start/README.md">first experiment</a>, the <a href="https://github.com/erichamc/teloscope/blob/main/docs/compute.md">compute guide</a> and the <a href="https://github.com/erichamc/teloscope/blob/main/tasks/README.md">task index</a>.</p>
+</section>
+
+</article>
+</div>
+</main>
+<footer class="foot"><p>Copyright 2025–2026 California Institute of Technology. <a href="https://github.com/erichamc/teloscope/tree/main/website">Source of this page</a></p></footer>
+<script type="module" src="page.js"></script>
+<script type="module">import { live } from './live.js'; live().catch(() => []);</script>
+</body>
+</html>

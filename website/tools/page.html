@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+{{meta}}
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="preload" href="survey.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="main.js">
+<link rel="modulepreload" href="gallery.js">
+<link rel="modulepreload" href="live.js">
+<link rel="modulepreload" href="engine/view.js">
+<link rel="modulepreload" href="engine/sim.js">
+<link rel="modulepreload" href="engine/draw.js">
+<noscript><style>.live, .share.link, #play { display: none !important; }</style></noscript>
+</head>
+<body>
+<a class="skip" href="#abstract">Skip to the abstract</a>
+<header class="masthead">
+<h1>{{title}}</h1>
+<p class="authors">{{authors}}</p>
+<p class="affiliations">{{affiliations}}<span>Posted on {{server}} on {{date}}. Not peer reviewed.</span></p>
+<nav class="buttons" aria-label="Paper, code and data">
+<a class="button main" href="{{doi}}">{{server}} preprint</a>
+<a class="button" href="{{blob:paper/submission/preprint.pdf}}">PDF</a>
+<a class="button" href="{{repository}}">Code</a>
+<a class="button" href="howto.html">How-to</a>
+<a class="button" href="{{data}}">Data</a>
+<a class="button" href="#cite">Cite</a>
+</nav>
+<nav class="social" aria-label="Share and star">
+{{share}}
+<a class="button star" href="{{repository}}" aria-label="Star on GitHub" title="Star on GitHub"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.6l1.95 4.05 4.45.6-3.25 3.1.8 4.4L8 11.6l-3.95 2.15.8-4.4L1.6 6.25l4.45-.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+</nav>
+</header>
+<main>
+<section class="survey" id="survey" aria-label="Survey of multicellular tasks">
+<p class="lead">Trained cells self-organize to perform diverse collective tasks. Each picture runs the policies trained for one task, live in the browser, and every start is a new simulation. The rewards scored outcomes, and the cells learned how to achieve them. Choose a task to look closer.</p>
+<p class="agent">To begin with a coding agent, paste “<span>Clone {{repository}}, read its AGENTS.md, and give me the tour.</span>”</p>
+<div id="gallery" class="gallery"><noscript><img class="instead" src="figures/survey.webp" alt="Early and late frames of the 18 survey tasks, from Figure 4A."></noscript></div>
+<div class="under"><p>Discs are cells, colored by type within each task, and glows are ligand fields. Not every ligand is shown.</p><div id="key" class="key"></div><button id="play" type="button">Pause</button></div>
+<p id="problem" class="problem" role="status" hidden></p>
+</section>
+<div class="paper">
+<nav class="contents" aria-label="Sections">
+<ol>
+{{contents}}
+</ol>
+</nav>
+<article>
+<section class="abstract" aria-labelledby="abstract">
+<h2 id="abstract">Abstract</h2>
+<p>{{abstract}}</p>
+</section>
+{{body}}
+<section aria-labelledby="using-teloscope">
+<h2 id="using-teloscope">Using Teloscope</h2>
+<p>A task specifies what a cell collective should achieve and what its cells are able to do. How they do it is learned. When training succeeds, Teloscope returns a circuit that performs the task and an explanation of how the circuit works. The <a href="howto.html">How-to</a> follows one survey task, population control, through each step.</p>
+<h3 id="specify">What a task can specify</h3>
+<p>A task configures the environment, the capabilities and constraints of each cell type, and a reward that scores the collective outcome. Constraints include which ligands a cell can sense, produce, secrete or take up, whether it can divide, die, move or differentiate, and which perturbations it must withstand, such as injury or heritable loss of sensing. The <a href="{{blob:tasks/README.md}}">task index</a> lists the 21 tasks of the paper with their configurations, reward code and trained policies.</p>
+<h3 id="leaves-out">What it leaves out</h3>
+<p>In this first implementation, Teloscope addresses tasks in up to two spatial dimensions, using cells that lack detailed shape, polarity and metabolism. Signal-processing behaviors are not linked to specific genes and proteins. Learned circuits depend on how rewards and constraints are formulated. An extracted mechanism is the simplest supported account that was found of how a task is performed, and is not a claim to be the unique or complete computation implemented by the neural network.</p>
+<h3 id="agent">With a coding agent</h3>
+<p>The repository is organized so that a coding agent can run it and answer questions about it. Open the Teloscope folder in an assistant that can read files and run commands, such as Claude Code or Codex, and ask in plain language.</p>
+<dl class="requests">
+<div><dt>Run a first example on this computer</dt><dd>“How do I get started?”</dd></div>
+<div><dt>Watch cells move in a spatial task</dt><dd>“Show me how cells find a signal.”</dd></div>
+<div><dt>Train on a local or remote GPU</dt><dd>“Help me set up GPU training.”</dd></div>
+</dl>
+<h3 id="command-line">From the command line</h3>
+<p>Teloscope requires <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, which installs Python and the locked dependencies. No GPU is needed for these examples.</p>
+<ol class="commands">
+<li><p>Install, from the root of the repository.</p><pre tabindex="0"><code>{{command:0}}</code></pre></li>
+<li><p>Simulate the trained policy for population size control.</p><pre tabindex="0"><code>{{command:1}}</code></pre></li>
+<li><p>Train a policy from random weights. This takes about 11 minutes on a 14-core Apple M4 Pro laptop.</p><pre tabindex="0"><code>{{command:2}}</code></pre></li>
+<li><p>Render a movie of one of the paper’s trained policies.</p><pre tabindex="0"><code>{{command:3}}</code></pre></li>
+</ol>
+<p>The <a href="{{blob:docs/start/README.md}}">first experiment</a> describes each step, including how to change a constraint of the task and retrain. The <a href="{{blob:docs/compute.md}}">compute guide</a> covers remote GPUs and clusters.</p>
+</section>
+<section aria-labelledby="cite">
+<h2 id="cite">Citation and files</h2>
+<p>If you find this work useful, please cite:</p>
+<p class="reading">{{reading}}</p>
+<pre class="bibtex" tabindex="0"><code>{{bibtex}}</code></pre>
+<p>This article is a <a href="{{doi}}">preprint</a>, posted on {{server}} on {{date}}, and has not been peer reviewed. The text and figures are available under the <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> license, and the code under the <a href="{{blob:LICENSE}}">Apache License 2.0</a>.</p>
+<h3 id="files">Files</h3>
+<ul class="files">
+<li><a href="{{blob:paper/submission/preprint.pdf}}">Complete paper</a> with Extended Data and Supplementary Information (PDF, 23&nbsp;MB)</li>
+<li><a href="{{blob:paper/submission/manuscript.pdf}}">Main text, figures and Methods</a> (PDF, 3&nbsp;MB)</li>
+<li><a href="{{blob:paper/submission/extended_data.pdf}}">Extended Data Figs. 1–10</a> (PDF, 2&nbsp;MB)</li>
+<li><a href="{{blob:paper/submission/supplementary_information.pdf}}">Supplementary Notes 1–3 and Tables 1–3</a> (PDF, 21&nbsp;MB)</li>
+</ul>
+<h3 id="videos">Videos</h3>
+<ul class="files">
+<li><a href="{{blob:paper/submission/supplementary_video_1.mp4}}">Supplementary Video 1</a>. Protuberance formation, the simulation of Fig. 3C from 0 to 256 hours (MP4, 8&nbsp;MB)</li>
+<li><a href="{{blob:paper/submission/supplementary_video_2.mp4}}">Supplementary Video 2</a>. The 18 survey tasks, the simulations of Fig. 4A over their whole episodes (MP4, 21&nbsp;MB)</li>
+</ul>
+</section>
+<section class="back" aria-label="Acknowledgements and declarations">
+{{back}}
+<h3 id="correspondence">Correspondence</h3>
+<p>{{correspondence}}</p>
+</section>
+<section class="back" aria-labelledby="references">
+<h2 id="references">References</h2>
+<details id="reference-list"><summary>Show the {{count}} references</summary>
+<ol class="references">
+{{references}}
+</ol>
+</details>
+</section>
+</article>
+</div>
+</main>
+<footer class="foot"><p>Copyright 2025–2026 California Institute of Technology. <a href="{{tree:website}}">Source of this page</a></p></footer>
+<div id="reference" class="reference" role="tooltip" hidden></div>
+<script type="module" src="page.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

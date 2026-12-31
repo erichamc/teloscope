@@ -1,0 +1,39 @@
+# Teloscope
+# Copyright 2025-2026 California Institute of Technology (Caltech)
+# Author: Ethan Richman
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
+# Licensed under the Apache License, Version 2.0 (see LICENSE).
+# SPDX-License-Identifier: Apache-2.0
+
+# Publishes the website folder on GitHub Pages. It runs only when started by hand, from the Actions tab, and needs
+# "GitHub Actions" chosen as the source under Settings, Pages. The pages are built beforehand by the tools in
+# website/tools.
+name: Publish website
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency:
+  group: website
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Collect the files the page uses
+        run: |
+          rsync -a --exclude tools --exclude README.md --exclude package.json --exclude site.json website/ published/
+          test -s published/index.html
+          touch published/.nojekyll
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: published
+      - id: pages
+        uses: actions/deploy-pages@v5

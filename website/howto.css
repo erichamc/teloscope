@@ -1,0 +1,108 @@
+/* Teloscope
+   Copyright 2025-2026 California Institute of Technology (Caltech)
+   Author: Ethan Richman
+   If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
+   Licensed under the Apache License, Version 2.0 (see LICENSE).
+   SPDX-License-Identifier: Apache-2.0 */
+/* The How-to page: what its steps need beyond page.css and gallery.css. */
+.masthead .back { margin: 0 0 10px; color: var(--gray); }
+.masthead .lead { margin: 14px 0 0; }
+.step h2 .n { align-self: flex-start; margin-right: -4px; font-variant-numeric: tabular-nums; }
+.step figure { margin: 0; }
+.step figcaption { font-size: 13.5px; line-height: 1.5; color: #3d4245; }
+.step .aside { font-size: 14px; line-height: 1.55; color: var(--gray); }
+.step .equation { padding-left: 28px; }
+.equation span { display: inline-block; margin-right: 1em; white-space: nowrap; }
+
+/* Turns of an exchange, and single requests. */
+.exchange { display: grid; gap: 10px; max-width: 680px; margin: 0 0 1.6em; }
+.said, .step .ask { padding: 13px 18px 14px; border: 1px solid var(--rule); border-radius: var(--corner); font-size: 16px; line-height: 1.5; }
+.said { min-width: 0; }
+.said.you, .step .ask { border-color: var(--line); }
+.said p { margin: 0 0 .7em; }
+.said .who { margin: 0 0 3px; font-size: 13px; color: var(--gray); }
+.said > :last-child { margin-bottom: 0; }
+.step .ask { margin-bottom: 1.4em; }
+
+/* A labeled list: in a turn, and with quoted lines in place of text. */
+.parts { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 8px 16px; margin: 0; }
+.said .parts { margin: 6px 0 .7em; }
+.parts dt { font-size: 14px; line-height: 24px; color: var(--gray); }
+.parts dd { min-width: 0; margin: 0; }
+.step .file { max-width: 680px; margin: 0 0 1.6em; border: 1px solid var(--rule); border-radius: var(--corner); }
+.file figcaption { padding: 9px 18px; font: 13px/1.5 var(--mono); }
+.file .parts { grid-template-columns: 142px minmax(0, 1fr); gap: 0; }
+.file dt, .file dd { padding: 10px 0 11px; border-top: 1px solid var(--rule); }
+.file dt { padding-left: 18px; line-height: 20px; }
+.file pre { padding: 0 16px; border: 0; border-radius: 0; font-size: 11.5px; line-height: 20px; }
+.file .copy, .output + .copy { display: none; }
+
+/* A command, and what it prints. */
+.step > pre, .step > .block { margin: 0 0 1.4em; max-width: 680px; }
+.step > pre, .step > .block pre { font-size: 12.5px; }
+.step > pre:not(.output), .step > .block pre:not(.output) { white-space: pre-wrap; }
+.step pre span { white-space: nowrap; }
+.step > pre:has(+ .output), .step > .block:has(+ .block > .output) { margin-bottom: 0; }
+pre:has(+ .output), .block:has(+ .block > .output) pre { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.step .output { padding: 12px 16px; border-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; color: var(--gray); }
+
+/* The training curve. Its text keeps a readable size where the drawing is scaled down. */
+.step .curve { max-width: 640px; margin: 8px 0 2em; }
+.curve svg { display: block; width: 100%; height: auto; margin-bottom: 10px; overflow: visible; font: 12px var(--sans); fill: var(--ink); }
+.curve path { fill: none; vector-effect: non-scaling-stroke; }
+.curve .band { fill: #e3e6e7; }
+.curve .line { stroke: var(--line); stroke-width: 1.5; stroke-linejoin: round; }
+.curve .axis { stroke: var(--ink); stroke-width: 1; }
+.curve .note { fill: var(--gray); }
+
+/* Panels of evidence in a row, and one drawing over the whole width. */
+.evidence { display: flex; flex-wrap: wrap; gap: 24px 20px; margin: 8px 0 2em; }
+.evidence figure { display: flex; flex-direction: column; width: min-content; }
+.evidence figcaption { margin-top: auto; }
+.evidence img, .drawing img { display: block; height: auto; margin-bottom: 8px; }
+.step .drawing { margin: 12px 0 2em; }
+.drawing .wide { overflow-x: auto; margin-bottom: 12px; }
+.drawing .wide:focus-visible { outline: 2px solid var(--line); outline-offset: 3px; }
+.drawing img { max-width: 100%; margin: 0; }
+
+/* Live pictures stand in the column of the text. */
+.step .beside { float: none; width: auto; max-width: 680px; margin: 10px 0 30px; }
+.step .beside.pair { grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.live-under .count { margin: 0 auto 0 12px; font: 12px/17px var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--gray); }
+
+@media (min-width: 700px) {
+  .step .beside:not(.pair) .live { display: grid; grid-template-columns: 330px minmax(0, 1fr); column-gap: 20px; }
+  .beside:not(.pair) .picture, .beside:not(.pair) .live-under { grid-column: 1; }
+  .beside:not(.pair) figcaption { grid-area: 1 / 2; align-self: end; }
+}
+@media (max-width: 699px) {
+  .said, .step .ask { padding: 12px 14px 13px; }
+  .parts { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .parts dt { line-height: 20px; }
+  .said dd + dt { margin-top: 10px; }
+  .file .parts { grid-template-columns: minmax(0, 1fr); }
+  .file figcaption { padding: 9px 14px; }
+  .file dt { padding: 10px 14px 3px; }
+  .file dd { padding: 0 0 11px; border-top: 0; }
+  .file pre { padding: 0 14px; }
+  .step .equation { padding-left: 14px; }
+  .evidence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
+  .evidence figure { width: auto; }
+  .evidence img { max-width: 100%; }
+  .live-under .count { margin-left: 8px; }
+  .step .beside.pair { gap: 14px; }
+  .step .beside:not(.pair) { max-width: 354px; }
+  .drawing img { min-width: 820px; }
+}
+@media (max-width: 600px) { .curve svg { padding: 0 2px 4px 4px; font-size: 15px; } }
+@media (max-width: 480px) { .curve svg { padding: 0 6px 12px 10px; font-size: 20px; } }
+@media print {
+  .step pre, .file pre { white-space: pre-wrap; }
+  .step .ask, .block, .step > pre, .file dt, .file dd, .curve, .evidence, .drawing, .step > p, .said p, .said dd { break-inside: avoid; }
+  .step > h2 + p, .file figcaption, .said dt { break-after: avoid; }
+  .block pre { padding-right: 16px; }
+  .said .parts { display: block; } /* a grid in a turn is not divided between pages */
+  .said dd { margin-bottom: 6px; }
+  .file .parts { grid-template-columns: 110px minmax(0, 1fr); }
+}

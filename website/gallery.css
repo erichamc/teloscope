@@ -1,0 +1,54 @@
+/* Teloscope
+   Copyright 2025-2026 California Institute of Technology (Caltech)
+   Author: Ethan Richman
+   If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
+   Licensed under the Apache License, Version 2.0 (see LICENSE).
+   SPDX-License-Identifier: Apache-2.0 */
+/* The survey gallery and the live pictures beside the text. Colors and type come from page.css. */
+.gallery { container: gallery / inline-size; --columns: 6; --space: var(--gap, 12px); font: 14px/18px var(--sans, Helvetica, Arial, sans-serif); color: var(--ink, #15181a); }
+.tiles { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px var(--space); }
+.live-canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.tile { position: relative; display: block; color: inherit; text-decoration: none; }
+.tile .family { display: block; height: 28px; font-size: 15px; line-height: 21px; white-space: nowrap; }
+.tile .family::after { content: ''; position: absolute; top: 22px; left: 0; right: calc(-1 * var(--space)); height: 4px; background: var(--family); }
+.tile.last .family::after, .tile:nth-child(6n) .family::after { right: 0; }
+.tile .name { display: block; height: 22px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .clock { display: block; height: 20px; padding-top: 3px; text-align: center; }
+.clock { font: 12px/17px var(--sans, Helvetica, Arial, sans-serif); font-variant-numeric: tabular-nums; color: #5f6466; }
+.picture { position: relative; display: block; aspect-ratio: var(--aspect, 1); }
+.picture::before { content: ''; position: absolute; inset: 0; background: linear-gradient(#0e121c, #06080e); transition: opacity .4s; }
+.picture.on::before { opacity: 0; }
+.picture.failed::after { content: attr(data-problem); position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; text-align: center; font-size: 12px; line-height: 16px; color: #d5dae1; }
+.tile:hover .name, .tile:focus-visible .name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.tile:hover .picture, .tile:focus-visible .picture { box-shadow: 0 0 0 3px var(--family); }
+.tile:focus-visible, .live .picture:focus-visible { outline: 2px solid var(--ink, #15181a); outline-offset: 5px; }
+.gallery .instead { display: block; width: 100%; height: auto; }
+.problem { font: 14px/1.4 var(--sans, Helvetica, Arial, sans-serif); }
+
+/* The room the gallery will take, so that the page below it stays in place while it loads. */
+@media (scripting: enabled) { .gallery:not(.built)::after { content: ''; display: block; box-sizing: content-box; height: calc(var(--rows) * 70px + (var(--rows) - 1) * 14px - var(--rows) * var(--gaps) * var(--space)); padding-top: calc(100% * var(--rows) / var(--columns)); --rows: 3; --columns: 6; --gaps: 5 / 6; } }
+
+.live .picture { isolation: isolate; }
+.live .picture:hover { box-shadow: 0 0 0 2px var(--line, #24323a); }
+.live-under { display: flex; justify-content: space-between; align-items: center; min-height: 30px; margin: 2px 0; }
+.live-under button { font: 12px/17px var(--sans, Helvetica, Arial, sans-serif); min-height: 30px; padding: 3px 10px; margin-right: -10px; border: 0; background: none; color: var(--ink, #15181a); text-decoration: underline; text-decoration-color: #9aa3a8; text-underline-offset: 3px; cursor: pointer; }
+.live-under button:hover { text-decoration-color: currentColor; }
+
+@container gallery (max-width: 1100px) { .tile .name { font-size: 12.5px; } }
+@container gallery (max-width: 960px) {
+  .tile .name { font-size: 14px; }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tile:nth-child(3n) .family::after { right: 0; }
+}
+@container gallery (max-width: 540px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile:nth-child(3n):not(.last, :nth-child(2n)) .family::after { right: calc(-1 * var(--space)); }
+  .tile:nth-child(2n) .family::after { right: 0; }
+}
+@media (scripting: enabled) {
+  @container gallery (max-width: 960px) { .gallery:not(.built)::after { --rows: 6; --columns: 3; --gaps: 2 / 3; } }
+  @container gallery (max-width: 540px) { .gallery:not(.built)::after { --rows: 9; --columns: 2; --gaps: 1 / 2; } }
+}
+@media (scripting: none) { .live .picture, .live-under { display: none; } }
+@media (pointer: coarse) { .live-under, .live-under button { min-height: 42px; } }
+@media (prefers-reduced-motion: reduce) { .picture::before { transition: none; } }

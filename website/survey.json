@@ -1,0 +1,1492 @@
+{
+ "families": [
+  {
+   "name": "Mobile assembly",
+   "color": "#9DC3E7"
+  },
+  {
+   "name": "Symmetry breaking",
+   "color": "#B99DE7"
+  },
+  {
+   "name": "Positional patterning",
+   "color": "#9FE79D"
+  },
+  {
+   "name": "Immunity",
+   "color": "#9DE7E2"
+  },
+  {
+   "name": "Fate and homeostasis",
+   "color": "#E7D679"
+  },
+  {
+   "name": "Signal dynamics",
+   "color": "#E79D9D"
+  }
+ ],
+ "tasks": [
+  {
+   "task": "cued_aggregation",
+   "label": "Cued aggregation",
+   "family": "Mobile assembly",
+   "fields": [
+    {
+     "name": "cue",
+     "color": [
+      177,
+      133,
+      255
+     ],
+     "range": [
+      0.00257194,
+      0.993616
+     ]
+    },
+    {
+     "name": "secA",
+     "color": [
+      237,
+      98,
+      82
+     ],
+     "range": [
+      2.8591e-06,
+      6.90481
+     ]
+    },
+    {
+     "name": "secB",
+     "color": [
+      94,
+      155,
+      255
+     ],
+     "range": [
+      0.000296056,
+      17.8087
+     ]
+    },
+    {
+     "name": "secC",
+     "color": [
+      86,
+      214,
+      144
+     ],
+     "range": [
+      0.056999,
+      4.55282
+     ]
+    },
+    {
+     "name": "secD",
+     "color": [
+      255,
+      191,
+      81
+     ],
+     "range": [
+      0.462954,
+      7.32642
+     ]
+    }
+   ],
+   "cells": {
+    "A": [
+     255,
+     160,
+     122
+    ]
+   },
+   "alpha": 0.72,
+   "gamma": 0.8,
+   "smooth": 0.65,
+   "body": 0.75,
+   "flip": false,
+   "window": [
+    96,
+    256
+   ]
+  },
+  {
+   "task": "group_sizing",
+   "label": "Group sizing",
+   "family": "Mobile assembly",
+   "fields": [
+    {
+     "name": "secA",
+     "color": [
+      237,
+      98,
+      82
+     ],
+     "range": [
+      8.31485e-06,
+      5.01933
+     ]
+    },
+    {
+     "name": "secB",
+     "color": [
+      94,
+      155,
+      255
+     ],
+     "range": [
+      0.00162597,
+      0.736181
+     ]
+    },
+    {
+     "name": "secC",
+     "color": [
+      86,
+      214,
+      144
+     ],
+     "range": [
+      0.0454449,
+      1.71094
+     ]
+    },
+    {
+     "name": "secD",
+     "color": [
+      255,
+      191,
+      81
+     ],
+     "range": [
+      0.995343,
+      2.45993
+     ]
+    }
+   ],
+   "cells": {
+    "A": [
+     255,
+     160,
+     122
+    ]
+   },
+   "alpha": 0.72,
+   "gamma": 0.8,
+   "smooth": 0.65,
+   "body": 0.75,
+   "flip": false,
+   "window": [
+    0,
+    192
+   ]
+  },
+  {
+   "task": "partner_sorting",
+   "label": "Partner sorting",
+   "family": "Mobile assembly",
+   "fields": [
+    {
+     "name": "secA",
+     "color": [
+      237,
+      98,
+      82
+     ],
+     "range": [
+      1.31321e-06,
+      7.9265
+     ]
+    },
+    {
+     "name": "secB",
+     "color": [
+      94,
+      155,
+      255
+     ],
+     "range": [
+      9.35048e-06,
+      10.0039
+     ]
+    },
+    {
+     "name": "secC",
+     "color": [
+      86,
+      214,
+      144
+     ],
+     "range": [
+      0.0280793,
+      6.86124
+     ]
+    },
+    {
+     "name": "secD",
+     "color": [
+      255,
+      191,
+      81
+     ],
+     "range": [
+      0.495566,
+      17.0805
+     ]
+    }
+   ],
+   "cells": {
+    "A": [
+     255,
+     160,
+     122
+    ],
+    "B": [
+     118,
+     188,
+     255
+    ]
+   },
+   "alpha": 0.72,
+   "gamma": 0.8,
+   "smooth": 0.65,
+   "body": 0.75,
+   "flip": false,
+   "window": [
+    0,
+    256
+   ]
+  },
+  {
+   "task": "core_shell_assembly",
+   "label": "Core\u2013shell assembly",
+   "family": "Mobile assembly",
+   "fields": [
+    {
+     "name": "secA",
+     "color": [
+      237,
+      98,
+      82
+     ],
+     "range": [
+      0.0,
+      6.52734
+     ]
+    },
+    {
+     "name": "secB",
+     "color": [
+      94,
+      155,
+      255
+     ],
+     "range": [
+      0.0,
+      12.9757
+     ]
+    },
+    {
+     "name": "secC",
+     "color": [
+      86,
+      214,
+      144
+     ],
+     "range": [
+      0.0110365,
+      3.13405
+     ]
+    },
+    {
+     "name": "secD",
+     "color": [
+      255,
+      191,
+      81
+     ],
+     "range": [
+      0.0364249,
+      4.83455
+     ]
+    }
+   ],
+   "cells": {
+    "A": [
+     255,
+     160,
+     122
+    ],
+    "B": [
+     118,
+     188,
+     255
+    ]
+   },
+   "alpha": 0.72,
+   "gamma": 0.8,
+   "smooth": 0.65,
+   "body": 0.75,
+   "flip": false,
+   "window": [
+    0,
+    192
+   ]
+  },
+  {
+   "task": "noisy_migration",
+   "label": "Noisy migration",
+   "family": "Mobile assembly",
+   "fields": [
+    {
+     "name": "secA",
+     "color": [
+      237,
+      98,
+      82
+     ],
+     "range": [
+      0.0,
+      15.4539
+     ]
+    },
+    {
+     "name": "secB",
+     "color": [
+      94,
+      155,
+      255
+     ],
+     "range": [
+      0.0,
+      6.06806
+     ]
+    },
+    {
+     "name": "secC",
+     "color": [
+      86,
+      214,
+      144
+     ],
+     "range": [
+      9.20045e-07,
+      0.173141
+     ]
+    },
+    {
+     "name": "secD",
+     "color": [
+      255,
+      191,
+      81
+     ],
+     "range": [
+      0.00132305,
+      2.61119
+     ]
+    }
+   ],
+   "cells": {
+    "A": [
+     255,
+     160,
+     122
+    ],
+    "emitter": [
+     118,
+     188,
+     255
+    ]
+   },
+   "alpha": 0.72,
+   "gamma": 0.8,
+   "smooth": 0.65,
+   "body": 0.75,
+   "flip": true,
+   "window": [
+    0,
+    256
+   ]
+  },
+  {
+   "task": "axis_selection",
+   "label": "Axis selection",
+   "family": "Symmetry breaking",
+   "fields": [
+    {
+     "name": "secA",
+     "color": [
+      237,
+      98,
+      82
+     ],
+     "range": [
+      0.0,
+      9.32965
+     ]
+    }
+   ],
+   "cells": {
+    "A": [
+     255,
+     160,
+     122
+    ]
+   },
+   "alpha": 0.9,
+   "gamma": 0.65,
+   "smooth": 0.65,
+   "body": 0.25,
+   "flip": false,
+   "window": [
+    0,
+    40
+   ],
+   "more": [
+    {
+     "name": "secB",
+     "color": [
+      94,
+      155,
+      255
+     ],
+     "range": [
+      0.0,
+      12.6375
+     ]
+    },
+    {
+     "name": "secC",
+     "color": [
+      86,
+      214,
+      144
+     ],
+     "range": [
+      0.00291105,
+      3.20244
+     ]
+    },
+    {
+     "name": "secD",
+     "color": [
+      255,
+      191,
+      81
+     ],
+     "range": [
+      0.0258708,
+      9.30557
+     ]
+    }
+   ]
+  },
+  {
+   "task": "organizer_election",
+   "label": "Organizer election",
+   "family": "Symmetry breaking",
+   "fields": [
+    {
+     "name": "secA",
+     "color": [
+      237,
+      98,
+      82
+     ],
+     "range": [
+      0.0,
+      1.04194
+     ]
+    },
+    {
+     "name": "secB",
+     "color": [
+      94,
+      155,
+      255
+     ],
+     "range": [
+      0.0,
+      1.12645
+     ]
+    },
+    {
+     "name": "secC",
+     "color": [
+      86,
+      214,
+      144
+     ],
+     "range": [
+      3.65172e-06,
+      0.213318
+     ]
+    },
+    {
+     "name": "secD",
+     "color": [
+      255,
+      191,
+      81
+     ],
+     "range": [
+      1.14037e-05,
+      0.919133
+     ]
+    }
+   ],
+   "cells": {
+    "A": [
+     255,
+     160,
+     122
+    ],
+    "B": [
+     118,
+     188,
+     255
+    ]
+   },
+   "alpha": 0.72,
+   "gamma": 0.8,
+   "smooth": 0.65,
+   "body": 0.75,
+   "flip": false,
+   "window": [
+    0,
+    64
+   ]
+  },
+  {
+   "task": "spot_spacing",
+   "label": "Spot spacing",
+   "family": "Symmetry breaking",
+   "fields": [
+    {
+     "name": "fieldX",
+     "color": [
+      177,
+      133,
+      255
+     ],
+     "range": [
+      0.0078125,
+      0.992188
+     ]
+    },
+    {
+     "name": "secA",
+     "color": [
+      237,
+      98,
+      82
+     ],
+     "range": [
+      0.0,
+      1.50912
+     ]
+    },
+    {
+     "name": "secB",
+     "color": [
+      94,
+      155,
+      255
+     ],
+     "range": [
+      2.16824e-09,
+      1.71189
+     ]
+    },
+    {
+     "name": "secC",
+     "color": [
+      86,
+      214,
+      144
+     ],
+     "range": [
+      3.02143e-05,
+      0.155441
+     ]
+    },
+    {
+     "name": "secD",
+     "color": [
+      255,
+      191,
+      81
+     ],
+     "range": [
+      0.000520437,
+      0.149138
+     ]
+    }
+   ],
+   "cells": {
+    "A": [
+     255,
+     160,
+     122
+    ],
+    "B": [
+     118,
+     188,
+     255
+    ]
+   },
+   "alpha": 0.72,
+   "gamma": 0.8,
+   "smooth": 0.65,
+   "body": 0.75,
+   "flip": false,
+   "window": [
+    0,
+    256
+   ]
+  },
+  {
+   "task": "positional_domains",
+   "label": "Positional domains",
+   "family": "Positional patterning",
+   "fields": [
+    {
+     "name": "secA",
+     "color": [
+      237,
+      98,
+      82
+     ],
+     "range": [
+      0.0,
+      1.12328
+     ]
+    },
+    {
+     "name": "secB",
+     "color": [
+      94,
+      155,
+      255
+     ],
+     "range": [
+      0.0,
+      1.13063
+     ]
+    },
+    {
+     "name": "secC",
+     "color": [
+      86,
+      214,
+      144
+     ],
+     "range": [
+      0.00298602,
+      1.24851
+     ]
+    }
+   ],
+   "cells": {
+    "Tissue": [
+     255,
+     160,
+     122
+    ]
+   },
+   "alpha": 0.9,
+   "gamma": 0.65,
+   "smooth": 0.65,
+   "body": 0.1,
+   "flip": false,
+   "window": [
+    0,
+    256
+   ],
+   "more": [
+    {
+     "name": "secD",
+     "color": [
+      255,
+      191,
+      81
+     ],
+     "range": [
+      0.0,
+      0.992188
+     ]
+    }
+   ]
+  },
+  {
+   "task": "scale_invariant_morphogen",
+   "label": "Scale-invariant morphogen",
+   "family": "Positional patterning",
+   "fields": [
+    {
+     "name": "secA",
+     "color": [
+      237,
+      98,
+      82
+     ],
+     "range": [
+      0.0,
+      1.09868
+     ]
+    }
+   ],
+   "cells": {
+    "A": [
+     255,
+     160,
+     122
+    ]
+   },
+   "alpha": 0.9,
+   "gamma": 0.65,
+   "smooth": 0.65,
+   "body": 0.25,
+   "flip": false,
+   "window": [
+    12,
+    256
+   ],
+   "more": [
+    {
+     "name": "secB",
+     "color": [
+      94,
+      155,
+      255
+     ],
+     "range": [
+      0.0,
+      41.8569
+     ]
+    },
+    {
+     "name": "secC",
+     "color": [
+      86,
+      214,
+      144
+     ],
+     "range": [
+      1.25411e-06,
+      4.96064
+     ]
+    },
+    {
+     "name": "secD",
+     "color": [
+      255,
+      191,
+      81
+     ],
+     "range": [
+      2.98571e-06,
+      17.517
+     ]
+    }
+   ]
+  },
+  {
+   "task": "scale_dependent_gradient",
+   "label": "Scale-dependent gradient",
+   "family": "Positional patterning",
+   "fields": [
+    {
+     "name": "secA",
+     "color": [
+      237,
+      98,
+      82
+     ],
+     "range": [
+      0.0,
+      1.23799
+     ]
+    }
+   ],
+   "cells": {
+    "A": [
+     255,
+     160,
+     122
+    ],
+    "S": [
+     118,
+     188,
+     255
+    ]
+   },
+   "alpha": 0.9,
+   "gamma": 0.65,
+   "smooth": 0.65,
+   "body": 0.25,
+   "flip": false,
+   "window": [
+    0,
+    256
+   ],
+   "more": [
+    {
+     "name": "secB",
+     "color": [
+      94,
+      155,
+      255
+     ],
+     "range": [
+      0.0,
+      16.1005
+     ]
+    },
+    {
+     "name": "secC",
+     "color": [
+      86,
+      214,
+      144
+     ],
+     "range": [
+      8.95751e-05,
+      3.283
+     ]
+    },
+    {
+     "name": "secD",
+     "color": [
+      255,
+      191,
+      81
+     ],
+     "range": [
+      0.00118491,
+      14.6074
+     ]
+    }
+   ]
+  },
+  {
+   "task": "immune_surveillance",
+   "label": "Immune surveillance",
+   "family": "Immunity",
+   "fields": [
+    {
+     "name": "secA",
+     "color": [
+      237,
+      98,
+      82
+     ],
+     "range": [
+      1.46031e-06,
+      4.05066
+     ]
+    },
+    {
+     "name": "secB",
+     "color": [
+      94,
+      155,
+      255
+     ],
+     "range": [
+      1.07586e-05,
+      5.90022
+     ]
+    },
+    {
+     "name": "secC",
+     "color": [
+      86,
+      214,
+      144
+     ],
+     "range": [
+      0.0157081,
+      0.622309
+     ]
+    },
+    {
+     "name": "secD",
+     "color": [
+      255,
+      191,
+      81
+     ],
+     "range": [
+      0.101782,
+      1.86317
+     ]
+    }
+   ],
+   "cells": {
+    "A": [
+     255,
+     160,
+     122
+    ],
+    "B": [
+     118,
+     188,
+     255
+    ],
+    "C": [
+     255,
+     0,
+     255
+    ]
+   },
+   "alpha": 0.72,
+   "gamma": 0.8,
+   "smooth": 0.65,
+   "body": 0.75,
+   "flip": false,
+   "window": [
+    60,
+    200
+   ]
+  },
+  {
+   "task": "stem_proportioning",
+   "label": "Stem proportioning",
+   "family": "Fate and homeostasis",
+   "fields": [
+    {
+     "name": "secA",
+     "color": [
+      237,
+      98,
+      82
+     ],
+     "range": [
+      0.0,
+      7.60221
+     ]
+    },
+    {
+     "name": "secB",
+     "color": [
+      94,
+      155,
+      255
+     ],
+     "range": [
+      0.0,
+      58.0004
+     ]
+    },
+    {
+     "name": "secC",
+     "color": [
+      86,
+      214,
+      144
+     ],
+     "range": [
+      0.00490076,
+      3.42777
+     ]
+    },
+    {
+     "name": "secD",
+     "color": [
+      255,
+      191,
+      81
+     ],
+     "range": [
+      0.0337961,
+      15.6896
+     ]
+    }
+   ],
+   "cells": {
+    "A": [
+     255,
+     160,
+     122
+    ],
+    "B": [
+     118,
+     188,
+     255
+    ],
+    "SC": [
+     132,
+     230,
+     171
+    ]
+   },
+   "alpha": 0.72,
+   "gamma": 0.8,
+   "smooth": 0.65,
+   "body": 0.75,
+   "flip": false,
+   "window": [
+    0,
+    512
+   ]
+  },
+  {
+   "task": "population_control",
+   "label": "Population control",
+   "family": "Fate and homeostasis",
+   "fields": [
+    {
+     "name": "secA",
+     "color": [
+      237,
+      98,
+      82
+     ],
+     "range": [
+      0.000308983,
+      3.44406
+     ]
+    },
+    {
+     "name": "secB",
+     "color": [
+      94,
+      155,
+      255
+     ],
+     "range": [
+      0.00420421,
+      12.2235
+     ]
+    },
+    {
+     "name": "secC",
+     "color": [
+      86,
+      214,
+      144
+     ],
+     "range": [
+      0.0551235,
+      0.95801
+     ]
+    },
+    {
+     "name": "secD",
+     "color": [
+      255,
+      191,
+      81
+     ],
+     "range": [
+      0.157501,
+      5.77374
+     ]
+    }
+   ],
+   "cells": {
+    "A": [
+     255,
+     160,
+     122
+    ]
+   },
+   "alpha": 0.72,
+   "gamma": 0.8,
+   "smooth": 0.65,
+   "body": 0.75,
+   "flip": false,
+   "window": [
+    0,
+    256
+   ]
+  },
+  {
+   "task": "developmental_zonation",
+   "label": "Developmental zonation",
+   "family": "Fate and homeostasis",
+   "fields": [
+    {
+     "name": "secA",
+     "color": [
+      237,
+      98,
+      82
+     ],
+     "range": [
+      0.0,
+      6.03937
+     ]
+    },
+    {
+     "name": "secB",
+     "color": [
+      94,
+      155,
+      255
+     ],
+     "range": [
+      0.0,
+      23.904
+     ]
+    },
+    {
+     "name": "secC",
+     "color": [
+      86,
+      214,
+      144
+     ],
+     "range": [
+      3.98874e-05,
+      1.9629
+     ]
+    },
+    {
+     "name": "secD",
+     "color": [
+      255,
+      191,
+      81
+     ],
+     "range": [
+      0.000388309,
+      15.3024
+     ]
+    }
+   ],
+   "cells": {
+    "S": [
+     255,
+     160,
+     122
+    ],
+    "SC1": [
+     118,
+     188,
+     255
+    ],
+    "SC2": [
+     132,
+     230,
+     171
+    ],
+    "A": [
+     255,
+     206,
+     125
+    ],
+    "B": [
+     201,
+     165,
+     255
+    ]
+   },
+   "alpha": 0.72,
+   "gamma": 0.8,
+   "smooth": 0.65,
+   "body": 0.75,
+   "flip": false,
+   "window": [
+    0,
+    512
+   ]
+  },
+  {
+   "task": "synchronized_oscillation",
+   "label": "Synchronized oscillation",
+   "family": "Signal dynamics",
+   "fields": [
+    {
+     "name": "secA",
+     "color": [
+      237,
+      98,
+      82
+     ],
+     "range": [
+      0.451414,
+      6.48693
+     ]
+    }
+   ],
+   "cells": {
+    "A": [
+     255,
+     160,
+     122
+    ]
+   },
+   "alpha": 0.9,
+   "gamma": 0.65,
+   "smooth": 0.65,
+   "body": 0.25,
+   "flip": false,
+   "window": [
+    60,
+    108
+   ],
+   "more": [
+    {
+     "name": "secB",
+     "color": [
+      94,
+      155,
+      255
+     ],
+     "range": [
+      0.0002565,
+      0.757588
+     ]
+    },
+    {
+     "name": "secC",
+     "color": [
+      86,
+      214,
+      144
+     ],
+     "range": [
+      0.0189265,
+      0.655065
+     ]
+    },
+    {
+     "name": "secD",
+     "color": [
+      255,
+      191,
+      81
+     ],
+     "range": [
+      0.900482,
+      2.09507
+     ]
+    }
+   ]
+  },
+  {
+   "task": "traveling_waves",
+   "label": "Traveling waves",
+   "family": "Signal dynamics",
+   "fields": [
+    {
+     "name": "secA",
+     "color": [
+      237,
+      98,
+      82
+     ],
+     "range": [
+      0.789297,
+      10.0942
+     ]
+    }
+   ],
+   "cells": {
+    "A": [
+     255,
+     160,
+     122
+    ]
+   },
+   "alpha": 0.9,
+   "gamma": 0.65,
+   "smooth": 0.65,
+   "body": 0.25,
+   "flip": false,
+   "window": [
+    120,
+    168
+   ],
+   "more": [
+    {
+     "name": "secB",
+     "color": [
+      94,
+      155,
+      255
+     ],
+     "range": [
+      0.000789267,
+      0.394785
+     ]
+    },
+    {
+     "name": "secC",
+     "color": [
+      86,
+      214,
+      144
+     ],
+     "range": [
+      0.100183,
+      1.23386
+     ]
+    },
+    {
+     "name": "secD",
+     "color": [
+      255,
+      191,
+      81
+     ],
+     "range": [
+      4.919,
+      9.61352
+     ]
+    }
+   ]
+  },
+  {
+   "task": "signal_relay",
+   "label": "Signal relay",
+   "family": "Signal dynamics",
+   "fields": [
+    {
+     "name": "fieldX",
+     "color": [
+      177,
+      133,
+      255
+     ],
+     "range": [
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "name": "secA",
+     "color": [
+      237,
+      98,
+      82
+     ],
+     "range": [
+      0.0109334,
+      4.46051
+     ]
+    }
+   ],
+   "cells": {
+    "A": [
+     255,
+     160,
+     122
+    ]
+   },
+   "alpha": 0.9,
+   "gamma": 0.65,
+   "smooth": 0.65,
+   "body": 0.25,
+   "flip": false,
+   "window": [
+    0,
+    60
+   ],
+   "more": [
+    {
+     "name": "secB",
+     "color": [
+      94,
+      155,
+      255
+     ],
+     "range": [
+      1.17168,
+      15.4186
+     ]
+    },
+    {
+     "name": "secC",
+     "color": [
+      86,
+      214,
+      144
+     ],
+     "range": [
+      0.0427026,
+      1.69573
+     ]
+    },
+    {
+     "name": "secD",
+     "color": [
+      255,
+      191,
+      81
+     ],
+     "range": [
+      2.39992,
+      13.3671
+     ]
+    }
+   ]
+  }
+ ],
+ "others": [
+  {
+   "task": "protuberance_formation",
+   "label": "Protuberance formation",
+   "family": null,
+   "fields": [
+    {
+     "name": "secA",
+     "color": [
+      255,
+      176,
+      0
+     ],
+     "range": [
+      0.0,
+      2.80776
+     ]
+    },
+    {
+     "name": "secD",
+     "color": [
+      128,
+      100,
+      244
+     ],
+     "range": [
+      1.98792e-06,
+      37.4701
+     ]
+    }
+   ],
+   "cells": {
+    "A": [
+     161,
+     220,
+     234
+    ],
+    "Base": [
+     230,
+     197,
+     223
+    ]
+   },
+   "alpha": 0.72,
+   "gamma": 0.8,
+   "smooth": 0.65,
+   "body": 0.75,
+   "flip": false,
+   "window": [
+    0,
+    192
+   ],
+   "region": [
+    9.0,
+    0,
+    20.0,
+    10
+   ],
+   "follow": {
+    "type": "A",
+    "above": 19.0
+   }
+  }
+ ]
+}
