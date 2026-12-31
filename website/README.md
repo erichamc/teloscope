@@ -21,7 +21,7 @@ The website consists of static files. The live pictures require a browser with W
 | `index.html` | The page, written by `tools/build_page.py` from `tools/page.html` and the manuscript text. Edit those instead |
 | `howto.html`, `howto.css` | The How-to page and its style. The page is written by `tools/build_howto.py` from `tools/howto.html` and the training history in `tools/howto_training.csv`. Edit those instead |
 | `howto/` | Population control with untrained policy weights, written by `tools/export.py --untrained 0` |
-| `site.json` | Address of the website, repository, preprint and data, and the branches that hold the repository and the website |
+| `site.json` | Address of the website, repository and preprint, and the branches that hold the repository and the website |
 | `page.css`, `page.js` | Style, references and section list, also used by the How-to page |
 | `main.js`, `gallery.js`, `gallery.css`, `live.js` | The gallery and the live pictures beside the text |
 | `task.js`, `task.css`, `about.json` | The larger view of a task and its text |

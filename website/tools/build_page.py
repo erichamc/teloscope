@@ -293,7 +293,7 @@ def page():
         "title": title, "authors": authors, "affiliations": "".join(f"<span>{a}</span> " for a in affiliations), "correspondence": correspondence, "abstract": abstract, "body": text, "back": back(main),
         "references": reference_list, "count": str(count), "meta": meta(title, summary.group(1)[0].upper() + summary.group(1)[1:], quote["doi"]),
         "contents": "\n".join(f'<li{"" if top else " class=\"sub\""}><a href="#{i}">{name}</a></li>' for i, name, top in entries),
-        "reading": quote["reading"], "bibtex": html.escape(quote["bibtex"]), "doi": quote["doi"], "server": site["preprint"]["server"], "repository": site["repository"], "data": site["data"],
+        "reading": quote["reading"], "bibtex": html.escape(quote["bibtex"]), "doi": quote["doi"], "server": site["preprint"]["server"], "repository": site["repository"],
         "share": share(title, f"{site['address']}/"), "date": f"{posted:%B} {posted.day}, {posted.year}",
     }
     template = (HERE / "page.html").read_text()
