@@ -7,6 +7,7 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from dataclasses import dataclass
 
 import jax
@@ -24,6 +25,9 @@ from biomarl.rewards.registry import (
     builtin_reward_registry,
 )
 from biomarl.utils.validate import validate_experiment_file
+
+
+FRAMEWORK = Path(__file__).resolve().parents[1]
 
 
 @dataclass(frozen=True)
@@ -118,7 +122,7 @@ def test_external_params_are_strictly_coerced(tmp_path):
 
 
 def test_external_reward_executes_under_jit_and_declares_signal_usage():
-    config_path = "configs/experiment/core_0d_minimal.yaml"
+    config_path = str(FRAMEWORK / "configs/experiment/core_0d_minimal.yaml")
     registry = builtin_reward_registry.extend(_provider())
     config = validate_experiment_file(config_path)
     config.rewards = RewardsCfg(
@@ -157,7 +161,7 @@ def test_external_reward_executes_under_jit_and_declares_signal_usage():
 
 def test_external_episode_builder_uses_kind_not_instance_name():
     registry = builtin_reward_registry.extend(_provider())
-    config = validate_experiment_file("configs/experiment/core_0d_minimal.yaml")
+    config = validate_experiment_file(str(FRAMEWORK / "configs/experiment/core_0d_minimal.yaml"))
     config.rewards = RewardsCfg(
         terms={
             "arbitrary_metric_name": RewardsTermCfg(
@@ -172,7 +176,7 @@ def test_external_episode_builder_uses_kind_not_instance_name():
 
 
 def test_builtin_kind_params_normalize_to_legacy_handler_fields():
-    config = validate_experiment_file("configs/experiment/core_0d_minimal.yaml")
+    config = validate_experiment_file(str(FRAMEWORK / "configs/experiment/core_0d_minimal.yaml"))
     type_name = next(iter(config.types))
     term = RewardsTermCfg(
         kind="biomarl.population_band",

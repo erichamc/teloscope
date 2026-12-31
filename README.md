@@ -192,7 +192,15 @@ Building the figures does not retrain policies. Simulations are stochastic, so t
 
 ## Check or extend the repository
 
-Use the root workspace and lockfile. The framework's own lock is retained for standalone snapshots. The framework reference identifies which commands run inside its folder.
+After a change, run the default tests from the repository root. They cover the core of the framework, replay the two example policies and take about 40 seconds on a laptop.
+
+```sh
+uv run --locked pytest -n 4
+```
+
+They leave out the slower and more specialized framework tests and the tests of the survey tasks. When a change touches one of those parts, add its tests by path, for example `uv run --locked pytest tasks/spot_spacing/tests`. The files in the default set are listed in [pyproject.toml](pyproject.toml).
+
+The full checks are for releases and for changes across the whole repository. They take about ten minutes.
 
 ```sh
 uv run --locked pytest -q tests
@@ -201,7 +209,7 @@ uv run --locked python scripts/test_tasks.py
 (cd framework && uv run --locked --all-packages pytest tests -n 4)
 ```
 
-The tests confirm that each published configuration equals the one its run was trained with. The release check loads every policy. The full training stress test is available by setting `BIOMARL_FULL_TRAIN_TEST=1` when running `framework/tests/test_train.py`.
+Use the root workspace and lockfile. The framework's own lock is retained for standalone snapshots. The tests in `tests` confirm that each published configuration equals the one its run was trained with. The release check loads every policy. The full training stress test is available by setting `BIOMARL_FULL_TRAIN_TEST=1` when running `framework/tests/test_train.py`.
 
 Teloscope is intended to grow. Each validated task makes the next one easier to specify and explain, because agents draw on prior tasks as examples. To add a task, put its package beside the others and add it to the workspace members in [pyproject.toml](pyproject.toml). Update the workspace lock with `uv lock`. For a task using the current framework, generate and validate a portable framework lock with
 

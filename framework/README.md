@@ -888,9 +888,13 @@ empty `--canonical-destination-root`.
 
 ## Run tests
 
-Run the onboarding tests at the repository root. Start framework tests
-inside `framework/` so that relative fixture paths resolve. Keep
-`--all-packages` there to include the task providers.
+Run the default tests at the repository root with `uv run --locked pytest -n 4`.
+They cover the core of the framework in about 40 seconds. Start the other
+framework tests inside `framework/` so that relative fixture paths resolve,
+and keep `--all-packages` there to include the task providers. After a change
+to the environment, for example, add `tests/test_env.py`, or
+only the part concerned, as in `pytest tests/test_env.py -k mutation`.
+Run the onboarding and example tests with
 
 ```sh
 uv run --locked pytest -q tests/test_onboarding.py

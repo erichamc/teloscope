@@ -470,4 +470,4 @@ uv run --locked python scripts/retrain.py tasks/cued_aggregation/runs/seed2
 
 ## Tests
 
-From the repository root run `uv run --locked python scripts/test_tasks.py`. Each of the 19 survey test directories runs in its own process. The two population tasks use the framework and paper checks. The Synchronized oscillation tests use the resolved discovery configuration saved next to the tests.
+The default tests of the repository leave out the survey tasks. To test one task, give its folder, as in `uv run --locked pytest tasks/spot_spacing/tests`. To test them all, run `uv run --locked python scripts/test_tasks.py` from the repository root. Each of the 19 survey test directories runs in its own process. The two population tasks use the framework and paper checks. The Synchronized oscillation tests use the resolved discovery configuration saved next to the tests.
