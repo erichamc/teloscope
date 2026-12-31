@@ -1,37 +1,33 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
-"""Regenerate S_environment from simulator measurements at final print size."""
-import argparse
-import json
+"""Draw panels A-D and F of Extended Data Fig. 1 from simulator measurements. build_page.py places them."""
 from pathlib import Path
 import sys
 
 import matplotlib as mpl
 mpl.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import to_rgb
 from matplotlib.ticker import FuncFormatter
 
 from biomarl.viz import plotting, task_diagram as diagram
-from layout import AXES, BEARING, PAGE, PANELS, ROWS, TITLE_HEIGHT, check
+from layout import AXES, PANELS, TITLE_HEIGHT
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "main_figures"))
 sys.path.insert(0, str(HERE.parent / "survey_mechanisms"))
 from fig1_cell_ligands.draw import CHANNELS
 from figure2.artwork import BLUE, PINK, MUTANT, NAIVE
-from mechanism_grid import check_text
 
 C1, VIOLET, GOLD = [channel[3] for channel in CHANNELS]
 GROUP = "#626363"  # Group titles, as in Figures 1–3.
 TITLES = {"A":"Environment settings", "B":"Cell-type constraints", "C":"Population pulses",
-          "D":"Heritable changes in sensing", "E":"One timestep in a well-mixed world"}
+          "D":"Heritable changes in sensing", "F":"One timestep in a well-mixed world"}
 
 
 def label(art, x, y, value, *, ha="center", color="black", **kw):
@@ -137,15 +133,16 @@ def mutations(art,d):
     label(art,278,20,f'{d["per_cell_probability"]:.0%} per cell per hour',color=NAIVE)
 
 
-def timestep(art,d):
+def timestep(art,d,place):
     # Columns are successive states of the world. Arrows between them are the simulator's operations.
-    centers=[98,180,262,344,422]
+    centers=place["centers"]
     steps=["Make c$_{1}$","Release c$_{1}$","Divide","Timers, decay"]
-    label(art,centers[0],7,"Start",color=GROUP)
-    label(art,centers[-1],7,"Next start",color=GROUP)
+    label(art,centers[0],place["heads"],"Start",color=GROUP)
+    label(art,centers[-1],place["heads"],"Next start",color=GROUP)
     for step,a,b in zip(steps,centers[:-1],centers[1:],strict=True):
         label(art,(a+b)/2,7,step,style="italic")
-        diagram.dart(art,(a+13,14.5),(b-13,14.5),head=3.7,lw=.6)
+        before,after=place["inset"]
+        diagram.dart(art,(a+before,14.5),(b-after,14.5),head=3.7,lw=.6)
     labels=["Cells alive", "c$_{1}$ stored in parent", "Extracellular c$_{1}$", "Parent cycle timer (h)", "c$_{1}$ sensed by policy"]
     n=d["division_count"]; timer=d["starter_timer"]
     v=d["field0"]; s=d["store0"]
@@ -156,58 +153,10 @@ def timestep(art,d):
             [timer,timer,timer,d["division_parent_timer"],end],
             [d["sensed"],None,None,None,d["next_sensed"][0]]]
     for i,(name,row) in enumerate(zip(labels,values,strict=True)):
-        y=28+9.5*i
+        y=28+place["pitch"]*i
         label(art,1,y,name,ha="left")
         for x,val in zip(centers,row,strict=True):
             word="–" if val is None else f"{val:.3f}".rstrip("0").rstrip(".")
             label(art,x,y,word)
-    label(art,1,79,"The policy senses c$_{1}$ as each step starts. Here it makes and releases c$_{1}$ at rate 1 and asks to divide, "
-          "which the 1 h timer allows. Extracellular c$_{1}$ decays at 0.2 per hour.",ha="left",color=GROUP)
-
-
-def render(names,bounds,data,stem,*,lettered=False):
-    l,t,r,b=bounds
-    fig=plt.figure(figsize=((r-l)/72,(b-t)/72),dpi=144)
-    for name in names:
-        x,y,right,foot=PANELS[name]
-        center = ((x + right) / 2 - l) / (r - l)
-        fig.text(center, 1-(y+6-t)/(b-t), TITLES[name], size=6, ha="center", va="baseline", color=GROUP)
-        y += TITLE_HEIGHT
-        art=fig.add_axes(rect(bounds,x,y,right-x,foot-y))
-        art._page_bounds=bounds
-        art.set(xlim=(0,right-x),ylim=(foot-y,0))
-        art.axis("off")
-        func,key={"A":(environment,"fields"),"B":(populations,"population"),"C":(pulses,"pulses"),
-                  "D":(mutations,"mutants"),"E":(timestep,"trace")}[name]
-        func(art,data[key])
-    if lettered:
-        for baseline,row in ROWS:
-            for name in row:
-                x=PANELS[name][0]
-                fig.text((x-12*BEARING[name]/2048)/r,1-baseline/b,name,size=12,weight="bold",va="baseline")
-    check_text(fig)
-    plotting.save_figure(fig,stem,formats=("pdf","svg","png") if lettered else ("pdf",),
-                         dpi=400,transparent=False)
-
-
-def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--simulate",action="store_true",help="rerun fixed-policy demonstrations first")
-    args=parser.parse_args()
-    check()
-    import simulate
-    if args.simulate:
-        simulate.main()
-    data=json.loads((HERE/"demonstrations.json").read_text())
-    if data["source_sha256"] != simulate.source_hashes():
-        raise ValueError("Simulator sources changed; regenerate the measurements with --simulate")
-    diagram.apply_style()
-    mpl.rcParams.update({"savefig.bbox":None,"svg.fonttype":"none","axes.grid":False,
-                         "axes.labelsize":6,"axes.labelpad":1.5,"pdf.fonttype":42})
-    for name,bounds in PANELS.items():
-        render(name,bounds,data,HERE/"panels"/f"s_environment_{name}")
-    render(PANELS,PAGE,data,HERE/"s_environment",lettered=True)
-
-
-if __name__=="__main__":
-    main()
+    for i,line in enumerate(place["lines"]):
+        label(art,1,place["note"]+i*place["leading"],line,ha="left",color=GROUP)

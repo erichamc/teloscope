@@ -1,13 +1,13 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Cued aggregation: per-cell series, motor cuts, gain and speed scaling, and open-loop steering probes.
 
-The symbolic arm is the revised rule refinements/aligned_cued_aggregation.py (pass it with --policy until it is registered).
+The symbolic arm is the revised rule refinements/aligned_cued_aggregation.py.
 
 Observation columns: 0 cue, 7 C level, 8-9 C gradient (x, y), 10 D level, 11-12 D gradient (x, y).
 Packed action: 4-7 synthesis, 8-11 store decay, 12-15 release (ligands A-D), 16-17 velocity (y, x).
@@ -190,7 +190,7 @@ def probe(ctx):
             [along(policy, sets["high"], GD, .1,
                    lambda o, c=c: o.at[:, C].set(float(c)).at[:, jnp.asarray(GC)].set(0.)) for c in grids["C"]])
         # The same on early high-cue states (hours 3-24 of the first recorded world, cue 0.99), where C is
-        # still scarce. The audit calibrated the damping on such states.
+        # still scarce. The damping of the symbolic policy was calibrated on such states.
         out[f"{arm}_D_by_C_early"] = np.array(
             [along(policy, early, GD, .1, lambda o, c=c: o.at[:, C].set(float(c))) for c in grids["C"]])
         out[f"{arm}_C_by_C"] = np.array(

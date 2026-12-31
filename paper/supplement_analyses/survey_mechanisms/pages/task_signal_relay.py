@@ -1,35 +1,25 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Signal relay: the complete cell rule, evidence for each interaction, and the front it predicts.
 
-The symbolic policy is the revised relay rule, refinements/aligned_signal_relay.py (record in aligned_signal_relay.md).
+The symbolic policy is the revised relay rule, refinements/aligned_signal_relay.py (record in
+refinements/aligned_signal_relay.md).
 
-Data: pages/data/110.json and 110_worlds.csv, written by pages/analysis/model_signal_relay.py from replays made with
-pages/tools/sim.py and pages/analysis/study_signal_relay.py. The neural arm goes to <raw>, the symbolic arm and the
-probe to <raw>/aligned, with <raw> = analysis_outputs/survey_mechanism_pages/110.
+Data: pages/data/110.json and 110_worlds.csv. In the survey_mechanisms folder,
 
-    python pages/tools/sim.py 110 --study pages/analysis/study_signal_relay.py --probe --out <raw>/aligned
-    python pages/tools/sim.py 110 --study pages/analysis/study_signal_relay.py --arm neural \
-        --conditions native no_cue no_arrival no_return outlet_no_return early quiet early+mute6 early+mute8 \
-        --seeds $(seq 67201 67212) --out <raw>
-    python pages/tools/sim.py 110 --study pages/analysis/study_signal_relay.py --arm neural \
-        --conditions early+x0.1 early+x0.15 early+x0.2 early+x0.25 early+x0.3 early+x0.4 early+x0.5 \
-        early+x0.7 early+x1.5 early+x2 early+x3 --seeds $(seq 67201 67212) --out <raw>
-    python pages/tools/sim.py 110 --study pages/analysis/study_signal_relay.py --arm neural \
-        --conditions cue1 cue2 cue4 cue6 cue18 cue24 cue36 --seeds $(seq 67201 67212) --out <raw>
-    (the same three commands with --arm symbolic --out <raw>/aligned)
-    python pages/tools/sim.py 110 --study pages/analysis/study_signal_relay.py --arm neural \
-        --conditions only_A early+only_A quiet+only_A early+level_A early+only_A+x0.15 early+only_A+x0.2 \
-        early+only_A+x0.4 early+only_A+x0.7 early+only_A+x2 early+only_A+mute6 --seeds $(seq 67201 67212) --out <raw>
-    python pages/tools/sim.py 110 --study pages/analysis/study_signal_relay.py --arm neural \
-        --conditions level_export no_return+level_export outlet_no_return+level_export only_A+no_return \
-        early+level_export early+level_store --seeds $(seq 67201 67212) --out <raw>
-    python pages/analysis/model_signal_relay.py
+    python pages/analysis/measure.py signal_relay
+
+replays both policies with pages/tools/sim.py and pages/analysis/study_signal_relay.py, and
+pages/analysis/model_signal_relay.py computes the reduced model and writes the data. The page is then drawn from
+them. measure.py lists every condition and its worlds.
+
+Every condition is replayed in 12 matched worlds (67201 to 67212). The conditions that hold every input except A
+and the cue at its mean, and those that hide the level of A, are replayed for the trained policy only.
 """
 from matplotlib.lines import Line2D
 import numpy as np

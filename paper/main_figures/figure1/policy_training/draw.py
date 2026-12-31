@@ -1,11 +1,11 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
-"""Draw the Figure 1G placement insert for the existing lettered assembly."""
+"""Draw policy training, panel G of Extended Data Fig. 1."""
 
 from pathlib import Path
 import sys
@@ -108,7 +108,7 @@ def credit_timelines(ax):
     label(ax, 93.5, 101, "High")
 
 
-def main():
+def main(out=OUT, formats=("pdf", "svg", "png")):
     with mpl.rc_context():
         d.apply_style()
         fig = plt.figure(figsize=(WIDTH / 72, HEIGHT / 72))
@@ -122,7 +122,7 @@ def main():
         label(ax, 55, 111.05, "Combine advantages")
         label(ax, 55, 118, "PPO update to policy weights")
         elbow(ax, [(13, 118), (2.5, 118), (2.5, 16.5), (8, 16.5)])
-        plotting.save_figure(fig, OUT / "policy_training", formats=("pdf", "svg", "png"),
+        plotting.save_figure(fig, out / "policy_training", formats=formats,
                              transparent=True, dpi=600)
 
 

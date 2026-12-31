@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -28,11 +28,11 @@ the age of the organizer and the state of the other niche. The chain is started 
 the 192 hours of an episode, as the simulated tissues are. Its stationary state is reported separately.
 
 Nothing here is fitted to either simulated tissue. Run after pages/tools/sim.py has written the replays and the
-probe (see the page docstring): writes pages/data/014.json and pages/data/014_worlds.csv.
+probe (see measure.py): writes pages/data/014.json and pages/data/014_worlds.csv.
 """
-import os
 import json
 from pathlib import Path
+import sys
 
 import numpy as np
 import pandas as pd
@@ -40,8 +40,9 @@ from scipy import fft
 from scipy.special import expit
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("BIOMARL_CHECKOUT", HERE.parents[5] / "biomarl"))   # folder of the hourly replays (not included)
-RAW = ROOT / "analysis_outputs/survey_mechanism_pages/014"
+sys.path.insert(0, str(HERE.parent / "tools"))
+from sim import REPLAYS
+RAW = REPLAYS / "014"
 SEEDS = range(67201, 67225)
 SIDE, GRID = 10., 64
 STEP = SIDE/GRID

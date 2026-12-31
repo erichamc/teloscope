@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -46,6 +46,14 @@ FIGURE_ROWS = (
 )
 assert sorted(task for row in FIGURE_ROWS for task in row if task) == sorted(ENDPOINTS)
 
+# Family names that the paper prints in place of those in the survey data.
+PRINTED = {"Threat elimination": "Immunity"}
+
+
+def printed(family):
+    """A family of the survey data under the name that the paper prints."""
+    return dict(family, name=PRINTED.get(family["name"], family["name"]))
+
 
 def task_slug(case):
     """Resolve an internal table key to the task name printed in the figure."""
@@ -63,7 +71,7 @@ def families():
     labels = {p["survey"]: selection[p["survey"]].get("label", p["label"])
               for p in source["panels"] if not p.get("placeholder") and p["survey"] in ENDPOINTS}
     assert labels == {case: entry[0] for case, entry in ENDPOINTS.items()}
-    family = {task: group for group in source["settings"]["categories"] for task in group["members"] if task in labels}
+    family = {task: printed(group) for group in source["settings"]["categories"] for task in group["members"] if task in labels}
     assert list(ENDPOINTS) == [task for group in source["settings"]["categories"] for task in group["members"] if task in labels]
     return family
 

@@ -14,7 +14,7 @@ saved_json_sha256_before_export:
   metadata.json: 65d260ef25741a70fbc19235787b83713741d9085d136c41f0c20bd5510a4358
 mechanism:
   symbolic_policy.py:
-    sha256: 77ab1f5914b8401e9038be1004f9fb9e0d04df7dfe83cd4546959bd33621ed35
+    sha256: bd5a7221c1f01c8e79f7561559af5ffb38b65f6f54259dd85df82dd7adec2f13
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_traveling_waves.py
     original_sha256: 76024408031c3a0ddcacd48277e7b568426d82895ff7d1429d319dac34388160
   record.md:

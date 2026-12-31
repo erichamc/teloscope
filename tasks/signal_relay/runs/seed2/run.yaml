@@ -14,7 +14,7 @@ saved_json_sha256_before_export:
   metadata.json: 8a7152ef3475e3a59e5eecd08f5b87623643198d0c9962e2aa0f23b6bd1d5024
 mechanism:
   symbolic_policy.py:
-    sha256: b2a2bfffd74588dec00356f65a000e3e2dad80696f36f6fd71dcbd9a4f7d2809
+    sha256: 5910064f5ab3ff9713cd997defaf62b6d3046489b260e93461392e1d76fe5bab
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_signal_relay.py
     original_sha256: 4397f8119ef205fbabaec4bb07d3687c28601de1ff9abf6f34d3538968662572
   record.md:

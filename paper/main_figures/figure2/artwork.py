@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -23,12 +23,13 @@ RED, INK = "#b53029", "#050606"
 # Stroke of the action arrows and length of their notched head, in points. The head covers the
 # same area as the 4.7 by 5.4 pt triangle of the Illustrator artboard it replaces.
 GLYPH_STROKE, GLYPH_HEAD = .9, 5.6
+# The division loop is too tight for that head, which would lie along it.
+LOOP_HEAD = 4.25
 # Outline of a drawn cell, as in the Figure 3 cell drawings.
 CELL_OUTLINE = .85
-# How a secreted ligand is drawn. "vector" is the figure (adopted 2026-12-13) and follows
+# How a secreted ligand is drawn. "vector" is the figure and follows
 # Figure 1: a ligand is an entry of the external-ligand vector, and an axis label that names a
-# ligand carries no mark. "tokens" is the earlier drawing, a cluster of dots in L and P and beside
-# each such axis label. generate.py sets this.
+# ligand carries no mark. "tokens" is a cluster of dots, also beside each such axis label.
 LIGANDS = "vector"
 # Fill of a vector entry, the color of the links it sends in panel P and of its label.
 ENTRY = {"A": "#5db86f", "B": "#c7443f"}
@@ -95,16 +96,27 @@ def signal_axes(ax, x, y, *, b_x=None, b_y=None):
 
 
 def proliferation(ax, x, y, scale=1, mirror=False):
-    """Illustrator's curved proliferation arrow, relative to the upper-right tail.
+    """The division loop: an arc from the upper right, over the top, round to an arrowhead below its start.
 
-    The mirrored loop opens to the left and takes x, y as its upper-left tail.
+    x is the right edge of the loop, at its arrowhead, and y the height of its upper end. The loop is
+    5.3 units in radius. It is tight, so the notch of the head sits on the circle and the head turns
+    outward from the chord there, which leaves its two barbs equally clear of the arc. The mirrored
+    loop opens to the left and takes x as its left edge.
     """
-    origin, step = np.array([x, y]), scale * np.array([-1 if mirror else 1, 1])
-    bezier(ax, origin + step * np.array([(0, 0), (-2.11, -2.07), (-5.50, -2.03),
-           (-7.57, .08), (-9.64, 2.19), (-9.60, 5.58), (-7.49, 7.65),
-           (-6.38, 8.74), (-4.90, 9.25), (-3.46, 9.17)]), lw=GLYPH_STROKE)
-    arrow(ax, origin + step * np.array((-3.46, 9.17)), origin + step * np.array((.08, 7.57)),
-          head=GLYPH_HEAD * scale, lw=GLYPH_STROKE)
+    radius, size, start, tip, turn = 5.3, LOOP_HEAD, 38, 4, 9  # Angles in degrees; start and tip from the right.
+    step = scale * np.array([-1 if mirror else 1, 1])
+
+    def at(degrees):
+        angle = np.radians(degrees)
+        return np.array([x, y]) + step * np.stack([radius*np.cos(angle) - 5.63, 3.87 - radius*np.sin(angle)], axis=-1)
+
+    half = np.degrees(np.arcsin(.35*size/radius))  # The notch lies .7 of the head behind its tip.
+    notch = 360 - tip - 2*half
+    along = np.radians(notch + half + 90 - turn)
+    point = at(notch) + step * .7*size*np.array([np.cos(along), -np.sin(along)])
+    diagram.dart_head(ax, point, at(notch), head=size*scale, color=INK)
+    # The arc runs slightly into the head, so that no seam shows.
+    line(ax, at(np.linspace(start, notch + 4, 90)), lw=GLYPH_STROKE, zorder=4)
 
 
 def death(ax, x, y, scale=1):

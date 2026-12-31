@@ -15,7 +15,7 @@ saved_json_sha256_before_export:
   metadata.json: 01858b32011ae7920cd3a4d65a0ae3a1deff28bd222c4b916fcba3292f093831
 mechanism:
   symbolic_policy.py:
-    sha256: 2d7e0fbc8e913eab8c39e6c1fa1302ffcefda6da36cd83f2037f65f6728acb31
+    sha256: ceeea9f8ee2fd0b50a4d290119e57845458f84ee275390ae6925c5d95ce85461
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_scale_dependent_gradient.py
     original_sha256: d17bd07795f50794d47c3f5a349bfe19d4106b134d0dec4a282db0b28a18bf53
   record.md:

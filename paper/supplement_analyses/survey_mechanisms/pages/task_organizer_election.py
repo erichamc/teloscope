@@ -1,31 +1,25 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Organizer election: the complete cell rule, evidence for each interaction, and the niche chain it implies.
 
-The symbolic policy is refinements/aligned_organizer_election.py (record in refinements/aligned_organizer_election.md).
+The symbolic policy is refinements/aligned_organizer_election.py (record in
+refinements/aligned_organizer_election.md).
 
-Data: pages/data/014.json and 014_worlds.csv, written by pages/analysis/model_organizer_election.py from replays and probes made
-with pages/tools/sim.py and pages/analysis/study_organizer_election.py.
+Data: pages/data/014.json and 014_worlds.csv. In the survey_mechanisms folder,
 
-    PAGE014_FULL=1 python pages/tools/sim.py 014 --study pages/analysis/study_organizer_election.py --arm neural \
-        --conditions native --seeds $(seq 67201 67224) --out <raw>
-    python pages/tools/sim.py 014 --study pages/analysis/study_organizer_election.py --arm neural symbolic \
-        --conditions slope_x0 slope_x0.5 slope_x1.5 slope_x2 slope_x3 claim_D0 claim_noD source_x0 source_x0.5 \
-        source_x2 quit_hold_contact keep_noD keep_even keep_blind uptake_low --seeds $(seq 67201 67224) --out <raw>
-    python pages/tools/sim.py 014 --study pages/analysis/study_organizer_election.py --arm symbolic \
-        --conditions native --seeds $(seq 67201 67224) --out <raw>
-    python pages/tools/sim.py 014 --study pages/analysis/study_organizer_election.py --arm neural \
-        --conditions fate_blind_A fate_blind_B fate_blind_C fate_blind_contact release_only_D \
-        --seeds $(seq 67201 67212) --out <raw>
-    python pages/tools/sim.py 014 --study pages/analysis/study_organizer_election.py --probe --out <raw>
-    python pages/analysis/model_organizer_election.py
+    python pages/analysis/measure.py organizer_election
 
-with <raw> = analysis_outputs/survey_mechanism_pages/014.
+replays both policies with pages/tools/sim.py and pages/analysis/study_organizer_election.py, and
+pages/analysis/model_organizer_election.py computes the reduced model and writes the data. The page is then drawn
+from them. measure.py lists every condition and its worlds.
+
+The conditions are replayed in 24 matched worlds (67201 to 67224). Those that hide one input from both fate
+decisions, and the one in which D is the only ligand released, are replayed for the trained policy in the first 12.
 """
 import numpy as np
 

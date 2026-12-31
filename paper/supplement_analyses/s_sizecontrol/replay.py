@@ -1,23 +1,31 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
-"""Replay population-size assays in the archived Figure 1L runtime."""
-from pathlib import Path
-from importlib.util import find_spec
-import hashlib
-from io import BytesIO
-import subprocess
-import sys
-import tarfile
-from tempfile import TemporaryDirectory
+"""Replay the population size assays of Extended Data Fig. 2 from the trained policies.
 
-import numpy as np
+    training     Four untrained policies, and the training-checkpoints run after each saved update, from 6, 10, 14
+                 and 18 founders at each target.
+    robustness   The trained policy from 0 to 24 founders, and at targets from 2 to 18 cells.
+    pulses       The trained policy with and without a population pulse at hour 64, in paired cultures.
+
+    uv run --locked --group paper python paper/supplement_analyses/s_sizecontrol/replay.py [--out DIR]
+
+The three parts are replayed in parallel, each in its own process, in the framework of the trained run. Two parts of
+size_assays.npz need files that the repository does not hold, and are carried over from the saved file: the
+replays after 64, 128 and 256 updates, and the training reward of the four naive seeds.
+"""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import sys
 
 HERE = Path(__file__).resolve().parent
+RUNS = HERE.parents[2] / "tasks/population_size/runs"
+# Label of the framework revision with which the saved assays were first measured.
 REV = "sha256:8e6413cd27ea931c2f253eac36d9a3f082fd55f5926baf25ded753941138d49e"
 RUN = "5omqa0uf"
 NAIVE = ("3c3qu818", "b3z3a41l", "7hfenhkv", "78b9hxbn")
@@ -25,42 +33,44 @@ UPDATES = (0, 4, 8, 20, 64, 128, 256, 512)
 TARGETS = (4, 8, 12, 16)
 SEED = 1129
 BATCH = 48
+PARTS = ("training", "robustness", "pulses")
+RANDOM_SEEDS = (101, 102, 103, 104)
 
 
-def archived_revision(repo):
-    """Identify the original checkout without publishing its private commit ID."""
-    revisions = subprocess.check_output(["git", "-C", repo, "rev-list", "--all"])
-    for revision in revisions.splitlines():
-        if "sha256:" + hashlib.sha256(revision).hexdigest() == REV:
-            return revision.decode("ascii")
-    raise RuntimeError("Recollection requires the original history. Use the bundled assays to draw the figure.")
+def public_run(source):
+    """The folder of a trained run, given the name it was trained under, or None if the repository lacks it."""
+    import yaml
+    for record in sorted(RUNS.glob("*/run.yaml")):
+        if yaml.safe_load(record.read_text())["source_run"].split()[0] == source:
+            return record.parent
+    return None
 
 
-def artifact_root(repo, run):
-    root, = (repo / "wandb").glob(f"run-*-{run}/files/artifacts/*")
-    return root
-
-
-def collect(repo):
+def measure(part, cache):
+    """Replay one part of the assays. Runs in the framework of the run, in its own process."""
     import jax
     import jax.numpy as jnp
-    import run_summary as rs
-    from biomarl.agents.policies.rollout import build_batched_policy_sampler
+    import numpy as np
+    import orbax.checkpoint as ocp
+    from biomarl.agents.policies.rollout import (
+        build_batched_policy_sampler, build_rollout_ops, execute_batched_policy_step,
+    )
+    from biomarl.analysis.policy_probe import _patch_params_for_adapter, load_artifact, prepare_env_and_adapters
     from biomarl.envs.adapter.marl_env import _build_step_cache
 
-    root = artifact_root(repo, RUN)
-    artifact = rs._load_artifact_for_row({"artifact_root": str(root)})
-    env, adapters, params, dims, meta, _ = rs._prepare_env_and_adapters(artifact)
+    root = public_run(RUN)
+    artifact = load_artifact(root)
+    env, adapters, params, dims, meta = prepare_env_and_adapters(artifact)
+    ts = env.type_static["A"]
     assert (env.cfg.types["A"].min_initial, env.cfg.types["A"].max_initial) == (6, 18)
-    assert env.type_static["A"].N == 24 and tuple(env.world_static.field_names) == ("secA", "target")
+    assert ts.N == 24 and tuple(env.world_static.field_names) == ("secA", "target")
     assert env.cfg.world.fields["target"].decay == 0 and env.cfg.time.step_duration == 1
-    assert env.type_static["A"].pulse_delta_min == -10 and env.type_static["A"].pulse_delta_max == 10
+    assert ts.pulse_delta_min == -10 and ts.pulse_delta_max == 10
     env.cfg.types["A"].min_initial, env.cfg.types["A"].max_initial = 0, 24
 
     # Select reset keys by their initial count. All other reset variables, including
     # intracellular states, ligand and division clocks, come from the native reset.
-    rootkey = jax.random.PRNGKey(SEED)
-    key_pool = jax.random.split(rootkey, 16384)
+    key_pool = jax.random.split(jax.random.PRNGKey(SEED), 16384)
     def nfounders(key):
         return env.reset(key)[1].pops["A"].alive.sum()
     founders = np.asarray(jax.jit(jax.vmap(nfounders))(key_pool))
@@ -74,7 +84,7 @@ def collect(repo):
                               pulse_next_step={"A": pulse}, cache=None)
         return state.replace(cache=_build_step_cache(env, state))
 
-    ops = rs.build_rollout_ops(env)
+    ops = build_rollout_ops(env)
     samplers = {"A": build_batched_policy_sampler(adapters["A"]._policy.apply,
                                                    use_policy_mutation=False,
                                                    deterministic_birth_death=False)}
@@ -85,7 +95,7 @@ def collect(repo):
         def advance(carry, _):
             state, rngs = carry
             pair = jax.vmap(jax.random.split)(rngs)
-            nxt = rs.execute_batched_policy_step(
+            nxt = execute_batched_policy_step(
                 state, ops=ops, types_all=("A",), sampled_types=("A",),
                 action_dims=groups, samplers=samplers, params_by_type=params,
                 keys_by_type={"A": pair[:, 1]}, dtype=jnp.float32)["next_state"]
@@ -110,59 +120,103 @@ def collect(repo):
             parts.append(values[:count].astype(np.uint8))
         return np.vstack(parts)
 
-    starts = [6, 10, 14, 18]
-    cases = [(t,n,i) for t in TARGETS for n in starts for i in range(3)]
-    arrays = {"run":RUN, "revision":REV, "seed":SEED, "targets":TARGETS, "cases":cases, "updates":UPDATES,
-              "random_seeds":(101,102,103,104), "naive_runs":NAIVE}
-    rs.ROOT = repo
+    def untrained(seed):
+        """A policy before its first update, initialized from a training seed."""
+        rng, reset_key = jax.random.split(jax.random.PRNGKey(seed))
+        _, state = env.reset(reset_key)
+        rng, init_key = jax.random.split(rng)
+        rng, call_key = jax.random.split(rng)
+        pop = state.pops["A"]
+        variables = adapters["A"]._policy.init(
+            init_key, jnp.asarray(env._observe_pack(state)["A"]), jnp.asarray(pop.biochem.tf),
+            jnp.asarray(pop.biochem.rec), population_vec=jnp.asarray(env.population_pack(state)), rng=call_key)
+        return {"A": _patch_params_for_adapter(variables["params"], ts, "generic")}
+
+    arrays = {}
+    if part == "training":
+        starts = [6, 10, 14, 18]
+        cases = [(t,n,i) for t in TARGETS for n in starts for i in range(3)]
+        arrays["cases"] = cases
+        arrays["untrained"] = np.stack([run(untrained(seed), cases) for seed in RANDOM_SEEDS])
+        print("Measured untrained policies",flush=True)
+        for step in UPDATES:
+            folder = root / "checkpoints" / f"step_{step:08}"
+            if step == 0:
+                weights = untrained(artifact.training_config.seed)
+            elif folder.is_dir():
+                state = ocp.PyTreeCheckpointer().restore(str(folder))
+                weights = {"A": _patch_params_for_adapter(state["A"]["params"], ts, "generic",
+                                                          policy_params=meta.get("params") or {})}
+            else:
+                continue
+            arrays[f"checkpoint_{step}"] = run(weights,cases)
+            print("Measured update",step,flush=True)
+    if part == "robustness":
+        robustness = [(t,n,i) for t in TARGETS for n in range(25) for i in range(6)]
+        arrays["founder_cases"], arrays["founder_counts"] = robustness,run(params,robustness)
+        sweep = [(t,12,i) for t in np.arange(2,18.25,.5) for i in range(12)]
+        arrays["sweep_cases"], arrays["sweep_counts"] = sweep,run(params,sweep)
+        print("Measured founder and cue sweeps",flush=True)
+    if part == "pulses":
+        pulse_cases = [(12,12,i) for i in range(384)]
+        paired = run(params,pulse_cases,pulse=64)
+        controls = run(params,pulse_cases)
+        # At step index 64, the no-pulse twin has identical non-pulse events.
+        delta = paired[:,65].astype(int) - controls[:,65].astype(int)
+        assert np.array_equal(paired[:,:65],controls[:,:65]) and set(delta) == set(range(-10,11))
+        arrays.update(pulse_counts=paired, pulse_control=controls, pulse_delta=delta)
+    np.savez(cache / f"size_{part}.npz", **arrays)
+
+
+def main(argv):
+    if argv[:1] == ["--measure"]:
+        return measure(argv[1], Path(argv[2]))
+    import numpy as np
+    from biomarl.release_runtime import in_runtime
+
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--out", type=Path, default=HERE, help="Folder for size_assays.npz (default: this folder)")
+    parser.add_argument("--jobs", type=int, default=4, help="Number of parts to replay at once")
+    args = parser.parse_args(argv)
+    out = args.out.resolve()
+    cache = out / "cache"
+    cache.mkdir(parents=True, exist_ok=True)
+
+    def replay(part):
+        done = in_runtime(public_run(RUN), [Path(__file__).resolve(), "--measure", part, cache],
+                          environment={"JAX_PLATFORMS": "cpu"})
+        if done.returncode:
+            raise RuntimeError(f"The replay of the {part} assays failed")
+
+    with ThreadPoolExecutor(args.jobs) as pool:
+        list(pool.map(replay, PARTS))
+
+    with np.load(HERE / "size_assays.npz") as file:
+        saved = {key: file[key] for key in file.files}
+    training, robustness, pulses = (np.load(cache / f"size_{part}.npz") for part in PARTS)
+    arrays = {"run":RUN, "revision":REV, "seed":SEED, "targets":TARGETS, "cases":training["cases"],
+              "updates":UPDATES, "random_seeds":RANDOM_SEEDS, "naive_runs":NAIVE}
     for name in (*NAIVE, RUN):
-        path = artifact_root(repo,name)
-        with np.load(path / "metrics/metrics_time_env.npz") as file:
+        root = public_run(name)
+        metrics = root / "metrics/metrics_time_env.npz" if root else None
+        if metrics is None or not metrics.is_file():
+            # The repository holds no training record of this run.
+            arrays["reward_"+name] = saved["reward_"+name]
+            continue
+        with np.load(metrics) as file:
             values = file["global_reward"]
             assert values.shape == (512,128,1) and np.isfinite(values).all()
             arrays["reward_"+name] = values.mean(axis=(1,2),dtype=float)
-    untrained = []
-    for seed in arrays["random_seeds"]:
-        weights = rs._initialize_random_policy_params(env,adapters,meta["kind"],seed=seed)
-        untrained.append(run(weights,cases))
-    arrays["untrained"] = np.stack(untrained)
-    print("Measured untrained policies",flush=True)
-
-    checkpoint_curves = []
-    for step in UPDATES:
-        if step == 0:
-            seed = artifact.training_config.seed
-            weights = rs._initialize_random_policy_params(env,adapters,meta["kind"],seed=seed)
-        else:
-            state = rs.ocp.PyTreeCheckpointer().restore(str(root/"checkpoints"/f"step_{step:08}"))
-            assert "params" in state["A"]
-            weights = rs._checkpoint_params_for_rollout(env,params,state,meta["kind"],meta.get("params"))
-        checkpoint_curves.append(run(weights,cases))
-        print("Measured update",step,flush=True)
-    arrays["checkpoints"] = np.stack(checkpoint_curves)
-    robustness = [(t,n,i) for t in TARGETS for n in range(25) for i in range(6)]
-    arrays["founder_cases"], arrays["founder_counts"] = robustness,run(params,robustness)
-    sweep = [(t,12,i) for t in np.arange(2,18.25,.5) for i in range(12)]
-    arrays["sweep_cases"], arrays["sweep_counts"] = sweep,run(params,sweep)
-    print("Measured founder and cue sweeps",flush=True)
-
-    pulse_cases = [(12,12,i) for i in range(384)]
-    paired = run(params,pulse_cases,pulse=64)
-    controls = run(params,pulse_cases)
-    # At step index 64, the no-pulse twin has identical non-pulse events.
-    delta = paired[:,65].astype(int) - controls[:,65].astype(int)
-    assert np.array_equal(paired[:,:65],controls[:,:65]) and set(delta) == set(range(-10,11))
-    arrays.update(pulse_counts=paired, pulse_control=controls, pulse_delta=delta)
-    np.savez_compressed(HERE / "size_assays.npz", **arrays)
+    arrays["untrained"] = training["untrained"]
+    # The repository holds the policy after 4, 8, 20 and 512 updates. The others are kept as saved.
+    arrays["checkpoints"] = np.stack([
+        training[f"checkpoint_{step}"] if f"checkpoint_{step}" in training.files else saved["checkpoints"][i]
+        for i, step in enumerate(UPDATES)])
+    arrays.update({key: robustness[key] for key in robustness.files})
+    arrays.update({key: pulses[key] for key in pulses.files})
+    np.savez_compressed(out / "size_assays.npz", **arrays)
+    print(f"Wrote {out / 'size_assays.npz'}")
 
 
 if __name__ == "__main__":
-    repo = Path(find_spec("biomarl").origin).resolve().parents[1]
-    scripts = "scripts/experiments/population_size"
-    with TemporaryDirectory(prefix="supp-size-") as temp:
-        source = Path(temp)
-        data = subprocess.check_output(["git","-C",repo,"archive",archived_revision(repo),"biomarl","configs",scripts+"/run_summary.py"])
-        with tarfile.open(fileobj=BytesIO(data)) as archive:
-            archive.extractall(source, filter="data")
-        sys.path[:0] = [str(source),str(source/scripts)]
-        collect(repo)
+    main(sys.argv[1:])

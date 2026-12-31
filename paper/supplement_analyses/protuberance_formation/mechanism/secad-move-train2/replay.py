@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -24,6 +24,7 @@ from biomarl.utils.io import load_training_artifact
 from biomarl.viz.animate import _policy_ctor_from_metadata
 
 HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[4]
 PANEL = HERE.parents[1] / "replay_panel"
 sys.path.insert(0, str(PANEL))
 from evaluate import metric_function
@@ -42,6 +43,18 @@ CONDITIONS += PATCH_TESTS + ADHESION_TESTS + PULSE_TESTS
 TYPES = ("A", "Base")
 
 
+def load_policy(load_params=True):
+    """The published trained policy and its environment. Episodes of seeds 0-15 are checked against its recorded scores."""
+    meta = json.loads(MANIFEST.read_text())
+    saved = load_training_artifact(REPO / meta["artifact"], load_params=load_params, load_train_state=False,
+                                   compatibility_level="replay", allow_framework_mismatch=True)
+    saved.require("replay")
+    extra = saved.metadata["extra"]
+    env = BioMAREnv(saved.experiment_config, policy_params=extra["policy"]["params"],
+                    resolved_biophysics=extra["biophysics"]["resolved"])
+    return saved, env
+
+
 def build(actor, full, extra_interventions=False, local_challenge=False, sense_challenge=False, concentration_challenge=False, shape_challenge=False, shape_sensing=False, fate_probe=None, patch_tests=False, adhesion_tests=False, probe_motion=False, action_intervention=None, intervention_names=(), pulse_amplitude=None, store_action_intervention=None):
     if action_intervention is not None and store_action_intervention is not None:
         raise ValueError("Choose one action intervention callback")
@@ -53,12 +66,8 @@ def build(actor, full, extra_interventions=False, local_challenge=False, sense_c
     if probe_motion and fate_probe is None:
         raise ValueError("probe_motion requires a counterfactual motor readout")
     meta = json.loads(MANIFEST.read_text())
-    saved = load_training_artifact(Path(meta["artifact"]), load_params=actor == "reference",
-                                  load_train_state=False, compatibility_level="replay")
-    saved.require("replay")
+    saved, env = load_policy(load_params=actor == "reference")
     extra = saved.metadata["extra"]
-    env = BioMAREnv(saved.experiment_config, policy_params=extra["policy"]["params"],
-                    resolved_biophysics=extra["biophysics"]["resolved"])
     ops = build_rollout_ops(env, all_types=TYPES, sampled_types=TYPES)
     # Switch only the pair-force calculation; the nominal environment supplies
     # the same observations, policy, motor-contact gate and lifecycle rules.

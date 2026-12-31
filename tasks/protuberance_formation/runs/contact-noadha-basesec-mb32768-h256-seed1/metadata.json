@@ -2370,9 +2370,9 @@
         "teloscope.protuberance-formation.connected_rod_v1": "1"
       },
       "source_files": {
-        "teloscope_protuberance_formation.rewards:rewards.py": "sha256:ae39bace8359f71e2283f12cbce71d4d6b63d2f3e52bb2334a6eb687fc57bad5"
+        "teloscope_protuberance_formation.rewards:rewards.py": "sha256:5f3ebbe486404307a171769dd3a33142f880178ea16d922c85ff8122460a276f"
       },
-      "implementation_digest": "sha256:d80bb846ea3721a345d4466cd06858fc33ce22cc7a9413dd63003dd3fe63219c"
+      "implementation_digest": "sha256:9fbde7b48463545c103bad4ea718140b792c23ff2ce972842306efdd2993f657"
     }
   ],
   "assets": [],
@@ -2551,9 +2551,9 @@
             "teloscope.protuberance-formation.connected_rod_v1": "1"
           },
           "source_files": {
-            "teloscope_protuberance_formation.rewards:rewards.py": "sha256:ae39bace8359f71e2283f12cbce71d4d6b63d2f3e52bb2334a6eb687fc57bad5"
+            "teloscope_protuberance_formation.rewards:rewards.py": "sha256:5f3ebbe486404307a171769dd3a33142f880178ea16d922c85ff8122460a276f"
           },
-          "implementation_digest": "sha256:d80bb846ea3721a345d4466cd06858fc33ce22cc7a9413dd63003dd3fe63219c"
+          "implementation_digest": "sha256:9fbde7b48463545c103bad4ea718140b792c23ff2ce972842306efdd2993f657"
         }
       ]
     },

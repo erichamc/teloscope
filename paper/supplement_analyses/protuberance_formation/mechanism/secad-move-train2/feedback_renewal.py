@@ -1,18 +1,21 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Paired replay with a fixed native schedule of realized deaths and daughters.
 
-Run with the archived contact-movement environment. Baseline uses replay.build.
-The fork reuses its saved policy sampler, keys, stepping and reward calculation.
+Baseline uses replay.build. The fork reuses its saved policy sampler, keys, stepping and reward calculation.
 Event selection is the only change; native controls verify matching trajectories.
+Writes feedback_renewal_confirmation.json. Extended Data Fig. 5D reads its native and shuffle_deaths arms.
+
+    uv run --locked --group paper python paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/feedback_renewal.py
 """
 import argparse
 import json
+from pathlib import Path
 from unittest.mock import patch
 
 import jax
@@ -169,8 +172,9 @@ def summary(r):
 
 
 def main():
-    p=argparse.ArgumentParser()
-    p.add_argument("stage",choices=["development","confirmation"])
+    p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("stage",choices=["development","confirmation"],nargs="?",default="confirmation")
+    p.add_argument("--out",type=Path,default=replay.HERE,help="Folder of the written file")
     opt=p.parse_args()
     seeds=range(1680,1688) if opt.stage=="development" else range(1696,1728)
     reference=replay.build("reference",True)
@@ -226,7 +230,8 @@ def main():
             row["arms"][name]["trajectory"]=[float(r["height"][i]) for i in (143,151,159,167,175,191,223,255)]
         output[seed]=row
         print(seed,empty,row["blocked"],[round(v["height_end"],2) for v in row["arms"].values()],flush=True)
-    destination = replay.HERE / f"feedback_renewal_{opt.stage}.json"
+    opt.out.mkdir(parents=True,exist_ok=True)
+    destination = opt.out / f"feedback_renewal_{opt.stage}.json"
     destination.write_text(json.dumps(output, indent=1) + "\n")
 
 

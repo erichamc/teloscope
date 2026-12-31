@@ -1,131 +1,174 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
-"""Render the replicated spatial benchmark and quantify endpoint step-time growth."""
-from pathlib import Path
-import csv
-import sys
+"""Draw Extended Data Fig. 4: spatial capabilities, simulation throughput, and the task of Figure 3.
 
-import matplotlib as mpl
-mpl.use("Agg")
-from matplotlib import pyplot as plt, ticker
-import numpy as np
+    uv run --locked --group paper python paper/supplement_analyses/s_spatial_optimization/draw.py
+
+The page helpers are those of the main figures, and the checked configuration of the task is that of
+Figure 3.
+"""
+import argparse
+from pathlib import Path
+import sys
+from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "environment_runtime_scaling"))
-from biomarl.viz import plotting, task_diagram
-from benchmark import SWEEPS
-from generate import COLORS, SYMBOLS, pilot_summary
-from process_intervals import summarize_device
+MAIN = HERE.parents[1] / "main_figures"
+sys.path[:0] = [str(HERE), str(MAIN), str(MAIN / "figure3")]
 
-STEM = HERE.name
-# Upper-left page coordinates, in points. Every copy of a panel uses these bounds.
-WIDTH, HEIGHT = 135, 87
-AX_LEFT, AX_TOP, AX_WIDTH, AX_HEIGHT = 34, 22, 55, 39
-FOOT = AX_TOP + AX_HEIGHT + 19
-LETTER_BASE = 12
-BEARINGS = (52, 161, 92, 156)
-PANELS = (
-    ("A", "batch", "Parallel worlds", (1, 16, 256)),
-    ("B", "agents", "Cells per world", (16, 128, 512)),
-    ("C", "area", "World area (units²)", (56.25, 400, 1600)),
-    ("D", "fields", "Ligand fields", (1, 4, 16)),
-)
+import numpy as np
+import page
+from manuscript_pdf import compose
+import layout
+import scaling
+from layout import AXES, B3, BOX, COLUMNS, FEET, PAGE, PAIRS, PANELS, RATES, ROWS, TABLE_STEP, TABLE_TOP, ZOOM
+
+import protuberance_drawings as figure3  # Its configuration() checks the saved run.
+from biomarl.viz import task_diagram as d
+
+STRIP = page.MAIN / "fig3a_spatial_mechanics/draw_schematics.py"
 
 
-def data():
-    pilot_summary()  # Verify cross-device input pairing before reading the process data.
-    summaries = {d: summarize_device(d)[0] for d in COLORS}
-    series, endpoints = {}, []
-    for letter, name, _, ticks in PANELS:
-        cases = SWEEPS[name]
-        x = np.asarray([{"batch": c.batch, "area": c.side ** 2, "agents": c.slots,
-                         "fields": c.fields}[name] for c in cases])
-        if not (np.all(np.diff(x) > 0) and x[0] == ticks[0] and x[-1] == ticks[-1]):
-            raise ValueError(f"Unexpected benchmark range for {name}")
-        for device, records in summaries.items():
-            rows = [records[case] for case in cases]
-            if any(row["sessions"] != 30 for row in rows):
-                raise ValueError(f"Incomplete {device} process series")
-            divisor = x if name == "batch" else 1
-            y, lo, hi = [np.array([r[key] for r in rows]) / divisor for key in (
-                "environment_steps_per_second", "run_p2_5_steps_per_second",
-                "run_p97_5_steps_per_second")]
-            fold_time = rows[-1]["median_ms"] / rows[0]["median_ms"]
-            series[letter, device] = x, y, lo, hi, fold_time
-            endpoints.append(dict(panel=letter, sweep=name, device=device, processes=30,
-                                  min_workload=x[0], max_workload=x[-1],
-                                  workload_fold=x[-1]/x[0], low_workload_ms=rows[0]["median_ms"],
-                                  high_workload_ms=rows[-1]["median_ms"], step_time_fold=fold_time))
-    with (HERE / "endpoint_scaling.csv").open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=endpoints[0])
-        writer.writeheader()
-        writer.writerows(endpoints)
-    return series
+def strip(panels):
+    """A: the nine tiles, set closer so that they print at 7 pt across the page."""
+    schematics = page.load("spatial_strip", STRIP)
+    schematics.PANEL_WIDTH = layout.STRIP_WIDTH
+    def save(fig, path, **options):
+        """Give the title the form of the other panel titles, and the one small label the type size."""
+        title, = fig.texts
+        title.set(x=12/schematics.PANEL_WIDTH, y=1 - 5.2/schematics.HEIGHT, ha="left", va="baseline", fontsize=6, color=page.GREY)
+        for ax in fig.axes:
+            for item in ax.texts:
+                if item.get_text() == "Cells":
+                    item.set_fontsize(6)
+        page.plotting.save_figure(fig, path, formats=("pdf",), transparent=True)
+
+    schematics.plotting = SimpleNamespace(save_figure=save)
+    schematics.render(schematics.TILES, panels / "s_spatial_optimization_A", panel=True)
 
 
-def draw(indices, series, *, lettered):
-    width = WIDTH * len(indices)
-    fig = plt.figure(figsize=(width / 72, HEIGHT / 72))
-    for col, index in enumerate(indices):
-        letter, name, xlabel, ticks = PANELS[index]
-        left = col * WIDTH
-        ax = fig.add_axes([(left + AX_LEFT)/width, 1-(AX_TOP+AX_HEIGHT)/HEIGHT,
-                           AX_WIDTH/width, AX_HEIGHT/HEIGHT])
-        ax.set(xscale="log", yscale="log", ylim=(24, 4000) if name == "batch" else (650, 240000),
-               xlabel=xlabel, ylabel="Steps/s\n(per world)" if name == "batch" else "Total steps/s\n(64 worlds)")
-        ax.set_yticks((30, 300, 3000) if name == "batch" else (1000, 10000, 100000))
-        ax.yaxis.set_major_formatter(ticker.FuncFormatter(
-            lambda v, _: f"{v/1000:g}k" if v >= 1000 else f"{v:g}"))
-        ax.set_xticks(ticks, [f"{v:g}" for v in ticks])
-        margin = (ticks[-1] / ticks[0]) ** .035
-        ax.set_xlim(ticks[0] / margin, ticks[-1] * margin)
-        ax.minorticks_off()
-        cx = (left + AX_LEFT + AX_WIDTH/2)/width
-        for device in COLORS:
-            x, y, lo, hi, fold = series[letter, device]
-            ax.vlines(x, lo, hi, color=COLORS[device], lw=.6)
-            ax.plot(x, y, color=COLORS[device], marker=SYMBOLS[device], lw=.8, ms=2.3)
-            label = "M4 Pro CPU" if device == "cpu" else "H200 GPU"
-            ax.annotate(f"{label}\n{fold:.2g}× slower", xy=(x[-1], y[-1]), xytext=(4, 0),
-                        linespacing=1.15,
-                        textcoords="offset points", color=COLORS[device], va="center",
-                        annotation_clip=False)
-        plotting.conform_style(ax, font_size=6, major_tick_length=2.5)
-        ax.spines[["top","right"]].set_visible(False)
-        ax.grid(False)
-        ax.patch.set_visible(False)
-        ax.xaxis.set_label_coords(cx, 1 - FOOT/HEIGHT, transform=fig.transFigure)
-        ax.xaxis.label.set_va("baseline")
-        if lettered:
-            fig.text((left + 3 - 12*BEARINGS[index]/2048)/width, 1 - LETTER_BASE/HEIGHT,
-                     letter, va="baseline", fontsize=12, weight="bold")
-    # Check visible text against its actual placement page before saving.
-    fig.canvas.draw()
-    texts = list(fig.texts)
-    for ax in fig.axes:
-        texts += [*ax.texts, ax.xaxis.label, ax.yaxis.label,
-                  *ax.get_xticklabels(), *ax.get_yticklabels()]
-    for text in texts:
-        box = text.get_window_extent().transformed(fig.transFigure.inverted())
-        if text.get_visible() and text.get_text() and (
-                min(box.x0, box.y0) < -0.0001 or max(box.x1, box.y1) > 1.0001):
-            raise ValueError(f"Clipped figure text: {text.get_text()!r}")
-    target = HERE/STEM if lettered else HERE/"panels"/f"{STEM}_{letter}"
-    plotting.save_figure(fig, target, formats=("pdf", "png") if lettered else ("pdf",),
-                         dpi=400, transparent=False)
+def checkbox(ax, x, y, checked, size=4.4):
+    ax.plot(np.array([-1, 1, 1, -1, -1])*size/2 + x, np.array([-1, -1, 1, 1, -1])*size/2 + y,
+            color="black" if checked else "#a5b0b6", lw=.55)
+    if checked:
+        ax.plot([x - 1.3, x - .3, x + 1.6], [y + .1, y + 1.2, y - 1.5], color="black", lw=.8)
+
+
+def task_box(ax, label="Protuberance task of Figure 3"):
+    """A thin box around F-H, with the name of the task set into its top edge."""
+    left, top, right, bottom = BOX
+    center = (left + right) / 2
+    page.text(ax, center, top + 2.1, label, color=page.GREY, align="center")
+    half = page.width(ax, label)/2 + 4
+    ax.plot([center - half, left, left, right, right, center + half], [top, top, bottom, bottom, top, top],
+            color="#a5b0b6", lw=.6, solid_joinstyle="miter")
+
+
+def capabilities(ax, config):
+    """F: what each cell type is given, read from the run's configuration."""
+    page.text(ax, 101, B3, "Cell capabilities", align="center")
+    types = [config["types"][name] for name in ("A", "Base")]
+    for x, name in zip(COLUMNS, "AB"):
+        page.text(ax, x, B3 + 14, f"Cell type {name}", align="center")
+    on = [t["actions"] for t in types]
+    features = [set(t["observables"]["features"]) for t in types]
+    wait = types[0]["actions"]["proliferation"]["min_division_time"]
+    rows = [("Sense secA and secD levels", [{"field:secA:mean", "field:secD:mean"} <= f for f in features]),
+            ("Sense secA and secD gradients", [{"grad:secA", "grad:secD"} <= f for f in features]),
+            ("Secrete secA and secD", [set(a["secreted_release_channels"]) == {"secA", "secD"} for a in on]),
+            ("Move while touching a cell", [a["velocity"] and a["velocity_requires_contact"] for a in on]),
+            (f"Divide, at most every {wait:g} h", [a["proliferation"]["enabled"] for a in on]),
+            ("Die", [a["death"]["enabled"] for a in on]),
+            ("Regulate A–A adhesion", ["adhA" in a["surface_prod_channels"] for a in on]),
+            ("Differentiate or kill", [a["differentiate"] for a in on])]
+    for i, (words, allowed) in enumerate(rows):
+        y = TABLE_TOP + i*TABLE_STEP
+        page.text(ax, 19.5, y, words)
+        for x, value in zip(COLUMNS, allowed):
+            checkbox(ax, x, y - 2.1, value)
+    counts = [t["min_initial"] for t in types]
+    page.text(ax, 19.5, FEET[2], f"Start: {counts[0]} A cells on {counts[1]} B cells, reward 1/6")
+
+
+def adhesion(ax, config):
+    """G: the two surface-ligand pairs, with their affinities."""
+    affinity = config["biophysics"]["surface_mechanics"]["adhesion_affinity"]
+    markers = {"anchorA": "p", "anchorBase": "P", "adhA": "X"}
+    center = 255
+    page.text(ax, center, B3, "Contact adhesion", align="center")
+    for y, left, partner, right, words, value in [
+            (PAIRS[0], "anchorA", "B", "anchorBase", "Fixed, holds the bud to its base", affinity["anchorA"]["anchorBase"]),
+            (PAIRS[1], "adhA", "A", "adhA", "Regulated by each A cell", affinity["adhA"]["adhA"])]:
+        page.text(ax, center, y - 12.5, words, align="center")
+        for side, name, ligand in [(-1, "A", left), (1, partner, right)]:
+            x = center + side*25
+            d.cell(ax, (x, y), name, radius=6)
+            d.surface_ligand(ax, (x, y), 6, 0 if side < 0 else 180, markers[ligand], tip_size=4.6)
+            figure3.notched_arrow(ax, (center + side*8.6, y), (center + side*1.2, y), head=3.2, lw=.7, color=d.INK)
+        page.text(ax, center, y + 14.5, f"Affinity {value:g}", align="center")
+
+
+def ranges(art, config):
+    """H: steady level around one secreting cell, and the coefficients that set it."""
+    rect = AXES["H"]
+    ax = page.inset(art, rect)
+    x = np.linspace(.5, 10, 400)
+    for signal in ("secA", "secD"):
+        ax.plot(x, figure3.received(signal, x), color=figure3.COLOR[signal], lw=1)
+    ax.set(xlim=(0, 10), ylim=(0, 1.02), xticks=[0, 5, 10], yticks=[0, 1], ylabel="Relative level")
+    page.finish(art, ax, rect, rect[1] + rect[3] + 18)
+    page.text(art, rect[0] + rect[2]/2, B3, "Signal around one secreting cell", align="center")
+    page.text(art, rect[0] + rect[2]/2, rect[1] + rect[3] + 16, "Distance (cell diameters)", align="center")
+    page.text(art, page.to_page(rect, (0, 10), 5.4, "x"), rect[1] + 24, "secD", color=figure3.COLOR["secD"])
+    page.text(art, page.to_page(rect, (0, 10), 2.3, "x"), rect[1] + 45, "secA", color="#c98a00")
+    columns = 408, 440
+    fields = config["world"]["fields"]
+    for x, signal in zip(columns, fields):
+        d.signal(art, (x - 9, RATES - 2.1), figure3.SIGNALS[signal], size=3.9)
+        page.text(art, x - 5, RATES, signal)
+    # The last three lines end on the foot of the row.
+    step = (FEET[2] - RATES) / 2
+    rows = [("Diffusion (units²/h)", [fields[s]["diffusion"] for s in fields]),
+            ("Decay (1/h)", [fields[s]["decay"] for s in fields])]
+    for i, (words, values) in enumerate(rows, 1):
+        page.text(art, 324, RATES + i*step, words)
+        for x, value in zip(columns, values):
+            page.text(art, x, RATES + i*step, f"{value:g}", align="center")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=HERE, help="Folder for a trial build (default: this one)")
+    args = parser.parse_args()
+    out = args.out.resolve()
+    panels = out / "panels"
+    panels.mkdir(parents=True, exist_ok=True)
+    page.setup(1)
+    strip(panels)
+    scaling.HERE, scaling.WIDTH = out, layout.SCALING
+    scaling.main()
+    page.setup(ZOOM)
+    config = figure3.configuration()
+    fig, art = page.canvas(PAGE)
+    fig.patch.set_alpha(0)
+    task_box(art)
+    capabilities(art, config)
+    adhesion(art, config)
+    ranges(art, config)
+    page.letter_panels(art, ROWS)
+    page.enlarge(fig)
+    found = page.text_problems(fig, art, PAGE) + page.drawing_problems(fig)
+    page.plotting.save_figure(fig, panels / "s_spatial_optimization_F_H", formats=("pdf",), transparent=True)
+    print("\n".join(found) if found else "No layout or text problems")
+    # The stamps have a white ground, so the page with the letters lies over them.
+    compose(out / "s_spatial_optimization.pdf", layout.PRINT, panels / "s_spatial_optimization_F_H.pdf",
+            [(panels / name, *place) for name, *place in layout.STAMPS], drawn_on_top=True)
 
 
 if __name__ == "__main__":
-    if not (WIDTH * len(PANELS) <= 540 and FOOT < HEIGHT <= 648 and AX_LEFT+AX_WIDTH < WIDTH):
-        raise ValueError("Invalid placement bounds")
-    task_diagram.apply_style()
-    mpl.rcParams.update({"axes.grid": False, "axes.linewidth": .5, "font.size": 6})
-    measured = data()
-    for i in range(len(PANELS)):
-        draw([i], measured, lettered=False)
-    draw(range(len(PANELS)), measured, lettered=True)
+    main()

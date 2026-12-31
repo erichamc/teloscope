@@ -1796,7 +1796,7 @@
       "checkpoint": "noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee",
       "horizon": 256,
       "n": 24,
-      "policy_sha256": "3208a0c6ebec8782ba77e49027c5f5257ce5f0c2dc103ab0d8077a68bd768430",
+      "policy_sha256": "8d24f71f4d9723a4e210eb87fd716769f62cdd656a9aa818d28e5cf13bd99ee5",
       "arms": {
         "literature": {
           "score": 0.3189130060466899,

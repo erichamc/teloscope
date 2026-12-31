@@ -1,35 +1,25 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Cued aggregation: the complete cell rule, evidence for each interaction, and what it implies for the tissue.
 
-The symbolic policy is the revised rule refinements/aligned_cued_aggregation.py (record: refinements/aligned_cued_aggregation.md).
+The symbolic policy is the revised rule refinements/aligned_cued_aggregation.py (record in
+refinements/aligned_cued_aggregation.md).
 
-Data: pages/data/001.json and 001_worlds.csv, written by pages/analysis/model_cued_aggregation.py from replays made with
-pages/tools/sim.py and pages/analysis/study_cued_aggregation.py. From the figure folder, with <raw> =
-analysis_outputs/survey_mechanism_pages/001 and S = "--study pages/analysis/study_cued_aggregation.py --arm neural
-symbolic --seeds $(seq 67201 67224) --out <raw>":
+Data: pages/data/001.json and 001_worlds.csv. In the survey_mechanisms folder,
 
-    python pages/tools/sim.py 001 --study pages/analysis/study_cued_aggregation.py --probe --out <raw>
-    python pages/tools/sim.py 001 $S --conditions native hide_C_motor hide_D_motor hide_CD_motor flip_cue_motor \
-        C_level_0_motor undamp_D_motor release_C_off release_D_off release_off chem_cue_low no_drift step_cue_motor \
-        hide_D_high_motor hide_C_low_motor
-    python pages/tools/sim.py 001 $S --conditions square square+hide_C_motor square+hide_D_motor \
-        square+hide_CD_motor square+C_level_0_motor square+undamp_D_motor square+chem_cue_low square+chem_cue_high \
-        square+speed_x0.25 square+speed_x0.5 square+speed_x0.75 square+no_drift square+hide_D_high_motor \
-        square+drift_x0.5 square+drift_x1.5
-    python pages/tools/sim.py 001 $S --conditions square+Cgain_x0.1 square+Cgain_x0.25 square+Cgain_x0.5 \
-        square+Cgain_x2 square+Cgain_x4 square+Dgain_x0.1 square+Dgain_x0.25 square+Dgain_x0.5 square+Dgain_x2 \
-        square+Dgain_x4
-    python pages/tools/sim.py 001 $S --conditions level0 level0.1 level0.2 level0.3 level0.4 level0.45 level0.5 \
-        level0.55 level0.6 level0.7 level0.8 level0.9 level1
-    python pages/tools/sim.py 001 --study pages/analysis/study_cued_aggregation.py --arm neural --seeds $(seq 67201 67224) \
-        --out <raw> --conditions square+hide_AB_motor
-    python pages/analysis/model_cued_aggregation.py
+    python pages/analysis/measure.py cued_aggregation
+
+replays both policies with pages/tools/sim.py and pages/analysis/study_cued_aggregation.py, and
+pages/analysis/model_cued_aggregation.py computes the reduced model and writes the data. The page is then drawn
+from them. measure.py lists every condition and its worlds.
+
+Every condition is replayed in 24 matched worlds (67201 to 67224): the task's own cue, a cue that is high and low
+for 64 h in turn ("square"), and constant cue levels.
 """
 import numpy as np
 

@@ -18,7 +18,7 @@ saved_json_sha256_before_export:
   metadata.json: 077c37a6f867d0bcc776d7bcd66ad3d2e1bdd22bb2a0ddf12c7a45a553de7f8a
 mechanism:
   symbolic_policy.py:
-    sha256: 5544bb47c404c815ac9baf8460ddb8c237ae8a770f6f5bb738340facb21b3c7f
+    sha256: 3d248315a055de9af92e404549bb7a1c5fcd983d44919366db2bf7191f2d7e29
     original_sha256: 9959277e246fb7e574e3fb2fba6a51d693b740dd30ff6ac225430cb4e28dc867
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_developmental_zonation.py
   record.md:

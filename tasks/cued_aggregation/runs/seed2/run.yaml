@@ -14,7 +14,7 @@ saved_json_sha256_before_export:
   metadata.json: 555f0e56a3d50e52074d209b6eafe49ca4e6658b63068f29e9c041a26c3f6838
 mechanism:
   symbolic_policy.py:
-    sha256: 10fcbdaa15b7c42c3c8194c947c1a440ea3e2c377d87dece665fa42056f5eec9
+    sha256: 30f3cfc1564ffa91cd06c2c0e20084a50e95683b74249abc55604a5e0b8e3fbb
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_cued_aggregation.py
     original_sha256: 22f14310ba3088e05d6361c3dd2970bc232d7fc453af3f85701bc1d688cd31da
   record.md:

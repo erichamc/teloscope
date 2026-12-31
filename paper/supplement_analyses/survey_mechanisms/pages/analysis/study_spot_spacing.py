@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -119,14 +119,12 @@ def measure(env, state, nxt, obs, actions):
 def probe(ctx):
     """Mean probability of switching fate against one contact reading, other inputs as recorded.
 
-    Recorded states come from the neural tissue of world 67201 (run with STUDY017_OBS=1). A contact
+    Recorded states come from the neural tissues of worlds 67201-67206 (run with STUDY017_OBS=1). A contact
     direction is a marker-weighted mean of unit vectors, so replacing the summed reading alone is what a
     cell would sense if every neighbor carrying that marker displayed a different amount of it.
     """
-    from pathlib import Path
-    raw = Path(os.environ.get("BIOMARL_CHECKOUT", Path(__file__).resolve().parents[6] / "biomarl"))/"analysis_outputs/survey_mechanism_pages/017/obs"
     obs, alive, hours = {"A": [], "B": []}, {"A": [], "B": []}, []
-    for path in sorted(raw.glob("neural-native-*.npz")):
+    for path in sorted((ctx.replays/"obs").glob("neural-native-*.npz")):
         with np.load(path) as z:
             for t in "AB":
                 obs[t].append(z[f"obs_{t}"])
@@ -151,7 +149,7 @@ def probe(ctx):
         # Non-spots with no spot neighbor, against the non-spot marker they read.
         "boost": ("A", take("A", alive["A"] & (obs["A"][..., B_READ] == 0)), A_READ, np.r_[0., np.geomspace(.1, 300., 25)]),
     }
-    out = {"worlds": len(list(raw.glob("neural-native-*.npz")))}
+    out = {"worlds": len(list((ctx.replays/"obs").glob("neural-native-*.npz")))}
     for name, (kind, rows, column, grid) in sets.items():
         tf = jnp.asarray(np.tile(np.eye(2, dtype=np.float32)[0 if kind == "A" else 1], (len(rows), 1)))
         rec = jnp.zeros((len(rows), 0), jnp.float32)

@@ -1,26 +1,23 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Partner sorting: the complete cell rule, evidence for each interaction, and what it implies for the tissue.
 
-Data: pages/data/003.json and 003_worlds.csv, written by pages/analysis/model_partner_sorting.py from replays and probes
-made with pages/tools/sim.py and pages/analysis/study_partner_sorting.py. The symbolic policy is
-refinements/aligned_partner_sorting.py (study record refinements/aligned_partner_sorting.md).
+The symbolic policy is refinements/aligned_partner_sorting.py (record in refinements/aligned_partner_sorting.md).
 
-    python pages/tools/sim.py 003 --study pages/analysis/study_partner_sorting.py --probe --out <raw>
-    python pages/tools/sim.py 003 --study pages/analysis/study_partner_sorting.py --arm neural symbolic \
-        --conditions native contact_x1 contact_x0 contact_x0.25 contact_x0.5 contact_x2 contact_x4 hide_A hide_pref \
-        --seeds $(seq 67201 67224) --out <raw>
-    python pages/tools/sim.py 003 --study pages/analysis/study_partner_sorting.py --arm neural symbolic \
-        --conditions hide_D_at_cyan hide_Dx_at_cyan hide_Dy_at_cyan level_x0 no_heading hide_A_at_cyan \
-        hide_A_at_mauve hide_C_at_mauve --seeds $(seq 67201 67224) --out <raw>
-    python pages/analysis/model_partner_sorting.py
+Data: pages/data/003.json and 003_worlds.csv. In the survey_mechanisms folder,
 
-with <raw> = analysis_outputs/survey_mechanism_pages/003/aligned.
+    python pages/analysis/measure.py partner_sorting
+
+replays both policies with pages/tools/sim.py and pages/analysis/study_partner_sorting.py, and
+pages/analysis/model_partner_sorting.py computes the reduced model and writes the data. The page is then drawn from
+them. measure.py lists every condition and its worlds.
+
+Every condition is replayed in 24 matched worlds (67201 to 67224).
 """
 import numpy as np
 

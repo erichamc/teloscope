@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -42,7 +42,7 @@ def axes(fig, box, index, n, title, xlabel, ylabel):
     ax.tick_params(width=.5,pad=2,length=2.5)
     ax.grid(False)
     ax.patch.set_visible(False)
-    ax.xaxis.set_label_coords(.5,-.45*35/42)  # Same drop as rows A–F.
+    ax.xaxis.set_label_coords(.5,-.45*35/42)  # Same drop as the plots of the rows above.
     fig.text(x+slot*index+23/width+(slot-29/width)/2,y+76/height,title,
              fontsize=6,ha="center",va="baseline")
     return ax
@@ -65,7 +65,7 @@ def crossings(x,y):
     return roots, y[idx]>y[idx+1]
 
 
-def draw_g(fig, box):
+def draw_sensing(fig, box):
     x, curves, _ = read_assays()
     key(fig, box)
     for i,(title,units,ylim,ticks) in enumerate((
@@ -87,7 +87,7 @@ def draw_g(fig, box):
         ax.set(xlim=(0,4),xticks=[0,2,4],ylim=ylim,yticks=ticks)
 
 
-def draw_h(fig, box):
+def draw_fate(fig, box):
     _, _, counts = read_assays()
     key(fig, box)
     for i,(title,ylabel,ylim,ticks) in enumerate((

@@ -1,30 +1,25 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Population control: the complete cell rule, evidence for each interaction, and the census it implies.
 
-The symbolic policy is the revised rule refinements/aligned_population_control.py (record in refinements/aligned_population_control.md).
+The symbolic policy is the revised rule refinements/aligned_population_control.py (record in
+refinements/aligned_population_control.md).
 
-Data: pages/data/032.json and 032_worlds.csv, written by pages/analysis/model_population_control.py from replays and
-probes made with pages/tools/sim.py and pages/analysis/study_population_control.py.
+Data: pages/data/032.json and 032_worlds.csv. In the survey_mechanisms folder,
 
-    STUDY_032_CELLS=1 python pages/tools/sim.py 032 --study pages/analysis/study_population_control.py --arm neural symbolic \
-        --conditions native --seeds $(seq 67201 67216) --out <raw>
-    python pages/tools/sim.py 032 --study pages/analysis/study_population_control.py --arm neural symbolic \
-        --conditions hide_D_birth hide_D_death hide_C_death hide_A_death hide_contact_death D_release_off \
-        hold_D_release hold_D_synthesis hide_C_birth hide_B_birth --seeds $(seq 67201 67216) --out <raw>
-    python pages/tools/sim.py 032 --study pages/analysis/study_population_control.py --arm neural symbolic \
-        --conditions supply_x0.25 supply_x0.5 supply_x0.75 supply_x1.25 supply_x1.5 supply_x2 \
-        --seeds $(seq 67201 67216) --out <raw>
-    python pages/tools/sim.py 032 --study pages/analysis/study_population_control.py --probe --out <raw>
-    python pages/analysis/model_population_control.py
+    python pages/analysis/measure.py population_control
 
-with <raw> = analysis_outputs/survey_mechanism_pages/032/aligned. The probe reads the native
-neural replays, so run it after them.
+replays both policies with pages/tools/sim.py and pages/analysis/study_population_control.py, and
+pages/analysis/model_population_control.py computes the reduced model and writes the data. The page is then drawn
+from them. measure.py lists every condition and its worlds.
+
+Every condition is replayed in 16 matched worlds (67201 to 67216). The probe reads the states of the intact tissues
+of the trained policy, so it runs after them.
 """
 import numpy as np
 

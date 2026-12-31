@@ -1711,9 +1711,9 @@
         "teloscope.positional-domains.three_zone_flag_v4": "4"
       },
       "source_files": {
-        "teloscope_positional_domains.rewards:rewards.py": "sha256:7098ed62d75d17fcb1e7786af3542e3b6f389908e880f342564415c1fc7d7ab5"
+        "teloscope_positional_domains.rewards:rewards.py": "sha256:88e17596b3d4a35d9610dc84ec2f0651127a446d94fca07f9b341a7aa523b3e0"
       },
-      "implementation_digest": "sha256:7b46ff83d4c972a0b7aca0acde22ec071f5c97e1af7adf9f042dc47b58271c78"
+      "implementation_digest": "sha256:03d906d4af8d216cdd90658d8ba403097802a3bf6564078813aed9e2396198aa"
     }
   ],
   "assets": [],
@@ -1902,9 +1902,9 @@
             "teloscope.positional-domains.three_zone_flag_v4": "4"
           },
           "source_files": {
-            "teloscope_positional_domains.rewards:rewards.py": "sha256:7098ed62d75d17fcb1e7786af3542e3b6f389908e880f342564415c1fc7d7ab5"
+            "teloscope_positional_domains.rewards:rewards.py": "sha256:88e17596b3d4a35d9610dc84ec2f0651127a446d94fca07f9b341a7aa523b3e0"
           },
-          "implementation_digest": "sha256:7b46ff83d4c972a0b7aca0acde22ec071f5c97e1af7adf9f042dc47b58271c78"
+          "implementation_digest": "sha256:03d906d4af8d216cdd90658d8ba403097802a3bf6564078813aed9e2396198aa"
         }
       ]
     },

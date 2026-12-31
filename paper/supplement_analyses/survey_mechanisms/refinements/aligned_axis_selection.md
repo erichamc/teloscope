@@ -90,4 +90,4 @@ Other variants tried:
 
 ## Evidence included here
 
-The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../refined_replays.json) (entry 009). The measurements shown on the task page are in [009.json](../pages/data/009.json) and [009_worlds.csv](../pages/data/009_worlds.csv), and [task_axis_selection.py](../pages/task_axis_selection.py) draws the page from them. The hourly replays and the program that ran them are not included ([what is included](../pages/analysis/README.md#what-is-included)).
+The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../refined_replays.json) (entry 009). The measurements shown on the task page are in [009.json](../pages/data/009.json) and [009_worlds.csv](../pages/data/009_worlds.csv), and [task_axis_selection.py](../pages/task_axis_selection.py) draws the page from them. The hourly replays are not included. [measure.py](../pages/analysis/measure.py) runs them again.

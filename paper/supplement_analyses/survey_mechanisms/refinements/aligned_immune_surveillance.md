@@ -35,10 +35,10 @@ Root-mean-square difference between the symbolic and neural mean responses over 
 
 | Response (page panel) | Previous | Revised |
 |---|---:|---:|
-| C. Pursuit speed by target contact | 0.085 | 0.025 |
+| E. Pursuit speed by target contact | 0.085 | 0.025 |
 | D. Effector by target contact at healthy contact 0, 1, 2 | 0.143 | 0.045 |
 | Effector by target contact, other inputs as recorded | 0.120 | 0.031 |
-| E. Effector by healthy contact | 0.119 | 0.033 |
+| C. Effector by healthy contact | 0.119 | 0.033 |
 | F. Division by target contact at healthy contact 0, 1 | 0.281 | 0.047 |
 | Division by target contact, other inputs as recorded | 0.493 | 0.118 |
 | G. Velocity across the heading by slope of D | 0.357 | 0.094 |
@@ -128,4 +128,4 @@ All on development worlds 79301 to 79324.
 
 ## Evidence included here
 
-The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../refined_replays.json) (entry 123). The measurements shown on the task page are in [123.json](../pages/data/123.json) and [123_worlds.csv](../pages/data/123_worlds.csv), and [task_immune_surveillance.py](../pages/task_immune_surveillance.py) draws the page from them. The probes and interventions are defined in [study_immune_surveillance.py](../pages/analysis/study_immune_surveillance.py). The hourly replays and the program that ran them are not included ([what is included](../pages/analysis/README.md#what-is-included)).
+The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../refined_replays.json) (entry 123). The measurements shown on the task page are in [123.json](../pages/data/123.json) and [123_worlds.csv](../pages/data/123_worlds.csv), and [task_immune_surveillance.py](../pages/task_immune_surveillance.py) draws the page from them. The probes and interventions are defined in [study_immune_surveillance.py](../pages/analysis/study_immune_surveillance.py). The hourly replays are not included. [measure.py](../pages/analysis/measure.py) runs them again.

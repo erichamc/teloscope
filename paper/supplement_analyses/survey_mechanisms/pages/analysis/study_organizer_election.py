@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -28,12 +28,10 @@ Set PAGE014_FULL=1 to record complete observations and actions (used for the pro
 to record the D field each hour (used to check the medium).
 """
 import os
-from pathlib import Path
 
 import jax
 import jax.numpy as jnp
 
-RAW = Path(os.environ.get("BIOMARL_CHECKOUT", Path(__file__).resolve().parents[6] / "biomarl")) / "analysis_outputs/survey_mechanism_pages/014"
 FULL = bool(os.environ.get("PAGE014_FULL"))
 FIELD = bool(os.environ.get("PAGE014_FIELD"))
 NAMES = ("contact:surfA:sum contact:surfB:sum field:secA:mean field:secB:mean field:secC:mean field:secD:mean "
@@ -138,11 +136,12 @@ def measure(env, state, nxt, obs, actions):
     return out
 
 
-def natural(np, kind, seeds=range(67201, 67207)):
+def natural(ctx, kind, seeds=range(67201, 67207)):
     """Recorded native inputs of living cells of one type, from the neural replays written with PAGE014_FULL=1."""
+    np = ctx.np
     rows, tf = [], None
     for seed in seeds:
-        with np.load(RAW / f"neural-native-{seed}.npz") as z:
+        with np.load(ctx.replays / f"neural-native-{seed}.npz") as z:
             rows.append(z[f"{kind}_obs"][z[f"{kind}_alive"]])
             tf = z[f"{kind}_tf"][z[f"{kind}_alive"]][0]
     return np.concatenate(rows), tf
@@ -155,12 +154,13 @@ def site(np, pos):
     return ring*18 + np.round(angle/(2*np.pi/18)).astype(int) % 18
 
 
-def contests(np, seeds=range(67201, 67225)):
+def contests(ctx, seeds=range(67201, 67225)):
     """Inputs of the newcomer and of the incumbent in the first hour of each tie between one established
     organizer and one new claimant, from the neural replays. Returns (newcomer, incumbent, ring separation)."""
+    np = ctx.np
     new, old, apart = [], [], []
     for seed in seeds:
-        with np.load(RAW / f"neural-native-{seed}.npz") as z:
+        with np.load(ctx.replays / f"neural-native-{seed}.npz") as z:
             alive, pos, ids, obs = z["B_alive"], z["B_pos"], z["B_id"], z["B_obs"]
         hours = len(alive)
         life = np.full((hours, 36), -1)
@@ -183,13 +183,14 @@ def contests(np, seeds=range(67201, 67225)):
     return np.stack(new), np.stack(old), np.array(apart)
 
 
-def beside(np, seeds=range(67201, 67213), count=400):
+def beside(ctx, seeds=range(67201, 67213), count=400):
     """Recorded inputs of non-organizers in three situations around a lone organizer: far from it (seven or nine
     places away, organizer at most 3 h old), touching a young organizer (at most 3 h old) and touching an
     established one (30 h or older). Returns {situation: observations}."""
+    np = ctx.np
     out = {"far": [], "young": [], "old": []}
     for seed in seeds:
-        with np.load(RAW / f"neural-native-{seed}.npz") as z:
+        with np.load(ctx.replays / f"neural-native-{seed}.npz") as z:
             alive_a, alive_b = z["A_alive"], z["B_alive"]
             pos_a, pos_b, obs_a, ids = z["A_pos"], z["B_pos"], z["A_obs"], z["B_id"]
         hours = len(alive_a)
@@ -225,7 +226,7 @@ def probe(ctx):
     out = {}
     states, tf = {}, {}
     for kind, count in (("A", 3000), ("B", 3000)):
-        obs, vector = natural(np, kind)
+        obs, vector = natural(ctx, kind)
         tf[kind] = jnp.tile(jnp.asarray(vector)[None], (count, 1))
         if kind == "B":
             obs = obs[obs[:, SLOPE] > 1e-4]
@@ -249,7 +250,7 @@ def probe(ctx):
     held = np.array([.1, .2, .3])
     out.update(grid_level=levels, grid_slope=slopes, grid_contact=contacts, grid_lean=leans, fixed_level=fixed,
                fixed_contact=held)
-    situations = {k: jnp.asarray(v) for k, v in beside(np).items()}
+    situations = {k: jnp.asarray(v) for k, v in beside(ctx).items()}
     for arm in ("neural", "symbolic"):
         claim, quit = getattr(ctx, arm)("A"), getattr(ctx, arm)("B")
         a, b = states["A"], states["B"]
@@ -292,7 +293,7 @@ def probe(ctx):
 
     # What tells a newcomer from an incumbent: the newcomer's withdrawal probability in the first hour of a tie
     # after one group of its inputs is replaced by the incumbent's, and the reverse.
-    new, old, apart = contests(np)
+    new, old, apart = contests(ctx)
     out["contest_new"] = new[:, np.array([LEVEL, SLOPE, 0, 1])]
     out["contest_old"] = old[:, np.array([LEVEL, SLOPE, 0, 1])]
     new, old = jnp.asarray(new), jnp.asarray(old)

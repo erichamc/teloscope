@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -123,7 +123,7 @@ def steady(act, ligand):
 def probe(ctx):
     """Mean steady secretion against one sensed input, with every other input as recorded.
 
-    States are cell-hours of the archived native replay (audit reference, reset 0). Relay: hours 40-72,
+    States are cell-hours of the recorded reference episode (reset 0). Relay: hours 40-72,
     when D first accumulates. Patch: hours 160-256, cells within 1.6 of the colony center. Core: the same
     hours, cells within 0.8. Edge: the same hours, cells 1.0 to 1.5 from the center. Early: cells that sense
     D < 0.3 after hour 8. Up to 2,000 cell-hours each, four action samples per state.

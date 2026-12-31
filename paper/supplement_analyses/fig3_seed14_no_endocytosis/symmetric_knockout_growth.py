@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -12,6 +12,7 @@ import json
 
 import numpy as np
 from scipy.special import expit
+ROUNDING = 5e-6             # single precision differs between processors by up to 2e-6 in these probabilities
 from replay import CACHE as FIELD_ROOT, checkpoint
 
 def learned_receiver(path, t):
@@ -61,7 +62,7 @@ def response(condition, cell, *, cross=False):
         assert len(probes) == 20
         fields = np.array([[float(r["L0"]), float(r["L1"])] for r in probes])
         expected = [[float(r["birth"]), float(r["death"])] for r in probes]
-        np.testing.assert_allclose(evaluate(fields * gains), expected, rtol=0, atol=1e-6)
+        np.testing.assert_allclose(evaluate(fields * gains), expected, rtol=0, atol=ROUNDING)
     balanced = [r for r in rows if r["probe"] == "native_fields" and float(r["x"]) == .5]
     assert len(balanced) == 4 and len({r["rep"] for r in balanced}) == 4
     doses = np.stack(np.meshgrid(LEVELS, LEVELS), axis=-1).reshape(-1, 2)
@@ -74,5 +75,5 @@ def response(condition, cell, *, cross=False):
     archived_zero = [[float(r["birth"]), float(r["death"])] for r in rows
                      if r["probe"] == zero_probe and float(r["x"]) == .5]
     assert len(archived_zero) == 4
-    np.testing.assert_allclose(section[0], np.mean(archived_zero, axis=0), rtol=0, atol=1e-6)
+    np.testing.assert_allclose(section[0], np.mean(archived_zero, axis=0), rtol=0, atol=ROUNDING)
     return outputs[..., 0] - outputs[..., 1], section

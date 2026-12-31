@@ -1820,9 +1820,9 @@
         "teloscope.traveling-waves.directed_wave_v1": "1"
       },
       "source_files": {
-        "teloscope_traveling_waves.rewards:rewards.py": "sha256:b3a85aadd13339cab163bb3cdabb55d615e50a09e337bff670eac5c5b033517c"
+        "teloscope_traveling_waves.rewards:rewards.py": "sha256:8f76c641cc464346f8e8456bcef0da6cf6e83b6911397bc312ec8cb816d63d6c"
       },
-      "implementation_digest": "sha256:b78dea20364050abc63dfee0a92e8bbbd9753a087f8fe9d06c8333ea932ce920"
+      "implementation_digest": "sha256:e0fca5c13d040b8216d5512e0900d45e040763ca9b46fc35d6eeb7286a0db44c"
     }
   ],
   "assets": [],
@@ -1998,9 +1998,9 @@
             "teloscope.traveling-waves.directed_wave_v1": "1"
           },
           "source_files": {
-            "teloscope_traveling_waves.rewards:rewards.py": "sha256:b3a85aadd13339cab163bb3cdabb55d615e50a09e337bff670eac5c5b033517c"
+            "teloscope_traveling_waves.rewards:rewards.py": "sha256:8f76c641cc464346f8e8456bcef0da6cf6e83b6911397bc312ec8cb816d63d6c"
           },
-          "implementation_digest": "sha256:b78dea20364050abc63dfee0a92e8bbbd9753a087f8fe9d06c8333ea932ce920"
+          "implementation_digest": "sha256:e0fca5c13d040b8216d5512e0900d45e040763ca9b46fc35d6eeb7286a0db44c"
         }
       ]
     },

@@ -14,7 +14,7 @@ saved_json_sha256_before_export:
   metadata.json: c13f99bd99395960ad37d6262e0b924e93d5c187ceba74a087bb0fd888864c38
 mechanism:
   symbolic_policy.py:
-    sha256: db9092c088de34043feae2c70dd2ca505d80799bb40fd5f9bc4a15686c1e91ad
+    sha256: 28c604c576aeddd63b861eafadd16b647a10c2b4cf607cad7f9e7e576f6215ab
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_positional_domains.py
     original_sha256: 3046587af89002719ebc8c4935304a90862168f2dda8441a75ae18bd7be410b1
   record.md:

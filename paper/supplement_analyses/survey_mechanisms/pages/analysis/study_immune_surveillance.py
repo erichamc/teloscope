@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -77,7 +77,7 @@ def intervene(kind, obs, tf, rec, key, action, condition):
 
 
 def post_actions(env, state, observations, actions, key, time, condition):
-    """Headings exchanged among living sentinels (the audit's cut), in patrol only or in pursuit only."""
+    """Headings exchanged among living sentinels, in patrol only or in pursuit only."""
     if not condition.startswith("exchange"):
         return actions
     command = actions["B"]

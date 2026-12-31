@@ -1,6 +1,6 @@
 # Synchronized oscillation: a pulse rule aligned with the trained policy
 
-The symbolic policy of Synchronized oscillation was revised so that its responses match those of the trained (neural) policy. The aim was alignment of the mechanism, not a higher score. Policy: [aligned_synchronized_oscillation.py](aligned_synchronized_oscillation.py). Constants: [aligned_synchronized_oscillation_fit.py](aligned_synchronized_oscillation_fit.py). Page, study, driver, model and text: [task_synchronized_oscillation.py](../pages/task_synchronized_oscillation.py), [study_synchronized_oscillation.py](../pages/analysis/study_synchronized_oscillation.py), [run_105.py](../pages/analysis/run_105.py), [synchronized_oscillation.md](../math/synchronized_oscillation.md).
+The symbolic policy of Synchronized oscillation was revised so that its responses match those of the trained (neural) policy. The aim was alignment of the mechanism, not a higher score. Policy: [aligned_synchronized_oscillation.py](aligned_synchronized_oscillation.py). Constants: [aligned_synchronized_oscillation_fit.py](aligned_synchronized_oscillation_fit.py). Page, study, driver, model and text: [task_synchronized_oscillation.py](../pages/task_synchronized_oscillation.py), [study_synchronized_oscillation.py](../pages/analysis/study_synchronized_oscillation.py), [run_synchronized_oscillation.py](../pages/analysis/run_synchronized_oscillation.py), [synchronized_oscillation.md](../math/synchronized_oscillation.md).
 
 ## The rule
 
@@ -76,7 +76,7 @@ Cuts and tissue quantities, means over development worlds 79301 to 79312. Pulse 
 | Period at 0.05 of the uptake (h) | 14.17 | 16.29 | 14.15 |
 | Period at 0.25 of the uptake (h) | 12.56 | 12.53 | 12.68 |
 
-Phase transplants (`run_105.py`, worlds 33321 to 33332, halves set 4 h apart). The driver reproduces the archived values on its four worlds (neural 1.59 and 4.14 h, previous rule 1.27 and 3.51 h).
+Phase transplants (`run_synchronized_oscillation.py`, worlds 33321 to 33332, halves set 4 h apart). The driver reproduces the archived values on its four worlds (neural 1.59 and 4.14 h, previous rule 1.27 and 3.51 h).
 
 | Lag between halves (h) | Neural | Previous | Revised |
 | --- | ---: | ---: | ---: |
@@ -106,4 +106,4 @@ The survey worlds agree with the development worlds. The revised sheet scores ab
 
 ## Evidence included here
 
-The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../refined_replays.json) (entry 105). The measurements shown on the task page are in [105.json](../pages/data/105.json) and [105_worlds.csv](../pages/data/105_worlds.csv), and [task_synchronized_oscillation.py](../pages/task_synchronized_oscillation.py) draws the page from them. The probes and interventions are defined in [study_synchronized_oscillation.py](../pages/analysis/study_synchronized_oscillation.py). The hourly replays and the program that ran them are not included ([what is included](../pages/analysis/README.md#what-is-included)).
+The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../refined_replays.json) (entry 105). The measurements shown on the task page are in [105.json](../pages/data/105.json) and [105_worlds.csv](../pages/data/105_worlds.csv), and [task_synchronized_oscillation.py](../pages/task_synchronized_oscillation.py) draws the page from them. The probes and interventions are defined in [study_synchronized_oscillation.py](../pages/analysis/study_synchronized_oscillation.py). The hourly replays are not included. [measure.py](../pages/analysis/measure.py) runs them again.

@@ -1772,11 +1772,11 @@
         "teloscope.synchronized-oscillation.progress_persistence_v2": "2"
       },
       "source_files": {
-        "teloscope_synchronized_oscillation.individual_rewards:individual_rewards.py": "sha256:f08b9533b66de5dec703db1be07618295df10928a0f3464b59f9a13edace060d",
-        "teloscope_synchronized_oscillation.progress_rewards:progress_rewards.py": "sha256:2451e98255bc05d2261b1780bcf730439063f8efdf74164b78b7786d7086180e",
-        "teloscope_synchronized_oscillation.rewards:rewards.py": "sha256:2fee83697a641bc7a2907d405041796f75bdfdff60b0358421bcb4f1ed1f57bb"
+        "teloscope_synchronized_oscillation.individual_rewards:individual_rewards.py": "sha256:906e8640a16a57598bec41aa5ba807a7e45b4ec3f13624eece1ea70e53678611",
+        "teloscope_synchronized_oscillation.progress_rewards:progress_rewards.py": "sha256:eeda4afa10eb4ebc281f4006ddf0da101cc4d639ad09a83639d1531242b9319d",
+        "teloscope_synchronized_oscillation.rewards:rewards.py": "sha256:9e5ac8dca88066a91f6ba5e0e1933b149cdbd499a13a88f8709d773ce07a87ea"
       },
-      "implementation_digest": "sha256:9d134b038caefdcb0535e810897683c99109daec40b7efcf13bc93ca842cad74"
+      "implementation_digest": "sha256:5769d3fa1bc425757dad0302bb8a7ee82cebeff34f323ca8d445e7251ef993c6"
     }
   ],
   "assets": [],
@@ -1937,11 +1937,11 @@
             "teloscope.synchronized-oscillation.progress_persistence_v2": "2"
           },
           "source_files": {
-            "teloscope_synchronized_oscillation.individual_rewards:individual_rewards.py": "sha256:f08b9533b66de5dec703db1be07618295df10928a0f3464b59f9a13edace060d",
-            "teloscope_synchronized_oscillation.progress_rewards:progress_rewards.py": "sha256:2451e98255bc05d2261b1780bcf730439063f8efdf74164b78b7786d7086180e",
-            "teloscope_synchronized_oscillation.rewards:rewards.py": "sha256:2fee83697a641bc7a2907d405041796f75bdfdff60b0358421bcb4f1ed1f57bb"
+            "teloscope_synchronized_oscillation.individual_rewards:individual_rewards.py": "sha256:906e8640a16a57598bec41aa5ba807a7e45b4ec3f13624eece1ea70e53678611",
+            "teloscope_synchronized_oscillation.progress_rewards:progress_rewards.py": "sha256:eeda4afa10eb4ebc281f4006ddf0da101cc4d639ad09a83639d1531242b9319d",
+            "teloscope_synchronized_oscillation.rewards:rewards.py": "sha256:9e5ac8dca88066a91f6ba5e0e1933b149cdbd499a13a88f8709d773ce07a87ea"
           },
-          "implementation_digest": "sha256:9d134b038caefdcb0535e810897683c99109daec40b7efcf13bc93ca842cad74"
+          "implementation_digest": "sha256:5769d3fa1bc425757dad0302bb8a7ee82cebeff34f323ca8d445e7251ef993c6"
         }
       ]
     },

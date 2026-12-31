@@ -1,34 +1,25 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Spot spacing: the complete cell rule, evidence for each interaction, and the pattern it implies.
 
-The symbolic policy is the revised rule refinements/aligned_spot_spacing.py (record: refinements/aligned_spot_spacing.md).
+The symbolic policy is the revised rule refinements/aligned_spot_spacing.py (record in
+refinements/aligned_spot_spacing.md).
 
-Data: pages/data/017.json and 017_worlds.csv, written by pages/analysis/model_spot_spacing.py from replays made with
-pages/tools/sim.py and pages/analysis/study_spot_spacing.py. Marker exchanges and forced claims: archived challenge
-runs (survey_stabilizer_panels/challenge_runs/017, current_figures/data_017.json). Each sim.py line below is
-run once per arm, the neural arm into <raw> and the symbolic arm into <raw>/aligned:
+Data: pages/data/017.json and 017_worlds.csv. In the survey_mechanisms folder,
 
-    STUDY017_OBS=1 python pages/tools/sim.py 017 --study pages/analysis/study_spot_spacing.py --arm neural \
-        --conditions native --seeds $(seq 67201 67206) --out <raw>/obs
-    python pages/tools/sim.py 017 --study pages/analysis/study_spot_spacing.py --probe --out <raw>/aligned
-    python pages/tools/sim.py 017 --study pages/analysis/study_spot_spacing.py --arm <arm> \
-        --conditions native claim_blind withdraw_blind support_x0.5 support_x0.25 support_x0.1 support_x0.03 \
-        support_x0.01 support_x0 late_no_claim no_secretion evict_mature boost_blind --seeds $(seq 67201 67212) \
-        --out <folder>
-    python pages/tools/sim.py 017 --study pages/analysis/study_spot_spacing.py --arm <arm> \
-        --conditions q0_0 q0_0.005 q0_0.015 q0_0.05 q0_0.15 q0_0.4 blindq0_0.05 blindq0_0.15 claim_x0.1 \
-        claim_x0.25 claim_x0.5 claim_x2 claim_x4 --seeds $(seq 67201 67212) --out <folder>
-    python pages/tools/sim.py 017 --study pages/analysis/study_spot_spacing.py --arm <arm> \
-        --conditions native --seeds $(seq 67213 67224) --out <folder>
-    python pages/analysis/model_spot_spacing.py
+    python pages/analysis/measure.py spot_spacing
 
-with <raw> = analysis_outputs/survey_mechanism_pages/017.
+replays both policies with pages/tools/sim.py and pages/analysis/study_spot_spacing.py, and
+pages/analysis/model_spot_spacing.py computes the reduced model and writes the data. The page is then drawn from
+them. measure.py lists every condition and its worlds.
+
+Intact tissues are replayed in 24 matched worlds (67201 to 67224) and every other condition in the first 12. The
+markers of an old and a new spot are exchanged in pages/analysis/exchange_spot_spacing.py.
 """
 import numpy as np
 

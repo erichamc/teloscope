@@ -1,13 +1,13 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Reduced model of core-shell assembly and the measurements drawn on its page.
 
-Level 1, the cell. A shell cell moves with the revised symbolic rule (refinements/aligned_core_shell_assembly.py): up the D
+Level 1, the cell. A shell cell moves with the symbolic rule (refinements/aligned_core_shell_assembly.py): up the D
 gradient along the axis of the C gradient (gain 0.18), down the C gradient (0.145), down the A gradient in
 every direction (0.015), with a drift (0.048, 0.038) times clip((3.1 - A)/2.84, -1, 1) set by the local A
 level. Core cells release C, D and A at 0.5, 0.15 and 0.195 per hour. Shell cells release D and A at 0.15
@@ -25,23 +25,20 @@ down C and down A), the return of a displaced shell, the holding strength (the l
 ring survives), the shell's travel against the A level that movement reads, and the closing of angular gaps.
 
 Nothing here is fitted to the trained policy or to the simulated symbolic tissue. Run after
-pages/tools/sim.py has written the replays (see the page docstring): writes pages/data/004.json and
-pages/data/004_worlds.csv. Replays of the trained policy made for the first version of the page are read
-import os
-from RAW. Replays of the revised symbolic rule, the probe and the cuts added with the revision are read
-from RAW/aligned/page. The probe of the previous rule (RAW/probe.npz) is read only for the alignment table.
+pages/tools/sim.py has written the replays (see measure.py): writes pages/data/004.json and
+pages/data/004_worlds.csv.
 """
-import os
 import json
 from pathlib import Path
+import sys
 
 import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("BIOMARL_CHECKOUT", HERE.parents[5] / "biomarl"))   # folder of the hourly replays (not included)
-RAW = ROOT / "analysis_outputs/survey_mechanism_pages/004"
-REVISED = RAW / "aligned/page"
+sys.path.insert(0, str(HERE.parent / "tools"))
+from sim import REPLAYS
+RAW = REPLAYS / "004"
 GAIN_D, GAIN_C, GAIN_A = .18, .145, .015                                       # shell gains on the D, C and A slopes
 SEEDS = range(67201, 67213)
 L, G, CAP, ONSET = 10., 64, .1714285714, 96
@@ -50,7 +47,7 @@ VOXEL = H*H
 FIELD = {"A": (.02, .2), "B": (.02, .02), "C": (.2, .2), "D": (.2, .02)}     # diffusion, decay
 RATES = {"core": {"A": .195, "C": .5, "D": .15}, "shell": {"A": .38, "C": 0., "D": .15}}
 DRIFT = np.array([.048, .038])                                                 # (y, x)
-BAND = (1.1, 2.8)                                                              # the ring, as in the audit
+BAND = (1.1, 2.8)                                                              # the ring
 CELLS, DIAMETER = 16, .5
 MID = np.array([5., 5.])
 
@@ -336,9 +333,7 @@ def main():
     data = {}
 
     # Open-loop responses (evidence panels) ---------------------------------------------------------
-    probe = np.load(REVISED/"probe.npz")
-    before = np.load(RAW/"probe.npz")                                # the previous rule, for the alignment table
-    assert all(np.array_equal(probe[k], before[k]) for k in probe.files if k.startswith("neural_"))
+    probe = np.load(RAW/"probe.npz")
     axis = DRIFT/np.linalg.norm(DRIFT)
     data["probe"] = {"grid_A": probe["grid_A"].tolist(), "grid_C": probe["grid_C"].tolist(),
                      "grid_D": probe["grid_D"].tolist(), "grid_level": probe["grid_level"].tolist()}
@@ -371,12 +366,12 @@ def main():
     data["probe"]["slopes"] = slopes
 
     # Response alignment: rms difference between the symbolic and neural mean responses over the probed
-    # range, divided by the range of the neural response. Previous rule and revised rule.
-    def response(source, arm, key):
-        return source[f"{arm}_shell_vel_by_A_level"] @ axis if key == "level" else source[f"{arm}_{key}"]
+    # range, divided by the range of the neural response.
+    def response(arm, key):
+        return probe[f"{arm}_shell_vel_by_A_level"] @ axis if key == "level" else probe[f"{arm}_{key}"]
 
-    def mismatch(source, key):
-        neural, symbolic = response(source, "neural", key), response(source, "symbolic", key)
+    def mismatch(key):
+        neural, symbolic = response("neural", key), response("symbolic", key)
         return float(np.sqrt(((symbolic - neural)**2).mean())/(neural.max() - neural.min()))
 
     panels = {"core outward speed by C slope": "core_radial_by_grad_C", "shell outward speed by C slope": "shell_radial_by_grad_C",
@@ -384,12 +379,12 @@ def main():
               "shell outward speed by A slope": "shell_radial_by_grad_A", "shell ring speed by A slope": "shell_ring_by_grad_A",
               "shell ring speed by D slope": "shell_ring_by_grad_D", "core outward speed by D slope": "core_radial_by_grad_D",
               "shell outward speed by B slope": "shell_radial_by_grad_B"}
-    data["alignment"] = {name: dict(previous=mismatch(before, key), revised=mismatch(probe, key)) for name, key in panels.items()}
-    # Mean command on the recorded states (y, x) and its outward part, for the three policies.
+    data["alignment"] = {name: mismatch(key) for name, key in panels.items()}
+    # Mean command on the recorded states (y, x) and its outward part, for both policies.
     data["probe"]["natural_command"] = {
-        name: dict(shell=source[f"{arm}_shell_natural_vel"].mean(0).tolist(),
-                   shell_outward=float(source[f"{arm}_shell_natural_radial"].mean()))
-        for name, arm, source in (("neural", "neural", probe), ("symbolic", "symbolic", probe), ("previous", "symbolic", before))}
+        arm: dict(shell=probe[f"{arm}_shell_natural_vel"].mean(0).tolist(),
+                  shell_outward=float(probe[f"{arm}_shell_natural_radial"].mean()))
+        for arm in ("neural", "symbolic")}
     natural = probe["shell_natural_obs"]
     data["probe"]["natural"] = dict(A_level=float(natural[:, 9].mean()), C_level=float(natural[:, 15].mean()),
                                     D_level=float(natural[:, 18].mean()),
@@ -397,7 +392,7 @@ def main():
 
     # Closed-loop runs ------------------------------------------------------------------------------
     rows, series, release = [], {}, {}
-    for path in sorted([*RAW.glob("neural-*-*.npz"), *REVISED.glob("*-*-*.npz")]):
+    for path in sorted(RAW.glob("*-*-*.npz")):
         arm, rest = path.stem.split("-", 1)
         condition, seed = rest.rsplit("-", 1)
         if int(seed) not in SEEDS:
@@ -424,7 +419,7 @@ def main():
     # Radial profiles of the ligands in the simulated tissues (first scored world, hours 150-191).
     data["profile"] = {"radius": (np.arange(41)*.125).tolist()}
     for arm in ("neural", "symbolic"):
-        with np.load((RAW if arm == "neural" else REVISED)/f"{arm}-native-67201.npz") as z:
+        with np.load(RAW/f"{arm}-native-67201.npz") as z:
             data["profile"][arm] = z["profile"][150:].mean(0).tolist()
 
     # The reduced model -----------------------------------------------------------------------------
@@ -476,7 +471,7 @@ def main():
     print("balance: ring radius %.3f (pull %.3f, push C %.3f, push A %.3f), stiffness %.3f per h, strongest pull %.3f at %.2f" %
           (b["ring_radius"], b["pull_at_ring"], b["push_at_ring"], b["push_A_at_ring"], b["stiffness"],
            b["strongest_pull"], b["strongest_pull_at"]))
-    print("alignment", {k: (round(v["previous"], 2), round(v["revised"], 2)) for k, v in data["alignment"].items()})
+    print("alignment", {k: round(v, 2) for k, v in data["alignment"].items()})
     print("natural command", data["probe"]["natural_command"])
     print("A budget", model["a_budget"], "native", {k: v for k, v in model["native"].items() if k != "travel"})
     print("hidden A", model["hidden_A"]["travel"][-1], model["hidden_A"]["radius"], model["hidden_A"]["in_ring"])

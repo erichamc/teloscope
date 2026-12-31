@@ -1,29 +1,24 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Scale-dependent gradient: the complete cell rule, evidence for each interaction, and the profile it implies.
 
-The symbolic policy is the revised rule refinements/aligned_scale_dependent_gradient.py (record: refinements/aligned_scale_dependent_gradient.md).
+The symbolic policy is the revised rule refinements/aligned_scale_dependent_gradient.py (record in
+refinements/aligned_scale_dependent_gradient.md).
 
-Data: pages/data/104.json and 104_worlds.csv, written by pages/analysis/model_scale_dependent_gradient.py from replays made with
-pages/tools/sim.py and pages/analysis/study_scale_dependent_gradient.py.
+Data: pages/data/104.json and 104_worlds.csv. In the survey_mechanisms folder,
 
-    python pages/tools/sim.py 104 --study pages/analysis/study_scale_dependent_gradient.py --probe --out <raw>
-    python pages/tools/sim.py 104 --study pages/analysis/study_scale_dependent_gradient.py --arm neural symbolic \
-        --conditions native fbA_x0 fbA_x0.5 fbA_x2 pulse_A fbA_x0_pulse fbA_x0.5_pulse fbA_x2_pulse pulse_D \
-        flat_D_to_D flat_D_to_A flat_A_to_D --seeds $(seq 67201 67212) --out <raw>
-    python pages/tools/sim.py 104 --study pages/analysis/study_scale_dependent_gradient.py --arm neural symbolic \
-        --conditions flat_Dlevel_to_D flat_Dslope_to_D flat_Dlevel_to_A flat_Dslope_to_A place_0.5 place_1 \
-        place_1.5 place_2 place_2.5 source_A_off source_D_off source_off --seeds $(seq 67201 67212) --out <raw>
-    python pages/tools/sim.py 104 --study pages/analysis/study_scale_dependent_gradient.py --arm neural symbolic \
-        --conditions flat_B flat_C flat_BC old_B old_C flat_Bslope_to_D --seeds $(seq 67201 67212) --out <raw>
-    python pages/analysis/model_scale_dependent_gradient.py
+    python pages/analysis/measure.py scale_dependent_gradient
 
-with <raw> = analysis_outputs/survey_mechanism_pages/104/aligned.
+replays both policies with pages/tools/sim.py and pages/analysis/study_scale_dependent_gradient.py, and
+pages/analysis/model_scale_dependent_gradient.py computes the reduced model and writes the data. The page is then
+drawn from them. measure.py lists every condition and its worlds.
+
+Every condition is replayed in 12 matched worlds (67201 to 67212).
 """
 import numpy as np
 

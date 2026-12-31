@@ -11,7 +11,7 @@
     "seed": 67201,
     "reset_sha256": "3289b50a0a0932a5ea26eaeeab9fce489a43235d1fe51ef24357502024e4d37c",
     "checkpoint": "cued-aggregation-manifest-retrain-s1024-p100-seed2-20260911-053211350-4cf241e7e97a",
-    "policy_sha256": "10fcbdaa15b7c42c3c8194c947c1a440ea3e2c377d87dece665fa42056f5eec9",
+    "policy_sha256": "30f3cfc1564ffa91cd06c2c0e20084a50e95683b74249abc55604a5e0b8e3fbb",
     "native_scores": {
       "checkpoint": 0.7506185016245581,
       "symbolic": 0.6928127377177589
@@ -33,7 +33,7 @@
     "seed": 67201,
     "reset_sha256": "a8140b73af25f693c15673e9fd05f8f46b88521c40bb0b7c9dc5ccfc8dcce80c",
     "checkpoint": "group-sizing-manifest-retrain-s1024-p100-seed1-20260911-054919846-a406833da616",
-    "policy_sha256": "e3921cd30fa5363a159c18bdc57bae9a19ca1a92e43e3bbaba9635047739fe60",
+    "policy_sha256": "c2b01073fe74a5d8b71ce4908a660c81023096a87f1a9fd97450ec13885beb63",
     "native_scores": {
       "checkpoint": 0.31296011089580134,
       "symbolic": 0.29486217739759013
@@ -55,7 +55,7 @@
     "seed": 67201,
     "reset_sha256": "89aeb4db5fc53334fcb55dcb9df11ad9cdd90eccd6c92a5986b803b279657271",
     "checkpoint": "partner-sorting-manifest-retrain-s1024-p100-seed2-20260911-054919624-0cb81ab94a28",
-    "policy_sha256": "40236be18e4dafb1d1b29ec98c4c11ea7c1980488db4b9c73e6888ebd43fc59b",
+    "policy_sha256": "abbdec9ca21202beb5df3a106b1193cf35777f81ded7d7bed2ebf179f30e62c1",
     "native_scores": {
       "checkpoint": 0.7306361753144301,
       "symbolic": 0.7069037823821418
@@ -77,7 +77,7 @@
     "seed": 67201,
     "reset_sha256": "b5066f6d4786edd5bd54d195a7a69084b73c29f24755ff44a6a5f6cf9d2e1508",
     "checkpoint": "core-shell-assembly-manifest-retrain-s1024-p100-seed1-20260911-054919880-172c01c453c8",
-    "policy_sha256": "a6e2b28624d2019380e06b75e5528ed21dc722da7d19e3731f2bfae3220ba5fb",
+    "policy_sha256": "ed4d53182f0f3c45df204a90f10c1fa36637bc05ade9cbb95fcd4bc4da550441",
     "native_scores": {
       "checkpoint": 0.39970092040797073,
       "symbolic": 0.29650185296001536
@@ -99,7 +99,7 @@
     "seed": 67201,
     "reset_sha256": "606a5eb37f8721d4cc463036a137fb67c1f1a838f50ae958387029c90db14ea8",
     "checkpoint": "axis-selection-axis-scalar-control-seed0-20261116-062449071-3b480235f672",
-    "policy_sha256": "72ec75f04a22cd7310a301c2126764c32e4b9a8316d376d989d4c3c6d6edac32",
+    "policy_sha256": "e25c2de3899682277ca5908256df013901c58bea40f020711368b7b21f656058",
     "native_scores": {
       "checkpoint": 0.7540055935581526,
       "symbolic": 0.7159855890398225
@@ -121,7 +121,7 @@
     "seed": 67201,
     "reset_sha256": "d2b0e8658b5cb2ee4a1dc48fa47b1cef9e4f56fbcf7119bbcf3477b1020d4a61",
     "checkpoint": "organizer-election-organizer-base-so2-seed1-20261116-062927859-4a28b60e0722",
-    "policy_sha256": "48f9ef07e8609f7cd1f9071366f882e125c55ef8189179436545c725fac1695e",
+    "policy_sha256": "3f227efa6c7204c36d7a8a0fb0e59662a907de38b8cdbe2b7ba1a48fb2826c23",
     "native_scores": {
       "checkpoint": 0.7265625,
       "symbolic": 0.5286458333333334
@@ -143,7 +143,7 @@
     "seed": 67201,
     "reset_sha256": "1f33e14789e7f1bc58d607dcc0f221c7d3042aeda7eb75b30e83c0ae6266d176",
     "checkpoint": "spot-spacing-spots-base-so2-seed1-20261116-062639091-055f586eb2b2",
-    "policy_sha256": "b08c74cc6ed6191b54092107446677aaf8562f4a7e8f4d95f98ccc7f4c579102",
+    "policy_sha256": "01e67b68915513eebbb5d7aff7595ae450d0eb60cfea87b0353826f0bd2bad35",
     "native_scores": {
       "checkpoint": 0.26163877225189935,
       "symbolic": 0.2785479280719301
@@ -165,7 +165,7 @@
     "seed": 67201,
     "reset_sha256": "2d9452fbc3cc4b49fb56bd99b337a057590b27275568be402db0449d24010d76",
     "checkpoint": "positional-domains-field-target1-broad-s1024-seed1-20261129-005000123-cafed4b668fd",
-    "policy_sha256": "db9092c088de34043feae2c70dd2ca505d80799bb40fd5f9bc4a15686c1e91ad",
+    "policy_sha256": "28c604c576aeddd63b861eafadd16b647a10c2b4cf607cad7f9e7e576f6215ab",
     "native_scores": {
       "checkpoint": 0.8690993352793157,
       "symbolic": 0.8808204079978168
@@ -187,7 +187,7 @@
     "seed": 67201,
     "reset_sha256": "47c04da539aabb4c2da286a438c7e46841752c12ead79adda8e4dc0828abdc20",
     "checkpoint": "scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e",
-    "policy_sha256": "c787b61292724696e4a9c69c17f73f5d196583e0be5fa169cb092b88a84e2c51",
+    "policy_sha256": "e23c5f8ae5da86f59cff9dea6923508bc9a283237bb908e66914ceb056c534fa",
     "native_scores": {
       "checkpoint": 0.9130539876641706,
       "symbolic": 0.9044119805330411
@@ -209,7 +209,7 @@
     "seed": 67201,
     "reset_sha256": "200a5e2f86fe4d097cc8e117882689ee2e40a68d18a4933c4a61b4dcf31f2db9",
     "checkpoint": "stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef",
-    "policy_sha256": "2563b86a5c93fb63258e1bd43ce190510608fec822cc00cbeecaefbe026df538",
+    "policy_sha256": "cecffa74e522621e574fe7837710221c1067f381f8d9aa6d4d4efd70a4afe402",
     "native_scores": {
       "checkpoint": 0.591982304576959,
       "symbolic": 0.5753713671547303
@@ -231,7 +231,7 @@
     "seed": 67201,
     "reset_sha256": "b1f20571201a331fde02b62ef6f6ee426db50bf0dbe0c7a6b0108529b9147129",
     "checkpoint": "population-control-manifest-retrain-s1024-p100-seed1-20260911-061543717-59066e4503b9",
-    "policy_sha256": "a244a3b5f7745f04fc1ac39b0a5a7232a15e330b829d60ec7356ba1d304eaffb",
+    "policy_sha256": "8ed0b8f5d55f4d0f10d2de4445e89913faf6ebd5f5528e57663fc751a7766abf",
     "native_scores": {
       "checkpoint": 0.636285205700915,
       "symbolic": 0.5631080259427108
@@ -253,7 +253,7 @@
     "seed": 67201,
     "reset_sha256": "d4dc229a8e07e91a821c8802b40b03f96e6d11658ec46b819d3e953aec347bb1",
     "checkpoint": "developmental-zonation-lambda99-base-tf0-s1024-seed0-20260924-222955532-ebfb9337b2be",
-    "policy_sha256": "5ca1cbd2ff35567578e1e6710bf3218f1ba4c1bb546e210cb38ea3c203f55f2a",
+    "policy_sha256": "644b00ce3ffd09934d51cca96dc4dfb4582c01b58b7d37eb923a6f744f336de5",
     "native_scores": {
       "checkpoint": 0.07275192874658387,
       "symbolic": 0.08201856944651809
@@ -275,7 +275,7 @@
     "seed": 67201,
     "reset_sha256": "bcef516caf04cd2abd829d812fea07480658c55c66cd44432fcb253687fa4f75",
     "checkpoint": "protuberance-formation-rod-base-so2-seed0-20261116-062639464-d417fa9cec6a",
-    "policy_sha256": "453693d86af548d629fde4dd602fa88c482fbedae00315a4fa28a510d5328bb3",
+    "policy_sha256": "d83a6ad3e31719d6136de571748d60a57126eab0f19ce8a439c1835f1990ef33",
     "native_scores": {
       "checkpoint": 0.20001380439498462,
       "symbolic": 0.12547545639972668
@@ -297,7 +297,7 @@
     "seed": 67201,
     "reset_sha256": "46e6cd53bd12b75c7d09329e4a6df3bfd40e23ce6b5644f757e2401852f586d4",
     "checkpoint": "scale-dependent-gradient-manifest-retrain-s1024-p100-seed2-20260911-064204213-edac86b85797",
-    "policy_sha256": "2d7e0fbc8e913eab8c39e6c1fa1302ffcefda6da36cd83f2037f65f6728acb31",
+    "policy_sha256": "ceeea9f8ee2fd0b50a4d290119e57845458f84ee275390ae6925c5d95ce85461",
     "native_scores": {
       "checkpoint": 0.7553897011384834,
       "symbolic": 0.6795645070378669
@@ -319,7 +319,7 @@
     "seed": 67201,
     "reset_sha256": "00d04323a87beb0743b62f0b53595b2c4681a624fc91c2e1ec4c5d7e4bc25e3b",
     "checkpoint": "synchronized-oscillation-canonical-base-tf0-s1024-seed1-20260923-195141976-eb4563005a9a",
-    "policy_sha256": "f4fabbf6fe1f7f03ae83e18c58178519d3f134060baa92c7cb37548f67742980",
+    "policy_sha256": "663916b8520ffc7bd25c03a1d22a9827d56fb11b78f1157a7d83fb04042c7a01",
     "native_scores": {
       "checkpoint": 0.7475074492394924,
       "symbolic": 0.8097227662801743
@@ -341,7 +341,7 @@
     "seed": 67201,
     "reset_sha256": "00d04323a87beb0743b62f0b53595b2c4681a624fc91c2e1ec4c5d7e4bc25e3b",
     "checkpoint": "traveling-waves-manifest-retrain-s1024-p100-seed1-20260911-065105753-0c3838083411",
-    "policy_sha256": "77ab1f5914b8401e9038be1004f9fb9e0d04df7dfe83cd4546959bd33621ed35",
+    "policy_sha256": "bd5a7221c1f01c8e79f7561559af5ffb38b65f6f54259dd85df82dd7adec2f13",
     "native_scores": {
       "checkpoint": 0.5263616007675106,
       "symbolic": 0.44718139626396197
@@ -363,7 +363,7 @@
     "seed": 67201,
     "reset_sha256": "30b48711e8735f22bfb8973603656e69934bf4bc2aa7844c1362be6867de3e08",
     "checkpoint": "noisy-migration-tf-alpha0-s1024-l40s-seed1-20260911-185725247-757cab3f0aee",
-    "policy_sha256": "3208a0c6ebec8782ba77e49027c5f5257ce5f0c2dc103ab0d8077a68bd768430",
+    "policy_sha256": "8d24f71f4d9723a4e210eb87fd716769f62cdd656a9aa818d28e5cf13bd99ee5",
     "native_scores": {
       "checkpoint": 0.41904138366226107,
       "symbolic": 0.48196382413152605
@@ -384,7 +384,7 @@
     "seed": 67201,
     "reset_sha256": "add119a73b2bca9d5c8e40f96e0249316137bcdfc5c6a2c3fd04051c3368b777",
     "checkpoint": "signal-relay-manifest-retrain-s1024-p100-seed2-20260911-070240415-b11828542b34",
-    "policy_sha256": "b2a2bfffd74588dec00356f65a000e3e2dad80696f36f6fd71dcbd9a4f7d2809",
+    "policy_sha256": "5910064f5ab3ff9713cd997defaf62b6d3046489b260e93461392e1d76fe5bab",
     "native_scores": {
       "checkpoint": 0.3060926813864001,
       "symbolic": 0.2916894686304741
@@ -406,7 +406,7 @@
     "seed": 67201,
     "reset_sha256": "62ee606f43e8a1687dc588044f1be91c9a091377deb653d9a6278b0f2035970b",
     "checkpoint": "immune-surveillance-survey-base-tfoff-s1024-seed2-20260930-001630811-6252d7e5bb6c",
-    "policy_sha256": "ee9df7cb31f811e79124ba879f81c02598f39d39c51d73ed0b2999f21938ca4e",
+    "policy_sha256": "25ef85e3583df0df783b71b365c5e5f44f86a472278178c4816d3f0bdbf11bf2",
     "native_scores": {
       "checkpoint": 2.991230357438326,
       "symbolic": 2.940999587997794

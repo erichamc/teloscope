@@ -1,5 +1,5 @@
 {
- "about": "Saved rollouts of the survey figures that the public repository replays from tasks/<task>/runs/<run>. Written by tools/index_paper_rollouts.py in the research catalog; read by rollout_store.py.",
+ "about": "Saved rollouts of the survey figures. rollout_store.py replays them from tasks/<task>/runs/<run> and checks their arrays.",
  "replay_worker_sha256": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352",
  "rollouts": {
   "001_049bbb1c7da62069d7def335.npz": {
@@ -6524,6 +6524,148 @@
      },
      "steps": 96,
      "seed": 111,
+     "worker": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352"
+    }
+   }
+  },
+  "110_2fe69f065b4a175f7bce0d2d.npz": {
+   "task": "signal_relay",
+   "run": "seed1",
+   "source_run": "signal-relay-manifest-retrain-s1024-p100-seed1-20260911-070202368-505a8525a283",
+   "seed": 0,
+   "steps": 96,
+   "npz_sha256": "2fc6d44619b843089240107d52e367d67a4c80fd89f7f1262cff333724062dec",
+   "arrays_sha256": "6be59410b76d1da8bed73c39e5caa61a44d616b2bf0483835c091572d58c351d",
+   "cache": "supplement_analyses/survey_trajectory_grid/cache/rollouts",
+   "record": {
+    "spec": {
+     "world_size": [
+      10,
+      10
+     ],
+     "dim": 2,
+     "field_names": [
+      "fieldX",
+      "secA",
+      "secB",
+      "secC",
+      "secD"
+     ],
+     "agent_types": [
+      "A"
+     ],
+     "receptor_channels": {
+      "A": []
+     },
+     "surface_channels": {
+      "A": [
+       "surfA",
+       "surfB"
+      ]
+     },
+     "surface_production_channels": {
+      "A": [
+       "surfA",
+       "surfB"
+      ]
+     },
+     "body_radii": {
+      "A": 0.5
+     },
+     "interaction_radii": {
+      "A": 0.5
+     },
+     "contact_radii": {
+      "A": 0.5
+     },
+     "highlight_agent": null,
+     "dashboard_width": 360
+    },
+    "frame_count": 97,
+    "reset_frame": 0,
+    "seed": 0,
+    "steps": 96,
+    "cache_key": "2fe69f065b4a175f7bce0d2d",
+    "identity": {
+     "files": {
+      "metadata.json": "e8e145ba339de71a323d898ef345f88863d6e954fd8e49dc05d92299ce915d80",
+      "configs/experiment.json": "6750aecb23b456de5a14c9ef31c1316205b1f879c101259a4e31670b84a49659",
+      "configs/training.json": "39d74f2338bb747602da8c704183eb5b05094ba96b73986f7d9c0bec05126d1e",
+      "params/A_params.npz": "ad8c7135ca3d297282d8968575b78e222d79e5704a729864b70e4571c38aac8d"
+     },
+     "steps": 96,
+     "seed": 0,
+     "worker": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352"
+    }
+   }
+  },
+  "110_9c27feb00a6746e540e03cfe.npz": {
+   "task": "signal_relay",
+   "run": "seed0",
+   "source_run": "signal-relay-fast-relay-correlation-h96-e512-s1024-seed0-20260909-230628004-f09060786b8c",
+   "seed": 0,
+   "steps": 96,
+   "npz_sha256": "325f385756fecd10aa4da777a1f55c82d84d2c7f3e20a90d17477a91872ea8fd",
+   "arrays_sha256": "a36ceb8ea8fb51560353552f3563253bb1972bb0965d29f9d145e85503daa67c",
+   "cache": "supplement_analyses/survey_trajectory_grid/cache/rollouts",
+   "record": {
+    "spec": {
+     "world_size": [
+      10,
+      10
+     ],
+     "dim": 2,
+     "field_names": [
+      "fieldX",
+      "secA",
+      "secB",
+      "secC",
+      "secD"
+     ],
+     "agent_types": [
+      "A"
+     ],
+     "receptor_channels": {
+      "A": []
+     },
+     "surface_channels": {
+      "A": [
+       "surfA",
+       "surfB"
+      ]
+     },
+     "surface_production_channels": {
+      "A": [
+       "surfA",
+       "surfB"
+      ]
+     },
+     "body_radii": {
+      "A": 0.5
+     },
+     "interaction_radii": {
+      "A": 0.5
+     },
+     "contact_radii": {
+      "A": 0.5
+     },
+     "highlight_agent": null,
+     "dashboard_width": 360
+    },
+    "frame_count": 97,
+    "reset_frame": 0,
+    "seed": 0,
+    "steps": 96,
+    "cache_key": "9c27feb00a6746e540e03cfe",
+    "identity": {
+     "files": {
+      "metadata.json": "2b217d2908d74162d8dafec135659c8eb9327cbeb64aa0a9e65870f4559be7f4",
+      "configs/experiment.json": "6750aecb23b456de5a14c9ef31c1316205b1f879c101259a4e31670b84a49659",
+      "configs/training.json": "3abeeec375d2db2ed23dbc6268b0c4b5da84bff32d91675d15160e093c7e6dbf",
+      "params/A_params.npz": "ca9c0ddc69ea6ae7391f27098a1569b53174ce12327e18eff371b03608ac78b9"
+     },
+     "steps": 96,
+     "seed": 0,
      "worker": "79b2b3b606e60e0520848e101c9806fdc19c7a9f28f6b5f60146a2dbdd111352"
     }
    }

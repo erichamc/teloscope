@@ -2,22 +2,26 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
-"""Plot pinned survey base results against analytical reward upper bounds."""
+"""Divide the training score of each survey policy by the analytical upper bound of its reward.
+
+inputs.json holds the recorded scores and the reward definitions. The bounds follow from the reward terms, the
+episode length and the burn-in, and are checked here against the configurations of the published runs. The
+performance figure of the survey reads the bounds and the normalized scores.
+"""
 from __future__ import annotations
 
 import argparse
-import csv
-import hashlib
 import json
 import math
 from pathlib import Path
 import sys
 
 HERE = Path(__file__).resolve().parent
+RECORD = HERE / 'normalized_seed_scores.json'
 
 
 def is_base(row):
@@ -140,101 +144,42 @@ def normalize(inputs):
     return bounds, sorted(records,key=lambda r:(r['survey'],r['seed']))
 
 
-def plot(tasks, records, output, *, raw=False):
-    import matplotlib
-    matplotlib.use('Agg')
-    import matplotlib.pyplot as plt
-    import numpy as np
-    from biomarl.viz import plotting as viz
-    viz.apply_style(base_font_size=8)
-    viz.set_plot_params(font_size=8)
-    fig,ax=plt.subplots(figsize=(13,4.5))
-    fig.subplots_adjust(left=.065,right=.995,bottom=.25,top=.80)
-    from paper.supplement_analyses.survey_reward_normalization.task_groups import task_layout
-    layout=task_layout(tasks)
-    order=layout["task_order"]
-    color=viz.soften(viz.PASTEL_PALETTE[0],amount=.15)
-    score_key='raw_score' if raw else 'normalized_score'
-    scale=1. if raw else 100.
-    mean_key='mean_raw_score' if raw else 'mean_percent'
-    groups=[]
-    for survey in order:
-        i=layout["task_positions"][survey]
-        rs=sorted([r for r in records if r['survey']==survey],key=lambda r:r['seed'])
-        values=[scale*r[score_key] for r in rs if r[score_key] is not None]
-        complete=len(values)==len(rs)
-        mean=float(np.mean(values)) if values and complete else None
-        if mean is not None:
-            ax.bar(i,mean,width=.65,color=color,edgecolor='#657078',linewidth=.45,zorder=2)
-        else:
-            ax.text(i,.035,'Pending',ha='center',fontsize=7,color='#707070',
-                    rotation=90,transform=ax.get_xaxis_transform())
-        offsets=np.linspace(-.16,.16,len(rs)) if len(rs)>1 else [0.]
-        for offset,r in zip(offsets,rs):
-            if r[score_key] is not None:
-                ax.scatter(i+offset,scale*r[score_key],s=17,
-                           c=viz.PASTEL_PALETTE[0],edgecolors='#263845',linewidths=.5,zorder=4)
-        groups.append({'survey':survey,'x':i,'seeds':[r['seed'] for r in rs],
-                       mean_key:mean,'available_seed_count':len(values)})
-    if not raw:
-        ax.axhline(100,color='#888888',linestyle=(0,(3,3)),linewidth=.7,zorder=1)
-    ax.axhline(0,color='#75808a',linewidth=.6,zorder=1)
-    ax.set_xticks([layout["task_positions"][s] for s in order],[s+(' †' if s=='110' else '') for s in order])
-    ax.set_xlim(-.65,max(layout["task_positions"].values())+.65)
-    lo=min([0]+[scale*r[score_key] for r in records if r[score_key] is not None])
-    if raw:
-        hi=max([1.]+[r[score_key] for r in records if r[score_key] is not None])
-        ax.set_ylim(min(0,lo-.03),hi*1.05)
-    else:
-        ax.set_ylim(min(0,lo-3),105)
-        ax.set_yticks([0,25,50,75,100])
-    ax.set_xlabel('Survey Task',labelpad=8)
-    ax.set_ylabel('Global Reward' if raw else 'Score / analytical reward ceiling (%)',labelpad=8)
-    ax.set_title('Survey base tasks — raw scores' if raw else 'Survey base tasks',loc='left',y=1.23,pad=0)
-    ax.grid(False)
-    viz.conform_style(ax,font_size=8,major_tick_length=3)
-    viz.label_axis_groups(ax,layout['task_groups'],font_size=layout['group_label_size'])
-    fig.text(.065,.09,'Bars: three-seed mean; dots: individual seeds, ordered left to right. TF updates off; no sensing noise; original agents and signaling.',fontsize=7,color='#555555')
-    note='† Signal relay: full-episode evaluation; others: final-update rollout mean.'
-    note += ' No normalization.' if raw else ' Ceilings need not be attainable.'
-    fig.text(.065,.054,note,fontsize=7,color='#555555')
-    viz.save_figure(fig,output,formats=('png','pdf'),transparent=False)
-    return {**layout,'kind':'mean_bars_with_individual_seed_points',
-            'bar_aggregation':f'Arithmetic mean of three {"raw" if raw else "normalized"} seed scores; omit bar if any seed is unavailable',
-            'point_offsets':'Evenly spaced by ascending seed ID',
-            'bar_count':sum(g[mean_key] is not None for g in groups),
-            'point_count':sum(g['available_seed_count'] for g in groups),'groups':groups}
+def check_runs(bounds):
+    """The bound of each task must also follow from the saved configuration of every published run."""
+    sys.path.insert(0, str(HERE.parent / 'survey_task_grid'))
+    import rollout_store as store
+    selection = json.loads((HERE.parent / 'survey_trajectory_grid/selection.json').read_text())
+    checked = 0
+    for row in selection['runs']:
+        run = store.public_runs().get(Path(row['local_artifact_dir']).name)
+        if run is None:  # Rod growth is not a task of the paper.
+            continue
+        experiment = json.loads((run / 'configs/experiment.json').read_text())
+        training = json.loads((run / 'configs/training.json').read_text())
+        scored = row['training_global_reward']['included_global_terms'] if row['survey'] == '014' else None
+        terms = {k: t for k, t in experiment['rewards']['terms'].items()
+                 if t['scope'] == 'global' and (scored is None or k in scored)}
+        task = dict(horizon=training['horizon'], burn_in_steps=experiment['rewards'].get('burn_in_steps', 0),
+                    terms=terms, world=experiment['world'], population=experiment['types'])
+        found = reward_bound(row['survey'], task)['ceiling']
+        if found != bounds[row['survey']]['ceiling']:
+            raise ValueError(f"The bound of {run} is {found}, recorded {bounds[row['survey']]['ceiling']}")
+        checked += 1
+    return checked
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--inputs',type=Path,default=HERE/'inputs.json')
-    parser.add_argument('--output',type=Path)
-    parser.add_argument('--raw',action='store_true',help='Plot raw registry scores without normalization')
-    parser.add_argument('--verify-sources',action='store_true')
-    args=parser.parse_args()
-    if args.output is None:
-        args.output=HERE/('raw_seed_scores' if args.raw else 'normalized_seed_scores')
-    inputs=json.loads(args.inputs.read_text())
-    if args.verify_sources:
-        for name,expected in inputs['source_sha256'].items():
-            if hashlib.sha256(Path(name).read_bytes()).hexdigest()!=expected:
-                raise ValueError(f'Source changed since audit: {name}')
-    bounds,records=normalize(inputs)
-    args.output.parent.mkdir(parents=True,exist_ok=True)
-    with args.output.with_suffix('.csv').open('w') as stream:
-        writer=csv.DictWriter(stream,fieldnames=list(records[0]));writer.writeheader();writer.writerows(records)
-    manifest={'registry':inputs['registry'],'registry_sha256':inputs['registry_sha256'],
-              'registry_generated_at':inputs['registry_generated_at'],
-              'input_sha256':hashlib.sha256(args.inputs.read_bytes()).hexdigest(),
-              'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-              'normalization':'none' if args.raw else 'raw_score / analytical_upper_bound; no clipping or baseline subtraction',
-              'bounds':bounds,'records':records,'source_sha256':inputs['source_sha256']}
-    manifest['plot']=plot(inputs['tasks'],records,args.output,raw=args.raw)
-    args.output.with_suffix('.json').write_text(json.dumps(manifest,indent=2,allow_nan=False)+'\n')
-    print(f"Saved {sum(r['normalized_score'] is not None for r in records)} scores, {len(records)} identities, {len(bounds)} tasks")
-    for sid,b in bounds.items():print(sid,f"{b['ceiling']:.9f}")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, default=HERE, help='Folder for the scores (default: this one)')
+    args = parser.parse_args()
+    bounds, records = normalize(json.loads((HERE / 'inputs.json').read_text()))
+    checked = check_runs(bounds)
+    # The other entries identify the sources of the recorded scores and stay as they are.
+    saved = json.loads(RECORD.read_text()) | {'bounds': bounds, 'records': records}
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / RECORD.name).write_text(json.dumps(saved, indent=2, ensure_ascii=False, allow_nan=False) + '\n')
+    print(f'Saved {len(records)} scores of {len(bounds)} tasks. The bounds agree with {checked} published runs')
 
 
-if __name__=='__main__':
+if __name__ == '__main__':
     main()

@@ -1,14 +1,14 @@
 {
   "benchmark.py": {
     "recorded": "afc2ae19586e125e750d95379e75f43f830b23974e4753abbd4a372ec796048b",
-    "released": "79e3b2168b114d81214de2d5d66e13c36d8bf93e8e4b7b97e3607dfbd1df9f44"
+    "released": "d2f8846a91c4c013634afafd8ace68787a3ef09216d088165e680afd8f1d73b1"
   },
   "inputs/manifest.json": {
     "recorded": "480dc5774d2698fcf9f141d1f0f7cce2c926ca7d28e3aff4808dfa96df447ca4",
-    "released": "f77295c226d58fd2ffea79ade5daaa1448f265fc9947a07507b827e81c6cb6c9"
+    "released": "a52b453164d4988ab19f999b101cec2c305cccfae9a6852c3aa7483d65c34544"
   },
   "replicates.py": {
     "recorded": "78f33a5778da09a38cfda6d1d161047f248179e1816fa7c9690ca26582317ae4",
-    "released": "542aa5f6edfb24e5db46fae174d8e60eb6df4f47fc584260d4276668a21232ac"
+    "released": "65b758763d4c8ec67b4ea32a817256b9e2d3af4aff0c020f49c4a6806b4c1037"
   }
 }

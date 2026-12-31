@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -96,7 +96,7 @@ def policy_glyph(ax, y, cell_type):
 
 
 def external_ligands(ax, x, center_y):
-    """The vector of external ligands of Figure 1D, at the same size. Returns its right edge."""
+    """The vector of external ligands. Returns its right edge."""
     width, row_height = 27.1/UNITS_PER_POINT, 44.5/UNITS_PER_POINT
     top = center_y - 1.5*row_height
     for row, (index, _, _, label_color, fill) in enumerate(CHANNELS):
@@ -185,13 +185,13 @@ def draw_loop(ax):
     next_step(ax)
 
 
-def main():
+def main(out=OUT, formats=("svg", "pdf", "png")):
     with mpl.rc_context():
         d.apply_style()
         fig = plt.figure(figsize=(WIDTH/72, HEIGHT/72))
         ax = fig.add_axes((0, 0, 1, 1))
         draw_loop(ax)
-        plotting.save_figure(fig, OUT / "simulation_loop", formats=("svg", "pdf", "png"),
+        plotting.save_figure(fig, out / "simulation_loop", formats=formats,
                              transparent=True, dpi=600)
 
 

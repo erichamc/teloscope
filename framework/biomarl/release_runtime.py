@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -61,7 +61,7 @@ def _training_sources(folder: Path) -> Path:
                 first, newline, rest = body.partition(b"\n")
                 shebang = first + newline if first.startswith(b"#!") else b""
                 notice, separator, original = (rest if shebang else body).partition(b"\n\n")
-                if hashlib.sha256(notice + separator).hexdigest() != "dc7c73c33a62d6ddd9c659d048a9b188c28e42be5298146b71d1650e32296218":
+                if hashlib.sha256(notice + separator).hexdigest() != "41e89f6b3d4cfd04ac6d630939db8d6468256f5ec356feff61b799379bff21d8":
                     raise ValueError(f"Invalid release header in {folder / path.relative_to(copy)}")
                 path.write_bytes(shebang + original)
             try:

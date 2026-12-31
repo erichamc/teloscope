@@ -15,7 +15,7 @@ saved_json_sha256_before_export:
   metadata.json: bf34e04fe519699c0eccb38a6974966cf595730eeed8c0536c9a99894d75cf5a
 mechanism:
   symbolic_policy.py:
-    sha256: b08c74cc6ed6191b54092107446677aaf8562f4a7e8f4d95f98ccc7f4c579102
+    sha256: 01e67b68915513eebbb5d7aff7595ae450d0eb60cfea87b0353826f0bd2bad35
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_spot_spacing.py
     original_sha256: c436cfaab2bda913c308bdf098943d615be6b315831a06b778c3e76a9eb2c16d
   record.md:

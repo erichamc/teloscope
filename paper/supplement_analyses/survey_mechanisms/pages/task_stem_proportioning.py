@@ -1,34 +1,30 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Stem proportioning: the complete cell rule, evidence for each interaction, and the set point it implies.
 
-Data: pages/data/025.json and 025_worlds.csv, written by pages/analysis/model_stem_proportioning.py from replays made with
-pages/tools/sim.py and pages/analysis/study_stem_proportioning.py, from the audit's bath assay (resolution/025/bath_counts.csv),
-its recorded native worlds (inputs/clean-025/references) and the 24 archived worlds of the neural policy.
-The symbolic policy is refinements/aligned_stem_proportioning.py.
+The symbolic policy is refinements/aligned_stem_proportioning.py (record in
+refinements/aligned_stem_proportioning.md).
 
-    python pages/tools/sim.py 025 --study pages/analysis/study_stem_proportioning.py --probe --out <raw>
-    python pages/tools/sim.py 025 --study pages/analysis/study_stem_proportioning.py --arm neural symbolic \
-        --conditions native hide_B_div hide_C_div hide_D_div Dx0.8_div Dx0.9_div Dx1.1_div Dx1.25_div Dx1.5_div \
-        fate_D0 fate_D13 --seeds $(seq 67201 67212) --out <raw>
-    python pages/tools/sim.py 025 --study pages/analysis/study_stem_proportioning.py --arm neural symbolic \
-        --conditions Bx0.5_div Bx0.75_div Bx0.9_div Bx1.1_div Bx1.25_div Cx0.5_div Cx1.5_div remove_half \
-        remove_half_hold_C remove_A24 remove_B24 --seeds $(seq 67201 67212) --out <raw>
-    python pages/tools/sim.py 025 --study pages/analysis/study_stem_proportioning.py --arm neural symbolic \
-        --conditions pulse_B pulse_D pulse_pair wave terminal_B_off terminal_D_off stem_B_off stem_D_off all_C_off \
-        --seeds $(seq 67201 67212) --out <raw>
-    python pages/tools/sim.py 025 --study pages/analysis/study_stem_proportioning.py --arm symbolic --conditions native \
-        --seeds $(seq 67213 67224) --out <raw>
-    python pages/analysis/model_stem_proportioning.py
+Data: pages/data/025.json and 025_worlds.csv. In the survey_mechanisms folder,
 
-with <raw> = analysis_outputs/survey_mechanism_pages/025/aligned. The task's two
-terminal cell types are named A and B in its configuration. The page calls them fate 1 and fate 2, because
-letters name ligands in the drawings.
+    python pages/analysis/measure.py stem_proportioning
+
+replays both policies with pages/tools/sim.py and pages/analysis/study_stem_proportioning.py, and
+pages/analysis/model_stem_proportioning.py computes the reduced model and writes the data. The page is then drawn
+from them. measure.py lists every condition and its worlds.
+
+Intact tissues are replayed in 24 matched worlds (67201 to 67224) and every other condition in the first 12. The
+bath of B and D is defined in pages/analysis/bath_stem_proportioning.py and is replayed for the trained policy in
+eight worlds. The geometry curves of the reduced model are calibrated on 12 recorded intact episodes of the trained
+policy.
+
+The task's two terminal cell types are named A and B in its configuration. The page calls them fate 1 and fate 2,
+because letters name ligands in the drawings.
 """
 from matplotlib.colors import LinearSegmentedColormap
 import numpy as np

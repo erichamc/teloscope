@@ -1,31 +1,26 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Positional domains: the complete cell rule, evidence for each interaction, and the band pattern it implies.
 
-Data: pages/data/020.json and 020_worlds.csv, written by pages/analysis/model_positional_domains.py from replays made with
-pages/tools/sim.py and pages/analysis/study_positional_domains.py (canonical extracellular-concentration checkpoint). The
-symbolic policy is refinements/aligned_positional_domains.py (record: refinements/aligned_positional_domains.md).
+The symbolic policy is refinements/aligned_positional_domains.py (record in
+refinements/aligned_positional_domains.md).
 
-    python pages/tools/sim.py 020 --study pages/analysis/study_positional_domains.py --arm neural symbolic \
-        --conditions native --seeds 67201 67202 67203 67204 --out <raw>
-    python pages/tools/sim.py 020 --study pages/analysis/study_positional_domains.py --arm neural symbolic \
-        --conditions mask_all mask_middle --seeds 67201 67202 --out <raw>
-    python pages/tools/sim.py 020 --study pages/analysis/study_positional_domains.py --probe --out <raw>
-    PAGE_020_LIGHT=1 python pages/tools/sim.py 020 --study pages/analysis/study_positional_domains.py --arm neural symbolic \
-        --conditions native cue_shift_-0.08 cue_shift_-0.04 cue_shift_0.04 cue_shift_0.08 cue_first_0.08 \
-        cue_later_0.08 cue_first_-0.08 cue_later_-0.08 cue_off_1 uptake_x0 uptake_x0.01 uptake_x0.03 \
-        uptake_x0.1 uptake_x0.2 uptake_x0.3 uptake_x0.5 late_A late_B late_C mask_all mask_middle mask_right \
-        mask_block_A --seeds $(seq 67201 67212) --out <raw>/light
-    python pages/analysis/model_positional_domains.py
+Data: pages/data/020.json and 020_worlds.csv. In the survey_mechanisms folder,
 
-with <raw> = analysis_outputs/survey_mechanism_pages/020. The first three commands
-record per-cell inputs for the open-loop probes. PAGE_020_LIGHT leaves those records out of the 12-world runs.
-pages/analysis/align_positional_domains.py compares the previous and the revised rule with the trained policy.
+    python pages/analysis/measure.py positional_domains
+
+replays both policies with pages/tools/sim.py and pages/analysis/study_positional_domains.py, and
+pages/analysis/model_positional_domains.py computes the reduced model and writes the data. The page is then drawn
+from them. measure.py lists every condition and its worlds.
+
+Every condition is replayed in 12 matched worlds (67201 to 67212). The probe reads the inputs of every cell,
+recorded in four intact worlds and in two worlds with the slope of C hidden. The score is measured on the
+extracellular concentrations.
 """
 import numpy as np
 

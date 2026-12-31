@@ -15,7 +15,7 @@ saved_json_sha256_before_export:
   metadata.json: dc6b80e9c719d1959ed83a9e5d0c88f2bb96106cff9352c0c4019799b72fc6cd
 mechanism:
   symbolic_policy.py:
-    sha256: 48f9ef07e8609f7cd1f9071366f882e125c55ef8189179436545c725fac1695e
+    sha256: 3f227efa6c7204c36d7a8a0fb0e59662a907de38b8cdbe2b7ba1a48fb2826c23
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_organizer_election.py
     original_sha256: 78e061183845a869029b3dfee62681df905cf49c553f8de988e4086c55292710
   record.md:

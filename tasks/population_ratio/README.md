@@ -18,7 +18,7 @@ $f_A$ is the fraction of cells that are A. $n_b$ is the number of cell types tha
 
 ## Configuration
 
-The policy in Fig. 2K–Q was trained with [`configs/population_ratio_paper.yaml`](configs/population_ratio_paper.yaml), selected by the name `teloscope/population_ratio`. For the policy in Fig. 2R–T, each founder cell also loses the ability to sense each ligand with probability 0.1. All of its descendants inherit the loss.
+The policy in Fig. 2F–K, M was trained with [`configs/population_ratio_paper.yaml`](configs/population_ratio_paper.yaml), selected by the name `teloscope/population_ratio`. For the policy in Fig. 2K–M, each founder cell also loses the ability to sense each ligand with probability 0.1. All of its descendants inherit the loss.
 
 [`configs/population_ratio_basic_environment.yaml`](configs/population_ratio_basic_environment.yaml) and [`configs/population_ratio_variable_target_renewal.yaml`](configs/population_ratio_variable_target_renewal.yaml) are earlier versions of the task. Neither was used for the published policies.
 
@@ -26,8 +26,8 @@ The policy in Fig. 2K–Q was trained with [`configs/population_ratio_paper.yaml
 
 | Runs | Figure | Training |
 | --- | --- | --- |
-| [clean](runs/clean) | Fig. 2K–Q | Without mutation |
-| [knockout-trained](runs/knockout-trained) | Fig. 2R–T | With heritable loss of ligand sensing |
+| [clean](runs/clean) | Fig. 2F–K, M | Without mutation |
+| [knockout-trained](runs/knockout-trained) | Fig. 2K–M | With heritable loss of ligand sensing |
 | [All other runs](runs) | Constraint screen in the supplement | 84 conditions with three seeds each. Two of these 252 policies are the main examples above. |
 
 The mechanisms of the [clean](runs/clean/mechanism/README.md) and [knockout-trained](runs/knockout-trained/mechanism/README.md) policies are described with their symbolic policies. The [measurement tables](../../paper/supplement_analyses/s_ratio/screen) supply the analysis of the screen.

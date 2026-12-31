@@ -1,37 +1,27 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Noisy migration: the complete cell rule, evidence for each interaction, and the motion of the group.
 
-Data: pages/data/109.json and 109_worlds.csv, written by pages/analysis/model_noisy_migration.py from replays made with
-pages/tools/sim.py and pages/analysis/study_noisy_migration.py. Steering on tagged ligand: audit resolution/109.
+The symbolic policy is refinements/noisy_migration.py. The revisions tested for it were rejected
+(refinements/aligned_noisy_migration.md).
 
-    python pages/tools/sim.py 109 --study pages/analysis/study_noisy_migration.py --probe --out <raw>
-    python pages/tools/sim.py 109 --study pages/analysis/study_noisy_migration.py --arm neural symbolic \
-        --conditions native relocate blind_uptake low_D_uptake high_D_uptake no_B_uptake no_grad_D no_grad_B \
-        no_grad no_A_uptake --seeds $(seq 67201 67212) --out <raw>
-    python pages/tools/sim.py 109 --study pages/analysis/study_noisy_migration.py --arm neural symbolic \
-        --conditions uptake_x0 uptake_x0.003 uptake_x0.01 uptake_x0.03 uptake_x0.1 uptake_x0.3 uptake_x3 \
-        uptake_x10 uptake_x30 --seeds $(seq 67201 67212) --out <raw>
-    python pages/tools/sim.py 109 --study pages/analysis/study_noisy_migration.py --arm neural symbolic \
-        --conditions source_x0 source_x0.1 source_x0.25 source_x0.5 source_x2 source_x4 source_x8 \
-        --seeds $(seq 67201 67212) --out <raw>
-    python pages/analysis/model_noisy_migration.py
+Data: pages/data/109.json, 109_worlds.csv and 109_fields.json. In the survey_mechanisms folder,
 
-Steering along each arena axis (panels H, N and their notes), with the study file pages/analysis/align_noisy_migration.py:
+    python pages/analysis/measure.py noisy_migration
 
-    python pages/tools/sim.py 109 --study pages/analysis/align_noisy_migration.py --probe --out <raw>/aligned
-    python pages/tools/sim.py 109 --study pages/analysis/align_noisy_migration.py --arm neural symbolic \
-        --conditions no_grad_Dx no_grad_Dy no_contact_sum no_contact_dir --seeds $(seq 67201 67212) --out <raw>/aligned
-    python pages/tools/sim.py 109 --study pages/analysis/align_noisy_migration.py --arm neural \
-        --conditions uptake_no_Dy chem_no_y --seeds $(seq 67201 67212) --out <raw>/aligned
-    python pages/analysis/model_noisy_migration.py axis
+replays both policies with pages/tools/sim.py and pages/analysis/study_noisy_migration.py, and
+pages/analysis/model_noisy_migration.py computes the reduced model and writes the data. The page is then drawn from
+them. measure.py lists every condition and its worlds.
 
-with <raw> = analysis_outputs/survey_mechanism_pages/109.
+Every condition is replayed in 12 matched worlds (67201 to 67212). The conditions that test steering along each
+arena axis (panels E, K and their notes) are defined in pages/analysis/align_noisy_migration.py. Steering on tagged
+ligand is measured by pages/analysis/tags_noisy_migration.py. The signals drawn in panel B come from
+pages/analysis/fields_noisy_migration.py.
 """
 from matplotlib.lines import Line2D
 import numpy as np
@@ -45,72 +35,135 @@ GRADED = {**kit.STYLE["theory"], "color": NEURAL, "lw": .8}      # the reduced m
 # Interactions numbered in the drawing and in the evidence panels.
 INTERACTIONS = {
     1: "Source evidence (ligand A and its local variation) closes uptake of B and D",
-    2: "D reopens uptake, so the source evidence needed rises with D",
-    3: "B closes its own uptake",
-    4: "Cells take up A, which steepens its fall across the group",
-    5: "Release escapes at the front and is recaptured at the rear, so B and D are highest toward the source",
-    6: "Cells move up the gradients of D and B",
+    2: "Release escapes at the front and is recaptured at the rear, so B and D are highest toward the source",
+    3: "Cells move up the gradients of D and B",
+    4: "D reopens uptake, so the source evidence needed rises with D",
+    5: "B closes its own uptake",
+    6: "Cells take up A, which steepens its fall across the group",
 }
 
 # Layout table (page points, y down) ---------------------------------------------------------
 FILM = dict(letter=(kit.LEFT, 70), top=60, frame=64)
-RULE = dict(letter=(kit.LEFT, 214), x=63, y=220, w=468, h=121, zoom=1.3)
+RULE = dict(letter=(kit.LEFT, 214), x=kit.LEFT, y=222, w=529, h=134, zoom=1.)
 COLUMNS = [63, 151, 239, 327, 415, 503]
-EVIDENCE = dict(band=(363, 222), w=52, h=44,
-                response=dict(letters=359, top=403, foot=465.5),
-                cut=dict(letters=487, top=517, foot=579.5))
-MOTION = dict(letters=595, band=(599, 118), top=639, h=52, foot=709.5, w=52)
-KEY, NOTES = 727, 736
+EVIDENCE = dict(band=(369, 222), w=52, h=44,
+                response=dict(letters=365, top=409, foot=471.5),
+                cut=dict(letters=493, top=523, foot=585.5))
+MOTION = dict(letters=601, band=(605, 118), top=645, h=52, foot=715.5, w=52)
+KEY, NOTES = 733, 742
 
 
 def numeral(ax, x, y, n):
-    ax.text(x, y, str(n), fontsize=4.6, ha="center", va="center", color=g.INK, zorder=7,
-            bbox=dict(boxstyle="circle,pad=0.16", fc="white", ec=g.INK, lw=.4))
+    ax.text(x, y, str(n), fontsize=5.6, ha="center", va="center", color=g.INK, zorder=7,
+            bbox=dict(boxstyle="circle,pad=0.16", fc="white", ec=g.INK, lw=.5))
+
+
+# Cell-rule drawing: four scenes in page points. The curves are cuts through the reduced model (fields_noisy_migration.py).
+SCENES = dict(problem=(0, 121), rule=(136, 121), result=(272, 121), control=(408, 121))      # left edge, width
+SPAN = (2.4, 9.75)                  # the stretch of the line to the source that a scene shows, in length units
+GROUND, PEAK = 71, 28               # canvas y of the zero of a signal, and of its highest value
+HEAD = 7.
+
+
+def heading(ax, scene, words):
+    ax.text(SCENES[scene][0], 9, words, fontsize=HEAD, ha="left", va="center", color=kit.INK, linespacing=1.15)
+
+
+def source_star(ax, x, y):
+    ax.plot(x, y, marker="*", ms=8.5, mfc=g.COLOR["A"], mec=kit.INK, mew=.4, zorder=5)
+
+
+def side_view(ax, scene, data, ligand, state, reading, top=None):
+    """One ligand as a height above the ground, the row of cells that senses it, and where it rises at each cell."""
+    left, width = SCENES[scene]
+    scale = width/(SPAN[1] - SPAN[0])
+    across = lambda x: left + (np.asarray(x) - SPAN[0])*scale
+    x = np.array(data["x"])
+    shown = (x > SPAN[0]) & (x < SPAN[1])
+    level = np.array(state[ligand])[shown]
+    height = lambda values: (GROUND - PEAK)*np.asarray(values)/(top or level.max())
+    x, color = across(x[shown]), g.COLOR[ligand]
+    if ligand == "A":           # one bar per grid cell, as noisy as the cells sense it. Square root, so that weak A shows
+        ax.bar(x, -(GROUND - PEAK)*np.sqrt(level/level.max()), bottom=GROUND, width=10/64*scale*.8, color=color, lw=0, zorder=1)
+    else:
+        ax.fill_between(x, GROUND, GROUND - height(level), color=color, alpha=.35, lw=0, zorder=1)
+        ax.plot(x, GROUND - height(level), color=color, lw=1.1, zorder=2)
+    g.line(ax, [left, left + width], [GROUND, GROUND], lw=.5)
+    for c, (toward, side) in zip(across(state[ligand + "_cells"]), state[ligand + "_rises"]):
+        g.cell(ax, c, GROUND + 6, .25*scale - .2, lw=.5)
+        dx, dy = 3.4*toward, 3.4*side
+        g.arrow(ax, (c - dx, GROUND + 16 + dy), (c + dx, GROUND + 16 - dy), color, lw=.9)      # canvas y runs down
+    source_star(ax, across(data["source"]), GROUND + 6)
+    g.words(ax, left, GROUND + 26, reading, size=kit.TEXT, align="left")
+    return across, lambda values: (x, GROUND - height(np.asarray(values)[shown]))
 
 
 def rule(ax):
-    """Two scenes: what sets one cell's uptake, and what that does across the group."""
-    # 1. A cell releases B and D all the time. Uptake decides whether they stay outside.
-    g.words(ax, 68, 6, "Each cell, every hour", color=g.MUTED)
-    g.cell(ax, 20, 31, 7)
-    g.arrow(ax, (28.5, 28), (96, 28)); g.verb(ax, 62, 23, "Release B, D")
-    g.cloud(ax, 106, 23, "B", label=None); g.words(ax, 112.5, 23, "B, local", align="left")
-    g.cloud(ax, 106, 39, "D", label=None); g.words(ax, 112.5, 39, "D, broad", align="left")
-    g.arrow(ax, (97, 38), (27, 38.5), rad=-.5); g.verb(ax, 62, 45.5, "Take up B, D")
-    g.cloud(ax, 30, 73, "A", label=None); g.words(ax, 34, 81, "A, broad, from the source")
-    g.bar(ax, (33, 67), (41.5, 57.5), g.COLOR["A"]); numeral(ax, 31, 60.5, 1)
-    g.token(ax, 65, 74, "D"); g.words(ax, 70, 74, "D", align="left")
-    g.arrow(ax, (65, 69.5), (65, 61.5), g.COLOR["D"]); numeral(ax, 71.5, 66, 2)
-    g.token(ax, 100, 73, "B"); g.words(ax, 105, 73, "B", align="left")
-    g.bar(ax, (97, 68), (88.5, 57.5), g.COLOR["B"]); numeral(ax, 99, 61, 3)
-    g.words(ax, 117, 62, "B uptake\nonly", color=g.MUTED)
-    g.words(ax, 68, 89, "A closes uptake. D reopens it", size=g.CAPTION)
+    """What A tells a cell, what each cell does about it, what that does to the group, and the control."""
+    data = read(kit.DATA/"109_fields.json")
+    native, control = data["native"], data["no_uptake"]
+    label = lambda x, y, words, **kw: g.words(ax, x, y, words, size=kit.TEXT, **kw)
 
-    # 2. Across the group. Source at the left.
-    g.words(ax, 250, 6, "Across the group", color=g.MUTED)
-    xs = np.linspace(190, 318, 90)
-    g.line(ax, [190, 318], [25, 25])
-    g.curve(ax, xs, 24 - 2.5 - 9.5*np.exp(-(xs - 190)/55), "D")
-    g.curve(ax, xs, 24 - .6 - 14.5*np.exp(-(xs - 190)/26), "B")
-    g.words(ax, 186, 8.5, "B", color=g.COLOR["B"], weight="bold"); g.words(ax, 186, 15.5, "D", color=g.COLOR["D"], weight="bold")
-    g.words(ax, 340, 15, "B, D highest\ntoward\nthe source"); numeral(ax, 340, 30, 5)
-    g.star(ax, 164, 42); g.words(ax, 164, 50.5, "Source")
-    for x in (204, 222, 240, 258, 276, 294):
-        g.cell(ax, x, 42, 5.5)
-    g.arrow(ax, (197, 42), (173, 42)); g.verb(ax, 185, 37, "Move"); numeral(ax, 177, 47.5, 6)
-    g.words(ax, 190.5, 47.8, "up D, B")
-    g.words(ax, 168, 28.5, "Neural policy:\nalong one axis", color=g.MUTED)
-    g.arrow(ax, (204, 35.2), (204, 27.3)); g.verb(ax, 207.5, 31.3, "Release", align="left")
-    g.arrow(ax, (294, 27.3), (294, 35.2)); g.verb(ax, 290.5, 31.3, "Take up", align="right")
-    # A falls from the source and is used up by the cells it meets first.
-    xa = np.linspace(170, 318, 100)
-    level = np.where(xa < 198, 13 - 2.2*(xa - 170)/28, .8 + 10*np.exp(-(xa - 198)/30))
-    g.line(ax, [170, 318], [73, 73])
-    g.curve(ax, xa, 72 - level, "A")
-    g.words(ax, 164, 61, "A", color=g.COLOR["A"], weight="bold"); g.words(ax, 164, 67, "noisy", color=g.MUTED)
-    g.arrow(ax, (222, 60), (222, 49.3)); g.verb(ax, 225.5, 55, "Take up A", align="left"); numeral(ax, 254, 55, 4)
-    g.words(ax, 204, 79.5, "A strong", color=g.MUTED); g.words(ax, 294, 79.5, "A weak", color=g.MUTED)
-    g.words(ax, 250, 89, "B and D escape at the front and are taken back at the rear", size=g.CAPTION)
+    # 1. The problem: the level of A is readable, its direction is not.
+    heading(ax, "problem", "The level of A reflects distance to the\nsource, but its gradient is unreliable")
+    left = SCENES["problem"][0]
+    across, _ = side_view(ax, "problem", data, "A", native, "Sensed A gradient: nearly random")
+    label(left + 1, 33, "A, noisy cue\nfrom the source", color=g.COLOR["A"], align="left")
+    label(across(data["source"]), GROUND + 16, "Source")
+
+    # 2. The rule: every cell secretes D, and the level of A sets how much of it the cell takes up.
+    heading(ax, "rule", "All cells secrete a signal, D.\nCells that sense low A take it up")
+    left = SCENES["rule"][0]
+    far, near, y = left + 33, left + 93, 60
+    few, many = [(0, 0)], [(-10, 0), (-5, 2.5), (0, 0), (5, 2.5), (10, 0), (0, 5)]
+    for x, spots, words, reach in ((far, few, "Far cell: low A", 0), (near, many, "Near cell: high A", 10)):
+        g.cell(ax, x, y, 8.5)
+        g.arrow(ax, (x - 4.5, y - 10.5), (x - 4.5, y - 22), lw=.9)
+        g.verb(ax, x - 7.5, y - 16, "Secrete", align="right", size=kit.TEXT)
+        for dx, dy in spots:
+            g.token(ax, x + dx, y + 14.5 + dy, "A", size=3.4)
+        label(x + reach + 4, y + 14.5, "A", color=g.COLOR["A"], align="left", weight="bold")
+        label(x, GROUND + 26, words)
+    g.arrow(ax, (far + 4.5, y - 22), (far + 4.5, y - 10.5), lw=.9)
+    g.verb(ax, far + 7.5, y - 16, "Take\nup", align="left", size=kit.TEXT)
+    numeral(ax, far + 14.5, y - 3.5, 1)
+    for dx in (-3, 3):
+        g.token(ax, far + dx, y - 27.5, "D", size=3.4)
+    for dx, dy in ((-9, 0), (-3, 0), (3, 0), (9, 0), (-6, -5.6), (0, -5.6), (6, -5.6), (-3, -11.2), (3, -11.2)):
+        g.token(ax, near + dx, y - 27.5 + dy, "D", size=3.4)
+    label(far + 7.5, y - 27.5, "D", color=g.COLOR["D"], align="left", weight="bold")
+    label(near + 13.5, y - 27.5, "D", color=g.COLOR["D"], align="left", weight="bold")
+    label(near + 2, y - 16, "Low\nuptake", align="left")
+
+    # 3. The result, now and once the group has nearly arrived, at one scale.
+    heading(ax, "result", "D forms a gradient toward the source\nthat moves with the migrating group")
+    left = SCENES["result"][0]
+    across, trace = side_view(ax, "result", data, "D", native, "Cells migrate up the D gradient",
+                              top=max(native["D_later"]))
+    ax.plot(*trace(native["D_later"]), color=g.COLOR["D"], lw=.9, ls=(0, (3, 2)), zorder=2)
+    label(left + 1, 33, "D, guidance signal\npooled from all cells", color=g.COLOR["D"], align="left")
+    label(across(7.75), 29, "Later", color=g.COLOR["D"], align="right")
+    label(across(4.6), GROUND - 4.2, "High uptake")      # what the rear and the front cells do
+    label(across(7.3), GROUND - 4.2, "Low uptake")
+    numeral(ax, across(7.3), 56.5, 2)
+    g.arrow(ax, (across(7.68), GROUND + 6), (across(8.4), GROUND + 6), lw=1.1)
+    numeral(ax, across(8.05), GROUND + 15, 3)
+
+    # 4. The control.
+    heading(ax, "control", "Without uptake, D would peak at the\ngroup center and stall migration")
+    side_view(ax, "control", data, "D", control, "The D gradient points to the center")
+    times = max(control["D"])/max(native["D"])
+    label(sum(SCENES["control"]), 33, f"{times:.0f}-fold higher\nthan with uptake", color=g.COLOR["D"], align="right")
+
+    # The rest of the rule, numbered as in the evidence panels.
+    g.line(ax, [0, 529], [107, 107], color=kit.GREY, lw=.4)
+    label(0, 116, "Additional interactions", align="left", weight="bold")
+    label(0, 123.4, "Evidence for 1–6 in C–N", align="left", color=kit.MUTED)
+    for x, n, words in ((98, 4, "High D increases uptake, so a higher\nlevel of A is needed to reduce uptake"),
+                        (246, 5, "A second signal, B, acts like D over shorter\ndistances and also reduces its own uptake"),
+                        (410, 6, "Cells also take up A, which further\nlowers A far from the source")):
+        numeral(ax, x, 119.6, n)
+        label(x + 7, 119.6, words, align="left")
 
 
 def build(number):
@@ -128,7 +181,7 @@ def build(number):
 
     # B. The complete cell rule -----------------------------------------------------------------
     page.letter(*RULE["letter"])
-    page.group(RULE["letter"][0] + 13, RULE["letter"][1], "Cell rule")
+    page.group(RULE["letter"][0] + 13, RULE["letter"][1], "Cell rule: cells convert a noisy cue, A, into a reliable guidance signal, D")
     ax = page.drawing(RULE["x"], RULE["y"], RULE["w"], RULE["h"], RULE["zoom"])
     rule(ax)
     page.enlarge(ax)
@@ -166,30 +219,14 @@ def build(number):
     ax.text(.05, 92, "D uptake", fontsize=5, va="center")
     ax.text(1.75, 22, "B uptake", fontsize=5, va="center")
 
-    ax = panel("response", 1, "D reopens\nuptake", 2, "Sensed D", "Uptake closed (%)")
-    closed(ax, np.array(dose["d_grid"]), "D", "BD")
-    ax.set(xlim=(-.1, 3.1), xticks=[0, 1.5, 3])
-    ax.text(1.3, 62, "D uptake", fontsize=5, va="center")
-    ax.text(1.3, 17, "B uptake", fontsize=5, va="center")
-
-    ax = panel("response", 2, "B closes\nits own uptake", 3, "Sensed B", "B uptake closed (%)")
-    closed(ax, np.array(dose["b_grid"]), "B", "B")
-    ax.set(xlim=(-.15, 4.15), xticks=[0, 2, 4])
-
-    ax = panel("response", 3, "Uptake steepens\nthe fall of A", 4, "A uptake", "Evidence, front ÷ rear")
-    ratio = lambda c, arm: np.array(worlds[f"{arm}/{c}"]["h_front"])/np.array(worlds[f"{arm}/{c}"]["h_rear"])
-    kit.paired(ax, {arm: np.column_stack([ratio("native", arm), ratio("no_A_uptake", arm)]) for arm in ("neural", "symbolic")},
-               ["On", "Off"])
-    ax.set(ylim=(0, 14), yticks=[0, 5, 10])
-
-    ax = panel("response", 4, "Net release is larger\nat the front", 5, "Third of the group", "Net release (per h)")
+    ax = panel("response", 1, "Net release is larger\nat the front", 2, "Third of the group", "Net release (per h)")
     net = lambda arm, side: np.array(worlds[f"{arm}/native"][f"net_B_{side}"]) + np.array(worlds[f"{arm}/native"][f"net_D_{side}"])
     kit.paired(ax, {arm: np.column_stack([net(arm, "front"), net(arm, "rear")]) for arm in ("neural", "symbolic")}, ["Front", "Rear"])
     ax.axhline(0, color=kit.GREY, lw=.4, zorder=0)
     ax.set(ylim=(-.02, .16), yticks=[0, .1])
 
     # The rule climbs the D gradient along both arena axes. The neural policy does so along x only.
-    ax = panel("response", 5, "Neural cells climb\nD along x, not y", 6, "D gradient (per length)", "Velocity (per h)")
+    ax = panel("response", 2, "Neural cells climb\nD along x, not y", 3, "D gradient (per length)", "Velocity (per h)")
     grid = np.array(axis["g_grid"])
     for along, tone in (("x", 1.), ("y", .45)):
         ax.plot(grid, axis[f"symbolic_{along}"], **{**kit.STYLE["symbolic"], "alpha": tone})
@@ -200,24 +237,40 @@ def build(number):
     ax.text(.69, axis["neural_y"][-1] + .025, "y", fontsize=6, va="center", clip_on=False, color=NEURAL, alpha=.6)
     ax.text(.12, -.095, "Rule,\nx and y", fontsize=5, va="center", color=kit.STYLE["symbolic"]["color"])
 
+    ax = panel("response", 3, "D reopens\nuptake", 4, "Sensed D", "Uptake closed (%)")
+    closed(ax, np.array(dose["d_grid"]), "D", "BD")
+    ax.set(xlim=(-.1, 3.1), xticks=[0, 1.5, 3])
+    ax.text(1.3, 62, "D uptake", fontsize=5, va="center")
+    ax.text(1.3, 17, "B uptake", fontsize=5, va="center")
+
+    ax = panel("response", 4, "B closes\nits own uptake", 5, "Sensed B", "B uptake closed (%)")
+    closed(ax, np.array(dose["b_grid"]), "B", "B")
+    ax.set(xlim=(-.15, 4.15), xticks=[0, 2, 4])
+
+    ax = panel("response", 5, "Uptake steepens\nthe fall of A", 6, "A uptake", "Evidence, front ÷ rear")
+    ratio = lambda c, arm: np.array(worlds[f"{arm}/{c}"]["h_front"])/np.array(worlds[f"{arm}/{c}"]["h_rear"])
+    kit.paired(ax, {arm: np.column_stack([ratio("native", arm), ratio("no_A_uptake", arm)]) for arm in ("neural", "symbolic")},
+               ["On", "Off"])
+    ax.set(ylim=(0, 14), yticks=[0, 5, 10])
+
     # Lower row: cells near the source late in the run, with one reading or action changed.
     ax = panel("cut", 0, "Uptake blind to A:\nno migration", 1, "A read by uptake", "Cells near source (%)")
     cut(ax, ["native", "blind_uptake"], ["Real", "None"])
-    ax = panel("cut", 1, "Fixed D reading:\nfewer cells arrive", 2, "D read by uptake", "Cells near source (%)")
-    cut(ax, ["native", "low_D_uptake", "high_D_uptake"], ["Real", "0.15", "1.9"])
-    ax = panel("cut", 2, "Not needed\nfor arrival", 3, "B read by B uptake", "Cells near source (%)")
-    cut(ax, ["native", "no_B_uptake"], ["Real", "Zero"])
-    ax = panel("cut", 3, "Without A uptake\nfewer cells arrive", 4, "A uptake", "Cells near source (%)")
-    cut(ax, ["native", "no_A_uptake"], ["On", "Off"])
-    ax = panel("cut", 4, "Uptake swapped\namong cells", 5, "Uptake commands", "Cells near source (%)")
+    ax = panel("cut", 1, "Uptake swapped\namong cells", 2, "Uptake commands", "Cells near source (%)")
     cut(ax, ["native", "relocate"], ["Own", "Swapped"])
-    ax = panel("cut", 5, "Neural cells need\nonly D along x", 6, "Gradient hidden", "Cells near source (%)")
+    ax = panel("cut", 2, "Neural cells need\nonly D along x", 3, "Gradient hidden", "Cells near source (%)")
     hidden = {arm: np.column_stack([late("native", arm), late("no_grad_B", arm), late("no_grad_D", arm),
                                     *(100*np.array(axis["worlds"][f"{arm}/no_grad_D{along}"]) for along in "yx")])
               for arm in ("neural", "symbolic")}
     kit.paired(ax, hidden, ["None", "B", "D", "Dy", "Dx"], lines=False)
     ax.set(ylim=(-3, 103), yticks=[0, 50, 100])
     ax.tick_params(axis="x", labelsize=5.4)
+    ax = panel("cut", 3, "Fixed D reading:\nfewer cells arrive", 4, "D read by uptake", "Cells near source (%)")
+    cut(ax, ["native", "low_D_uptake", "high_D_uptake"], ["Real", "0.15", "1.9"])
+    ax = panel("cut", 4, "Not needed\nfor arrival", 5, "B read by B uptake", "Cells near source (%)")
+    cut(ax, ["native", "no_B_uptake"], ["Real", "Zero"])
+    ax = panel("cut", 5, "Without A uptake\nfewer cells arrive", 6, "A uptake", "Cells near source (%)")
+    cut(ax, ["native", "no_A_uptake"], ["On", "Off"])
 
     # O-T. From the rule to the motion of the group -------------------------------------------------
     d = MOTION
@@ -293,13 +346,18 @@ def build(number):
     hid = lambda key: 100*float(np.mean(axis["worlds"][key]))
     closed = [100*axis["neural_closed_D_by_gradDy"][i] for i in (0, -1)]
     page.legend((
+        "B: the symbolic policy. Heights are levels along the line through the middle of the group to the source, from the reduced model of P–T, at hour 72 and "
+        "(dashed) hour 144. A: one hour of a typical run, one bar per grid cell, square-root scale. D: means of 12 runs. The two curves of the third drawing share "
+        "one scale and the fourth drawing has its own. Small arrows: direction of the sensed gradient at a cell, with the source to the right. The front cell is past "
+        "the peak of D and turns back to it. Uptake: endocytosis. Fourth drawing: no uptake of B and D (the zero of S). "
+        "The neural policy climbs D along one arena axis only (E, K). Colors differ from A, where cells are orange and the source is blue.\n"
         "Source evidence: the sensed level of A plus its change over one grid cell. Uptake closed: command below 0.06. Cells near source: within 2 length "
-        "units, hours 129–256. C–E, H: 2,000 recorded cell states with one sensed input replaced, six draws each. F, G, I–N: 12 matched worlds, grey lines "
-        "join a world, bars are 95% intervals. F, G: front and rear are the thirds of the cells nearest to and farthest from the source, hours 17–96. "
-        "G: B plus D released minus taken up, per cell. J: uptake reads a fixed low or high level of D. M: each cell uses the uptake commands of another cell. "
+        "units, hours 129–256. C, E–G: 2,000 recorded cell states with one sensed input replaced, six draws each. D, H–N: 12 matched worlds, grey lines "
+        "join a world, bars are 95% intervals. D, H: front and rear are the thirds of the cells nearest to and farthest from the source, hours 17–96. "
+        "D: B plus D released minus taken up, per cell. J: each cell uses the uptake commands of another cell. L: uptake reads a fixed low or high level of D. "
         f"Steering on other cells' ligand alone gave {100*np.mean(tags['others_all']):.0f}% and on a cell's own ligand alone "
         f"{100*np.mean(tags['self_all']):.0f}% (neural, 8 worlds, audit).\n"
-        "H: velocity along one arena axis against the D gradient imposed along that axis. N: gradient hidden from steering (Dy, Dx: only the y or the x "
+        "E: velocity along one arena axis against the D gradient imposed along that axis. K: gradient hidden from steering (Dy, Dx: only the y or the x "
         "component of the D gradient), means over 12 worlds. The rule steers on the gradient along both axes. The neural policy steers on it along x only. Its velocity along y "
         f"follows the number of cells it touches and the level of D (contact sum hidden from steering: {hid('neural/no_contact_sum'):.0f}% arrive), and the "
         f"y gradient acts through D uptake (closed in {closed[0]:.0f}% of cell states at a y gradient of −0.6, {closed[1]:.0f}% at +0.6. Hidden from uptake: "
@@ -312,7 +370,7 @@ def build(number):
         "Q: mean cosine between a sensed gradient and the direction to the source, cells farther than 2 units, hours 17–96. "
         f"R: bands, 95% intervals over 12 worlds. Half of the cells are near the source after {model['half_time']['model']:.0f} h (model), "
         f"{model['half_time']['symbolic']:.0f} h (symbolic) and {model['half_time']['neural']:.0f} h (neural). S, T: uptake commands or readings of A "
-        "multiplied by the factor on the axis, 1 is unchanged. S: blue dotted, the model with the graded steering of the neural policy (H) and its looser "
+        "multiplied by the factor on the axis, 1 is unchanged. S: blue dotted, the model with the graded steering of the neural policy (E) and its looser "
         f"packing (contact lets through {data['graded_motor']['transmission']:.2f}), both measured in unchanged worlds."),
         width=kit.RIGHT - kit.LEFT)
     return page

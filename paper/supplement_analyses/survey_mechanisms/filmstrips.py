@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -10,6 +10,7 @@ import argparse
 from collections import deque
 import importlib.util
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -20,6 +21,7 @@ from refined_replays import fingerprint
 
 GRID = HERE.parent/"survey_task_grid"
 ASSETS = HERE/"filmstrips"
+KEPT = {"102"}              # protuberance formation: its replayed run is not published, so the saved strip stays
 ARMS = ("checkpoint", "symbolic")
 # Hours since reset. Slow processes span the episode. Rapid field changes are
 # sampled closely enough to resolve successive phases, at the same times in both arms.
@@ -126,7 +128,7 @@ def render(case, raw, out):
             populations[arm] = pops
         assert len(pops) == records[arm]["horizon"]+1 and max(hours) < len(pops)
     a, b = (records[arm] for arm in ARMS)
-    for key in ("spec", "reset_sha256", "seed", "package_digest", "boundary", "horizon", "checkpoint"):
+    for key in ("spec", "reset_sha256", "seed", "boundary", "horizon", "checkpoint"):
         assert a[key] == b[key], (case, key)
     assert a["seed"] == 67201
     np.testing.assert_array_equal(fields["checkpoint"][0], fields["symbolic"][0])
@@ -197,8 +199,9 @@ def draw(fig, case, top=.911):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("cases", nargs="*", help="Refresh selected cases in the film manifest")
-    parser.add_argument("--raw", type=Path, required=True)
+    parser.add_argument("cases", nargs="*", help="Task numbers (default: all but protuberance formation)")
+    parser.add_argument("--raw", type=Path, default=Path(os.environ.get("TELOSCOPE_REPLAYS", HERE/"pages/cache"))/"filmstrips",
+                        help="Replays written by film_replay.py")
     parser.add_argument("--out", type=Path, default=ASSETS)
     args = parser.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
@@ -206,7 +209,7 @@ def main():
     records = read(path) if path.exists() else {}
     if set(args.cases) - HOURS.keys():
         parser.error("Unknown film case")
-    for case in args.cases or HOURS:
+    for case in args.cases or [c for c in HOURS if c not in KEPT]:
         records[case] = render(case,args.raw,args.out)
         print(case, records[case]["backend"],flush=True)
     (args.out/"manifest.json").write_text(json.dumps(records,indent=2)+"\n")

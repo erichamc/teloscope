@@ -87,4 +87,4 @@ Six development worlds (79301 to 79306). Neural 0.403, previous rule 0.385.
 
 ## Evidence included here
 
-The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../refined_replays.json) (entry 004). The measurements shown on the task page are in [004.json](../pages/data/004.json) and [004_worlds.csv](../pages/data/004_worlds.csv), and [task_core_shell_assembly.py](../pages/task_core_shell_assembly.py) draws the page from them. The hourly replays and the program that ran them are not included ([what is included](../pages/analysis/README.md#what-is-included)).
+The score and endpoints of the revised rule in each of the 24 survey worlds are in [refined_replays.json](../refined_replays.json) (entry 004). The measurements shown on the task page are in [004.json](../pages/data/004.json) and [004_worlds.csv](../pages/data/004_worlds.csv), and [task_core_shell_assembly.py](../pages/task_core_shell_assembly.py) draws the page from them. The hourly replays are not included. [measure.py](../pages/analysis/measure.py) runs them again.

@@ -14,7 +14,7 @@ saved_json_sha256_before_export:
   metadata.json: 7dedf052729652e552893832b2b007f502c34fe110fcf302a2d83b665b28b813
 mechanism:
   symbolic_policy.py:
-    sha256: c787b61292724696e4a9c69c17f73f5d196583e0be5fa169cb092b88a84e2c51
+    sha256: e23c5f8ae5da86f59cff9dea6923508bc9a283237bb908e66914ceb056c534fa
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_scale_invariant_morphogen.py
     original_sha256: ec010408ae9200b315f5c554a1ef6969e4610cb7196f8147ebb7b10a2cab2fff
   record.md:

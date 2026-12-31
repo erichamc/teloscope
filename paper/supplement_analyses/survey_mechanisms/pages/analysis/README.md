@@ -1,26 +1,41 @@
 # Analyses behind the task pages
 
-Each task page of Fig. S_survey_mechanisms is drawn from the measurements in [pages/data](../data). This folder holds the code that defined and summarized those measurements.
+Each task page of Fig. S_survey_mechanisms is drawn from the measurements in [pages/data](../data). This folder holds the programs that make those measurements from the published trained policies and symbolic policies.
 
-- `study_<task>.py` defines the probes of single cells and the interventions on whole tissues.
-- `model_<task>.py` computes the reduced model of a task and writes its page data.
-- `align_*.py`, `fit_*.py`, `film_*.py` and `run_*.py` hold further comparisons for individual tasks.
+```sh
+uv run --locked --group paper python paper/supplement_analyses/survey_mechanisms/pages/analysis/measure.py group_sizing --jobs 4
+```
 
-## What is included
-
-The repository includes the trained policies, the symbolic policies ([refinements](../../refinements)), the score and endpoints of each policy in every survey world ([refined_replays.json](../../refined_replays.json)) and the page data. The pages are drawn from these files with the following command.
+measures one task and writes its page data. Without a task name, [measure.py](measure.py) measures all 18 tasks, which needs about 11 GB and several hours on a laptop. `--replays` leaves the page data as they are, and `--plan` prints the commands. The pages are then drawn with
 
 ```sh
 uv run --locked --group paper python paper/build.py mechanisms
 ```
 
-The hourly replays from which the page data were measured are not included. The programs that produced them (`pages/tools/sim.py`, `pages/tools/score.py` and `refinements/replay.py`) are also not included, because they depend on the original study environments. The commands in the page modules, the studies and the older notes record the conditions, seeds and options of each replay. They cannot be run from this repository. In these commands, `<raw>` and `analysis_outputs` refer to the folder of hourly replays.
+## Programs
 
-A trained policy can be simulated and rendered from this repository with `biomarl-animate`, as shown in the README of each [task](../../../../../tasks/README.md).
+- [measure.py](measure.py) lists every replay of a task, with its conditions, worlds and policies, and runs them in order.
+- `study_<task>.py` defines the probes of single cells and the interventions on whole tissues. [sim.py](../tools/sim.py) runs them.
+- `model_<task>.py` computes the reduced model of a task from the replays and writes its page data.
+- `run_*.py`, `tags_noisy_migration.py`, `exchange_spot_spacing.py` and `bath_stem_proportioning.py` measure single tasks in a changed medium, on tagged ligand or with exchanged markers. `film_developmental_zonation.py` records the positions of all cells.
+- `fields_noisy_migration.py` and `encounter_immune_surveillance.py` prepare the examples drawn in the cell-rule panels.
+- [score.py](../tools/score.py) scores a policy in the survey's 24 worlds with the endpoints defined in [endpoints.py](../tools/endpoints.py).
+
+`fit_*.py` and `align_*.py` were used to develop the symbolic policies. They are kept as a record, and the measurements and the figure do not run them. The exception is [align_noisy_migration.py](align_noisy_migration.py), which also defines the conditions that test steering along each arena axis. measure.py replays them.
+
+## What is included
+
+The repository includes the trained policies, the symbolic policies ([refinements](../../refinements)), the score and endpoints of each policy in every survey world ([refined_replays.json](../../refined_replays.json) and [matched-worlds.csv](../../measurements/current_figures/matched-worlds.csv)) and the page data. The figure is drawn from these files.
+
+The hourly replays are not included because of their size. measure.py makes them again in `pages/cache`, or in the folder named by the environment variable `TELOSCOPE_REPLAYS`. Replays that are already there are not repeated. Each policy runs in the version of the framework that trained it.
+
+Protuberance formation is not a page of the figure. Its trained run here is not among the published ones, so measure.py does not measure it, and its page data are kept as saved. The programs that ran the earlier studies described in the older notes of [refinements](../../refinements) are not included. The commands in those notes record the conditions, seeds and options, and cannot be run from this repository.
+
+A trained policy can also be simulated and rendered with `biomarl-animate`, as shown in the README of each [task](../../../../../tasks/README.md).
 
 ## Task numbers
 
-The commands and data files identify each task by number.
+The data files identify each task by number. The programs accept the name or the number.
 
 | Number | Task | Page |
 |---|---|---|

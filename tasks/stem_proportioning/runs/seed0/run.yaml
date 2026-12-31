@@ -16,7 +16,7 @@ saved_json_sha256_before_export:
   metadata.json: 0f954fe8ee0be6e9983f07b93723e0499290f538927ad7f2e8d22510e30e8676
 mechanism:
   symbolic_policy.py:
-    sha256: 2563b86a5c93fb63258e1bd43ce190510608fec822cc00cbeecaefbe026df538
+    sha256: cecffa74e522621e574fe7837710221c1067f381f8d9aa6d4d4efd70a4afe402
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_stem_proportioning.py
     original_sha256: 1a3ef46cd879d3695b364719e4cd2809e2af80d57fcc6cbe6527b26531b8c213
   record.md:

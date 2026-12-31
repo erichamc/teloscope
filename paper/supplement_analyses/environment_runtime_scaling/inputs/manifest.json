@@ -4,7 +4,7 @@
     "rollout_sha256": "f5e56d4d29657101b27173c30a8a5f98a2fa8936bbb94d2fd0af45400ac1d411",
     "artifact": "scale-invariant-morphogen-manifest-retrain-s1024-p100-seed1-20260911-061241742-91652ec7bf8e",
     "rollout_seed": 0,
-    "config_sha256": "b560e8eb8ea5a1f8cdc3c31e0483fd038a797e3d843acc8390f0c0d693dc66a0",
+    "config_sha256": "1c6ab4a9a22c94ede9376dee5e17c6af4614831dc31bcdaff918c85f02c2e257",
     "frames": [
       128,
       139,
@@ -20,14 +20,14 @@
       255
     ],
     "fixture_sha256": "2bc59a8220b4bc9a9318ff27af3cd7441fa022d0952ca0528223cac4fed64048",
-    "provider_sha256": "5e0aa38fea8727645125213b00c2e2931d732a744796b4f10613ffd7f4d1ea33"
+    "provider_sha256": "ddafe5c8be920db71f9c4da34058033bf2e086c2652d185d22d4a10e91dfbab9"
   },
   "025": {
     "rollout": "paper/supplement_analyses/survey_task_grid/cache/rollouts/025_80f7b369a4f042080f564fc2.npz",
     "rollout_sha256": "e6284a3731b0b4e2a150e131db76f6f5c3829aac1b1010045ac56677b137866d",
     "artifact": "stem-proportioning-trainable-ab-death005-g99-h512-p32x32-s1024-h200-seed0-20260901-035624910-a2f883e251ef",
     "rollout_seed": 0,
-    "config_sha256": "562e0dc37a17fbec47a8610c4ccb1c105899176e809bfbd92d4a29bbd19e1fe1",
+    "config_sha256": "688908d5ae331c44deffe7dc491005f2ea3966dd5dbe51cb35dc7b735d871e8a",
     "frames": [
       256,
       279,
@@ -43,7 +43,7 @@
       511
     ],
     "fixture_sha256": "4043f4b2b261d8ec1605ac2c49681bb4273186d015997a45c98af92096ebd300",
-    "provider_sha256": "273bb65ab36f5be2921e3cd2662daa46af6a78a38d9166ace200cb1351deb687"
+    "provider_sha256": "93e4f147efb6976b4920f8a960b15ac6575f4d04332e13771e8170b3f9e3d9a2"
   },
   "sources": {
     "biomarl/__init__.py": "900e3f4909e2ff68eb0613715b530289a0882a327cb6157142f4218a47907bf5",
@@ -205,7 +205,7 @@
     "biomarl/viz/training_plot.py": "18d983d992738eaa00e0a9c6cd8be97c52a0e838030d468d411e50aae3515eef",
     "biomarl/viz/trajectory_summary.py": "18d68d4a131013cb75eb2e47f107cca453dd55bcb1006cb07adff6ee4c940066",
     "biomarl/workspace.py": "611426cd0917b8a7c71dc64cfce59e7f87d60d1a2f556e0e55695f53b5e74ba2",
-    "teloscope_scale_invariant_morphogen/rewards.py": "5e0aa38fea8727645125213b00c2e2931d732a744796b4f10613ffd7f4d1ea33",
-    "teloscope_stem_proportioning/rewards.py": "273bb65ab36f5be2921e3cd2662daa46af6a78a38d9166ace200cb1351deb687"
+    "teloscope_scale_invariant_morphogen/rewards.py": "ddafe5c8be920db71f9c4da34058033bf2e086c2652d185d22d4a10e91dfbab9",
+    "teloscope_stem_proportioning/rewards.py": "93e4f147efb6976b4920f8a960b15ac6575f4d04332e13771e8170b3f9e3d9a2"
   }
 }

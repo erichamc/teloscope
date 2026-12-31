@@ -1,11 +1,11 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
-"""Draw the symbolic approximation of Figure 2E: its circuit, its fitted equations and its responses."""
+"""Draw the symbolic approximation of Figure 1O: its circuit, its fitted equations and its responses."""
 import json
 import sys
 from math import floor, log10
@@ -23,8 +23,8 @@ from artwork import GLYPH_HEAD, GLYPH_STROKE, arrow, bezier, death, ligand, line
 from population_size import SCALE_COLORS, SCALES
 from schematics import CELL, INTERIOR
 
-K_COLOR = "#ffa961"      # The k of the Figure 2E key.
-CYTOKINE = "#5db86f"     # Links that convey the cytokine, as the A-signal links of Figure 2P.
+K_COLOR = "#ffa961"      # The k of the Figure 1O key.
+CYTOKINE = "#5db86f"     # Links that convey the cytokine, as the A-signal links of Figure 2M.
 HEADS = ("p_birth[0]", "p_die[0]", "sec_prod[0]", "sec_decay[0]", "sec_release[0]")
 SCALED = HEADS[:2]       # refit.py multiplies the midpoints of these two heads by k.
 
@@ -99,7 +99,7 @@ def circuit(art, pars):
 
     center = np.array([58, 58.])
     tokens = [(52, 27, 1.65), (64, 27, 1.65), (57.2, 24.4, 1.33), (59.6, 29.6, 1.33), (55, 30.6, 1.2)]
-    # Each link starts on a token, as in Figure 2P: a bar blocks Divide and a head drives Die.
+    # Each link starts on a token, as in Figure 2M: a bar blocks Divide and a head drives Die.
     line(art, [tokens[0][:2], (35.5, 27), (35.5, 48.3)], CYTOKINE, lw=.75)
     line(art, [(33.06, 48.3), (37.94, 48.3)], CYTOKINE, lw=.75)
     line(art, [tokens[1][:2], (85.5, 27), (85.5, 52.5)], CYTOKINE, lw=.75)
@@ -116,7 +116,7 @@ def circuit(art, pars):
         text(art, x, 74, value, style="italic", align=align)
     text(art, 61.2, 42.2, "Secrete", style="italic")
     text(art, 58, 17.5, "Cytokine $c$", align="center")
-    # The scale k of Figure 2E moves the two midpoints that these links stand for.
+    # The scale k of Figure 1O moves the two midpoints that these links stand for.
     for x in (6.3, 88.5):
         typeset(art, x, 40, [("EC50 ×", {}), 1.5, ("k", dict(color=K_COLOR, weight="bold"))])
 
@@ -136,7 +136,7 @@ def equations(art, pars):
 
 
 def draw_circuit(p, d):
-    p.title("Symbolic approximation of the naive circuit (Figure 2E)")
+    p.title("Symbolic approximation of the naive circuit (Figure 1O)")
     pars = read_fit()
     art = canvas(p)
     circuit(art, pars)
@@ -144,7 +144,7 @@ def draw_circuit(p, d):
 
 
 def draw_responses(p, d):
-    """The two scaled heads at each k of Figure 2E, over the network response they were fitted to."""
+    """The two scaled heads at each k of Figure 1O, over the network response they were fitted to."""
     p.title("Fitted responses at each k")
     pars = read_fit()
     with np.load(REFIT / "replays.npz") as data:

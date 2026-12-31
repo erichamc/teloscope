@@ -1,19 +1,22 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Read or replay the survey figures' saved trajectories.
 
-Run this module without arguments to populate all 95 numeric references. Pass
-task directory names to limit it to those tasks. Every array is checked
+Run this module without arguments to populate every numeric reference. Pass
+task directory names to limit it to those tasks, and --jobs to set the number
+of parallel replays (default 4). Every array is checked
 against the original names, dtypes, shapes and values before it is cached.
 The original worker is retained because its hash identifies each reference.
 """
 from __future__ import annotations
 
+import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -27,7 +30,7 @@ REPO = HERE.parents[2]
 FRAMEWORK = REPO / "framework"
 INDEX = HERE / "replays.json"
 # Matches the notice verified by biomarl.release_runtime._training_sources.
-RELEASE_HEADER_SHA256 = "dc7c73c33a62d6ddd9c659d048a9b188c28e42be5298146b71d1650e32296218"
+RELEASE_HEADER_SHA256 = "41e89f6b3d4cfd04ac6d630939db8d6468256f5ec356feff61b799379bff21d8"
 
 _index = None
 _runs = None
@@ -258,13 +261,17 @@ def main(argv):
         except FileNotFoundError as error:
             sys.exit(str(error))
     tasks = {entry["task"] for entry in index().values()}
-    unknown = set(argv) - tasks
+    parser = argparse.ArgumentParser(description="Replay and check the saved rollouts of the survey figures.")
+    parser.add_argument("tasks", nargs="*", help="Task directory names (default: every task)")
+    parser.add_argument("--jobs", type=int, default=4)
+    args = parser.parse_args(argv)
+    unknown = set(args.tasks) - tasks
     if unknown:
         sys.exit(f"Unknown task(s): {sorted(unknown)}. Choose from {sorted(tasks)}")
-    wanted = [name for name, entry in sorted(index().items()) if not argv or entry["task"] in argv]
-    for name in wanted:
-        # Each rollout goes to the cache folder its figure reads.
-        rollout(HERE.parents[1] / index()[name]["cache"] / name)
+    wanted = [name for name, entry in sorted(index().items()) if not args.tasks or entry["task"] in args.tasks]
+    with ThreadPoolExecutor(args.jobs) as pool:
+        # Each rollout goes to the cache folder its figure reads, and is replayed in its own process.
+        list(pool.map(lambda name: rollout(HERE.parents[1] / index()[name]["cache"] / name), wanted))
     print(f"{len(wanted)} rollouts are saved")
 
 

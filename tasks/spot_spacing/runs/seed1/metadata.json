@@ -2442,9 +2442,9 @@
         "teloscope.spot-spacing.regular_spots_seca_v4": "4"
       },
       "source_files": {
-        "teloscope_spot_spacing.rewards:rewards.py": "sha256:db123a9c80c89c166141aa1521e85618199781c083d6de40f63e5806d8d62277"
+        "teloscope_spot_spacing.rewards:rewards.py": "sha256:89a4d2dd3831b1be13936074afef24c54199e1359ee8351dd5508480544548e2"
       },
-      "implementation_digest": "sha256:220ed8ca8b74484b887013bef775ce04fdf9d3ad425d5028dd5e334428e72d38"
+      "implementation_digest": "sha256:e65a41be91cf8a66e1e773052bc4ac19f327cc9fb737cbe439c2a6a3796aeaf4"
     }
   ],
   "assets": [],
@@ -2636,9 +2636,9 @@
             "teloscope.spot-spacing.regular_spots_seca_v4": "4"
           },
           "source_files": {
-            "teloscope_spot_spacing.rewards:rewards.py": "sha256:db123a9c80c89c166141aa1521e85618199781c083d6de40f63e5806d8d62277"
+            "teloscope_spot_spacing.rewards:rewards.py": "sha256:89a4d2dd3831b1be13936074afef24c54199e1359ee8351dd5508480544548e2"
           },
-          "implementation_digest": "sha256:220ed8ca8b74484b887013bef775ce04fdf9d3ad425d5028dd5e334428e72d38"
+          "implementation_digest": "sha256:e65a41be91cf8a66e1e773052bc4ac19f327cc9fb737cbe439c2a6a3796aeaf4"
         }
       ]
     },

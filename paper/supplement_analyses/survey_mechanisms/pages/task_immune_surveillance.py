@@ -1,30 +1,29 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
-"""Immune surveillance: the complete sentinel rule, evidence for each interaction, and search and clearance.
+"""Immune surveillance: the complete cell rule, evidence for each interaction, and search and clearance.
 
-Data: pages/data/123.json, 123_worlds.csv and 123_lineages.csv, written by pages/analysis/model_immune_surveillance.py from
-replays made with pages/tools/sim.py and pages/analysis/study_immune_surveillance.py.
+The symbolic policy is refinements/aligned_immune_surveillance.py (record in
+refinements/aligned_immune_surveillance.md).
 
-    python pages/tools/sim.py 123 --study pages/analysis/study_immune_surveillance.py --probe --out <raw>
-    python pages/tools/sim.py 123 --study pages/analysis/study_immune_surveillance.py --arm neural symbolic \
-        --conditions native patrol_x0 patrol_x0.25 patrol_x0.5 patrol_x0.75 patrol_x1.5 \
-        --seeds $(seq 67201 67224) --out <raw>
-    python pages/tools/sim.py 123 --study pages/analysis/study_immune_surveillance.py --arm neural symbolic \
-        --conditions no_pursuit no_arming no_restraint arming_free no_division no_spacing no_slopes no_healthy_turn \
-        exchange_heading exchange_patrol exchange_pursuit no_slope_A no_slope_B no_slope_C \
-        no_slope_AB no_slope_BD only_slope_B only_slope_D only_slope_BD \
-        effector_x0.5 effector_x0.75 effector_x1.25 effector_x1.5 effector_x2 effector_x3 \
-        --seeds $(seq 67201 67212) --out <raw>
-    python pages/analysis/model_immune_surveillance.py
+Data: pages/data/123.json, 123_worlds.csv, 123_lineages.csv and 123_encounter.json. In the survey_mechanisms
+folder,
 
-with <raw> = analysis_outputs/survey_mechanism_pages/123/aligned. The symbolic policy is
-refinements/aligned_immune_surveillance.py (pass --policy refinements/aligned_immune_surveillance.py until it is registered in refined_replays.json).
+    python pages/analysis/measure.py immune_surveillance
+
+replays both policies with pages/tools/sim.py and pages/analysis/study_immune_surveillance.py, and
+pages/analysis/model_immune_surveillance.py computes the reduced model and writes the data. The page is then drawn
+from them. measure.py lists every condition and its worlds.
+
+Intact tissues and those with a changed patrol speed are replayed in 24 matched worlds (67201 to 67224) and every
+other condition in the first 12. The encounter and the losses drawn in panel B come from
+pages/analysis/encounter_immune_surveillance.py.
 """
+from matplotlib.patches import Circle
 import numpy as np
 
 import mechanism_grid as g
@@ -34,90 +33,135 @@ from pages import kit
 CASE = "123"
 # Interactions numbered in the drawing and in the evidence panels.
 INTERACTIONS = {
-    1: "Target contact turns movement toward the target (pursuit)",
-    2: "Target contact above a threshold raises production of surface killing ligand (arming)",
-    3: "Healthy contact lowers killing ligand production and raises the arming threshold, so patrol killing ligand stays "
-       "below the killing dose",
-    4: "Target contact that outweighs healthy contact triggers sentinel division",
+    1: "Healthy contact lowers killing ligand production and raises the pathogen contact needed to raise it, so killing "
+       "ligand stays below the killing dose on patrol (restraint)",
+    2: "Pathogen contact above a threshold raises production of surface killing ligand (arming)",
+    3: "Pathogen contact turns movement toward the pathogen (pursuit)",
+    4: "Pathogen contact that outweighs healthy contact triggers sentinel division",
     5: "On patrol, sentinels keep a shared heading and move down the slopes of two ligands that sentinels make, "
        "B and D",
 }
 
 # Layout table (page points, y down) ---------------------------------------------------------
 FILM = dict(letter=(kit.LEFT, 70), top=60, frame=62)
-RULE = dict(letter=(kit.LEFT, 213), x=63, y=219, w=468, h=117, zoom=1.3)
-RESPONSE = dict(letters=353, band=(357, 104), top=395, h=44, foot=459.5, w=52, x=[63, 151, 239, 327, 415, 503])
-CUTS = dict(letters=477, band=(481, 104), top=519, h=44, foot=583.5, w=52, x=[63, 151, 239, 327, 415, 503])
-TISSUE = dict(letters=601, band=(605, 112), top=645, h=50, foot=713.5, w=52, x=[63, 151, 239, 327, 415, 503])
-KEY, NOTES = 732, 745
+RULE = dict(letter=(kit.LEFT, 213), x=kit.LEFT, y=221, w=529, h=134, zoom=1.)
+RESPONSE = dict(letters=365, band=(369, 104), top=407, h=44, foot=471.5, w=52, x=[63, 151, 239, 327, 415, 503])
+CUTS = dict(letters=489, band=(493, 104), top=531, h=44, foot=595.5, w=52, x=[63, 151, 239, 327, 415, 503])
+TISSUE = dict(letters=613, band=(617, 112), top=657, h=50, foot=725.5, w=52, x=[63, 151, 239, 327, 415, 503])
+KEY, NOTES = 744, 757
 
 
 def numeral(ax, x, y, n):
-    ax.text(x, y, str(n), fontsize=4.6, ha="center", va="center", color=g.INK, zorder=7,
-            bbox=dict(boxstyle="circle,pad=0.16", fc="white", ec=g.INK, lw=.4))
+    ax.text(x, y, str(n), fontsize=5.6, ha="center", va="center", color=g.INK, zorder=7,
+            bbox=dict(boxstyle="circle,pad=0.16", fc="white", ec=g.INK, lw=.5))
 
 
-def effector(ax, x, y):
-    """The surface killing ligand as a product: one stalk standing at (x, y)."""
-    g.stalk(ax, x, y, 0, -90)
+# Cell-rule drawing: four scenes in page points. Scenes 3 and 4 are drawn from replays of the symbolic policy
+# (pages/analysis/encounter_immune_surveillance.py).
+SCENES = dict(problem=(0, 121), rule=(136, 121), result=(272, 121), control=(408, 121))      # left edge, width
+HEAD = 7.
+# Cells take the colors of the rollouts in panel A, not of the drawings on the other sheets. Readers who met the two
+# panels together took the blue healthy cells and orange pathogens of the usual palette for sentinels and healthy cells.
+HEALTHY, SENTINEL, PATHOGEN = "#e9a07c", "#7fb2e5", "#d017c4"
+FOOT = 97                           # canvas y of the labels under a scene
+
+
+def heading(ax, scene, words):
+    ax.text(SCENES[scene][0], 9, words, fontsize=HEAD, ha="left", va="center", color=kit.INK, linespacing=1.15)
+
+
+def tissue(ax, x, y, size, healthy, lost):
+    """The healthy cells of one world at the start, and a cross where each healthy cell died during the run."""
+    scale = size/10
+    for dx, dy in (np.array(healthy) - 5)*scale:
+        ax.add_patch(Circle((x + dx, y + dy), .5*scale - .15, fc=HEALTHY, ec=g.INK, lw=.35, zorder=2))
+    sites = (np.array(lost) - 5)*scale
+    ax.plot(x + sites[:, 0], y + sites[:, 1], ls="none", marker="x", ms=2.6, mew=.7, color=g.INK, zorder=5)
 
 
 def rule(ax):
-    """Four scenes: patrol movement, patrol killing ligand, the response to a target, and killing by dose."""
-    # 1. Patrol. Sentinels make the ligands that each one moves away from, and share a heading.
-    g.words(ax, 44, 6.5, "Patrol: spread out", color=g.MUTED)
-    g.halo(ax, 66, 37, 17, "D"); g.halo(ax, 66, 37, 9.5, "B")
-    g.cell(ax, 66, 37, 5.2, "B")
-    g.words(ax, 54, 14.5, "Sentinels make B and D", color=g.MUTED)
-    g.words(ax, 66, 58.5, "B near, D broad")
-    g.cell(ax, 26, 37, 6.2, "B")
-    g.wedge(ax, (35, 34), (47.5, 34), "B", width=2.6); g.wedge(ax, (35, 40), (47.5, 40), "D", width=2.6)
-    g.arrow(ax, (18.5, 37), (4.5, 37)); g.verb(ax, 11.5, 32, "Move"); numeral(ax, 11.5, 43, 5)
-    g.words(ax, 19, 49.5, "Sentinel", color=g.MUTED)
-    g.words(ax, 44, 28, "Slope of B", color=g.MUTED)
-    g.words(ax, 46, 46, "Slope of D", color=g.MUTED)
-    g.arrow(ax, (5, 68), (19, 64.5), dashed=True, lw=.6); g.arrow(ax, (5, 75), (19, 71.5), dashed=True, lw=.6)
-    g.words(ax, 31, 69.5, "Shared\nheading", color=g.MUTED)
-    g.words(ax, 44, 85.5, "Sentinels spread out and sweep", size=g.CAPTION)
+    """What the killing ligand does, what contact does to it, one encounter, and the tissue without restraint."""
+    data = read(kit.DATA/"123_encounter.json")
+    label = lambda x, y, words, **kw: g.words(ax, x, y, words, size=kit.TEXT, **kw)
 
-    # 2. Patrol. Healthy contact lowers killing ligand production.
-    g.words(ax, 134, 6.5, "Patrol: killing ligand low", color=g.MUTED)
-    g.cell(ax, 110, 36, 6.2, "B"); g.stalk(ax, 110, 36, 6.2, -90)
-    g.arrow(ax, (118.5, 36), (148, 36)); g.verb(ax, 133, 28.5, "Make killing\nligand")
-    effector(ax, 154, 38.5); g.words(ax, 155, 48, "Surface killing ligand\n(acts by contact)")
-    g.cell(ax, 115, 63, 5.2, "A"); g.cell(ax, 128, 67, 5.2, "A"); g.cell(ax, 141, 63, 5.2, "A")
-    g.words(ax, 131, 76.5, "Healthy cells in contact", color=g.MUTED)
-    g.bar(ax, (128, 60), (128, 39), g.MUTED); numeral(ax, 121.5, 50, 3)
-    g.words(ax, 134, 85.5, "Healthy contact keeps the ligand low", size=g.CAPTION)
+    # 1. The problem: the killing ligand does not discriminate.
+    heading(ax, "problem", "A high level of killing ligand kills\npathogens and healthy cells alike")
+    x, y = SCENES["problem"][0] + 58, 54
+    g.cell(ax, x, y, 10.5, fill=SENTINEL)
+    for angle in (180, -140, -115, -90, -65, -40, 0):
+        g.stalk(ax, x, y, 10.5, angle)
+    g.cell(ax, x - 27.4, y, 10.5, fill=HEALTHY); g.cell(ax, x + 20, y, 3.2, fill=PATHOGEN)
+    label(x, y - 25, "Surface killing ligand")
+    label(x, y + 16, "Sentinel")
+    label(x - 29, y - 15.5, "Healthy cell")
+    label(x + 25, y, "Pathogen", align="left")
+    for dx, start in ((-27.4, 13), (20, 6)):
+        g.arrow(ax, (x + dx, y + start), (x + dx, y + 30), lw=.9)
+        g.loss(ax, x + dx, y + 36, 3.2)
+    g.verb(ax, x - 31, y + 22, "Dies", align="right", size=kit.TEXT)
+    g.verb(ax, x + 24, y + 22, "Dies", align="left", size=kit.TEXT)
 
-    # 3. A target in contact: pursue it, make killing ligand, divide. Healthy contact restrains both responses.
-    g.words(ax, 228, 6.5, "Target in contact", color=g.MUTED)
-    g.cell(ax, 212, 44, 6.2, "B")
-    g.cell(ax, 256, 44, 3.2, "C"); g.words(ax, 261.5, 44, "Target", align="left", color=g.MUTED)
-    g.arrow(ax, (220.5, 44), (249.5, 44)); g.verb(ax, 234, 48.8, "Move"); numeral(ax, 243, 39, 1)
-    g.arrow(ax, (212, 35.5), (212, 19.5)); effector(ax, 212, 17)
-    g.verb(ax, 217, 13.5, "Make killing ligand", align="left")
-    g.arrow(ax, (253.5, 40), (215, 27.5), g.CUE, rad=.32); numeral(ax, 234, 23.5, 2)
-    g.arrow(ax, (212, 52.5), (212, 66)); g.daughters(ax, 212, 72, "B"); g.verb(ax, 221, 74, "Divide", align="left")
-    g.arrow(ax, (253.5, 48), (215, 59.5), g.CUE, rad=-.32); numeral(ax, 234, 64.5, 4)
-    g.cell(ax, 190, 44, 5.2, "A"); g.words(ax, 187, 58.5, "Healthy\ncell", color=g.MUTED)
-    g.bar(ax, (194, 39.5), (208, 29.5), g.MUTED); numeral(ax, 198.5, 30, 3)
-    g.bar(ax, (194.5, 47.5), (208, 57), g.MUTED)
-    g.words(ax, 228, 85.5, "A target is pursued and armed against", size=g.CAPTION)
+    # 2. The rule: contact sets the level of the ligand, and starts the pursuit.
+    heading(ax, "rule", "Healthy contact restrains the ligand.\nEnough pathogen contact raises it")
+    left, y, r = SCENES["rule"][0], 56, 9
+    calm, alert = left + 28, left + 84
+    around = lambda x, angle, reach: (x + reach*np.cos(np.radians(angle)), y + reach*np.sin(np.radians(angle)))
+    label(calm, 27, "On patrol", color=kit.MUTED)
+    label(alert + 4, 27, "Pathogens in contact", color=kit.MUTED)
+    g.cell(ax, calm, y, r, fill=SENTINEL); g.stalk(ax, calm, y, r, -90)
+    for angle in (150, 90, 30):
+        g.cell(ax, *around(calm, angle, 18.6), r, fill=HEALTHY)
+    g.bar(ax, (calm - 17, y - 1.5), (calm - 4.4, y - 13), rad=-.2, lw=.9); numeral(ax, calm - 17.5, y - 14, 1)
+    label(calm, FOOT, "Low killing ligand")
+    g.cell(ax, alert, y, r, fill=SENTINEL)
+    for angle in (-126, -108, -90, -72, -54):
+        g.stalk(ax, alert, y, r, angle)
+    g.cell(ax, *around(alert, 150, 18.6), r, fill=HEALTHY)
+    for angle in (-20, 6, 32):
+        g.cell(ax, *around(alert, angle, r + 2.9), 2.6, fill=PATHOGEN, lw=.5)
+    g.bar(ax, (alert - 17, y - 1.5), (alert - 13.4, y - 12.3), kit.MUTED, rad=-.15, lw=.7)      # healthy contact still counts
+    g.arrow(ax, (alert + 17, y - 5), (alert + 12.2, y - 14.4), rad=.3, lw=.9); numeral(ax, alert + 21.5, y - 13.5, 2)
+    g.arrow(ax, (alert + 4.5, y + 12), (alert + 26, y + 12), lw=.9); numeral(ax, alert + 32, y + 12, 3)
+    g.verb(ax, alert + 14.5, y + 19, "Pursue pathogens", size=kit.TEXT)
+    label(alert + 4, FOOT, "High killing ligand")
 
-    # 4. Killing. Dose is killing ligand times closeness, summed over the sentinels that touch a cell.
-    g.words(ax, 318, 6.5, "Killing by dose", color=g.MUTED)
-    g.cell(ax, 302, 40, 6.2, "B")
-    for angle in (-150, -110, -70, -30, 10):
-        g.stalk(ax, 302, 40, 6.2, angle)
-    g.words(ax, 302, 22, "Killing ligand high", color=g.MUTED)
-    g.cell(ax, 319, 46, 3.2, "C")
-    g.arrow(ax, (324, 46), (341, 46)); g.verb(ax, 332, 41.5, "Die"); g.loss(ax, 346.5, 46)
-    g.words(ax, 334, 53.5, "Target, close", color=g.MUTED)
-    g.cell(ax, 293, 58, 5.2, "A")
-    g.arrow(ax, (300, 60), (317, 64), dashed=True, lw=.6); g.loss(ax, 322.5, 65)
-    g.words(ax, 318, 75, "Healthy cell: dies if killing\nligand stays high", color=g.MUTED)
-    g.words(ax, 318, 85.5, "A high dose kills any touched cell", size=g.CAPTION)
+    # 3. The result: one sentinel followed through one encounter.
+    heading(ax, "result", "The ligand passes the killing dose\nafter a sentinel contacts pathogens")
+    (left, width), seen = SCENES["result"], data["encounter"]
+    hours, base, floor = np.array(seen["hours"]), 74, 93
+    across = lambda h: left + (np.asarray(h) - hours[0])/(hours[-1] - hours[0])*width
+    height = lambda k: base - 35*np.asarray(k)
+    g.line(ax, [left, left + width], [base, base], color=kit.GREY, lw=.5)
+    ax.plot([left, left + width], [height(.75)]*2, color=kit.MUTED, lw=.6, ls=(0, (3, 2)), zorder=1)
+    ax.plot(across(hours), height(seen["ligand"]), color=g.INK, lw=1.1, zorder=3)
+    contact = 14*np.array(seen["pathogen"])/max(seen["pathogen"])
+    ax.bar(across(hours), -contact, bottom=floor, width=width/len(hours), color=PATHOGEN, lw=0, zorder=2)
+    g.line(ax, [left, left + width], [floor, floor], color=kit.GREY, lw=.5)
+    label(left + 1, height(.75) - 4.5, "Killing dose", align="left", color=kit.MUTED)
+    label(left + 1, height(.37) + 5, "Patrol level", align="left", color=kit.MUTED)
+    label(across(14), height(1.27), "Killing ligand\nof one sentinel", align="left")
+    label(across(19), floor - 8, "Contact with\npathogens", align="left")
+    g.line(ax, across([28, 40]), [floor + 5, floor + 5], color=g.INK, lw=.7)
+    label(across(27), floor + 5, "12 h", align="right")
+
+    # 4. The control: every healthy cell lost in one world, with and without restraint.
+    heading(ax, "control", "Without this restraint, sentinels kill\nhealthy cells throughout the tissue")
+    left, width = SCENES["control"]
+    lost, size = data["losses"], 57
+    for name, x, words in (("native", left + size/2, "With restraint"), ("no_restraint", left + width - size/2, "Without")):
+        tissue(ax, x, 60.5, size, lost["healthy"], lost[name]["sites"])
+        label(x, 27, words, color=kit.MUTED)
+        label(x + 2.5, FOOT, f"{len(lost[name]['sites'])} lost in 256 h")
+        ax.plot(x - {1: 20, 3: 23}[len(str(len(lost[name]["sites"])))], FOOT, ls="none", marker="x", ms=3, mew=.8, color=g.INK)
+
+    # The rest of the rule, numbered as in the evidence panels.
+    g.line(ax, [0, 529], [107, 107], color=kit.GREY, lw=.4)
+    label(0, 116, "Additional interactions", align="left", weight="bold")
+    label(0, 123.4, "Evidence for 1–5 in C–N", align="left", color=kit.MUTED)
+    for x, n, words in ((98, 4, "Sentinels divide when contact with pathogens\noutweighs contact with healthy cells"),
+                        (300, 5, "On patrol, sentinels secrete two repulsive signals (ligands B and D)\nand avoid one another, which shortens the time to detection")):
+        numeral(ax, x, 119.6, n)
+        label(x + 7, 119.6, words, align="left")
 
 
 def scan(ax, x, values, arm, shift=0.):
@@ -130,7 +174,7 @@ def scan(ax, x, values, arm, shift=0.):
 
 
 def build(number):
-    data = read(kit.DATA/"123.json")
+    data, drawn = read(kit.DATA/"123.json"), read(kit.DATA/"123_encounter.json")
     worlds, dose, search = data["worlds"], data["dose"], data["search"]
     page = kit.Page(number, CASE)
 
@@ -144,22 +188,22 @@ def build(number):
     page.letter(*FILM["letter"])
     page.filmstrip(FILM["top"], frame=FILM["frame"])
     page.text(kit.LEFT, 90, "Task", weight="bold")
-    page.note(kit.LEFT, 99, "Sentinels must find and kill targets\nthat appear and divide among healthy\ncells, and spare the healthy cells.",
+    page.note(kit.LEFT, 99, "Sentinels must find and kill pathogens\nthat appear and divide among healthy\ncells, and spare the healthy cells.",
               color=kit.INK)
-    page.note(kit.LEFT, 125, "Orange, healthy cells. Blue, sentinels.\nMagenta, targets. Healthy cells and\ntargets each display their own surface\n"
+    page.note(kit.LEFT, 125, "Orange, healthy cells. Blue, sentinels.\nMagenta, pathogens. Healthy cells and\npathogens each display their own surface\n"
               "ligand, which a sentinel senses by\ncontact. Background tint, ligands\nsecreted by sentinels (A to D in the\n"
               "neural row, B and D in the symbolic\nrow). Open patches, sites of lost\nhealthy cells. Both rows start from\nthe same world.")
 
     # B. The complete cell rule -----------------------------------------------------------------
     page.letter(*RULE["letter"])
-    page.group(RULE["letter"][0] + 13, RULE["letter"][1], "Sentinel rule")
+    page.group(RULE["letter"][0] + 13, RULE["letter"][1], "Cell rule: healthy cells restrain killing until a sentinel contacts pathogens")
     ax = page.drawing(RULE["x"], RULE["y"], RULE["w"], RULE["h"], RULE["zoom"])
     rule(ax)
     page.enlarge(ax)
 
     # C-H. Open-loop responses ------------------------------------------------------------------
     r = RESPONSE
-    page.band(*r["band"], "Evidence: response of a sentinel to one sensed input, other inputs as recorded")
+    page.band(*r["band"], "Evidence for each numbered interaction: response of a sentinel to one sensed input, other inputs as recorded")
 
     def response(i, heading, n, xlabel, ylabel, x=None, key=None):
         page.letter(r["x"][i] - 30, r["letters"])
@@ -169,7 +213,7 @@ def build(number):
         return ax
 
     def family(ax, key, levels, labels):
-        """One action against target contact with healthy contact held at each of several values."""
+        """One action against pathogen contact with healthy contact held at each of several values."""
         for level, y in zip(levels, labels):
             i = dose["healthy_levels"].index(level)
             ax.plot(dose["target"], dose[f"symbolic_{key}"][i], **kit.STYLE["symbolic"])
@@ -177,16 +221,16 @@ def build(number):
             ax.text(3.16, y, f"{level:g}", fontsize=5, ha="left", va="center", color=MUTED, clip_on=False)
         ax.text(.07, 1., "Healthy contact:", fontsize=5, ha="left", va="top", color=MUTED, transform=ax.transAxes)
 
-    ax = response(0, "Target contact turns\nmovement to the target", 1, "Target contact", "Speed to target (per h)",
-                  dose["target"], "pursuit_by_target")
-    ax.set(xlim=(-.1, 3), xticks=[0, 1, 2, 3], ylim=(-.015, .26), yticks=[0, .1, .2])
-    ax = response(1, "Healthy contact raises the\ncontact needed to arm", 2, "Target contact", "Ligand production")
-    family(ax, "effector_by_target_healthy", (0., 1., 2.), (.93, .75, .56))
-    ax.set(xlim=(-.1, 3), xticks=[0, 1, 2, 3], ylim=(-.03, 1.02), yticks=[0, .5, 1])
-    ax = response(2, "Healthy contact lowers\nresting production", 3, "Healthy contact", "Ligand production",
+    ax = response(0, "Healthy contact lowers\nresting production", 1, "Healthy contact", "Ligand production",
                   dose["healthy"], "effector_by_healthy")
     ax.set(xlim=(-.1, 3), xticks=[0, 1, 2, 3], ylim=(0, .105), yticks=[0, .05, .1])
-    ax = response(3, "Division needs more target\nthan healthy contact", 4, "Target contact", "Division (per h)")
+    ax = response(1, "Pathogen contact\nraises production", 2, "Pathogen contact", "Ligand production")
+    family(ax, "effector_by_target_healthy", (0., 1., 2.), (.93, .75, .56))
+    ax.set(xlim=(-.1, 3), xticks=[0, 1, 2, 3], ylim=(-.03, 1.02), yticks=[0, .5, 1])
+    ax = response(2, "Pathogen contact\nstarts pursuit", 3, "Pathogen contact", "Pursuit speed (per h)",
+                  dose["target"], "pursuit_by_target")
+    ax.set(xlim=(-.1, 3), xticks=[0, 1, 2, 3], ylim=(-.015, .26), yticks=[0, .1, .2])
+    ax = response(3, "Pathogen contact starts\ndivision", 4, "Pathogen contact", "Division (per h)")
     family(ax, "division_by_target_healthy", (0., 1.), (.47, .19))
     ax.set(xlim=(-.1, 3), xticks=[0, 1, 2, 3], ylim=(-.015, .55), yticks=[0, .25, .5])
     ax = response(4, "Sentinels move down\nthe slope of D", 5, "Slope of D across path", "Sideways velocity (per h)",
@@ -198,28 +242,28 @@ def build(number):
 
     # I-N. Closed-loop cuts -----------------------------------------------------------------------
     c = CUTS
-    page.band(*c["band"], "Evidence: one input hidden from one action in closed loop, 12 matched worlds")
+    page.band(*c["band"], "Evidence for each numbered interaction: one input hidden from one action in closed loop, 12 matched worlds")
 
     def cut(i, heading, n, xlabel, ylabel):
         page.letter(c["x"][i] - 30, c["letters"])
         return page.axes(c["x"][i], c["top"], c["w"], c["h"], heading, n, c["foot"], xlabel, ylabel)
 
-    ax = cut(0, "Without pursuit\ntargets escape", 1, "Movement sees target", "Targets at end")
-    pairs(ax, "final_targets", ["native", "no_pursuit"], ["Yes", "No"])
-    ax.set(ylim=(-8, 264), yticks=[0, 128, 256])
-    ax = cut(1, "Scrambled headings harm\nonly by breaking pursuit", 1, "Headings scrambled during", "Healthy cells lost")
-    pairs(ax, "healthy_lost", ["native", "exchange_patrol", "exchange_pursuit"], ["None", "Patrol", "Pursuit"])
-    ax.set(ylim=(-8, 264), yticks=[0, 100, 200])
-    ax = cut(2, "Without arming\ntargets escape", 2, "Killing ligand sees target", "Targets at end")
-    pairs(ax, "final_targets", ["native", "no_arming"], ["Yes", "No"])
-    ax.set(ylim=(-8, 264), yticks=[0, 128, 256])
-    ax = cut(3, "Without restraint\nhealthy cells die", 3, "Killing ligand sees healthy", "Healthy cells lost")
+    ax = cut(0, "Without restraint\nhealthy cells die", 1, "Ligand sees healthy cells", "Healthy cells lost")
     pairs(ax, "healthy_lost", ["native", "no_restraint"], ["Yes", "No"])
     ax.set(ylim=(-8, 264), yticks=[0, 100, 200])
-    ax = cut(4, "Division is dispensable\nfor clearance", 4, "Sentinel division", "Targets at end")
+    ax = cut(1, "Without the rise\npathogens escape", 2, "Ligand sees pathogens", "Pathogens at end")
+    pairs(ax, "final_targets", ["native", "no_arming"], ["Yes", "No"])
+    ax.set(ylim=(-8, 264), yticks=[0, 128, 256])
+    ax = cut(2, "Without pursuit\npathogens escape", 3, "Movement sees pathogens", "Pathogens at end")
+    pairs(ax, "final_targets", ["native", "no_pursuit"], ["Yes", "No"])
+    ax.set(ylim=(-8, 264), yticks=[0, 128, 256])
+    ax = cut(3, "Scrambled headings harm\nonly by breaking pursuit", 3, "Headings scrambled during", "Healthy cells lost")
+    pairs(ax, "healthy_lost", ["native", "exchange_patrol", "exchange_pursuit"], ["None", "Patrol", "Pursuit"])
+    ax.set(ylim=(-8, 264), yticks=[0, 100, 200])
+    ax = cut(4, "Division is dispensable\nfor clearance", 4, "Sentinel division", "Pathogens at end")
     pairs(ax, "final_targets", ["native", "no_division"], ["On", "Off"])
     ax.set(ylim=(-8, 264), yticks=[0, 128, 256])
-    ax = cut(5, "Hidden slopes\ndelay first contact", 5, "Slopes hidden", "Targets untouched\nat 16 h (fraction)")
+    ax = cut(5, "Hidden slopes\ndelay first contact", 5, "Slopes hidden", "Pathogens untouched\nat 16 h (fraction)")
     kit.paired(ax, {arm: np.column_stack([search[f"{arm}/{k}"]["untouched_16"][:12]
                                           for k in ("native", "no_spacing", "no_slope_B", "no_slopes")])
                     for arm in ("neural", "symbolic")}, ["None", "D", "B", "All"])
@@ -252,7 +296,7 @@ def build(number):
                           for s in scales], arm, shift)
     ax.set(xlim=(.35, 3.2), xticks=[1, 2, 3], ylim=(-2, 60), yticks=[0, 25, 50])
 
-    ax = plot(2, "Targets not yet\ntouched by a sentinel", "Time (h)", "Targets untouched")
+    ax = plot(2, "Pathogens not yet\ntouched by a sentinel", "Time (h)", "Pathogens untouched")
     for arm in ("neural", "symbolic"):
         ax.plot(search["hours"], search[f"{arm}/native"]["untouched"], **kit.STYLE[arm])
     for name in ("gas", "lanes"):
@@ -264,7 +308,7 @@ def build(number):
     model = search["model"]
     speeds = search["speeds"]
     name = lambda s: "native" if s == 1 else f"patrol_x{s:g}"
-    ax = plot(3, "Untouched at 16 h\nagainst patrol speed", "Patrol speed (× native)", "Targets untouched")
+    ax = plot(3, "Untouched at 16 h\nagainst patrol speed", "Patrol speed (× native)", "Pathogens untouched")
     for key in ("gas_16", "lanes_16"):
         ax.plot(model["speed"], model[key], **kit.STYLE["theory"])
     ax.text(1.56, .68, "Random", fontsize=5, ha="right", va="bottom", color=MUTED)
@@ -288,7 +332,7 @@ def build(number):
     ax.minorticks_off()
 
     race = data["race"]
-    ax = plot(5, "Targets with and\nwithout pursuit", "Time since arrival (h)", "Targets")
+    ax = plot(5, "Pathogens with and\nwithout pursuit", "Time since arrival (h)", "Pathogens")
     for arm in ("neural", "symbolic"):
         for condition in ("native", "no_pursuit"):
             ax.plot(race["hours"], np.maximum(race[f"{arm}/{condition}"]["mean"], .5), **kit.STYLE[arm])
@@ -302,38 +346,47 @@ def build(number):
     page.key(kit.LEFT, KEY, [("points", "neural", "Neural policy"), ("points", "symbolic", "Symbolic policy"),
                              ("line", "neural", "Neural, simulated"), ("line", "symbolic", "Symbolic, simulated"),
                              ("line", "theory", "Reduced model")])
-    lone, wait = data["no_arming"], data["kill_delay"]
+    lone = data["no_arming"]
     both = np.mean(search["neural/only_slope_BD"]["untouched_16"])
+    seen, losses, above_dose = drawn["encounter"], drawn["losses"], drawn["dose"]
     lost = {arm: worlds[f"{arm}/native"]["healthy_lost"] for arm in ("neural", "symbolic")}     # first entry: world 67201
     mean = lambda arm, condition, key: np.nanmean(worlds[f"{arm}/{condition}"][key][:12])
     above = {arm: int(np.sum(np.array(effector[f"{arm}_observed"][5:]) > .75)) for arm in ("neural", "symbolic")}
     last = {arm: np.mean(worlds[f"{arm}/native"]["clearance_h"]) for arm in ("neural", "symbolic")}
     page.legend((
-        f"A: the world shown lost {lost['neural'][0]:.0f} (neural) and {lost['symbolic'][0]:.0f} (symbolic) healthy cells (means "
+        f"A: the world shown lost {lost['neural'][0]:.0f} (neural) and {lost['symbolic'][0]:.0f} (symbolic) healthy cells (means of 24 worlds "
         f"{np.mean(lost['neural']):.1f} and {np.mean(lost['symbolic']):.1f}). The site of a lost cell "
-        "stays open for hours. B: gold arrows, target contact raising an action. Grey bars, healthy contact lowering it. C–H: mean "
+        "stays open for hours. The last pathogen of this world dies "
+        f"{worlds['neural/native']['clearance_h'][0]:.0f} h (neural) and {worlds['symbolic/native']['clearance_h'][0]:.0f} h (symbolic) after the first one arrives, "
+        "in the symbolic row after the last frame.\nB: the symbolic policy. Second drawing: healthy contact still counts beside pathogens and raises the "
+        "pathogen contact that is needed (D). Third drawing: the killing ligand of one sentinel and its summed contact with pathogens, in the encounter closest to the median "
+        f"peak and duration of the {seen['armed']} that passed the killing dose. Dashed line, the dose at which a cell at zero distance dies with probability one half per "
+        "hour. Doses fall with distance and add over sentinels. The ligand decays with a time constant of 10 h. Before pathogens arrive no sentinel passes the dose (highest level "
+        f"{above_dose['before_arrival']:.2f}, 24 worlds). Later, {above_dose['untouched']} of {above_dose['hours']:,} sentinel-hours above it belong to sentinels that touched no "
+        "pathogen, in gaps with little healthy contact. Fourth drawing: healthy cells at the start, and a cross where each one died. Lost cells are replaced by "
+        "division. Without: healthy contact hidden from killing ligand production in the same world, the one closest to the means of "
+        f"{losses['mean']['native']:.1f} and {losses['mean']['no_restraint']:.0f} lost (12 worlds).\nC–H: mean "
         "action over 1,500 recorded patrol states with one input replaced. Contact sums the touching cells, each counted 1 at zero distance "
         "and 0 at the edge of reach. D, F: healthy contact held at the value beside each curve. G, H: slope across the patrol path, divided "
-        "by its standard deviation on patrol. The neural policy also makes and reads ligands A and C. "
-        "I–N: grey lines join a world, bars are 95% intervals. J: each sentinel receives another's heading, only while on patrol or only "
-        "while it touches a target. The shared heading is kept and was not tested on its own. Scrambling on patrol loses "
+        "by its standard deviation on patrol. The neural policy also makes and reads ligands A and C.\n"
+        "I–N: grey lines join a world, bars are 95% intervals. J: with the rise in killing ligand "
+        f"removed, symbolic sentinels divide to {mean('symbolic', 'no_arming', 'sentinels_end'):.0f} "
+        f"and their patrol doses add on the pathogens, so {np.sum(worlds['symbolic/no_arming']['cleared']):.0f} of 12 worlds clear. Neural "
+        f"sentinels in a crowd lower their production, hold killing ligand at {lone['neural']['effector']:.2f} and kill nothing. "
+        "L: each sentinel receives another's heading, only while on patrol or only "
+        "while it touches a pathogen. The shared heading is kept and was not tested on its own. Scrambling on patrol loses "
         f"{mean('neural', 'exchange_patrol', 'healthy_lost'):.1f} against {mean('neural', 'native', 'healthy_lost'):.1f} healthy cells "
         f"(neural) and {mean('symbolic', 'exchange_patrol', 'healthy_lost'):.1f} against {mean('symbolic', 'native', 'healthy_lost'):.1f} "
-        f"(symbolic). Both intervals include zero. K: without arming, symbolic sentinels divide to {mean('symbolic', 'no_arming', 'sentinels_end'):.0f} "
-        f"and their patrol doses add on the targets, so {np.sum(worlds['symbolic/no_arming']['cleared']):.0f} of 12 worlds clear. Neural "
-        f"sentinels in a crowd lower their production, hold killing ligand at {lone['neural']['effector']:.2f} and kill nothing. L: hiding healthy "
-        "contact only from the response to a target (not shown) shortens first contact to first kill from "
-        f"{np.mean(wait['neural']['intact_12']):.1f} to {np.mean(wait['neural']['arming_free_12']):.1f} h (neural) and "
-        f"{np.mean(wait['symbolic']['intact_12']):.1f} to {np.mean(wait['symbolic']['arming_free_12']):.1f} h (symbolic). M: "
+        "(symbolic). Both intervals include zero. M: "
         f"{np.sum(worlds['neural/no_division']['cleared']):.0f} and {np.sum(worlds['symbolic/no_division']['cleared']):.0f} "
-        "of 12 worlds clear without division, and one symbolic world fills. N, Q, R: 400 virtual targets per world that walk like targets on the recorded "
-        f"patrol from hour 16, before real targets arrive. N: with only the B and D slopes visible the neural value is {both:.2f}."
+        "of 12 worlds clear without division, and one symbolic world fills. N, Q, R: 400 virtual pathogens per world that walk like pathogens on the recorded "
+        f"patrol from hour 16, before real pathogens arrive. N: with only the B and D slopes visible the neural value is {both:.2f}."
         f"\nO: {effector['neural_n']} neural and {effector['symbolic_n']} symbolic contact episodes. Dotted, turnover at 0.1 per hour with "
         "the rule's production on the inputs the neural sentinels recorded. The sentinel is below the killing dose again after "
-        f"{above['neural']} h (neural) and {above['symbolic']} h (symbolic). P: hours 24–48, before targets arrive. Dotted, the dose a moving "
+        f"{above['neural']} h (neural) and {above['symbolic']} h (symbolic). P: hours 24–48, before pathogens arrive. Dotted, the dose a moving "
         "sentinel gives the cells it passes. Q–S: 24 worlds per point. Dotted limits, sentinels placed at random or spaced in lanes that "
         "never overlap. S: mean cells in a seeded lineage when a sentinel first touches it. T: mean count over 24 intact worlds and 12 "
-        "without pursuit. Dotted, growth at ln 1.1 per hour with no killing. A world loses its last target after "
+        "without pursuit. Dotted, growth at ln 1.1 per hour with no killing. A world loses its last pathogen after "
         f"{last['symbolic']:.0f} h (symbolic) and {last['neural']:.0f} h (neural) on average. The constants of the rule were set from the "
         "neural responses (C–H). The reduced model has no parameter fitted to a tissue."),
         width=kit.RIGHT - kit.LEFT)

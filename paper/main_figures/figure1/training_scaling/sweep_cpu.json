@@ -16,9 +16,9 @@
     "optax": "0.2.6",
     "job": null,
     "framework_sha256": "d80b240cca0baaf7a043caad04b60f12eb729cc71fe5955662103bcd9bfee0a6",
-    "benchmark_sha256": "2afa64e951c9c60c30ed2379ca1eeae85e424d6af57540fa66f8a47d628cb38d",
+    "benchmark_sha256": "b13bc6bf3f42b4eb2a18663fa56b5f3adf8451f99224ff1c9b7b58db013104b2",
     "input_sha256": "3701a71fc8e7ec446d159a4fcb0e782b30f8696d9e3b0aad0ca49d1adb75ee18",
-    "sweep_driver_sha256": "0b2dfd7d2d1e14dabbbf2bd30816eb7fc4c5a65f46a32a3f673c049bbe038656",
+    "sweep_driver_sha256": "10edf996da411ed1f452c7db632b17c74b38071bb9166d3a5bf732365632832f",
     "recorded_benchmark_sha256": "332c2c08b4bfdce0bcd27d884de9f9b2b7c2b18b93339d2b5a5eac866b25f68c",
     "recorded_sweep_driver_sha256": "76d75fde29bbddb884be0776014b37d510b7862cc7f15b27d4d2494396ea4263"
   },

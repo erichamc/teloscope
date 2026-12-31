@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -28,7 +28,7 @@ OUT = Path(__file__).resolve().parent
 GRID = OUT.parent / "survey_task_grid"
 sys.path[:0] = [str(GRID / "configuration_diagrams"), str(GRID), str(OUT.parent / "survey_mechanisms")]
 import draw_survey as original
-from atlas import FIGURE_ROWS
+from atlas import FIGURE_ROWS, printed
 from generate_time_layouts import progression_source
 import rollout_store as store
 from survey_panels import PANELS
@@ -58,7 +58,7 @@ def inputs():
     by_id = {r["survey"]: r for r in manifest["panels"] if not r.get("placeholder") and r["survey"] in order}
     aliases = read(GRID / "progression_frames.json")
     assert len(set(order)) == len(order) and set(order) == set(by_id) <= set(PANELS)
-    families = {k: f for f in manifest["settings"]["categories"] for k in f["members"]}
+    families = {k: printed(f) for f in manifest["settings"]["categories"] for k in f["members"]}
     data = []
     for key in order:
         r = by_id[key]

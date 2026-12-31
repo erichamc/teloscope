@@ -12,7 +12,7 @@ A growing tissue learns to maintain a secA gradient that stretches with its leng
 
 **Reward.**
 
-$$R_g = \frac{1}{1+E/0.22}$$
+$$R_g = \frac{1}{1+E/0.2^2}$$
 
 $E$ is the mean squared error of the secA field against a linear decline from 1 at the source to 0 at the farthest A cell.
 

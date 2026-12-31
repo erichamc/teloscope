@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -23,7 +23,7 @@ GRID = PAPER / "survey_task_grid"
 TRAJ = PAPER / "survey_trajectory_grid"
 SCORES = PAPER / "survey_reward_normalization"
 sys.path.insert(0, str(PAPER / "survey_mechanisms"))
-from atlas import ENDPOINTS as FIGURE_TASKS  # noqa: E402  the tasks of Figure 4; the sources below also hold rod growth
+from atlas import ENDPOINTS as FIGURE_TASKS, printed  # noqa: E402  the tasks of Figure 4; the sources below also hold rod growth
 sys.path.insert(0, str(GRID))
 import rollout_store as store
 WINNERS = GRID / "symmetry_breaking_best_seeds.json"
@@ -161,7 +161,7 @@ def load():
                            label=legends[case].get("label",panels[case]["label"]),
                            selected=checkpoint, selected_seed=selected["training_seed"],
                            metric=traj["metric_definitions"][case])
-    return tasks, grid["settings"]["categories"]
+    return tasks, [printed(family) for family in grid["settings"]["categories"]]
 
 
 def write_table(name, rows):

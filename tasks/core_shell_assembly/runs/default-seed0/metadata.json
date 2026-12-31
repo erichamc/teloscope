@@ -1794,9 +1794,9 @@
         "teloscope.core-shell-assembly.core_shell_score": "2"
       },
       "source_files": {
-        "teloscope_core_shell_assembly.rewards:rewards.py": "sha256:452f71375d026327e5f9519cd8edc49d5d456b4705ef1fddaba1e9f935c56c06"
+        "teloscope_core_shell_assembly.rewards:rewards.py": "sha256:6c9f26e9bb3d9ea4e48aaae8b35bc156209b43f6a9f905093e20e862753cecc1"
       },
-      "implementation_digest": "sha256:011fe8c8f17735d780e5a70df050b0a2ecc2e941f26ad80de865980d605e1adf"
+      "implementation_digest": "sha256:2b8f954c3aac9ee6a252f15fcb2e33c4f4746af0aa42406dc7fe02b5d6dac7f9"
     }
   ],
   "assets": [],
@@ -1981,9 +1981,9 @@
             "teloscope.core-shell-assembly.core_shell_score": "2"
           },
           "source_files": {
-            "teloscope_core_shell_assembly.rewards:rewards.py": "sha256:452f71375d026327e5f9519cd8edc49d5d456b4705ef1fddaba1e9f935c56c06"
+            "teloscope_core_shell_assembly.rewards:rewards.py": "sha256:6c9f26e9bb3d9ea4e48aaae8b35bc156209b43f6a9f905093e20e862753cecc1"
           },
-          "implementation_digest": "sha256:011fe8c8f17735d780e5a70df050b0a2ecc2e941f26ad80de865980d605e1adf"
+          "implementation_digest": "sha256:2b8f954c3aac9ee6a252f15fcb2e33c4f4746af0aa42406dc7fe02b5d6dac7f9"
         }
       ]
     },

@@ -15,7 +15,7 @@ saved_json_sha256_before_export:
   metadata.json: 6cf852073d761d9d6b97a88d8e1328417fea8fbd9832970ff213b20df0e7ef26
 mechanism:
   symbolic_policy.py:
-    sha256: cd9450bc45edd742eb579528bdd3b2303ef8a6ac64c83e082d21b80f7e459d34
+    sha256: b5bd4cddad176a9b5b9fddf62c047bec03dc5401dcf1ee1a05668f72340ac96c
     original_sha256: ec984b0a1007cd7a668e09465ab0d3cb4ce99a1b128ff88b4283b18f476f54ec
     adapted_from: paper/supplement_analyses/survey_mechanisms/refinements/aligned_core_shell_assembly.py
   record.md:

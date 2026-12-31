@@ -1,29 +1,24 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Scale-invariant morphogen: the complete cell rule, evidence for each interaction, and the patch it predicts.
 
-The symbolic policy is refinements/aligned_scale_invariant_morphogen.py (record in refinements/aligned_scale_invariant_morphogen.md).
-Data: pages/data/023.json and 023_worlds.csv, written by pages/analysis/model_scale_invariant_morphogen.py from replays and
-probes made with pages/tools/sim.py and pages/analysis/study_scale_invariant_morphogen.py. The neural arm is written to <raw>,
-the symbolic arm to <raw>/aligned, with <raw> = analysis_outputs/survey_mechanism_pages/023 in the BioMARL
-checkout. For each line below run `--arm neural --out <raw>` and `--arm symbolic --out <raw>/aligned`.
+The symbolic policy is refinements/aligned_scale_invariant_morphogen.py (record in
+refinements/aligned_scale_invariant_morphogen.md).
 
-    python pages/tools/sim.py 023 --study pages/analysis/study_scale_invariant_morphogen.py --probe --out <raw>/aligned
-    python pages/tools/sim.py 023 --study pages/analysis/study_scale_invariant_morphogen.py --arm ... \
-        --conditions native hide_B hide_D slope_x0 slope_x0.5 slope_x2 hold_A relay_off C_fixed wash_A D_half_B \
-        --seeds $(seq 67201 67212) --out ...
-    python pages/tools/sim.py 023 --study pages/analysis/study_scale_invariant_morphogen.py --arm ... \
-        --conditions cap_8 cap_16 cap_24 cap_32 cap_48 cap_64 cap_96 wash_hold_A hide_C C_x0 C_x0.5 C_x2 \
-        --seeds $(seq 67201 67212) --out ...
-    python pages/tools/sim.py 023 --study pages/analysis/study_scale_invariant_morphogen.py --arm ... \
-        --conditions B_x0.6 B_x0.8 B_x0.9 B_x1.1 B_x1.25 B_x1.5 B_x2 D_x0.5 D_x0.7 D_x0.8 D_x0.9 D_x1.1 D_x1.25 D_x1.5 \
-        --seeds $(seq 67201 67212) --out ...
-    python pages/analysis/model_scale_invariant_morphogen.py
+Data: pages/data/023.json and 023_worlds.csv. In the survey_mechanisms folder,
+
+    python pages/analysis/measure.py scale_invariant_morphogen
+
+replays both policies with pages/tools/sim.py and pages/analysis/study_scale_invariant_morphogen.py, and
+pages/analysis/model_scale_invariant_morphogen.py computes the reduced model and writes the data. The page is then
+drawn from them. measure.py lists every condition and its worlds.
+
+Every condition is replayed in 12 matched worlds (67201 to 67212).
 """
 import numpy as np
 

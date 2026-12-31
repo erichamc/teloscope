@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -30,21 +30,22 @@ the field levels that the tissue settles to, also with the release or the readin
 
 Nothing here is fitted to a tissue. The motor constants of the rule were fitted to the open-loop velocity
 command of the trained policy (section motor_fit repeats that fit from the probe). Run after
-pages/tools/sim.py has written the replays (see the page docstring): writes pages/data/002.json and
+pages/tools/sim.py has written the replays (see measure.py): writes pages/data/002.json and
 pages/data/002_worlds.csv. Section names on the command line (responses, tissues, medium, held) rebuild
 only those sections.
 """
-import os
 import importlib.util
 import json
 from pathlib import Path
+import sys
 
 import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("BIOMARL_CHECKOUT", HERE.parents[5] / "biomarl"))   # folder of the hourly replays (not included)
-RAW = ROOT / "analysis_outputs/survey_mechanism_pages/002"
+sys.path.insert(0, str(HERE.parent / "tools"))
+from sim import REPLAYS
+RAW = REPLAYS / "002"
 SEEDS = range(67201, 67213)
 HELD_SEEDS = range(67201, 67207)
 SIDE, TABLE, GRID = 10., 512, 64             # world side, points per side of the kernel table and of the lattice

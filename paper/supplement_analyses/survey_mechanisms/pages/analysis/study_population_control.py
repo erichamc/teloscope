@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -12,18 +12,14 @@ release 12-15, division command 16, death command 17. Observation: contact 0-5, 
 (x, y) of A 6-8, B 9-11, C 12-14, D 15-17.
 
 Set STUDY_032_CELLS=1 to record per-cell inputs and decisions as well (used for the native replays).
-Raw output of the page lives in analysis_outputs/survey_mechanism_pages/032/aligned (the symbolic arm is the
-revised rule, refinements/aligned_population_control.py).
 """
 import os
-from pathlib import Path
 
 import jax
 import jax.numpy as jnp
 from biomarl.envs.core.biochem_update import update_secreted_internal
 
 CELLS = os.environ.get("STUDY_032_CELLS") == "1"
-RAW = Path(os.environ.get("BIOMARL_CHECKOUT", Path(__file__).resolve().parents[6] / "biomarl")) / "analysis_outputs/survey_mechanism_pages/032/aligned"
 A, B, C, D = 6, 9, 12, 15
 SYN_D, DECAY_D, RELEASE_D, BIRTH, DEATH = 7, 11, 15, 16, 17
 MATURE_D = 4.90
@@ -91,7 +87,7 @@ def probe(ctx):
     tf_row = np.asarray(ctx.reference()["inputs/A/tf"])[0, 0]
     rows = {name: [] for name in ("free", "daughter", "resident", "founding", "mature")}
     for seed in range(67201, 67217):
-        with np.load(RAW/f"neural-native-{seed}.npz") as z:
+        with np.load(ctx.replays/f"neural-native-{seed}.npz") as z:
             alive, age, parent, clock = z["cell/alive"], z["cell/age"], z["cell/parent"], z["cell/clock"]
             obs, store = z["cell/obs"], z["cell/store"][..., 3]
         hour = np.arange(len(alive))[:, None]*np.ones((1, alive.shape[1]))

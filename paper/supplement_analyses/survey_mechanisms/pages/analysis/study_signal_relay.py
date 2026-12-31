@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -42,7 +42,7 @@ SUBSET = {"level_export": (12,), "level_store": (4, 8), "return_export": (12,), 
 EARLY = (2, 14)
 FINE_LEVELS = (.1, 4.)
 NOW = {}
-# Mean of each observation over cue-off cell-hours of the 16 recorded native worlds (audit inputs/clean-110).
+# Mean of each observation over cue-off cell-hours of the 16 recorded native worlds.
 NATIVE_MEAN = (.124, 0., -.011, .123, .004, -.011, 1.153, -.004, -.001, 11.281, -.001, .009, .574, 0., -.023,
                7.926, .019, -.088, 0.)
 

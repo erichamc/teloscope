@@ -5518,9 +5518,9 @@
         "teloscope.developmental-zonation.residual_stem_penalty_v1": "1"
       },
       "source_files": {
-        "teloscope_developmental_zonation.rewards:rewards.py": "sha256:39dc488fbc1fdd315ffa6d7d61f0fbf17a271604210fc59db912e7a8a5af4578"
+        "teloscope_developmental_zonation.rewards:rewards.py": "sha256:56f0eef1ca9277bba0d5904203f81dd3f547ef85fffa91af262cbb1dc2467fdd"
       },
-      "implementation_digest": "sha256:91180ce220b1575df988774a50acd52137b405dbc404abfe347265d6050936ef"
+      "implementation_digest": "sha256:9906eccc8d17c34be9ec9e5f69caf2668205d9a38e2ed76ad8d8d88557564dd0"
     }
   ],
   "assets": [],
@@ -5698,9 +5698,9 @@
             "teloscope.developmental-zonation.residual_stem_penalty_v1": "1"
           },
           "source_files": {
-            "teloscope_developmental_zonation.rewards:rewards.py": "sha256:39dc488fbc1fdd315ffa6d7d61f0fbf17a271604210fc59db912e7a8a5af4578"
+            "teloscope_developmental_zonation.rewards:rewards.py": "sha256:56f0eef1ca9277bba0d5904203f81dd3f547ef85fffa91af262cbb1dc2467fdd"
           },
-          "implementation_digest": "sha256:91180ce220b1575df988774a50acd52137b405dbc404abfe347265d6050936ef"
+          "implementation_digest": "sha256:9906eccc8d17c34be9ec9e5f69caf2668205d9a38e2ed76ad8d8d88557564dd0"
         }
       ]
     },

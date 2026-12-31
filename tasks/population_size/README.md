@@ -18,7 +18,7 @@ $N$ is the number of living cells and $N^*$ is the target.
 
 ## Configuration
 
-The policy in Fig. 1M and Fig. 2A–E was trained with [`configs/population_size_paper.yaml`](configs/population_size_paper.yaml), selected by the name `teloscope/population_size`. For the policy in Fig. 2F–J, the target is fixed at 12 and is not sensed, and each founder cell loses the ability to sense the cytokine with probability 0.1. All of its descendants inherit the loss.
+The policy in Fig. 1I–O and Fig. 2B–D was trained with [`configs/population_size_paper.yaml`](configs/population_size_paper.yaml), selected by the name `teloscope/population_size`. For the policy in Fig. 2B, C, the target is fixed at 12 and is not sensed, and each founder cell loses the ability to sense the cytokine with probability 0.1. All of its descendants inherit the loss.
 
 [`configs/population_size_0d_renewal_rerun.yaml`](configs/population_size_0d_renewal_rerun.yaml) and [`configs/population_size_0d_variable_target_renewal.yaml`](configs/population_size_0d_variable_target_renewal.yaml) are earlier versions of the task with a fixed and a variable target.
 
@@ -26,9 +26,9 @@ The policy in Fig. 1M and Fig. 2A–E was trained with [`configs/population_size
 
 | Run | Figure | Training |
 | --- | --- | --- |
-| [naive](runs/naive) | Fig. 1M, Fig. 2A–E | Variable target, without mutation |
-| [sensing-mutant-trained](runs/sensing-mutant-trained) | Fig. 2F–J | Fixed target, with heritable loss of cytokine sensing |
-| [training-checkpoints](runs/training-checkpoints) | Fig. 1K, L | The policy at updates 0, 4, 8, 20 and 512 |
+| [naive](runs/naive) | Fig. 1I–O, Fig. 2B–D | Variable target, without mutation |
+| [sensing-mutant-trained](runs/sensing-mutant-trained) | Fig. 2B, C | Fixed target, with heritable loss of cytokine sensing |
+| [training-checkpoints](runs/training-checkpoints) | Fig. 1H, Extended Data Fig. 2A, C–F | The policy at updates 0, 4, 8, 20 and 512 |
 
 The [mechanism](runs/naive/mechanism/README.md) of the naive policy is described with its fitted equations. The following commands, run from the repository root, train a policy again from its saved settings, and begin training on this task with other settings.
 

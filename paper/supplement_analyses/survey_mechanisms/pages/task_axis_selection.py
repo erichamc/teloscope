@@ -1,37 +1,24 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Axis selection: the complete cell rule, evidence for each interaction, and what it implies for the tissue.
 
-Data: pages/data/009.json and 009_worlds.csv, written by pages/analysis/model_axis_selection.py from replays made with
-pages/tools/sim.py and pages/analysis/study_axis_selection.py (24 matched worlds, 81101-81124, per condition). The
-symbolic policy is refinements/aligned_axis_selection.py.
+The symbolic policy is refinements/aligned_axis_selection.py (record in refinements/aligned_axis_selection.md).
 
-    python pages/tools/sim.py 009 --study pages/analysis/study_axis_selection.py --arm symbolic --conditions native \
-        --seeds $(seq 81125 81148) --out <raw>/aligned/states
-    python pages/tools/sim.py 009 --study pages/analysis/study_axis_selection.py --probe --out <raw>/aligned
-    for arm in neural symbolic; do
-    python pages/tools/sim.py 009 --study pages/analysis/study_axis_selection.py --arm $arm \
-        --conditions native flat_A flat_C flat_contact flat_contactA flat_contactB flat_D contact_x0.25 \
-        contact_x0.5 contact_x0.75 contact_x1.5 --seeds $(seq 81101 81124) --out <out>
-    python pages/tools/sim.py 009 --study pages/analysis/study_axis_selection.py --arm $arm \
-        --conditions hold_D_0.3 hold_D_1 hold_D_2.5 hold_D_5 hold_D_8 D_off_early D_rescue8 \
-        only_surface_scale_D_0.5 \
-        --seeds $(seq 81101 81124) --out <out>
-    python pages/tools/sim.py 009 --study pages/analysis/study_axis_selection.py --arm $arm \
-        --conditions hold_C_0 hold_C_1.5 scale_D_0.25 scale_D_0.5 scale_D_2 scale_D_4 hold_B_0 \
-        dsource_hold_A_0 dsource_hold_D_0 dsource_flat_A --seeds $(seq 81101 81124) --out <out>
-    done
-    python pages/analysis/model_axis_selection.py
+Data: pages/data/009.json and 009_worlds.csv. In the survey_mechanisms folder,
 
-with <raw> = analysis_outputs/survey_mechanism_pages/009 and <out> = <raw> for the
-neural arm, <raw>/aligned for the symbolic arm. The probe reads the neural states of the archived replays
-analysis_outputs/survey_mechanism_refinements/onset_confirmation (worlds 81125-81148) and the symbolic
-states written by the first command.
+    python pages/analysis/measure.py axis_selection
+
+replays both policies with pages/tools/sim.py and pages/analysis/study_axis_selection.py, and
+pages/analysis/model_axis_selection.py computes the reduced model and writes the data. The page is then drawn from
+them. measure.py lists every condition and its worlds.
+
+Every condition is replayed in 24 matched worlds (81101 to 81124). The probe reads the states of intact tissues in
+24 other worlds (81125 to 81148), for both policies.
 """
 import numpy as np
 

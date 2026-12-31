@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -72,7 +72,7 @@ def sensor(ax, x, knockout):
 
 
 def compare_training(ax):
-    # The two headings start where the step numerals stood (removed 2026-12-13).
+    # The two headings share one left edge.
     for y, label in [(119.25,"Vary environment configuration"),
                      (177.73,"Compare resulting circuit designs")]:
         text(ax, 10.32, y+1.96, label)
@@ -118,7 +118,7 @@ def symbolic_patch(ax):
 
 def ratio_task(ax):
     text(ax, 15.44, 210.47, "Size-invariant composition")
-    text(ax, 13.60, 217.67, "homeostasis (eg. in blood)?")
+    text(ax, 13.60, 217.67, "homeostasis (e.g. in blood)?")
     line(ax, [(20.62,222.13),(20.62,270.63),(68.68,270.63)], lw=plotting.SPINE_WIDTH)
     line(ax, [(22.13,268.76),(64.29,226.59)], lw=1, ls=(0,(1,1)))
     text(ax, 16.60, 268.72, "Cell type B count", rotation=90, rotation_mode="anchor", color=PINK)
@@ -141,6 +141,28 @@ def ratio_task(ax):
     for points, tip, dotted in paths:
         bezier(ax, points, lw=1, linestyle=(0,(1,1)) if dotted else "-")
         head(ax, points[-1], tip)
+
+
+def ratio_reward(ax, config, dx=0, dy=0):
+    """The count-ratio reward of a saved configuration, with its lowest text at y = 276.55 + dy.
+
+    Its ink spans x = 95.75 to 173.1, moved by dx.
+    """
+    term = config["rewards"]["terms"]["count_ratio"]
+    if (term["numerator_types"], term["denominator_types"], term["weight"]) != (["A"], ["A", "B"], 1.0):
+        raise ValueError("The annotated reward requires the unit-weight A/(A+B) ratio term")
+    target, permissivity = term["target"], term["permissivity"]
+    text(ax, 95.75+dx, 275.95+dy, r"$R_t^{\mathrm{ratio}}=$", size=7.5)
+    text(ax, 119.05+dx, 276.15+dy, "e", style="italic", size=8)
+    text(ax, 123.8+dx, 271.25+dy, "−", size=6)
+    # The absolute value bars are rules, taller than the parentheses and set off from the terms.
+    # As text they stand at capital height against the 0.5 and read as a letter or a 1.
+    center, bar = 150.8+dx, 21.5
+    text(ax, center, 267.95+dy, rf"$A_t/(A_t+B_t)-{target:g}$", size=5.8, align="center")
+    for x in (center-bar, center+bar):
+        line(ax, [(x,262.1+dy),(x,269.9+dy)], lw=.45)
+    line(ax, [(center-bar-.8,270.95+dy),(center+bar+.8,270.95+dy)], lw=.3)
+    text(ax, center, 276.55+dy, f"{permissivity:g}", size=5.8, align="center")
 
 
 def ratio_configuration(ax):
@@ -190,21 +212,7 @@ def ratio_configuration(ax):
         text(ax, middle, y, value, style="italic", align="center")
     text(ax, 92.0, 236.8, "Divide", style="italic")
     text(ax, 177.0, 236.8, "Divide", style="italic", align="right")
-    term = config["rewards"]["terms"]["count_ratio"]
-    if (term["numerator_types"], term["denominator_types"], term["weight"]) != (["A"], ["A", "B"], 1.0):
-        raise ValueError("The annotated reward requires the unit-weight A/(A+B) ratio term")
-    target, permissivity = term["target"], term["permissivity"]
-    text(ax, 95.75, 275.95, r"$R_t^{\mathrm{ratio}}=$", size=7.5)
-    text(ax, 119.05, 276.15, "e", style="italic", size=8)
-    text(ax, 123.8, 271.25, "−", size=6)
-    # The absolute value bars are rules, taller than the parentheses and set off from the terms.
-    # As text they stand at capital height against the 0.5 and read as a letter or a 1.
-    center, bar = 150.8, 21.5
-    text(ax, center, 267.95, rf"$A_t/(A_t+B_t)-{target:g}$", size=5.8, align="center")
-    for x in (center-bar, center+bar):
-        line(ax, [(x,262.1),(x,269.9)], lw=.45)
-    line(ax, [(center-bar-.8,270.95),(center+bar+.8,270.95)], lw=.3)
-    text(ax, center, 276.55, f"{permissivity:g}", size=5.8, align="center")
+    ratio_reward(ax, config)
 
 
 def reciprocal_model(ax):

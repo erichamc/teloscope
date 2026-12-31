@@ -1,6 +1,6 @@
 # Noisy migration: alignment of the symbolic rule with the neural policy
 
-**Result: the published rule is unchanged.** Three kinds of revision were tested. Each corrects a measured response of the cell and each leaves a tissue that travels at half the speed or less. The tests also showed that the neural policy steers in a way that no compact rule tested here reproduces: it reads the D gradient for steering along one axis of the arena only. No candidate file is kept. The axis finding is shown on the task page (panels H and N, notes) and in the limits of the [mathematical section](../math/noisy_migration.md). The hooks, the probes and the three main candidates are in [align_noisy_migration.py](../pages/analysis/align_noisy_migration.py).
+**Result: the published rule is unchanged.** Three kinds of revision were tested. Each corrects a measured response of the cell and each leaves a tissue that travels at half the speed or less. The tests also showed that the neural policy steers in a way that no compact rule tested here reproduces: it reads the D gradient for steering along one axis of the arena only. No candidate file is kept. The axis finding is shown on the task page (panels E and K, notes) and in the limits of the [mathematical section](../math/noisy_migration.md). The hooks, the probes and the three main candidates are in [align_noisy_migration.py](../pages/analysis/align_noisy_migration.py).
 
 Units: cells near the source is the share of cells within 2 length units, hours 129 to 256. Development worlds are seeds 79301 to 79312 and survey worlds 67201 to 67224 (67201 to 67212 for cuts). Intervals are 95% Student intervals over worlds.
 
@@ -8,9 +8,9 @@ Units: cells near the source is the share of cells within 2 length units, hours 
 
 | Departure | Class | Evidence |
 |---|---|---|
-| Steering saturates in the rule (half-saturation 0.025 for D) and is graded in the neural policy | Shape | Panel H. Stronger uptake fails in the neural tissue (21% at 10 times) and not in the rule (99 to 100%) |
+| Steering saturates in the rule (half-saturation 0.025 for D) and is graded in the neural policy | Shape | Panel E. Stronger uptake fails in the neural tissue (21% at 10 times) and not in the rule (99 to 100%) |
 | The rule steers on B as strongly as on D | Gain | Without the D gradient: neural 16 to 19%, rule 72 to 74% |
-| D uptake is closed more often in the neural policy (37% against 23% at no source evidence) | Threshold | Panels C, D. D level in the tissue 0.91 against 0.55, net D release of rear cells 0.043 against 0.007 |
+| D uptake is closed more often in the neural policy (37% against 23% at no source evidence) | Threshold | Panels C, F. D level in the tissue 0.91 against 0.55, net D release of rear cells 0.043 against 0.007 |
 | The neural policy steers on the D gradient along x only | Rule term that the neural policy lacks (along y) | New, below |
 | Neural velocity along y follows the number of touching cells and the D level | Response that the rule lacks | New, below |
 | Neural D uptake reads the y component of the D gradient | Response that the rule lacks | New, below |
@@ -55,7 +55,7 @@ Response alignment (rms difference from the neural response divided by its range
 
 | Response | Published | 1 | 2 |
 |---|---:|---:|---:|
-| Velocity x against D gradient x (panel H) | 0.45 | 0.03 | 0.03 |
+| Velocity x against D gradient x (panel E) | 0.45 | 0.03 | 0.03 |
 | Velocity x against B gradient x | 0.62 | 0.13 | 0.13 |
 | Velocity y against D gradient y | 4.55 | 1.57 | 1.63 |
 | Velocity y against B gradient y | 1.99 | 0.01 | 0.02 |
@@ -108,4 +108,4 @@ The published rule moves fast for reasons that the neural policy lacks (saturati
 
 ## Evidence included here
 
-The measurements shown on the task page are in [109.json](../pages/data/109.json) and [109_worlds.csv](../pages/data/109_worlds.csv), and [task_noisy_migration.py](../pages/task_noisy_migration.py) draws the page from them. The probes and interventions are defined in [study_noisy_migration.py](../pages/analysis/study_noisy_migration.py). The hourly replays and the program that ran them are not included ([what is included](../pages/analysis/README.md#what-is-included)).
+The measurements shown on the task page are in [109.json](../pages/data/109.json) and [109_worlds.csv](../pages/data/109_worlds.csv), and [task_noisy_migration.py](../pages/task_noisy_migration.py) draws the page from them. The probes and interventions are defined in [study_noisy_migration.py](../pages/analysis/study_noisy_migration.py). The hourly replays are not included. [measure.py](../pages/analysis/measure.py) runs them again.

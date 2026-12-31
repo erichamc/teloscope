@@ -221,6 +221,7 @@ cython_debug/
 plots/*
 data/*
 runs/*
+/.teloscope/
 outputs/*
 wandb/
 wandb/*
@@ -276,10 +277,18 @@ runner_summary.json
 !paper/**/world_measurements.csv
 /paper/**/cache/
 /paper/**/film_frames/
+/paper/**/*.svg
+/paper/supplement_analyses/environment_runtime_scaling/inputs/*.npz
+/paper/supplement_analyses/environment_runtime_scaling/inputs/023.json
+/paper/supplement_analyses/environment_runtime_scaling/inputs/025.json
 /paper/**/panels/*.pdf
+/paper/supplement_analyses/s_bud/panels/
+/paper/supplement_analyses/s_bud/steering_summary.json
 /paper/**/pages/*.pdf
 /paper/**/*.pdf
 !/paper/submission/*.pdf
+!/paper/submission/*.mp4
+/paper/submission/build/
 /paper/supplement_analyses/s_survey_rollouts/seed_scores.csv
 /paper/supplement_analyses/s_survey_rollouts/selected_worlds.csv
 /paper/supplement_analyses/survey_mechanisms/*.csv

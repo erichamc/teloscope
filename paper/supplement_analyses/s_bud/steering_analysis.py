@@ -1,11 +1,11 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
-"""Estimates of the steering-reversal test, as frozen in steering_reversal.md."""
+"""Estimates of the thickness at which edge cells reverse their steering, from steering_measurements.npz."""
 from functools import cache
 import json
 from pathlib import Path
@@ -132,7 +132,7 @@ def interval(values):
 def summary():
     d = measurements()
     sims = d["simulations"]
-    out = dict(design="steering_reversal.md", predicted_reversal=PREDICTED, seeds=[44000, 44031],
+    out = dict(predicted_reversal=PREDICTED, seeds=[44000, 44031],
                bootstrap=dict(resamples=NBOOT, generator_seed=44000, unit="simulation"), policies={}, arms={})
     for arm in ("learned", "symbolic"):
         i = d["arms"].index(arm)
@@ -143,7 +143,7 @@ def summary():
                      "score", "peak_height", "final_cells"):
             entry[name] = interval(sims[name][i])
         entry["simulations_reaching_3_units"] = int((sims["peak_height"][i] >= 3).sum())
-        # Not in the frozen design: where the sensed secD gradient overtakes the sensed secA gradient.
+        # Added after the measurements were seen: where the sensed secD gradient overtakes the sensed secA gradient.
         x, sensed_a = binned(arm, "inward_secA_gradient", TEST_LIMIT)
         c = curve(binned(arm, "inward_secD_gradient", TEST_LIMIT)[1] - sensed_a)
         boot = np.array([reversal(x, row, c["used"]) for row in c["boot"]])

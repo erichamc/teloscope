@@ -1,13 +1,12 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Render the November seed-14 Fig. 3 assets at their original Matplotlib sizes."""
 import colorsys
-import sys
 
 import matplotlib as mpl
 mpl.use("Agg")
@@ -15,7 +14,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch
 import numpy as np
 from biomarl.viz import plotting, task_diagram
-from replay import CACHE, HERE, TASK
+from replay import CACHE, HERE, RAW, TASK
 from mutant import OFF_DIAGONAL_STARTS
 
 from symmetric_knockout_growth import LEVELS, response
@@ -210,7 +209,7 @@ def draw_portrait(ax, count, mean, edges, labels, *, stream_color="#7a7a7a", str
 
 
 def portraits():
-    files = sorted(CACHE.glob("lattice_*.npz"))
+    files = sorted(RAW.glob("lattice_[0-9][0-9].npz"))
     assert len(files)==32
     extent = np.zeros(2)
     for f in files:
@@ -310,11 +309,6 @@ def tuning():
 
 
 if __name__=="__main__":
-    if sys.argv[1:2] == ["--figure2"]:
-        import subprocess
-        manuscript = HERE.parents[1] / "main_figures/figure2/generate.py"
-        subprocess.run([sys.executable, manuscript, "--panels", "MNOQRST", *sys.argv[2:]], check=True)
-        sys.exit(0)
     plotting.apply_style()
     plotting.set_plot_params(font_size=6,dpi=400)
     plt.rcParams["axes.grid"]=False

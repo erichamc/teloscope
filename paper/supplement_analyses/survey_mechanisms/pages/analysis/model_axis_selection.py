@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -25,12 +25,11 @@ reading, on the D reading and on the timing of D. A front between an active and 
 the saturated pole.
 
 Nothing here is fitted to the trained policy. Run after pages/tools/sim.py has written the replays (see
-the page docstring; neural replays under <raw>, symbolic replays under <raw>/aligned): writes
-pages/data/009.json and pages/data/009_worlds.csv.
+measure.py): writes pages/data/009.json and pages/data/009_worlds.csv.
 """
-import os
 import json
 from pathlib import Path
+import sys
 
 import numpy as np
 import pandas as pd
@@ -38,9 +37,9 @@ from scipy.optimize import brentq
 from scipy.special import expit
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("BIOMARL_CHECKOUT", HERE.parents[5] / "biomarl"))   # folder of the hourly replays (not included)
-RAW = ROOT / "analysis_outputs/survey_mechanism_pages/009"
-FOLDER = {"neural": RAW, "symbolic": RAW/"aligned"}          # symbolic replays of refinements/aligned_axis_selection.py
+sys.path.insert(0, str(HERE.parent / "tools"))
+from sim import REPLAYS
+RAW = REPLAYS / "009"
 SEEDS = range(81101, 81125)
 SIDE, GRID = 10., 64
 H = SIDE/GRID
@@ -303,7 +302,7 @@ def summary(contrast, share, extra=None):
 
 
 def load(arm, condition, seed):
-    with np.load(FOLDER[arm]/f"{arm}-{condition}-{seed}.npz") as z:
+    with np.load(RAW/f"{arm}-{condition}-{seed}.npz") as z:
         return {k: z[k] for k in z.files}
 
 
@@ -353,7 +352,7 @@ def tidy(item):
 
 def main():
     data = {}
-    probe = np.load(RAW/"aligned/probe.npz")
+    probe = np.load(RAW/"probe.npz")
     names = list(probe["outputs"])
     column = lambda arm, axis, output: probe[f"{arm}_onset_by_{axis}"][:, names.index(output)].tolist()
     gain_a = probe["grid_gain_A"].tolist()

@@ -72,7 +72,7 @@ Readers of every task said that cell and ligand colors differ between the rollou
 
 Run this after the layout checks pass, whenever a mechanism drawing is new or its content has changed.
 
-1. Build the figure. Give each task to a new sub-agent with no other context. The user asked for Claude Opus 5.5 at medium effort for Figure 4, so keep that unless told otherwise.
+1. Build the figure. Give each task to a new sub-agent, or a new session, with no other context. The readers of Figure 4 were Claude Opus 5.5 at medium effort. Any capable model that can read images will do, but use the same one when comparing versions of a drawing.
 2. Show the reader only what a journal reader gets: the task name, the rollout, the drawing, the symbol key and the legend text. For Figure 4, reader_test.py crops these and writes each prompt. The prompt asks for the task, the cell rule, the link between them, a reading of every element with a confidence, and what was confusing.
 3. Tell the reader to open nothing else. Do not give your expected answer, the README or the mechanism.
 4. Compare the report with the audited rule. The drawing passes when the reader states the producers, the sensed signals, their effects and the link to the behavior. Low confidence on a correct reading is a partial pass and usually marks one unclear element.

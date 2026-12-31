@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -38,12 +38,13 @@ def panel(widths):
     return fig, ax
 
 
-def plot_training_strips(fig, frame, hours, counts, checkpoints):
+def plot_training_strips(fig, frame, hours, counts, checkpoints, key=True):
     """One strip per checkpoint, earliest at the top, in place of five overlaid traces.
 
     The strips share the frame of the single axes they replace and one cell-count scale.
     Each stands on its own axis at zero cells, which marks it as a separate plot, and carries
-    the dashed target of 12 cells. The cap of 24 cells is ticked on every strip and dashed on the first.
+    the dashed target of 12 cells. The cap of 24 cells is ticked on every strip and dashed on the first. Without the key above the strips, the caller
+    draws its own from the returned color map (Extended Data Fig. 2A).
     """
     box = frame.get_position()
     frame.remove()
@@ -64,13 +65,14 @@ def plot_training_strips(fig, frame, hours, counts, checkpoints):
         ax.set_yticklabels(["", "24"] if rank == 0 else ["12", ""] if last else ["", ""])
         strips.append(ax)
     # A color bar names the order of the strips. Numbers beside them would read as targets, as in M.
-    key = fig.add_axes((box.x0 + .34*box.width, box.y1 + .075*box.height, .32*box.width, .064*box.height))
-    key.imshow(np.linspace(0, 1, 256)[None, :], cmap=cmap, aspect="auto")
-    key.set_axis_off()
-    middle = box.y1 + .107*box.height
-    fig.text(box.x0 + .5*box.width, box.y1 + .21*box.height, "Training updates", ha="center", va="bottom")
-    fig.text(box.x0 + .30*box.width, middle, "Early", ha="right", va="center")
-    fig.text(box.x0 + .70*box.width, middle, "Late", va="center")
+    if key:
+        bar = fig.add_axes((box.x0 + .34*box.width, box.y1 + .075*box.height, .32*box.width, .064*box.height))
+        bar.imshow(np.linspace(0, 1, 256)[None, :], cmap=cmap, aspect="auto")
+        bar.set_axis_off()
+        middle = box.y1 + .107*box.height
+        fig.text(box.x0 + .5*box.width, box.y1 + .21*box.height, "Training updates", ha="center", va="bottom")
+        fig.text(box.x0 + .30*box.width, middle, "Early", ha="right", va="center")
+        fig.text(box.x0 + .70*box.width, middle, "Late", va="center")
     # Every strip keeps its axis line at zero. Only the last carries the time ticks and labels.
     for ax in strips[:-1]:
         ax.tick_params(bottom=False, labelbottom=False)
@@ -87,7 +89,7 @@ def plot_training_strips(fig, frame, hours, counts, checkpoints):
                    color=grey)
     strips[-1].set_xlabel("Time (hours)")
     strips[len(strips) // 2].set_ylabel("Cells")
-    return strips
+    return strips, cmap
 
 
 def annotate_targets(ax, targets, interval, horizon):

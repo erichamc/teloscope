@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -10,26 +10,18 @@
 Two sheets. The first holds the rollouts, the cell rule and one response and one intervention per numbered
 interaction. The second holds the tests of which cells die and the reduced model against the simulated tissues.
 
-The symbolic policy is refinements/aligned_protuberance_formation.py (record: refinements/aligned_protuberance_formation.md). The constants of its
-division decision come from pages/analysis/fit_protuberance_formation.py.
+The symbolic policy is refinements/aligned_protuberance_formation.py (record in
+refinements/aligned_protuberance_formation.md). The constants of its division decision come from
+pages/analysis/fit_protuberance_formation.py.
 
-Data: pages/data/102.json and 102_worlds.csv, written by pages/analysis/model_protuberance_formation.py from replays made with
-pages/tools/sim.py and pages/analysis/study_protuberance_formation.py. Archived: the exchange of A readings between links and
-edges (refinements/rod_links_worlds.csv) and deaths reassigned at matched counts (audit
-resolution/102/per_seed.csv).
+Data: pages/data/102.json and 102_worlds.csv, kept as saved. The probes of single cells and the interventions are
+defined in pages/analysis/study_protuberance_formation.py. Intact tissues and those in which the A readings of the
+death decision were shuffled late were replayed in 24 matched worlds (67201 to 67224), and every other condition in
+the first 12. The page also shows the exchange of A readings between links and edges and deaths reassigned at
+matched counts.
 
-    python pages/tools/sim.py 102 --study pages/analysis/study_protuberance_formation.py --arm neural symbolic \
-        --conditions native --seeds $(seq 67201 67224) --out <raw>
-    python pages/tools/sim.py 102 --study pages/analysis/study_protuberance_formation.py --probe --out <raw>
-    python pages/tools/sim.py 102 --study pages/analysis/study_protuberance_formation.py --arm neural symbolic \
-        --conditions D_x0.5_death D_x0.75_death D_x0.9_death D_x1.1_death D_x1.25_death gradA_x0_death \
-        gradA_x0.5_death gradA_x1.5_death gradA_x2_death gradB_x0.5_death gradB_x2_death noturn_death \
-        noalign_birth C_x0.5_death levelB_x0.5_birth levelB_x2_birth --seeds $(seq 67201 67212) --out <raw>
-    python pages/tools/sim.py 102 --study pages/analysis/study_protuberance_formation.py --arm neural symbolic \
-        --conditions late_sham_death late_shuffleLevelA_death late_shuffleA_death --seeds $(seq 67201 67224) --out <raw>
-    python pages/analysis/model_protuberance_formation.py
-
-with <raw> = analysis_outputs/survey_mechanism_pages/102.
+This page is not part of the figure, and pages/analysis/measure.py does not measure it, because its trained run is
+not among the published ones. Two tables that the page draws are not included either.
 """
 import numpy as np
 import pandas as pd

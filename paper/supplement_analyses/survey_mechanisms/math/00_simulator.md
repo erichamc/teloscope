@@ -1,6 +1,6 @@
 # The simulated cell and its environment
 
-This section states what the simulator does in one timestep, in the functional forms the code implements. Bracketed tags point to the code references at the end, whose line numbers refer to the archived build `aa3dea25…`. Eleven of the 18 survey checkpoints run that build. The other seven run six neighbouring builds, and "Build differences" lists what changes. None of those changes touches the store, deposition, uptake, transport or fate rules.
+This section states what the simulator does in one timestep, in the functional forms the code implements. Bracketed tags point to the code references at the end, whose line numbers refer to `framework/biomarl/`. Eleven of the 18 survey checkpoints run the archived build `aa3dea25…`. The other seven run six neighbouring builds, and "Build differences" lists what changes. None of those changes touches the store, deposition, uptake, transport or fate rules.
 
 All 18 tasks use a 2-D world of side $L=10$, a $G\times G=64\times64$ field grid (spacing $h=L/G=0.156$, voxel area $\Delta V=h^2=0.0244$), a step $\Delta t=1$ h, no field substeps, and action caps of 1 h$^{-1}$ on every rate.
 
@@ -131,51 +131,51 @@ Seven package builds serve the 18 checkpoints: the archived build (Cued aggregat
 
 ## Code references
 
-The file names below refer to the original simulator package. See the corresponding modules under `framework/biomarl`.
+Paths and line numbers are those of `framework/biomarl/` in the Teloscope repository. A dagger (†) marks a passage to which this framework has added lines since the archived build. `env` abbreviates `envs/adapter/marl_env.py`.
 
-- [1a] observation then step: `agents/policies/rollout.py:568`, `:737`
-- [1b] action decoding, then mechanics before any chemistry: `env:7183-7191`
-- [1c] per-type surface, store, deposition, uptake: `env:7193-7332`
-- [1d] policy death, division, differentiation: `env:7428-7474`, `env:7528-7614`, `env:7635-7644`
-- [1e] timers: `env:7646-7667`
-- [1f] field transport: `env:7691`
-- [1g] non-policy events, step index, exogenous fields: `env:7699-7707`, `env:6888-6902`
-- [1h] cache for the next observation (field samples, gradients, geometry): `env:7735-7742`, `env:1724-1842`
-- [1i] policy inputs: `agents/policies/biopolicy.py:1297-1306`, `:1041-1057`
-- [2a] alive mask and clips: `env:6157`, `env:6272-6279`
-- [2b] caps: `utils/biophysics.py:40-53`, `env:2404-2410`, `env:2613-2616`
-- [2c] store and integrated release: `envs/core/biochem_update.py:4`, `:32-71`; call at `env:7256-7262`
-- [2d] surface step: `envs/core/biochem_update.py:7-29`; call at `env:7227`
-- [2e] static actions and pinning: `env:6225-6237`, `env:7229`, `env:7264`
-- [3a] stencil: `env:1404-1441`
-- [3b] deposition and voxel measure: `env:5963-6004`, `env:1904-1907`; call at `env:7272-7280`
-- [4a] demand: `env:7323-7325`, sampling `env:6029-6063`
-- [4b] removal and cap: `env:6065-6100`
-- [4c] removed amount only logged: `env:7326-7332`
-- [5a] solver dispatch and precomputed kernels: `env:6678-6735`, `env:6635-6667`
-- [5b] periodic kernel: `envs/core/fields.py:11-19`, `:63-68`
-- [5c] no-flux kernel: `envs/core/fields.py:30-36`, `:49-60`, `:88-96`; $D/h^2$ at `env:1907`
-- [5d] solver and substep configuration, other solvers: `env:2873-2890`, `env:6737-6772`, `env:6904-7033`, `envs/core/fields.py:119-253`
-- [6a] field value: `env:4469-4483`, `env:1491-1509`
-- [6b] gradient: `envs/core/fields.py:283-298`, `env:1737-1741`, `env:4485-4495`
-- [6c] reach from radii and pad; `contact.radius` only in 0-D: `env:3248-3258`, `env:4504`
-- [6d] neighbour set and weight: `envs/core/neighbors.py:176-199`, `:343-367`
-- [6e] contact sum and direction, axis order: `env:554-584`, `env:612-654`, `env:4497-4562`
-- [7a] velocity clip and random movement: `env:6352-6371`
-- [7b] pair strengths and forces: `env:6475-6535`
-- [7c] position update and walls: `env:6537-6548`, `env:1452-1488`
-- [7d] surface mechanics: `envs/core/surface_mechanics.py:13-58`, `env:6489-6522`
-- [7e] `drag` declared and validated only: `config/schemas.py:472`, `utils/validate.py:1227`
-- [8a] policy sampling of lifecycle and other heads: `agents/policies/biopolicy.py:1602-1647`, `:188-201`, `:255-265`
-- [8b] thresholds and refractory test: `env:7429-7453`, `env:7547-7560`, `utils/lifecycle.py:36-39`
-- [8c] timer update and initial phases: `env:7646-7667`, `env:3976-3994`
-- [8d] capacity: `env:7534-7546`, `env:5137-5143`
-- [8e] daughter placement: `env:5155-5165`
-- [8f] store split and inheritance: `env:394-404`, `env:5170-5200`
-- [8g] removal and zeroing: `env:5092-5118`, `env:5034-5090`, `env:7473-7474`
-- [8h] Dirichlet sample, normalization, categorical draw: `agents/policies/biopolicy.py:1649-1653`, `env:5242-5251`, `env:5666-5669`
-- [8i] stem and replacement differentiation: `env:5601-5735`, `env:5737-5820`, `env:5253-5392`, `env:2842-2868`, `envs/adapter/execution_plan.py:121-135`
-- [8j] non-policy deaths and births: `env:7829-7843`, `env:7879-7921`, `env:6565-6633`
+- [1a] observation then step: `agents/policies/rollout.py:581-582`†, `:751`
+- [1b] action decoding, then mechanics before any chemistry: `env:7333-7348`†
+- [1c] per-type surface, store, deposition, uptake: `env:7350-7489`
+- [1d] policy death, division, differentiation: `env:7585-7631`, `env:7685-7771`, `env:7792-7801`
+- [1e] timers: `env:7803-7824`
+- [1f] field transport: `env:7848`
+- [1g] non-policy events, step index, exogenous fields: `env:7856-7864`, `env:7035-7049`
+- [1h] cache for the next observation (field samples, gradients, geometry): `env:7892-7899`, `env:1762-1880`
+- [1i] policy inputs: `agents/policies/biopolicy.py:830-839`, `:574-590`
+- [2a] alive mask and clips: `env:6289`, `env:6404-6411`
+- [2b] caps: `utils/biophysics.py:47-60`, `env:2466-2472`, `env:2678-2681`
+- [2c] store and integrated release: `envs/core/biochem_update.py:11`, `:39-78`; call at `env:7413-7419`
+- [2d] surface step: `envs/core/biochem_update.py:14-36`; call at `env:7384`
+- [2e] static actions and pinning: `env:6357-6369`, `env:7386`, `env:7421`
+- [3a] stencil: `env:1442-1479`
+- [3b] deposition and voxel measure: `env:6095-6136`, `env:1955-1958`; call at `env:7429-7437`
+- [4a] demand: `env:7480-7482`, sampling `env:6161-6195`
+- [4b] removal and cap: `env:6197-6232`
+- [4c] removed amount only logged: `env:7483-7489`
+- [5a] solver dispatch and precomputed kernels: `env:6822-6879`, `env:6779-6811`
+- [5b] periodic kernel: `envs/core/fields.py:18-26`, `:70-75`
+- [5c] no-flux kernel: `envs/core/fields.py:37-43`, `:56-67`, `:95-103`; $D/h^2$ at `env:1958`
+- [5d] solver and substep configuration, other solvers: `env:2939-2956`, `env:6881-6916`, `env:7051-7180`, `envs/core/fields.py:126-260`
+- [6a] field value: `env:4581-4595`†, `env:1529-1547`
+- [6b] gradient: `envs/core/fields.py:290-305`, `env:1775-1779`, `env:4597-4609`†
+- [6c] reach from radii and pad; `contact.radius` only in 0-D: `env:3328-3338`, `env:4618`
+- [6d] neighbour set and weight: `envs/core/neighbors.py:183-206`, `:350-374`
+- [6e] contact sum and direction, axis order: `env:575-605`, `env:633-675`, `env:4611-4676`
+- [7a] velocity clip and random movement: `env:6484-6507`†
+- [7b] pair strengths and forces: `env:6611-6679`†
+- [7c] position update and walls: `env:6681-6692`, `env:1490-1526`
+- [7d] surface mechanics: `envs/core/surface_mechanics.py:20-65`, `env:6625-6658`
+- [7e] `drag` declared and validated only: `config/schemas.py:504`, `utils/validate.py:1274`
+- [8a] policy sampling of lifecycle and other heads: `agents/policies/biopolicy.py:1145-1190`, `:138-151`, `:205-215`
+- [8b] thresholds and refractory test: `env:7586-7610`, `env:7704-7717`, `utils/lifecycle.py:43-46`
+- [8c] timer update and initial phases: `env:7803-7824`, `env:4064-4082`
+- [8d] capacity: `env:7691-7703`, `env:5269-5275`
+- [8e] daughter placement: `env:5287-5297`
+- [8f] store split and inheritance: `env:415-425`, `env:5302-5332`
+- [8g] removal and zeroing: `env:5224-5250`, `env:5166-5222`, `env:7630-7631`
+- [8h] Dirichlet sample, normalization, categorical draw: `agents/policies/biopolicy.py:1192-1196`, `env:5374-5383`, `env:5798-5801`
+- [8i] stem and replacement differentiation: `env:5733-5867`, `env:5869-5952`, `env:5385-5524`, `env:2908-2934`, `envs/adapter/execution_plan.py:128-142`
+- [8j] non-policy deaths and births: `env:7986-8000`, `env:8036-8078`, `env:6709-6777`
 
 ## Numerical checks
 

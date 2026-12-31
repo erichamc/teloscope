@@ -78,7 +78,7 @@ Default to the simplest environment that could plausibly address the user's stat
 - `FRAMEWORK_ROOT`: BioMARL source used by the task. Treat the main checkout
   as read-only during setup by default. Use a task-local workspace copy for
   approved source changes under the policy above, or when isolation from
-  another Codex instance's framework edits is needed.
+  another agent's framework edits is needed.
 - `TASK_SPEC`: prompt text or path to a markdown spec file.
 - Optional `REWARD_INTENT`: proposed reward structure in natural language or pseudo-form.
 - Optional existing artifacts:

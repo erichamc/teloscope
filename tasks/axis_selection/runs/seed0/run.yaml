@@ -14,7 +14,7 @@ saved_json_sha256_before_export:
   metadata.json: f46bb76212a18805405858cefcb01b943784cad08f4ed726a208e71a709efa7f
 mechanism:
   symbolic_policy.py:
-    sha256: 72ec75f04a22cd7310a301c2126764c32e4b9a8316d376d989d4c3c6d6edac32
+    sha256: e25c2de3899682277ca5908256df013901c58bea40f020711368b7b21f656058
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_axis_selection.py
     original_sha256: 6562500e2634e33d55d53543f12b76ad9bfa01bdc6b6ca09f35d44fb1a72a785
   record.md:

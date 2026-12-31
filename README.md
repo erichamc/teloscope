@@ -4,9 +4,15 @@ Tissue homeostasis, development and immunity emerge from multicellular circuits,
 
 ![Simulations of the trained policies for the 18 survey tasks, playing side by side](docs/survey.webp)
 
-*Circuits learned for the 18 tasks of the survey ([Figure 4A](paper/main_figures/figure4/figure4.png)). Each tile simulates a trained policy for one task. Discs are cells, colored by type within each task, and glows are the ligand fields they secrete. In every task, the cells were rewarded only for the collective outcome. Tiles play at different speeds, and each shows its own clock. The movie is built from the paper's saved simulations by [this script](paper/supplement_analyses/survey_task_grid/movie.py).*
+*Circuits learned for the 18 tasks of the survey ([Figure 4A](paper/main_figures/figure4/figure4.png)). Each tile simulates a trained policy for one task. Discs are cells, colored by type within each task, and glows are the ligand fields they secrete. The rewards scored outcomes, and the cells learned how to achieve them. Tiles play at different speeds, and each shows its own clock. The movie is built from the paper's saved simulations by [this script](paper/supplement_analyses/survey_task_grid/movie.py).*
 
-This repository accompanies **Richman and Elowitz (2026)**. It contains the simulation and training framework, the 21 tasks reported in the paper with their trained policies and extracted mechanisms, and the analyses that build the figures.
+This repository accompanies Richman and Elowitz (2026), [*De novo discovery of multicellular circuits*](https://doi.org/10.64898/2026.12.30.777590). It contains the simulation and training framework, the 21 tasks reported in the paper with their trained policies and extracted mechanisms, and the analyses that build the figures.
+
+**To begin with a coding agent**, paste this line into Claude Code, Codex, Antigravity or a similar assistant.
+
+```text
+Clone https://github.com/erichamc/teloscope, read its AGENTS.md, and help me get started. I am new to it, so run the first example, show me what the cells do, and suggest what to try next.
+```
 
 [What Teloscope does](#what-teloscope-does) · [Installation](#installation) · [Getting started](#getting-started) · [The paper's tasks](#the-papers-tasks) · [Repository layout](#repository-layout) · [Reproducing the figures](#reproducing-the-figures)
 
@@ -55,7 +61,7 @@ The first run requires an internet connection and installs into `.venv`. No GPU 
 
 ### With a coding agent
 
-The repository is organized so that a coding agent can run it and answer questions about it. Open the **Teloscope folder** in an assistant that can read files and run commands, such as Claude Code or Codex, and ask in plain language. No terminal command is required.
+The repository is organized so that a coding agent can run it and answer questions about it. Paste the line at the top of this page into an assistant that can read files and run commands, or open an existing copy of the **Teloscope folder** in it, and ask in plain language. No terminal command is required.
 
 | Goal | Request |
 | --- | --- |
@@ -63,10 +69,12 @@ The repository is organized so that a coding agent can run it and answer questio
 | Train on a local or remote GPU | **“Help me set up GPU training.”** |
 | Use an existing cluster | **“Help me use my university cluster. Check the setup before submitting anything.”** |
 | Watch cells move in a spatial task | **“Show me how cells find a signal.”** |
+| See how a circuit is extracted | **“Take me through one circuit in the paper, from the task to the equations.”** |
+| Study a new question | **“Help me turn my biological question into a task.”** |
 
 The [tour](framework/.agents/skills/tour/SKILL.md) begins with population size control on the local machine unless another task or machine is chosen. The agent can run the examples, explain the plots and help to modify a task.
 
-**For agents** — When someone asks how to get started, follow [the tour skill](framework/.agents/skills/tour/SKILL.md). Offer local, GPU and cluster options in your first reply. Run the chosen example and show the result.
+**For agents** — Read [AGENTS.md](AGENTS.md). When someone asks how to get started, follow [the tour skill](framework/.agents/skills/tour/SKILL.md). Offer local, GPU and cluster options in your first reply. Run the chosen example and show the result.
 
 ### From the command line
 
@@ -99,6 +107,20 @@ uv run --locked biomarl-animate tasks/cued_aggregation/runs/seed2 --output cued_
 
 By default, training saves policies under `runs/artifacts/` and leaves external logging off. Historical packages preserve their original defaults, so pass `logging=off` when training with one.
 
+### The paper as a guide
+
+The paper is a worked example of how Teloscope is used, from a biological question to a tested mechanism. Each stage can be read in the paper, inspected in the repository and repeated for a new task.
+
+| Stage | Example in the paper | In the repository |
+| --- | --- | --- |
+| Specify a task | Population size control, Fig. 1F, G | [Task description](tasks/population_size/README.md) |
+| Learn a policy | Fig. 1H, I | [Trained policy](tasks/population_size/runs/naive) |
+| Formalize it as equations | Response functions and symbolic circuit, Fig. 1J–O | [Fitted equations and their test](tasks/population_size/runs/naive/mechanism/README.md) |
+| Extract a spatial mechanism | Spot spacing, Fig. 4C | [Mathematical model](tasks/spot_spacing/runs/seed1/mechanism/mathematics.md), [symbolic policy](tasks/spot_spacing/runs/seed1/mechanism/symbolic_policy.py) and [validation record](tasks/spot_spacing/runs/seed1/mechanism/record.md) |
+| Change a constraint and compare | Cells that lose sensing, Fig. 2A–D | [Policy trained with mutants](tasks/population_size/runs/sensing-mutant-trained) |
+
+The [paper guide](framework/.agents/skills/paper-guide/SKILL.md) gives the instructions that an agent follows at each stage. The tasks, training settings and forms of equation in the paper were chosen for its questions. They are a starting point, and other questions will call for other choices.
+
 ## The paper's tasks
 
 The [task index](tasks/README.md) lists all 21 tasks and 421 trained runs. Each task folder holds the task description, its configuration and reward code, and the trained policies used in the paper. Where a mechanism was extracted, the run folder also holds the symbolic controller, the mathematical model and the record of its validation.
@@ -123,7 +145,8 @@ The [task index](tasks/README.md) lists all 21 tasks and 421 trained runs. Each 
 | [runtimes/](runtimes/README.md) | Archived framework and task code for runs trained with an earlier version, and the checks that select the code for each run |
 | [paper/](paper/figures_manifest.md) | Figures, measurements, replay checks and build commands, with the [manuscript and supplementary files](paper/submission/README.md) |
 | [docs/](docs/start/README.md) | The first experiment and the [compute guide](docs/compute.md) |
-| [framework/.agents/skills/](framework/.agents/skills/) and [framework/skills/](framework/skills/) | Written instructions for coding agents: the tour, task specification and evaluation, training launch and assessment, mechanism extraction and grading, and figure conventions |
+| [AGENTS.md](AGENTS.md) | Where a coding agent starts, and how it should work in this repository. Codex and Antigravity read it directly, and Claude Code reads it through `CLAUDE.md` |
+| [framework/.agents/skills/](framework/.agents/skills/) and [framework/skills/](framework/skills/) | Written instructions for coding agents: the tour, the guide to the paper, task specification and evaluation, training launch and assessment, mechanism extraction and grading, and figure conventions |
 
 ## Train other tasks
 
@@ -154,14 +177,18 @@ A single update only tests that training starts. Hardware-specific runner profil
 
 ## Reproducing the figures
 
-The [paper build](paper/figures_manifest.md) regenerates the four main figures, the supplementary figures and the mechanism atlas from the trained policies and released measurements.
+The [paper build](paper/figures_manifest.md) regenerates the five main figures, the supplementary figures and the mechanism atlas from the trained policies and released measurements.
 
 ```sh
 uv sync --locked --group paper
 uv run --locked --group paper python paper/build.py
 ```
 
-Building the figures does not retrain policies. Simulations are stochastic, so the build separately checks 95 saved survey trajectories against their original arrays.
+By default the figures are drawn from the released measurements. With `--measure`, the build first repeats the analyses of the trained policies and of the extracted mechanisms that are listed in the [figure index](paper/figures_manifest.md#repeating-the-analyses).
+
+The [manuscript and supplementary files](paper/submission/README.md#building-the-files) are then built from their text and these figures with `paper/build.py submission`.
+
+Building the figures does not retrain policies. Simulations are stochastic, so the build separately checks 97 saved survey trajectories against their original arrays.
 
 ## Check or extend the repository
 
@@ -191,6 +218,18 @@ In this first implementation, Teloscope addresses tasks in up to two spatial dim
 
 ## Authorship and citation
 
-Ethan Richman developed Teloscope. If you find this work useful, please cite **Richman and Elowitz (2026)**.
+Ethan Richman developed Teloscope. If you find this work useful, please cite Richman and Elowitz (2026), [*De novo discovery of multicellular circuits*](https://doi.org/10.64898/2026.12.30.777590). The same reference is in [CITATION.cff](CITATION.cff).
+
+```bibtex
+@article{richman2026denovo,
+  title   = {De novo discovery of multicellular circuits},
+  author  = {Richman, Ethan and Elowitz, Michael B.},
+  journal = {bioRxiv},
+  year    = {2026},
+  doi     = {10.64898/2026.12.30.777590},
+  url     = {https://doi.org/10.64898/2026.12.30.777590},
+  note    = {Preprint}
+}
+```
 
 Copyright 2025–2026 California Institute of Technology (Caltech). Licensed under the [Apache License 2.0](LICENSE). See the [notice](NOTICE).

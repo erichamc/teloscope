@@ -126,4 +126,6 @@ Play `untrained.mp4` and `trained.mp4` in `runs/examples/find_the_source/`. For 
 
 ### Next steps
 
+**How do the cells count each other?** The paper answers this for the same task by asking how likely a cell is to divide or die at each level of the shared signal ([Figure 1J–M](../../paper/main_figures/figure1/figure1.png)). The level at which the two balance rises in proportion to the target, which is how the population finds its size. [The paper as a guide](../../README.md#the-paper-as-a-guide) follows this circuit to its equations. Ask your agent **“Take me through one circuit in the paper, from the task to the equations”**, or **“Do my own cells work the same way?”**
+
 Explore the [population size experiments in Figures 1 and 2](../../tasks/population_size/README.md), try [Noisy migration](../../tasks/noisy_migration/README.md) from Figure 4, or ask your agent to [set up more compute](../compute.md). If you get stuck, share the command and the last lines of its output with your agent or see [first-run help](../../framework/.agents/skills/tour/references/troubleshooting.md).

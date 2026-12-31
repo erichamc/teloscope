@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -20,7 +20,7 @@ import time
 import jax
 import numpy as np
 
-from benchmark import INPUT, metadata
+from benchmark import HERE, INPUT, metadata
 from biomarl.agents.policies.constructor import build_policy_ctor
 from biomarl.config.schemas import ExperimentCfg
 from biomarl.envs.adapter.marl_env import BioMAREnv
@@ -70,14 +70,17 @@ def measure(source, saved_training, arm):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--backend",required=True,choices=("gpu","cpu"))
-    p.add_argument("--training",required=True,type=Path)
+    p.add_argument("--training",default=HERE/"archived_training.json",type=Path)
     p.add_argument("--output",required=True,type=Path)
     p.add_argument("--arms",nargs="+",choices=("canonical","fixed_fp16","fixed_fp32"),
                    default=["canonical","fixed_fp16","fixed_fp32"])
     args=p.parse_args()
     source=json.loads(INPUT.read_bytes())
     raw=args.training.read_bytes()
-    assert hashlib.sha256(raw).hexdigest()==source["training_sha256"]
+    # The published settings differ from the original file only in machine paths.
+    exported=json.loads((HERE/"export.json").read_bytes())
+    assert source["training_sha256"]==exported["training_sha256"]
+    assert hashlib.sha256(raw).hexdigest()==exported["portable_sha256"]
     info=metadata(args.backend)
     info["production_driver_sha256"]=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     result=dict(metadata=info, runs=[])

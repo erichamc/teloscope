@@ -23,7 +23,7 @@ mechanism:
     original_sha256: b93bbbe471d575806fe1b18d6a23ae91f066779cf51dd25e29245f68dba5a4d7
     adapted_from: paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/extension-policy.md
   symbolic_policy.py:
-    sha256: 44e56c9e58b10ed3664236181ab648943ae5190db3d27f1c87e0bccdc662b9e2
+    sha256: 18e0c3163b7a06c4d230af99abe9623feeddcad973e4c9d0b2e384cde33428cf
     copy_of: paper/supplement_analyses/protuberance_formation/mechanism/secad-move-train2/extension_policy.py
     original_sha256: 609650020dbd4d2f40c8f48938b09c1bd88509f1679b9cbe70af43fa81914e41
   extension_coefficients.json:

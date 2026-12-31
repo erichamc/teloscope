@@ -1,14 +1,14 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Noisy migration: tests of whether the symbolic rule can be brought closer to the neural policy.
 
 The result is that it was left unchanged (refinements/aligned_noisy_migration.md). This file keeps the evidence
-reproducible. The first command below and the replays listed in pages/task_noisy_migration.py also feed panels H and N
+reproducible. The first command below and six conditions of the third, run in other worlds, also feed panels E and K
 of the task page (pages/analysis/model_noisy_migration.py axis). It is a study file for pages/tools/sim.py (hooks) and also a policy file (`actions`), so that
 the rejected candidates can be replayed:
 
@@ -22,7 +22,7 @@ the rejected candidates can be replayed:
         --policy pages/analysis/align_noisy_migration.py --arm symbolic --conditions native ... --out <raw>/dev/graded
     ALIGN109=graded python pages/tools/score.py 109 --policy pages/analysis/align_noisy_migration.py --out <raw>/score
 
-with <raw> = analysis_outputs/survey_mechanism_pages/109/aligned. ALIGN109 names the
+with <raw> a folder for the replays. measure.py runs the ones that the task page uses. ALIGN109 names the
 candidate: graded (default), graded_k27 or d_refit.
 
 Observation columns and packed actions as in study_noisy_migration.py. Velocity is (y, x) and gradients are (x, y).

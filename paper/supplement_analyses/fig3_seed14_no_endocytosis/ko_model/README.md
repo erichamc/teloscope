@@ -46,7 +46,7 @@ In the separate 512 h balanced-start KO challenge all eight learned and all eigh
 
 ## Files and array definitions
 
-`model.py` regenerates `tuning.npz`. The native comparisons with the learned circuit were run in the archived environment of the checkpoint. That program and its per-seed records are not included, and the results are summarized above.
+`model.py` regenerates `tuning.npz`. `native_check.py` replays the learned circuit for the tuning comparison and writes `tuning_learned.npz`. The other native comparisons are not included, and their results are summarized above.
 
 - `support[k,a-1,b-1]` counts nearest-integer occupancy on positive count tiles. Counts below 0.5 are excluded and their visits counted in `occupancy_outside_positive_bins`. At 2× and 4×, 32 and 53 of 1,024 starts end below 0.5 in either type. The continuous fractional endpoints remain in `final_counts` and `final_fraction`.
 - `qA_fold[k]`, `final_fraction[k,start_a-1,start_b-1]` and `mean_final_fraction[k]` describe the fold and day-five endpoint.

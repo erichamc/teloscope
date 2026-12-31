@@ -1,44 +1,25 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Group sizing: the complete cell rule, evidence for each interaction, and what the rule implies for groups.
 
-The symbolic policy is refinements/aligned_group_sizing.py (the guide rule with its motor refitted to the trained
-policy and ligand A added; record in refinements/aligned_group_sizing.md).
+The symbolic policy is refinements/aligned_group_sizing.py, in which the motor of the earlier rule was refitted to
+the trained policy and ligand A was added (record in refinements/aligned_group_sizing.md).
 
-Data: pages/data/002.json and 002_worlds.csv, written by pages/analysis/model_group_sizing.py from replays made with
-pages/tools/sim.py and pages/analysis/study_group_sizing.py.
+Data: pages/data/002.json and 002_worlds.csv. In the survey_mechanisms folder,
 
-    python pages/tools/sim.py 002 --study pages/analysis/study_group_sizing.py --probe --out <raw>
-    python pages/tools/sim.py 002 --study pages/analysis/study_group_sizing.py --arm neural symbolic \
-        --conditions native release_off release_AB_off release_CD_off release_A_off no_grad_A no_grad_C no_grad_D \
-        no_grad_CD chem_hold motor_hold --seeds $(seq 67201 67212) --out <raw>
-    python pages/tools/sim.py 002 --study pages/analysis/study_group_sizing.py --arm neural \
-        --conditions motor_isotropic iso_release_A_off iso_release_CD_off iso_no_grad_A iso_no_grad_C iso_no_grad_D \
-        iso_no_grad_CD iso_no_contact iso_motor_hold iso_motor_A_hold no_contact chem_A_hold motor_A_hold \
-        --seeds $(seq 67201 67212) --out <raw>
-    python pages/tools/sim.py 002 --study pages/analysis/study_group_sizing.py --arm neural \
-        --conditions isopull_N1 isopull_N2 isopull_N3 isopull_N4 isopull_N6 isopull_N8 isopull_N10 \
-        --seeds $(seq 67201 67206) --steps 112 --out <raw>
-    python pages/tools/sim.py 002 --study pages/analysis/study_group_sizing.py --arm neural symbolic \
-        --conditions release_x0.25 release_x0.5 release_x0.75 release_x1.5 read_x0.5 read_x0.75 read_x1.5 read_x2 \
-        --seeds $(seq 67201 67212) --out <raw>
-    python pages/tools/sim.py 002 --study pages/analysis/study_group_sizing.py --arm neural symbolic \
-        --conditions static_N1 static_N2 static_N3 static_N4 static_N6 static_N8 static_N12 static_N20 \
-        --seeds $(seq 67201 67206) --steps 112 --out <raw>
-    python pages/tools/sim.py 002 --study pages/analysis/study_group_sizing.py --arm neural symbolic \
-        --conditions pull_N1 pull_N2 pull_N3 pull_N4 pull_N6 pull_N8 pull_N10 \
-        --seeds $(seq 67201 67206) --steps 112 --out <raw>
-    python pages/tools/sim.py 002 --study pages/analysis/study_group_sizing.py --arm neural symbolic \
-        --conditions pair_N4_d1.6 pair_N4_d2 pair_N4_d2.5 pair_N4_d3 pair_N6_d1.6 pair_N6_d2 pair_N6_d2.5 \
-        pair_N6_d3 pair_N8_d1.6 pair_N8_d2 pair_N8_d2.5 pair_N8_d3 --seeds $(seq 67201 67206) --steps 112 --out <raw>
-    python pages/analysis/model_group_sizing.py
+    python pages/analysis/measure.py group_sizing
 
-with <raw> = analysis_outputs/survey_mechanism_pages/002.
+replays both policies with pages/tools/sim.py and pages/analysis/study_group_sizing.py, and
+pages/analysis/model_group_sizing.py computes the reduced model and writes the data. The page is then drawn from
+them. measure.py lists every condition and its worlds.
+
+Tissues are replayed in 12 matched worlds (67201 to 67212). Compact groups of a set size, pairs of groups and the
+pull of a group on a cell outside it are followed for 112 h in six worlds.
 """
 import numpy as np
 

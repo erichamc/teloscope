@@ -160,10 +160,17 @@ For other edits see [task files](references/task_files.md).
 ## 6. Follow the person's interest
 
 Leave them the exact task file, run folder, media and one repeatable next
-step. The related paper task in `tasks/population_size/` covers Figures 1
+step. Then use [paper-guide](../paper-guide/SKILL.md), which treats the paper as
+a worked example of the whole path from a question to a tested mechanism. Offer
+two or three directions from its list and recommend one. After a population size
+run, a good first one is to ask how the cells count one another, following the
+paper's analysis of the same task (Fig. 1J–M). The related paper task in `tasks/population_size/` covers Figures 1
 and 2. For other paper tasks, use `tasks/README.md` and `runtimes/README.md`.
 Keep published runs at their original paths for runtime selection. For a
 new research package see `task-config`.
+
+At the end of a first setup, once they have seen an example, follow “Asking about
+a star” in `AGENTS.md` at the Teloscope root. The default answer is no.
 
 ## Movement example
 

@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -33,17 +33,18 @@ reversal of the D difference when the sheet is moved toward the far wall.
 Nothing is fitted to either policy. Run after pages/tools/sim.py has written the replays (see the page
 docstring): writes pages/data/104.json and pages/data/104_worlds.csv.
 """
-import os
 import json
 from pathlib import Path
+import sys
 
 import numpy as np
 import pandas as pd
 from scipy.fft import dct, dctn, idct, idctn
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("BIOMARL_CHECKOUT", HERE.parents[5] / "biomarl"))   # folder of the hourly replays (not included)
-RAW = ROOT / "analysis_outputs/survey_mechanism_pages/104/aligned"
+sys.path.insert(0, str(HERE.parent / "tools"))
+from sim import REPLAYS
+RAW = REPLAYS / "104"
 SEEDS = range(67201, 67213)
 SHEET, GRID, HOURS = 10., 64, 256
 H = SHEET/GRID

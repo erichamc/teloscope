@@ -1,12 +1,13 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Compose the size-control supplement and its unlettered panels at print size."""
 import argparse
+from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 import sys
 
@@ -24,17 +25,30 @@ from population_size import TARGET
 from artwork import NAIVE as NAIVE_COLOR
 from symbolic import draw_circuit, draw_responses
 
+# The checkpoint strips of A, and the replay that they plot.
+STRIPS = HERE.parents[1] / "main_figures/figure1/population_size"
+CHECKPOINTS = STRIPS / "training.npz"
+spec = spec_from_file_location("figure1_population_layout", STRIPS / "figure1_layout.py")
+figure1 = module_from_spec(spec)
+spec.loader.exec_module(figure1)
+
 # Upper-left origin. Top-left x,y and editable panel width, height (points).
-PAGE = (532, 464)
+PAGE = (540, 464)
 PANELS = {
-    "A": (3,16,262,93), "B": (269,16,260,93),
-    "C": (3,129,200,93), "D": (207,129,199,93), "E": (410,129,119,93),
-    "F": (3,238,356,100), "G": (363,238,166,100),
-    "H": (3,354,338,108), "I": (345,354,184,108),
+    "A": (11,16,122,93), "B": (137,16,198,93), "C": (339,16,198,93),
+    "D": (11,129,200,93), "E": (215,129,199,93), "F": (418,129,119,93),
+    "G": (11,242,356,100), "H": (371,242,166,100),
+    "I": (11,354,184,108), "J": (199,354,338,108),
 }
-ROWS = ("AB","CDE","FG","HI")
+ROWS = ("ABC","DEF","GH","IJ")
 LETTERS = "".join(ROWS)
-BEARINGS = (52,161,92,156,165,156,85,148,133)
+# A letter stands left of its panel, on a line of its own above the panel's title. GUTTER runs from its left
+# ink edge to the leftmost ink of the panel, given here in the panel's own coordinates and checked by the
+# build. The first letters of the rows share the page's left edge.
+LEFT, GUTTER = 4, 11
+INK_LEFT = {"A":12, "B":8.1, "C":8.1, "D":8.1, "E":7.1, "F":9.1, "G":6.8, "H":6, "I":2.5, "J":2.5}
+LETTER_X = {c: LEFT if c in "ADGI" else PANELS[c][0]+INK_LEFT[c]-GUTTER for c in LETTERS}
+BEARINGS = (52,161,92,156,165,156,85,154,132,45)
 GROUP = "#626363"  # Group titles, as in Figures 1–3.
 PLAIN = FuncFormatter(lambda v, _: f"{v:g}".replace("-", "−"))
 SEEDS = ("#b3a3ba","#8f7596","#694b74","#392540")
@@ -46,11 +60,20 @@ def validate_layout():
         boxes = [PANELS[c] for c in row]
         assert len({(y,h) for _,y,_,h in boxes}) == 1
         assert all(a[0]+a[2] < b[0] for a,b in zip(boxes,boxes[1:]))
-    for x,y,w,h in PANELS.values():
+    for name,(x,y,w,h) in PANELS.items():
         assert x >= 0 and y >= 14 and x+w <= PAGE[0] and y+h <= PAGE[1]
+        assert x+INK_LEFT[name]-LETTER_X[name] >= 9  # The letter, at most 9 pt wide, clears the panel's ink.
     assert PAGE[0] <= 540 and PAGE[1] <= 648
     assert all(PANELS[a[0]][1]+PANELS[a[0]][3] < PANELS[b[0]][1]-11
                for a,b in zip(ROWS,ROWS[1:]))
+
+
+def check_ink(fig,name):
+    """Fail if a panel's leftmost ink is not where the layout table says, since its letter is placed from it."""
+    pixels=np.asarray(fig.canvas.buffer_rgba())[:,:,:3].min(axis=2)<200
+    left=np.where(pixels.any(axis=0))[0][0]*72/fig.dpi
+    if abs(left-INK_LEFT[name])>.5:
+        raise ValueError(f"Ink of {name} starts at {left:.1f}, not {INK_LEFT[name]}")
 
 
 def hit_times(counts, target):
@@ -90,9 +113,9 @@ class Panel:
 
 
 def target_key(p, x):
-    p.words(x,14,"Target")
+    p.words(x,18,"Target")
     for i,(target,color) in enumerate(zip(TARGETS,TARGET)):
-        p.words(x+22+i*12,14,str(target),color=color)
+        p.words(x+22+i*12,18,str(target),color=color)
 
 
 def checkpoint_axis(ax):
@@ -101,9 +124,28 @@ def checkpoint_axis(ax):
     ax.xaxis.set_minor_locator(NullLocator())
 
 
-def draw_a(p,d):
+def draw_checkpoints(p,d):
+    """Target-12 rollouts of five checkpoints of the run in C, one strip each, earliest at the top."""
+    p.title("Training checkpoints")
+    with np.load(CHECKPOINTS) as data:
+        checkpoints,counts=data["checkpoints"],data["counts"]
+    assert checkpoints.tolist()==[0,4,8,20,512] and counts.shape==(5,200)
+    x,w,top,floor=27,64,25,71
+    frame=p.fig.add_axes(p.rect(x,top,w,floor-top))
+    strips,cmap=figure1.plot_training_strips(p.fig,frame,np.arange(200),counts,checkpoints,key=False)
+    strips[-1].xaxis.set_label_coords(.5,-.45*35/(72*p.fig.get_figheight()*strips[-1].get_position().height))
+    # The ramp names the order of the strips. Update numbers beside them would read as targets.
+    p.words(12,18,"Training updates")
+    p.words(62,18,"Early")
+    bar=p.fig.add_axes(p.rect(79,14,18,3.6))
+    bar.imshow(np.linspace(0,1,256)[None,:],cmap=cmap,aspect="auto")
+    bar.set_axis_off()
+    p.words(99,18,"Late")
+
+
+def draw_random(p,d):
     p.title("Randomly initialized policies")
-    ax=p.axis(28,84,"Target 12","Time (hours)","Cells")
+    ax=p.axis(27,56,"Target 12","Time (hours)","Cells")
     targets,starts,reps=d["cases"].T
     choice=(targets==12)&(starts==10)&(reps==0)
     for counts in d["untrained"]:
@@ -112,7 +154,7 @@ def draw_a(p,d):
         ax.plot(trace,color=OUTCOMES[kind][0] if kind<3 else "#8a8a8a",lw=.6)
     ax.axhline(12,color="black",ls="--",lw=.45)
     ax.set(xlim=(0,160),xticks=[0,80,160],ylim=(-1,25),yticks=[0,12,24])
-    ax=p.axis(162,84,"Outcome by 160 h","Target (cells)","Simulations (%)")
+    ax=p.axis(129,56,"Outcome by 160 h","Target (cells)","Simulations (%)")
     traces=d["untrained"].astype(int)
     extinct=traces[:,:,-1]==0
     cap=(traces==24).any(-1)
@@ -126,16 +168,16 @@ def draw_a(p,d):
     ax.set(ylim=(0,100),yticks=[0,50,100],xticks=TARGETS)
     assert not near.any()
     # No culture stayed near its target, so the key lists the three outcomes that occur.
-    for x,(color,label) in zip((176,201,226),[o for o in OUTCOMES if o[1]!="Near"]):
+    for x,(color,label) in zip((123,148,173),[o for o in OUTCOMES if o[1]!="Near"]):
         p.words(x,18,label,color=color if label!="Other" else "#666666")
 
 
-def draw_c(p,d):
+def draw_training(p,d):
     # Behavior of the saved checkpoints only.
     p.title("Size control as the Figure 1 policy trains")
-    target_key(p,97)
-    axes = [p.axis(x,84,title,"Training update",label) for x,title,label in [
-        (30,"Distance to target","Error (cells)"),(166,"Extinct or at cap","Simulations (%)")]]
+    target_key(p,117)
+    axes = [p.axis(x,56,title,"Training update",label) for x,title,label in [
+        (27,"Distance to target","Error (cells)"),(129,"Extinct or at cap","Simulations (%)")]]
     y=d["checkpoints"][:,:,-1].astype(float)
     for t,color in zip(TARGETS,TARGET):
         chosen=y[:,d["cases"][:,0]==t]
@@ -147,7 +189,7 @@ def draw_c(p,d):
         checkpoint_axis(ax)
 
 
-def draw_d(p,d):
+def draw_founders(p,d):
     p.title("Control across founder counts")
     target_key(p,117)
     ax=p.axis(27,56,"Final count","Starting cells","Cells at 160 h")
@@ -172,7 +214,7 @@ def interval(values):
     return mean,mean-margin,mean+margin
 
 
-def draw_e(p,d):
+def draw_recovery(p,d):
     p.title("Recovery after a pulse at target 12")
     ax=p.axis(26,50,"Largest pulses","Hours after pulse","Cells")
     delta=d["pulse_delta"]
@@ -194,7 +236,7 @@ def draw_e(p,d):
     delay.set(xlim=(-11,11),xticks=[-10,0,10],ylim=(0,70),yticks=[0,30,60])
 
 
-def draw_f(p,d):
+def draw_tuning(p,d):
     p.title("Tuning the target signal")
     ax=p.axis(28,73,"Hours 129–160","Target signal","Mean cells")
     cues=d["sweep_cases"][:,0]
@@ -208,28 +250,31 @@ def draw_f(p,d):
     p.words(28+73/2,18,"Training range 4–16",color="#676767",ha="center")
 
 
-DRAW=dict(zip("ABCDEFG",(draw_a,draw_c,draw_d,draw_e,draw_f,draw_circuit,draw_responses)))
+DRAW=dict(zip("ABCDEFGH",(draw_checkpoints,draw_random,draw_training,draw_founders,draw_recovery,draw_tuning,
+                          draw_circuit,draw_responses)))
 
 
 def render(names,extent,stem,data,lettered):
-    fig=plt.figure(figsize=(extent[2]/72,extent[3]/72))
+    fig=plt.figure(figsize=(extent[2]/72,extent[3]/72),dpi=288)
     for name in names:
         box=PANELS[name]
         panel=Panel(fig,box,extent)
         if name in DRAW:
             DRAW[name](panel,data)
         else:
-            from mutants import draw_g,draw_h
-            panel.title("Sensing responses at target 12" if name=="H" else "Fate of sensing mutants")
-            draw = draw_g if name=="H" else draw_h
+            from mutants import draw_fate,draw_sensing
+            panel.title("Fate of sensing mutants" if name=="I" else "Sensing responses at target 12")
+            draw = draw_fate if name=="I" else draw_sensing
             draw(fig,panel.rect(0,0,box[2],box[3]))
-            for ax in fig.axes[-(4 if name=="H" else 2):]:
+            for ax in fig.axes[-(2 if name=="I" else 4):]:
                 ax.yaxis.set_major_formatter(PLAIN)
         if lettered:
-            x,y,_,_=panel.rect(0,-4,0,0)
-            fig.text(x-BEARINGS[ord(name)-65]*12/2048/extent[2],y,name,
+            _,y,_,_=panel.rect(0,-4,0,0)
+            fig.text((LETTER_X[name]-BEARINGS[ord(name)-65]*12/2048)/extent[2],y,name,
                      fontsize=12,weight="bold",va="baseline")
     fig.canvas.draw()
+    if not lettered:
+        check_ink(fig,names)
     renderer=fig.canvas.get_renderer()
     for artist in [*fig.texts,*(t for ax in fig.axes for t in
                                 [ax.xaxis.label,ax.yaxis.label,*ax.texts,*ax.get_xticklabels(),*ax.get_yticklabels()])]:

@@ -2483,9 +2483,9 @@
         "teloscope.scale-dependent-gradient.scaled_gradient_v1": "1"
       },
       "source_files": {
-        "teloscope_scale_dependent_gradient.rewards:rewards.py": "sha256:9ef68ccd91d78ff48a63825c7900b0f68da68cc2278dbe5c38af2a04fe69004a"
+        "teloscope_scale_dependent_gradient.rewards:rewards.py": "sha256:4adb503ca7577d41d57e48b91ac8ec298ad2c02fdc2014a3d61faad779cdf5be"
       },
-      "implementation_digest": "sha256:eb4b678f8ac4f1f95a8b6afd4d6344080c516a082c505742474ff52ebfed92d8"
+      "implementation_digest": "sha256:0bce2f701f7dc6a5bbe598a62a28daa07ff601a28634ac4e503610562a8d27d9"
     }
   ],
   "assets": [],
@@ -2661,9 +2661,9 @@
             "teloscope.scale-dependent-gradient.scaled_gradient_v1": "1"
           },
           "source_files": {
-            "teloscope_scale_dependent_gradient.rewards:rewards.py": "sha256:9ef68ccd91d78ff48a63825c7900b0f68da68cc2278dbe5c38af2a04fe69004a"
+            "teloscope_scale_dependent_gradient.rewards:rewards.py": "sha256:4adb503ca7577d41d57e48b91ac8ec298ad2c02fdc2014a3d61faad779cdf5be"
           },
-          "implementation_digest": "sha256:eb4b678f8ac4f1f95a8b6afd4d6344080c516a082c505742474ff52ebfed92d8"
+          "implementation_digest": "sha256:0bce2f701f7dc6a5bbe598a62a28daa07ff601a28634ac4e503610562a8d27d9"
         }
       ]
     },

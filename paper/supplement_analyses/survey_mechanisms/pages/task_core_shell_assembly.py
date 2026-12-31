@@ -1,32 +1,24 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Core-shell assembly: the complete cell rule, evidence for each interaction, and the ring it predicts.
 
-The symbolic policy is the revised rule refinements/aligned_core_shell_assembly.py (record in refinements/aligned_core_shell_assembly.md).
-Data: pages/data/004.json and 004_worlds.csv, written by pages/analysis/model_core_shell_assembly.py from replays made with
-pages/tools/sim.py and pages/analysis/study_core_shell_assembly.py. Every cut starts at hour 96. Worlds 67201-67212.
+The symbolic policy is the revised rule refinements/aligned_core_shell_assembly.py (record in
+refinements/aligned_core_shell_assembly.md).
 
-    python pages/tools/sim.py 004 --study pages/analysis/study_core_shell_assembly.py --probe --out <raw>/aligned/page
-    python pages/tools/sim.py 004 --study pages/analysis/study_core_shell_assembly.py --arm neural --seeds $(seq 67201 67212) \
-        --out <raw> --conditions native S_noAlevel S_holdA3.1 S_noAgrad S_noBgrad S_noCgrad S_noDgrad C_noCgrad \
-        gap gap+S_noAlevel gap+S_noAgrad radius1.3 radius1.6 radius2.2 radius2.6 radius3.0 radius3.5 S_push0.02 \
-        S_push0.04 S_push0.06 S_push0.08 S_push0.1 S_push0.14 S_holdA0.5 S_holdA1 S_holdA1.5 S_holdA2 S_holdA2.5 \
-        S_holdA4 S_holdA5 S_Dgradx0.5 S_Dgradx2 S_Cgradx0.5 S_Cgradx2 S_noAgrad+S_noCgrad
-    python pages/tools/sim.py 004 --study pages/analysis/study_core_shell_assembly.py --arm symbolic --seeds $(seq 67201 67212) \
-        --out <raw>/aligned/page --conditions <the same list> C_noDgrad C_noCgrad+C_noDgrad S_meanA S_meanAgrad
-    python pages/tools/sim.py 004 --study pages/analysis/study_core_shell_assembly.py --arm neural --seeds $(seq 67201 67212) \
-        --out <raw>/aligned/page --conditions C_noDgrad C_noCgrad+C_noDgrad S_noCrelease S_noBrelease+C_noBrelease \
-        S_holdB5.7 S_holdC1.33 S_holdD2.95 S_meanB S_meanBgrad S_meanB+S_meanBgrad S_meanA S_meanAgrad
-    python pages/analysis/model_core_shell_assembly.py
+Data: pages/data/004.json and 004_worlds.csv. In the survey_mechanisms folder,
 
-with <raw> = analysis_outputs/survey_mechanism_pages/004. The symbolic arm is the
-policy registered for the task in refined_replays.json (pass --policy refinements/aligned_core_shell_assembly.py until it is
-registered). Run each sim.py command in a few batches of about a dozen conditions.
+    python pages/analysis/measure.py core_shell_assembly
+
+replays both policies with pages/tools/sim.py and pages/analysis/study_core_shell_assembly.py, and
+pages/analysis/model_core_shell_assembly.py computes the reduced model and writes the data. The page is then drawn
+from them. measure.py lists every condition and its worlds.
+
+Every condition is replayed in 12 matched worlds (67201 to 67212), and every cut starts at hour 96.
 """
 import numpy as np
 

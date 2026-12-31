@@ -1,36 +1,27 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Traveling waves: the complete cell rule, evidence for each interaction, and the wave it implies.
 
 Two sheets: rollouts, rule and evidence on the first, predictions on the second.
-Data: pages/data/108.json and 108_worlds.csv, written by pages/analysis/model_traveling_waves.py from replays made with
-pages/tools/sim.py, pages/analysis/run_108.py (D diffusivity changed) and pages/analysis/study_traveling_waves.py.
+
 The symbolic policy is refinements/aligned_traveling_waves.py (record in refinements/aligned_traveling_waves.md).
 
-    conditions="native cut_Dg_P cut_Dg_R cut_Dg_PR hold_A_at_D hold_A_at_Dall hold_A_at_Dall+flat_A_at_Dall \
-        hold_A_at_P hold_A_at_R hold_C supply supply+hold_C imprint_3 imprint_8 \
-        supply_x0.5 supply_x0.6 supply_x0.7 supply_x0.8 supply_x0.9"
-    python pages/tools/sim.py 108 --study pages/analysis/study_traveling_waves.py --probe --out <raw>/aligned
-    python pages/tools/sim.py 108 --study pages/analysis/study_traveling_waves.py --arm neural \
-        --conditions $conditions --seeds $(seq 67201 67212) --out <raw>
-    python pages/tools/sim.py 108 --study pages/analysis/study_traveling_waves.py --arm symbolic \
-        --conditions $conditions --seeds $(seq 67201 67212) --out <raw>/aligned
-    python pages/tools/sim.py 108 --study pages/analysis/study_traveling_waves.py --arm neural \
-        --conditions supply+flat_D_at_Dall supply+cut_Dg_D supply+hold_A_at_Dall --seeds $(seq 67201 67212) --out <raw>/aligned
-    python pages/analysis/run_108.py --arm neural --diffusion-D 0.05 0.1 0.3 0.4 --seeds $(seq 67201 67212) --out <raw>
-    python pages/analysis/run_108.py --arm symbolic --diffusion-D 0.05 0.1 0.3 0.4 --seeds $(seq 67201 67212) \
-        --out <raw>/aligned
-    python pages/tools/sim.py 108 --study pages/analysis/study_traveling_waves.py --policy refinements/aligned_traveling_waves_graded_D.py \
-        --arm symbolic --conditions native cut_Dg_P cut_Dg_R --seeds $(seq 67201 67212) --out <raw>/aligned/graded_D
-    python pages/analysis/model_traveling_waves.py
+Data: pages/data/108.json and 108_worlds.csv. In the survey_mechanisms folder,
 
-with <raw> = analysis_outputs/survey_mechanism_pages/108. Replays of the symbolic policy
-go to <raw>/aligned, so that replays of the earlier rule (refinements/wave.py) in <raw> stay as they were.
+    python pages/analysis/measure.py traveling_waves
+
+replays both policies with pages/tools/sim.py and pages/analysis/study_traveling_waves.py, and
+pages/analysis/model_traveling_waves.py computes the reduced model and writes the data. The page is then drawn from
+them. measure.py lists every condition and its worlds.
+
+Every condition is replayed in 12 matched worlds (67201 to 67212). Replays with the diffusivity of D changed are
+made with pages/analysis/run_traveling_waves.py. The variant of the rule with graded D export, which was tested and
+not adopted, is refinements/aligned_traveling_waves_graded_D.py.
 """
 from matplotlib.colors import LinearSegmentedColormap
 import numpy as np

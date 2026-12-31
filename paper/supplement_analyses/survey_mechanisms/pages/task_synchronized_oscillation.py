@@ -1,29 +1,25 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Synchronized oscillation: the complete cell rule, evidence for each interaction, and its dynamics.
 
-The symbolic policy is refinements/aligned_synchronized_oscillation.py (record: refinements/aligned_synchronized_oscillation.md).
-Data: pages/data/105.json and 105_worlds.csv, written by pages/analysis/model_synchronized_oscillation.py from replays made with
-pages/tools/sim.py and pages/analysis/study_synchronized_oscillation.py, and from phase transplants made with
-pages/analysis/run_105.py. Phase recovery over time (last panel): audit resolution/105.
+The symbolic policy is refinements/aligned_synchronized_oscillation.py (record in
+refinements/aligned_synchronized_oscillation.md).
 
-    python pages/tools/sim.py 105 --study pages/analysis/study_synchronized_oscillation.py --probe --out <raw>
-    python pages/tools/sim.py 105 --study pages/analysis/study_synchronized_oscillation.py --arm neural symbolic \
-        --conditions native hold_D_at_A hold_A_at_D_synthesis hold_D_at_D_synthesis hold_A_at_D_release \
-        hold_A_at_D_uptake uptake_x0 uptake_x0.02 uptake_x0.05 uptake_x0.1 uptake_x0.25 uptake_x0.5 \
-        uptake_x0.75 uptake_x1.25 --seeds $(seq 67201 67212) --out <raw>
-    python pages/tools/sim.py 105 --study pages/analysis/study_synchronized_oscillation.py --arm neural \
-        --conditions only_A_and_D --seeds $(seq 67201 67212) --out <raw>
-    python pages/analysis/run_105.py --seeds $(seq 33321 33332) --out <raw>
-    python pages/analysis/run_105.py --seeds $(seq 33321 33332) --wall --out <raw>
-    python pages/analysis/model_synchronized_oscillation.py
+Data: pages/data/105.json and 105_worlds.csv. In the survey_mechanisms folder,
 
-with <raw> = analysis_outputs/survey_mechanism_pages/105.
+    python pages/analysis/measure.py synchronized_oscillation
+
+replays both policies with pages/tools/sim.py and pages/analysis/study_synchronized_oscillation.py, and
+pages/analysis/model_synchronized_oscillation.py computes the reduced model and writes the data. The page is then
+drawn from them. measure.py lists every condition and its worlds.
+
+Every condition is replayed in 12 matched worlds (67201 to 67212). The phase transplants and the recovery of the
+phase over time (last panel) are measured by pages/analysis/run_synchronized_oscillation.py.
 """
 import numpy as np
 

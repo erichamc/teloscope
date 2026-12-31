@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -16,12 +16,11 @@ import matplotlib as mpl
 
 mpl.use("Agg")
 from matplotlib import pyplot as plt
-from matplotlib.patches import Rectangle
 from matplotlib.ticker import FuncFormatter
 import numpy as np
 
 from biomarl.viz import plotting, task_diagram
-from ratio_layout import AXES, FOOT, HEIGHT, LETTER_SPACE, PANELS, PITCH, PLOTS_BOTTOM, PLOTS_TOP, WIDTH
+from ratio_layout import AXES, FOOT, HEIGHT, INK_LEFT, LETTER_SPACE, LETTER_X, PANELS, PLOTS_BOTTOM, PLOTS_TOP, WIDTH
 from analyze import FOLDS, HERE, PULSES, SEEDS, SOURCE, cases_for, policy_row
 from screen import draw_screen
 
@@ -36,15 +35,15 @@ TITLES = {
     "B": "Naive circuit, pulses of ±12 cells requested",
     "C": "Size after recovery",
     "D": "Two naive training seeds",
-    "E": "Mutant-trained growth maps",
-    "F": "Own-signal responses",
-    "G": "Partner-signal responses",
-    "H": "Loss of partner sensing",
+    "E": "Naive circuit, tune A secretion",
+    "F": "Naive circuit, tune B secretion",
+    "G": "Naive circuit, tuned ratios from biased starts",
+    "H": "Mutant-trained tuning",
     "I": "Loss of own sensing",
-    "J": "Naive circuit, tune A secretion",
-    "K": "Naive circuit, tune B secretion",
-    "L": "Naive circuit, tuned ratios from biased starts",
-    "M": "Mutant-trained tuning",
+    "J": "Mutant-trained growth maps",
+    "K": "Own-signal responses",
+    "L": "Partner-signal responses",
+    "M": "Loss of partner sensing",
     "N": "Ratio maintenance across training configurations",
 }
 GROUP = "#626363"  # Group titles, as in Figures 1–3.
@@ -126,13 +125,6 @@ class Panel:
         self.art = fig.add_axes(self.rect(0, 15, self.width, height - 15), zorder=0)
         self.art.axis("off")
         self.art.set(xlim=(0, self.width), ylim=(height, 15))
-
-        if name in ("E", "F", "G"):
-            self.art.add_patch(
-                Rectangle(
-                    (0, 15), self.width, PITCH - 15, facecolor="#efefef", edgecolor="none", zorder=-1
-                )
-            )
 
     def signal_label(self, ax, species):
         # The field icon and the axis label share a baseline. Draw in printer's points.
@@ -415,27 +407,27 @@ DRAW = {
     "B": a2,
     "C": a3,
     "D": a4,
-    "E": b1,
-    "F": lambda p: slices(p, True),
-    "G": lambda p: slices(p, False),
-    "H": b4,
+    "E": lambda p: tuning_curve(p, "A", "clean"),
+    "F": lambda p: tuning_curve(p, "B", "clean"),
+    "G": c3,
+    "H": lambda p: tuning_curve(p, "A", "ab-ko"),
     "I": b5,
-    "J": lambda p: tuning_curve(p, "A", "clean"),
-    "K": lambda p: tuning_curve(p, "B", "clean"),
-    "L": c3,
-    "M": lambda p: tuning_curve(p, "A", "ab-ko"),
+    "J": b1,
+    "K": lambda p: slices(p, True),
+    "L": lambda p: slices(p, False),
+    "M": b4,
     "N": draw_screen,
 }
 
 
 def render(names, bounds, path, lettered):
     l, t, r, b = bounds
-    fig = plt.figure(figsize=((r - l) / 72, (b - t) / 72))
+    fig = plt.figure(figsize=((r - l) / 72, (b - t) / 72), dpi=288)
     for name in names:
         panel = Panel(fig, bounds, name)
         if lettered:
             fig.text(
-                (panel.left + 3 - 12 * BEARING[name] / 2048 - l) / (r - l),
+                (LETTER_X[name] - 12 * BEARING[name] / 2048 - l) / (r - l),
                 1 - (panel.top - LETTER_SPACE + 11.5 - t) / (b - t),
                 name,
                 fontsize=12,
@@ -460,6 +452,11 @@ def render(names, bounds, path, lettered):
             ax.yaxis.set_major_formatter(PLAIN)
     fig.canvas.draw()
     if not lettered:
+        # The letter is placed from the panel's leftmost ink, so that ink must be where the layout says.
+        dark = np.asarray(fig.canvas.buffer_rgba())[:, :, :3].min(axis=2) < 200
+        ink = np.where(dark.any(axis=0))[0][0] * 72 / fig.dpi
+        if abs(ink - INK_LEFT[names[0]]) > 0.5:
+            raise ValueError(f"Ink of {names[0]} starts at {ink:.1f}, not {INK_LEFT[names[0]]}")
         renderer = fig.canvas.get_renderer()
         for ax in fig.axes:
             labels = list(ax.texts)

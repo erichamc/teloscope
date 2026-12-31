@@ -46,7 +46,7 @@ The last command runs your own script, passing its arguments unchanged. Run only
 
 [The inventory](inventory.json) hashes each public run record and its exported metadata and configs. Each run also records weight hashes and the hashes of the original JSON before path redaction. The release checker validates these files, verifies task locks, and loads parameters under the selected code. For the 40 archived runs, the loader requires strict replay compatibility. For the other runs, successful loading establishes compatibility with the current reader.
 
-The paper has [95 numerical references](../paper/supplement_analyses/survey_task_grid/replays.json) from 52 runs. Replaying compares array names, shapes, dtypes and values against the stored hashes. This is a narrower test than reproducing training or every behavior of every policy.
+The paper has [97 numerical references](../paper/supplement_analyses/survey_task_grid/replays.json) from 54 runs. Replaying compares array names, shapes, dtypes and values against the stored hashes. This is a narrower test than reproducing training or every behavior of every policy.
 
 ## Framework versions used for training
 

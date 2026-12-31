@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -29,11 +29,11 @@ a = 2r - tau w, because the contact rule is homogeneous of degree one in command
 group stops where the D gradient of the mauve group balances its heading, G b |dD/dx| = |h_x|.
 
 Nothing here is fitted to either tissue. Run after pages/tools/sim.py has written the replays and the
-probe (see the page docstring): writes pages/data/003.json and pages/data/003_worlds.csv.
+probe (see measure.py): writes pages/data/003.json and pages/data/003_worlds.csv.
 """
-import os
 import json
 from pathlib import Path
+import sys
 
 import numpy as np
 import pandas as pd
@@ -41,9 +41,9 @@ from scipy.special import k0, k1
 from scipy.stats import t as student
 
 HERE = Path(__file__).resolve().parent
-FIGURE = HERE.parents[1]
-ROOT = Path(os.environ.get("BIOMARL_CHECKOUT", HERE.parents[5] / "biomarl"))   # folder of the hourly replays (not included)
-RAW = ROOT / "analysis_outputs/survey_mechanism_pages/003/aligned"
+sys.path.insert(0, str(HERE.parent / "tools"))
+from sim import REPLAYS
+RAW = REPLAYS / "003"
 SEEDS = range(67201, 67225)
 SHEET, GRID = 10., 64
 VOXEL = SHEET/GRID
@@ -311,25 +311,6 @@ CUTS = (("I hide own gradient: largest like group (%)", "largest", "native", "hi
         ("S contact x 4: joined pairs (points)", "cross", "contact_x1", "contact_x4"))
 
 
-def replay(folder, arm, condition, seed):
-    with np.load(folder/f"{arm}-{condition}-{seed}.npz") as z:
-        m = measures(z["pos_A"], z["pos_B"], z["vel_A"], z["vel_B"])
-        m["pair_late"] = float(m.pop("pair")[128:].mean())
-        return dict(score=float(z["score"]), **{k: float(v) for k, v in m.items()})
-
-
-def previous_cuts():
-    """The same cuts under the previous rule (refinements/sorting_contact.py), from its archived replays."""
-    out = {}
-    for label, key, base, cut in CUTS:
-        folders = [RAW.parent if (RAW.parent/f"symbolic-{c}-67201.npz").exists() else RAW/"previous" for c in (base, cut)]
-        if not all((f/f"symbolic-{c}-67201.npz").exists() for f, c in zip(folders, (base, cut))):
-            continue
-        out[label] = interval([replay(folders[1], "symbolic", cut, seed)[key] - replay(folders[0], "symbolic", base, seed)[key]
-                               for seed in SEEDS])
-    return out
-
-
 def main():
     data = {}
 
@@ -363,9 +344,7 @@ def main():
                    short=float(np.median(np.linalg.norm(natural[kind][:, 10:12], axis=1))))
         for kind in "AB"}
     data["dose"] = dose
-    data["alignment"] = {"revised": alignment(probe)}
-    if (RAW/"previous/probe.npz").exists():
-        data["alignment"]["previous"] = alignment(np.load(RAW/"previous/probe.npz"))
+    data["alignment"] = alignment(probe)
 
     # Closed-loop replays: 24 matched worlds per condition ---------------------------------------
     rows, course, extra = [], {}, {}
@@ -398,22 +377,10 @@ def main():
                       for (arm, condition), group in worlds.groupby(["arm", "condition"])}
     data["native"] = {arm: {k: float(np.mean([e[k] for e in extra[arm]])) for k in extra[arm][0]} for arm in extra}
 
-    # Every cut as a paired change, for the neural tissue, the revised rule and the previous rule ----
+    # Every cut as a paired change, in both tissues ----
     get = lambda arm, condition, key: np.array(data["worlds"][f"{arm}/{condition}"][key], float)
     data["cuts"] = {arm: {label: interval(get(arm, cut, key) - get(arm, base, key)) for label, key, base, cut in CUTS}
                     for arm in ("neural", "symbolic")}
-    data["cuts"]["previous"] = previous_cuts()
-
-    # Archived 64-world study of sensed contact and of the A gradient in the neural tissue (hour-48 branches) --
-    table = pd.read_csv(FIGURE/"refinements/sorting_contact_worlds.csv")
-    assert sorted(table.seed.unique()) == list(range(84201, 84265))
-    part = table[table.controller == "network"]
-    archived = {}
-    for metric in ("nearest", "cross_connected"):
-        wide = part.groupby(["seed", "condition"])[metric].mean().unstack("condition").dropna()
-        archived[f"neural_{metric}"] = {c: wide[c].tolist() for c in ("half_ABC", "intact", "double_ABC", "short_off")}
-        archived[f"neural_{metric}_change"] = {c: interval(wide[c] - wide["intact"]) for c in ("half_ABC", "double_ABC", "short_off")}
-    data["archived"] = archived
 
     # The medium ----------------------------------------------------------------------------------
     table = tables()
@@ -557,14 +524,12 @@ def main():
     print("native", data["native"])
     print("linear", data["linear"], "half times", data["course"]["half_time"])
     print("standoff", {k: data["standoff"][k] for k in ("needed", "gain", "predicted", "share")})
-    print("archived neural", {k: v for k, v in archived.items() if k.endswith("_change")})
-    print(f"{'response':44s}{'previous':>10s}{'revised':>10s}")
-    for label, value in data["alignment"]["revised"].items():
-        print(f"{label:44s}{data['alignment'].get('previous', {}).get(label, float('nan')):10.3f}{value:10.3f}")
-    print(f"{'cut (paired change, 24 worlds)':46s}{'neural':>26s}{'previous':>26s}{'revised':>26s}")
+    for label, value in data["alignment"].items():
+        print(f"{label:44s}{value:10.3f}")
+    print(f"{'cut (paired change, 24 worlds)':46s}{'neural':>26s}{'symbolic':>26s}")
     for label, *_ in CUTS:
         cell = lambda v: "".rjust(26) if v is None else f"{v[0]:+.3f} [{v[1]:+.3f}, {v[2]:+.3f}]".rjust(26)
-        print(f"{label:46s}" + cell(data["cuts"]["neural"][label]) + cell(data["cuts"]["previous"].get(label)) + cell(data["cuts"]["symbolic"][label]))
+        print(f"{label:46s}" + cell(data["cuts"]["neural"][label]) + cell(data["cuts"]["symbolic"][label]))
 
 
 if __name__ == "__main__":

@@ -1,14 +1,13 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Refit the target-12 response from the canonical naive checkpoint and replay panel E."""
 from pathlib import Path
 import json
-import sys
 
 import jax
 import matplotlib.pyplot as plt
@@ -25,7 +24,6 @@ from biomarl.analysis.types import SymbolicModel
 from biomarl.viz import plotting
 
 HERE = Path(__file__).resolve().parent
-PROJECT = HERE.parents[2]
 BIOMARL = Path(plotting.__file__).resolve().parents[2]
 RUN = BIOMARL / "wandb/run-20260414_095345-3c3qu818"
 OUT = BIOMARL / "plots/figure2/time_hours"
@@ -168,9 +166,4 @@ def render():
 
 
 if __name__=="__main__":
-    if sys.argv[1:2] == ["--figure2"]:
-        import subprocess
-        manuscript = PROJECT / "paper/main_figures/figure2/generate.py"
-        subprocess.run([sys.executable, manuscript, "--panels", "E", *sys.argv[2:]], check=True)
-        sys.exit(0)
     main()

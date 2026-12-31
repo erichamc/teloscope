@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: If you use Teloscope, please cite the paper below.
+title: Teloscope
+type: software
+authors:
+  - family-names: Richman
+    given-names: Ethan
+repository-code: https://github.com/erichamc/teloscope
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: De novo discovery of multicellular circuits
+  authors:
+    - family-names: Richman
+      given-names: Ethan
+    - family-names: Elowitz
+      given-names: Michael B.
+  journal: bioRxiv
+  year: 2026
+  doi: 10.64898/2026.12.30.777590
+  url: https://doi.org/10.64898/2026.12.30.777590
+  notes: Preprint

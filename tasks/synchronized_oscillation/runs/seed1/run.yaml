@@ -14,7 +14,7 @@ saved_json_sha256_before_export:
   metadata.json: a6fab35f432d467aa222f5917605d549a01cd59dead88b6ee2920d145b123d4a
 mechanism:
   symbolic_policy.py:
-    sha256: f4fabbf6fe1f7f03ae83e18c58178519d3f134060baa92c7cb37548f67742980
+    sha256: 663916b8520ffc7bd25c03a1d22a9827d56fb11b78f1157a7d83fb04042c7a01
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_synchronized_oscillation.py
     original_sha256: 05a663c9d009542c919eddfc112103c7091fcef6ba990fb16eff611b017ce545
   record.md:

@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -26,13 +26,11 @@ its core and the refill after a washout. Steady states at fixed colony size give
 
 The reduced model has no parameter of its own. The constants of the symbolic rule were set from probes of
 the trained policy's cell-level responses (refinements/aligned_scale_invariant_morphogen.md), not from any tissue. Run after
-pages/tools/sim.py has written the replays and the probe (see the page docstring; the symbolic arm is read
-import os
-from <raw>/aligned): writes pages/data/023.json and pages/data/023_worlds.csv.
+pages/tools/sim.py has written the replays and the probe (see measure.py): writes pages/data/023.json and pages/data/023_worlds.csv.
 """
-import os
 import json
 from pathlib import Path
+import sys
 
 import numpy as np
 import pandas as pd
@@ -40,9 +38,9 @@ from scipy.optimize import brentq
 from scipy.special import i0, i1, j0, j1, k0, k1
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("BIOMARL_CHECKOUT", HERE.parents[5] / "biomarl"))   # folder of the hourly replays (not included)
-RAW = ROOT / "analysis_outputs/survey_mechanism_pages/023"
-FOLDER = {"neural": RAW, "symbolic": RAW / "aligned"}       # replays of the trained policy and of the revised rule
+sys.path.insert(0, str(HERE.parent / "tools"))
+from sim import REPLAYS
+RAW = REPLAYS / "023"
 SEEDS = range(67201, 67213)
 SIDE, GRID = 10., 64
 H = SIDE/GRID
@@ -189,7 +187,7 @@ def relay_rate(radius, density, gain=RELAY_GAIN):
 
 
 def load(arm, condition, seed):
-    with np.load(FOLDER[arm]/f"{arm}-{condition}-{seed}.npz") as z:
+    with np.load(RAW/f"{arm}-{condition}-{seed}.npz") as z:
         return {k: z[k] for k in z.files}
 
 
@@ -219,7 +217,7 @@ def main():
     data = {}
 
     # Open-loop responses ---------------------------------------------------------------------
-    probe = np.load(FOLDER["symbolic"]/"probe.npz")
+    probe = np.load(RAW/"probe.npz")
     data["dose"] = {}
     for group, scan, name, ligands in (("relay", "D_level", "relay", (1, 2, 3)), ("patch", "B", "B", (0, 3)),
                                        ("patch", "D", "D", (0,)), ("patch", "slope", "slope", (0,)),

@@ -1,15 +1,12 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Place generated figure panels and add the manuscript letters on a separate vector layer."""
-import argparse
-from importlib import import_module
 from io import BytesIO
-from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter, Transformation
 import pypdfium2 as pdfium
@@ -17,9 +14,8 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
-HERE = Path(__file__).resolve().parent
 HELVETICA = "/System/Library/Fonts/Helvetica.ttc"
-# Ink left edges of the first-column glyphs, from Helvetica Bold (2048 units/em).
+# Ink left edges of glyphs that can start a row, from Helvetica Bold (2048 units/em).
 BEARINGS = {"A": 52, "B": 161, "E": 165, "F": 156, "G": 85, "I": 132}
 
 
@@ -55,47 +51,13 @@ def write_page(output, bounds, placements, *, labels=None):
     writer.write(output)
 
 
-def assemble(number, parts_dir=None):
-    layout = import_module(f"figure{number}.manuscript")
-    output = HERE / f"figure{number}"
-    panels = output / "panels"
-    panels.mkdir(exist_ok=True)
-    def panel_file(key):
-        return panels / f"figure{number}_{key}.pdf"
+def compose(output, bounds, drawn, stamps, *, drawn_on_top=False):
+    """Stamp panel PDFs onto a drawn page, which carries the letters, and write it as PDF and 400 dpi PNG.
 
-    if parts_dir is not None:
-        sources = layout.sources(parts_dir)
-        if sources.keys() != layout.BOUNDS.keys():
-            raise ValueError("Every placement needs an unlettered source")
-        for key, sources_for_panel in sources.items():
-            write_page(panel_file(key), layout.BOUNDS[key], sources_for_panel)
-
-    placed = {}
-    for key, (left, top, right, bottom) in layout.BOUNDS.items():
-        path = panel_file(key)
-        page, = PdfReader(path).pages
-        if max(abs(float(page.mediabox.width) - (right - left)),
-               abs(float(page.mediabox.height) - (bottom - top))) > .001:
-            raise ValueError(f"Unexpected size for {path}")
-        placed[key] = path, left, top, 1
-
-    for name, members in layout.GROUPS.items():
-        boxes = [layout.BOUNDS[m] for m in members]
-        bounds = (min(b[0] for b in boxes), min(b[1] for b in boxes),
-                  max(b[2] for b in boxes), max(b[3] for b in boxes))
-        write_page(output / f"figure{number}_{name}.pdf", bounds, [placed[m] for m in members])
-
-    full = output / f"figure{number}.pdf"
-    write_page(full, (0, 0, *layout.SIZE), placed.values(), labels=label_page(layout.SIZE, layout.ROWS))
-    with pdfium.PdfDocument(full) as document:
-        bitmap = document[0].render(scale=400 / 72)
-        bitmap.to_pil().save(full.with_suffix(".png"), dpi=(400, 400))
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("figure", choices=["1", "3"])
-    parser.add_argument("--native-parts", type=Path,
-                        help="Create placement PDFs while the source generator's temporary drawings exist")
-    args = parser.parse_args()
-    assemble(args.figure, args.native_parts)
+    Each stamp is (path, x, y, scale), in printed points from the upper left.
+    """
+    page = [(drawn, 0, 0, 1)]
+    write_page(output, bounds, [*stamps, *page] if drawn_on_top else [*page, *stamps])
+    with pdfium.PdfDocument(output) as document:
+        document[0].render(scale=400 / 72).to_pil().save(output.with_suffix(".png"), dpi=(400, 400))
+    print(output)

@@ -14,7 +14,7 @@ saved_json_sha256_before_export:
   metadata.json: f16c61068ac7843ca24ff39bbb7261b7df01cab54041ea0d8828517a610056a5
 mechanism:
   symbolic_policy.py:
-    sha256: e3921cd30fa5363a159c18bdc57bae9a19ca1a92e43e3bbaba9635047739fe60
+    sha256: c2b01073fe74a5d8b71ce4908a660c81023096a87f1a9fd97450ec13885beb63
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_group_sizing.py
     original_sha256: b12bd587ea4407bae668cf227706b1373276e012e115fd8fd1b392292db87651
   record.md:

@@ -1717,9 +1717,9 @@
         "teloscope.partner-sorting.homotypic_partner_score": "1"
       },
       "source_files": {
-        "teloscope_partner_sorting.rewards:rewards.py": "sha256:08ad6f8f7e99587046664c4f1fd42a4513262e392a2893889f17573271222623"
+        "teloscope_partner_sorting.rewards:rewards.py": "sha256:c76d5374ec2e63af4f4728fc26f50e6ef2f23eb49b06f7549964b63a5f5a501d"
       },
-      "implementation_digest": "sha256:53ea1b1d13cea7bbff410089602936f4ceb54c6a580cf5d673446db883f1d4a7"
+      "implementation_digest": "sha256:99b5d93afb4633d94d28e1869d96d2b39d3b86250f8e69ddc9f9668e67767184"
     }
   ],
   "assets": [],
@@ -1904,9 +1904,9 @@
             "teloscope.partner-sorting.homotypic_partner_score": "1"
           },
           "source_files": {
-            "teloscope_partner_sorting.rewards:rewards.py": "sha256:08ad6f8f7e99587046664c4f1fd42a4513262e392a2893889f17573271222623"
+            "teloscope_partner_sorting.rewards:rewards.py": "sha256:c76d5374ec2e63af4f4728fc26f50e6ef2f23eb49b06f7549964b63a5f5a501d"
           },
-          "implementation_digest": "sha256:53ea1b1d13cea7bbff410089602936f4ceb54c6a580cf5d673446db883f1d4a7"
+          "implementation_digest": "sha256:99b5d93afb4633d94d28e1869d96d2b39d3b86250f8e69ddc9f9668e67767184"
         }
       ]
     },

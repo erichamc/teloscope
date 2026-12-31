@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -35,7 +35,6 @@ The two policies split a store's turnover differently between release and decay,
 the quantity that compares.
 """
 import os
-from pathlib import Path
 
 import jax
 import jax.numpy as jnp
@@ -129,8 +128,7 @@ def probe(ctx):
     Reads <out>/neural-native-<seed>.npz (written by a closed-loop run with this study) for the states.
     """
     np = ctx.np
-    raw = Path(os.environ.get("PAGE_020_RAW", Path(os.environ.get("BIOMARL_CHECKOUT", Path(__file__).resolve().parents[6] / "biomarl"))/"analysis_outputs/survey_mechanism_pages/020"))
-    runs = [np.load(raw/f"neural-native-{seed}.npz") for seed in range(67201, 67205)]
+    runs = [np.load(ctx.replays/f"neural-native-{seed}.npz") for seed in range(67201, 67205)]
 
     def states(hours, zone=None):
         obs = np.concatenate([r["obs"][hours].reshape(-1, 18) for r in runs])
@@ -232,7 +230,7 @@ def probe(ctx):
     out["natural_right_slope"] = np.percentile(obs[:, SLOPE], [10, 50, 90])
     # The same in tissues whose middle cells cannot read the slope, where A reaches the right band:
     # right-third cells that sense A above 0.05, with the slope as sensed or replaced.
-    relay = [np.load(raw/f"neural-mask_middle-{seed}.npz") for seed in (67201, 67202)]
+    relay = [np.load(ctx.replays/f"neural-mask_middle-{seed}.npz") for seed in (67201, 67202)]
     obs = np.concatenate([r["obs"][72:256].reshape(-1, 18) for r in relay])
     x = np.concatenate([r["pos"][72:256][..., 1].reshape(-1) for r in relay])
     obs = obs[(x > 2 + 8/3) & (obs[:, A] > .05)]

@@ -1,7 +1,7 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
@@ -13,7 +13,7 @@ grey bands behind families of like panels. A page argues in four rows.
 
     Rollouts      the neural policy and the symbolic policy from one starting world
     Mechanism     the complete cell rule, with each key interaction numbered
-    Principles    the published principles related to the mechanism, each with its sources
+    Principles    the published principles related to the mechanism, one bullet each, sources in parentheses
     Evidence      one small panel per numbered interaction, measured on the neural policy
     Dynamics      what the rule implies for the tissue (reduced model), against the simulated policies
 
@@ -47,6 +47,7 @@ LEFT, RIGHT = 33., 562.                 # content edges: 529 pt, within the 540 
 TEXT, LETTER, STRIP = 6., 12., 7.
 THEORY = "#111111"
 LINE = 7.2                              # pitch of a block of 6 pt lines
+BULLET = 6.                             # indent of a bulleted line of 6 pt text
 BOTTOM = 822.                           # lowest ink allowed on a task page: the baseline of the page number
 FLOOR = 6.                              # least white space left between rows if a sheet must be closed up
 LIFTS = ()                              # (page y, points): what sheets() raises the content below y by
@@ -248,53 +249,52 @@ class Page:
         return x
 
     # Published principles ------------------------------------------------------------------------
-    def flow(self, width=RIGHT - LEFT - 16, between=16.):
-        """Lay the task's published principles out in lines: each statement with its citations after it,
-        kept together, as many to a line as fit. Returns lines of (x, statement, [(x, citation, link)])."""
+    def bullets(self):
+        """The task's published principles, one to a line: the statement, then its citations in parentheses.
+        A system named at the end of a statement shares the parentheses with them. Returns
+        (statement, [(offset, words, link)]) with the offsets in points from the start of the statement."""
         renderer = self.fig.canvas.get_renderer()
-        probe = self.fig.text(0, 0, "", fontsize=TEXT)
+        probe = self.fig.text(0, 0, "", fontsize=20*TEXT)      # extents come in whole pixels, too coarse at 6 pt
 
         def extent(words):
             probe.set_text(words)
-            return probe.get_window_extent(renderer).width*72/self.fig.dpi
+            return probe.get_window_extent(renderer).width*72/self.fig.dpi/20
 
         motif, cites = PRECEDENTS[self.case][:2]
-        lines, x = [[]], 0.
+        lines = []
         for statement, sources in ((motif, cites), *RELATED[self.case]):    # the literature design's principle first
-            marks = [cite + (";" if k < len(sources) - 1 else "") for k, (cite, _) in enumerate(sources)]
-            sizes = [extent(mark) for mark in marks]
-            total = extent(statement) + 4 + sum(sizes) + 3*(len(marks) - 1)
-            if lines[-1] and x + total > width:
-                lines.append([])
-                x = 0.
-            at, placed = x + extent(statement) + 4, []
-            for mark, size, (_, link) in zip(marks, sizes, sources):
-                placed.append((LEFT + at, mark, link))
-                at += size + 3
-            lines[-1].append((LEFT + x, statement, placed))
-            x += total + between
+            system = ""
+            if statement.endswith(")"):
+                statement, system = statement[:-1].rsplit(" (", 1)
+            parts = ([(system, None)] if system else []) + list(sources)
+            written, placed = statement + " ", []
+            for k, (words, link) in enumerate(parts):
+                words = ("(" if k == 0 else "") + words + (")" if k == len(parts) - 1 else ";")
+                placed.append((extent(written + words) - extent(words), words, link))
+                written += words + " "
+            lines.append((statement, placed))
         probe.remove()
         return lines
 
     def principles(self, below):
-        """The row of published principles under the cell rule, which ends at page point below. Each
-        citation carries its link. Returns the lowest ink of the row."""
+        """The row of published principles under the cell rule, which ends at page point below, as a bulleted
+        list. Each citation carries its link. Returns the lowest ink of the row."""
         lifts, self.lifts = self.lifts, ()        # below is a final page point, under content already raised
         base = below + 14
         self.text(LEFT, base, "Published principles related to this mechanism, with sources", STRIP)
         self._rule(base + 4)
-        for i, line in enumerate(self.flow()):
+        for i, (statement, placed) in enumerate(self.bullets()):
             y = base + 14 + i*LINE
-            for x, statement, cites in line:
-                self.text(x, y, statement)
-                for at, mark, link in cites:
-                    self.text(at, y, mark, color=MUTED, url=link)
+            self.text(LEFT, y, "•")
+            self.text(LEFT + BULLET, y, statement)
+            for at, words, link in placed:
+                self.text(LEFT + BULLET + at, y, words, color=MUTED, url=link)
         self.lifts = lifts
         return y + 1.6
 
     def room(self):
         """Height that the row of published principles takes under the content above it."""
-        return 29.6 + LINE*(len(self.flow()) - 1)
+        return 29.6 + LINE*(len(self.bullets()) - 1)
 
     # Checks ------------------------------------------------------------------------------------
     def problems(self):
@@ -377,10 +377,11 @@ def sheets(module, number):
         rows, bottom = make()
         page = made[0]
         height = page.room()
-        box = page.drawings[0].get_position()
-        under = HEIGHT*(1 - box.y0)                       # bottom of the cell rule
+        rule = HEIGHT*(1 - page.drawings[0].get_position().y1)        # top of the cell rule
+        heading = min(y for y in page.sections if y > rule) - 5       # baseline of the first evidence heading
         bands = white(rows)
-        top = next(start for start, size in bands if start >= under - 2 and size >= 3)
+        # The white band directly above that heading. The canvas of the drawing can end above or below its ink.
+        top = max(start for start, size in bands if start < heading and size >= 3)
         lifts = [(top + .5, -height)]
         need = bottom + height - BOTTOM
         if need > 0:

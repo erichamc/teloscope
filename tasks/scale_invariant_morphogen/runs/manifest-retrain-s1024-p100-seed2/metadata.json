@@ -1533,9 +1533,9 @@
         "teloscope.scale-invariant-morphogen.fixed_central_seca_spot_v1": "1"
       },
       "source_files": {
-        "teloscope_scale_invariant_morphogen.rewards:rewards.py": "sha256:daa6610a7d7e63c2da4997102f16bcd24079617e635e7e69c023fe7f06ec1f9b"
+        "teloscope_scale_invariant_morphogen.rewards:rewards.py": "sha256:43b4026d597097e5b64ee499ef26479b8a95a1d99058a92bcfbacbfa4841eb03"
       },
-      "implementation_digest": "sha256:ff4e00686064636ccbc07f96ed73dd0a40528bee57eb9a1764bf0f9d20716583"
+      "implementation_digest": "sha256:72203109151ea44a993aa8133a851cd1cc5aeda47416424322714e3e0ead4576"
     }
   ],
   "assets": [],
@@ -1712,9 +1712,9 @@
             "teloscope.scale-invariant-morphogen.fixed_central_seca_spot_v1": "1"
           },
           "source_files": {
-            "teloscope_scale_invariant_morphogen.rewards:rewards.py": "sha256:daa6610a7d7e63c2da4997102f16bcd24079617e635e7e69c023fe7f06ec1f9b"
+            "teloscope_scale_invariant_morphogen.rewards:rewards.py": "sha256:43b4026d597097e5b64ee499ef26479b8a95a1d99058a92bcfbacbfa4841eb03"
           },
-          "implementation_digest": "sha256:ff4e00686064636ccbc07f96ed73dd0a40528bee57eb9a1764bf0f9d20716583"
+          "implementation_digest": "sha256:72203109151ea44a993aa8133a851cd1cc5aeda47416424322714e3e0ead4576"
         }
       ]
     },

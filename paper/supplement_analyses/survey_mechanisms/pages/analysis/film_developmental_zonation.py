@@ -1,14 +1,13 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Developmental zonation: positions of every cell and the B field, hourly, for the B budget of model_developmental_zonation.py.
 
-    python pages/tools/sim.py 101 --study pages/analysis/film_developmental_zonation.py --arm neural symbolic \
-        --conditions native --seeds 67201 --out <raw>/film
+    python pages/analysis/measure.py developmental_zonation     # writes pages/cache/101/film
 
 Arrays hold the state after each hourly step, and `before/...` the state before it.
 """

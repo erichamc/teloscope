@@ -14,7 +14,7 @@ saved_json_sha256_before_export:
   metadata.json: e837ad7c75e7b8da7f3d3127674bebdc57d2d5c87107fe120d4a3019145ced61
 mechanism:
   symbolic_policy.py:
-    sha256: a244a3b5f7745f04fc1ac39b0a5a7232a15e330b829d60ec7356ba1d304eaffb
+    sha256: 8ed0b8f5d55f4d0f10d2de4445e89913faf6ebd5f5528e57663fc751a7766abf
     copy_of: paper/supplement_analyses/survey_mechanisms/refinements/aligned_population_control.py
     original_sha256: 101d0dae641c34e86d348c2ceb2bd3587ddf85a22f846588a736df66e8504e5e
     note: Packaged the same rate coefficients directly in the released policy.

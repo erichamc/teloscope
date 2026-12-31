@@ -30,7 +30,7 @@ The original 512 h training task with fresh random initial counts and scheduled 
 
 ## Reproduction
 
-Run model.py with NumPy to regenerate tuning.npz. The arrays qA_fold, support, final_fraction and mean_final_fraction contain the five multipliers, 32×32 nearest-integer occupancy histograms indexed by A then B count, terminal fraction indexed by starting A then B, and its average over starts. The paired native tests were run with validate.py in the archived environment of the checkpoint, which is not included. contract.md records the confirmation criteria. Independent reconstruction has not been tested.
+Run model.py with NumPy to regenerate tuning.npz. The arrays qA_fold, support, final_fraction and mean_final_fraction contain the five multipliers, 32×32 nearest-integer occupancy histograms indexed by A then B count, terminal fraction indexed by starting A then B, and its average over starts. validate.py replays the learned circuit for the tuning comparison and writes source_learned.npz. The other paired native tests are not included. contract.md records the confirmation criteria. Independent reconstruction has not been tested.
 
 ### Evidence files
 

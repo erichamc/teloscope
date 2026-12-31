@@ -22,7 +22,7 @@ mechanism:
     sha256: 61d87c4f3333aa9f6fb7da099ac7d4fa7533257361ef95e8063574232fc9cbff
     copy_of: paper/supplement_analyses/fig2e_symbolic_refit/fit.json
   symbolic_fit.py:
-    sha256: 60c3c3ad5fd1e6deeb56b79e6c7efb4028e05b8281390daeea7965efbc910700
+    sha256: ea9d34621519662756a6893a0db9f636f089a797682a721306d8dbc4ffb4f554
     copy_of: paper/supplement_analyses/fig2e_symbolic_refit/refit.py
     original_sha256: 7acd87575c9eac546e7fbad6444afacf77708782cb6d0dff1a9c2d5fc5bb6e61
 training_identity:

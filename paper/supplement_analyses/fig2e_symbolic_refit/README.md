@@ -1,4 +1,4 @@
-# Figure 2E symbolic refit
+# Figure 1O symbolic refit
 
 The replacement PDF and PNG show the first of eight simulated cultures for each scale. The other seven cultures are included in the numerical check below. Each point is a post-transition count at its elapsed hour, with all 350 transitions retained.
 
@@ -24,4 +24,10 @@ Held-out RMSE in probability units was 0.00363 for proliferation and 0.00632 for
 
 Means cover the final 32 hours over eight cultures. The refit and direct neural control both recover at high k after the pulse. The exact cause of the archived fit’s persistent low counts has not been isolated.
 
-[refit.py](refit.py) records the fit and the simulations. It uses the program of the original simulations, which is not included. [replays.npz](replays.npz) stores all 350 hourly counts for both policies as scale × culture × time arrays and holds the checkpoint responses on the validation grid.
+[fit.json](fit.json) is the published fit and is kept as saved data. [refit.py](refit.py) is the program that made it, and is a record of the fit. It uses the program of the original simulations, which is not included. [replays.npz](replays.npz) stores all 350 hourly counts for both policies as scale × culture × time arrays and holds the checkpoint responses on the validation grid.
+
+[replay.py](replay.py) reads the saved coefficients, fits nothing, and writes replays.npz again from the [naive policy](../../../tasks/population_size/runs/naive) with the framework of this repository. Every array equals the saved one.
+
+```sh
+uv run --locked --group paper python paper/supplement_analyses/fig2e_symbolic_refit/replay.py
+```

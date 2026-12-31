@@ -1,32 +1,26 @@
 # Teloscope
 # Copyright 2025-2026 California Institute of Technology (Caltech)
 # Author: Ethan Richman
-# If you find this work useful, please cite Richman and Elowitz (2026).
+# If you find this work useful, please cite Richman and Elowitz (2026), "De novo discovery of multicellular circuits", https://doi.org/10.64898/2026.12.30.777590
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
 """Developmental zonation: the complete cell rule, evidence for each interaction, and the tissue it builds.
 
-Data: pages/data/101.json and 101_worlds.csv, written by pages/analysis/model_developmental_zonation.py from replays made with
-pages/tools/sim.py and pages/analysis/study_developmental_zonation.py.
+The symbolic policy is refinements/aligned_developmental_zonation.py (refinements/aligned_developmental_zonation.md
+records how it was aligned with the trained policy).
 
-    python pages/tools/sim.py 101 --study pages/analysis/study_developmental_zonation.py --probe --out <raw>
-    python pages/tools/sim.py 101 --study pages/analysis/study_developmental_zonation.py --arm neural symbolic \
-        --conditions native --seeds $(seq 67201 67224) --out <raw>
-    python pages/tools/sim.py 101 --study pages/analysis/study_developmental_zonation.py --arm neural symbolic \
-        --conditions fate_D1 fate_D10 fate_B2 fate_B16 fate_flat divide_D5 divide_B6 divide_C0 no_outward no_mobile \
-        --seeds $(seq 67201 67212) --out <raw>
-    python pages/tools/sim.py 101 --study pages/analysis/study_developmental_zonation.py --arm neural symbolic \
-        --conditions mobile_D1 mobile_B2 mobile_B16 --seeds $(seq 67201 67212) --out <raw>
-    python pages/tools/sim.py 101 --study pages/analysis/study_developmental_zonation.py --arm neural symbolic \
-        --conditions dprod_x0.5 dprod_x0.7 dprod_x1.4 dprod_x2 injury wash injury_wash \
-        --seeds $(seq 67201 67212) --out <raw>
-    python pages/tools/sim.py 101 --study pages/analysis/film_developmental_zonation.py --arm neural symbolic \
-        --conditions native --seeds 67201 --out <raw>/film
-    python pages/analysis/model_developmental_zonation.py
+Data: pages/data/101.json and 101_worlds.csv. In the survey_mechanisms folder,
 
-with <raw> = analysis_outputs/survey_mechanism_pages/101. The symbolic policy is
-refinements/aligned_developmental_zonation.py (refinements/aligned_developmental_zonation.md records how it was aligned with the trained policy).
+    python pages/analysis/measure.py developmental_zonation
+
+replays both policies with pages/tools/sim.py and pages/analysis/study_developmental_zonation.py, and
+pages/analysis/model_developmental_zonation.py computes the reduced model and writes the data. The page is then
+drawn from them. measure.py lists every condition and its worlds.
+
+Intact tissues are replayed in 24 matched worlds (67201 to 67224) and every other condition in the first 12. The
+positions of all cells and the B field are recorded hourly in one world, with
+pages/analysis/film_developmental_zonation.py.
 """
 import numpy as np
 
