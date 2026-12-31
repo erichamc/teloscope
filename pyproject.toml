@@ -31,7 +31,7 @@ biomarl = { workspace = true }
 [dependency-groups]
 paper = ["markdown-it-py>=3", "pypdf>=5", "pypdfium2>=4", "reportlab>=4"]
 
-# The default suite: `uv run --locked pytest -n 4`. It covers the core of the framework and takes under a minute.
+# The default suite: `uv run --locked pytest -n 4`. It covers the core of the framework in a little over a minute.
 # Slower and more specialized tests, and those of the survey tasks, are run by path. See the README.
 [tool.pytest.ini_options]
 testpaths = [
@@ -40,6 +40,7 @@ testpaths = [
   "framework/tests/test_biophysics.py",
   "framework/tests/test_config_validator.py",
   "framework/tests/test_contact_movement.py",
+  "framework/tests/test_env.py",
   "framework/tests/test_examples.py",
   "framework/tests/test_life_ids.py",
   "framework/tests/test_neighbors.py",

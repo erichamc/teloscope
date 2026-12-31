@@ -192,7 +192,7 @@ Building the figures does not retrain policies. Simulations are stochastic, so t
 
 ## Check or extend the repository
 
-After a change, run the default tests from the repository root. They cover the core of the framework, replay the two example policies and take about 40 seconds on a laptop.
+After a change, run the default tests from the repository root. They cover the simulation environment and the core of the framework, replay the two example policies and take a little over a minute on a laptop.
 
 ```sh
 uv run --locked pytest -n 4
