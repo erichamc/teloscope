@@ -5,11 +5,14 @@
 # Licensed under the Apache License, Version 2.0 (see LICENSE).
 # SPDX-License-Identifier: Apache-2.0
 
-# Publishes the website folder on GitHub Pages. It runs only when started by hand, from the Actions tab, and needs
-# "GitHub Actions" chosen as the source under Settings, Pages. The pages are built beforehand by the tools in
-# website/tools.
+# Publishes the website folder on GitHub Pages after each push to the website branch that changes it. It needs
+# "GitHub Actions" chosen as the source under Settings, Pages, and the website branch allowed under Settings,
+# Environments, github-pages. The pages are built beforehand by the tools in website/tools.
 name: Publish website
-on: workflow_dispatch
+on:
+  push:
+    branches: [website]
+    paths: [website/**, .github/workflows/website.yml]
 permissions:
   contents: read
 concurrency:

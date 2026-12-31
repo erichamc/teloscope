@@ -84,7 +84,8 @@ def need(condition, message):
 def github(path, view="blob"):
     need((ROOT / path).exists(), f"{path} is linked but does not exist")
     linked[path] = True
-    return f"{site['repository']}/{view}/{site['branch']}/{path}"
+    branch = site["website_branch"] if path.split("/")[0] == "website" else site["branch"]
+    return f"{site['repository']}/{view}/{branch}/{path}"
 
 
 def plain(text):

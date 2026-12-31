@@ -21,7 +21,7 @@ The website consists of static files. The live pictures require a browser with W
 | `index.html` | The page, written by `tools/build_page.py` from `tools/page.html` and the manuscript text. Edit those instead |
 | `howto.html`, `howto.css` | The How-to page and its style. The page is written by `tools/build_howto.py` from `tools/howto.html` and the training history in `tools/howto_training.csv`. Edit those instead |
 | `howto/` | Population control with untrained policy weights, written by `tools/export.py --untrained 0` |
-| `site.json` | Address of the website, repository, preprint and data |
+| `site.json` | Address of the website, repository, preprint and data, and the branches that hold the repository and the website |
 | `page.css`, `page.js` | Style, references and section list, also used by the How-to page |
 | `main.js`, `gallery.js`, `gallery.css`, `live.js` | The gallery and the live pictures beside the text |
 | `task.js`, `task.css`, `about.json` | The larger view of a task and its text |
@@ -51,7 +51,7 @@ In both pages, a live picture beside the text is a `<figure class="live">` whose
 
 ## Publishing
 
-The [publishing workflow](../.github/workflows/website.yml) places this folder on GitHub Pages, without `tools/`. It runs only when started from the Actions tab. "GitHub Actions" must first be chosen as the source under Settings, Pages.
+The [publishing workflow](../.github/workflows/website.yml) places this folder on GitHub Pages, without `tools/`. The website is kept on the `website` branch, and each push to that branch that changes this folder publishes it. "GitHub Actions" must first be chosen as the source under Settings, Pages, and the `website` branch allowed under Settings, Environments, `github-pages`.
 
 GitHub Pages has a soft limit of 100 GB of traffic a month. A first screen takes about 0.45 MB on a computer and 0.2 MB on a phone, and reading to the end takes 0.9 to 1.1 MB. The limit therefore allows about 90,000 complete readings a month. The How-to page takes about 0.25 MB. The evidence and mathematical treatment of one mechanism add 0.3 to 0.5 MB when every part is opened, and the fonts of the equations up to 0.1 MB once. A reading of the page and one full mechanism takes at most 1.7 MB, which the limit allows about 60,000 times a month. Policies and figures are loaded only as they approach the screen. PDFs, videos and full-size figures open on GitHub and do not count toward the limit.
 

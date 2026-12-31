@@ -2,6 +2,7 @@
   "address": "https://erichamc.github.io/teloscope",
   "repository": "https://github.com/erichamc/teloscope",
   "branch": "main",
+  "website_branch": "website",
   "preprint": { "server": "bioRxiv", "doi": "10.64898/2026.12.30.777590", "date": "2026-12-31" },
   "data": "https://doi.org/10.22002/d3654-8fn18",
   "authors": [{ "given": "Ethan B.", "family": "Richman" }, { "given": "Michael B.", "family": "Elowitz" }]
